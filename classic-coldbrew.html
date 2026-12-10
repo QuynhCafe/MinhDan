@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Classic Coldbrew — No More Martini · Quỳnh Cafe</title>
+<meta name="description" content="Classic Coldbrew · Cà Phê Ủ Lạnh: ly thứ 9 trong menu đêm của Quỳnh Cafe. album chưa viết.">
+<meta name="theme-color" content="#efe7d7">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Minh Đan · Quỳnh Cafe">
+<meta property="og:title" content="Classic Coldbrew — No More Martini · Quỳnh Cafe">
+<meta property="og:description" content="Classic Coldbrew · Cà Phê Ủ Lạnh: ly thứ 9 trong menu đêm của Quỳnh Cafe. album chưa viết.">
+<meta property="og:locale" content="vi_VN">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/cormorant-400-normal-viet.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/bevietnam-300-normal-viet.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Tới nội dung</a>
+<header class="topbar" id="topbar">
+  <a class="brand" href="index.html" aria-label="Minh Đan · Quỳnh Cafe, về trang chủ">
+    <span class="brand__mark" aria-hidden="true">MĐ</span>
+    <span class="brand__name">Minh Đan · Quỳnh Cafe</span>
+  </a>
+  <nav class="nav" aria-label="Chính">
+    <a href="nhac.html" aria-current="page">Nhạc</a>
+    <a href="tho.html">Thơ</a>
+    <details class="shelfmenu" id="shelfmenu">
+      <summary>Ngăn<span class="visually-hidden"> — bốn ngăn trên bàn</span></summary>
+      <div class="shelfmenu__panel">
+        <a href="gallery.html"><span class="en">A Lump Of Sugar</span><span class="vi">Một Viên Đường</span></a>
+        <a href="mot-chut-men.html"><span class="en">A Dash Of Ferment</span><span class="vi">Một Chút Men</span></a>
+        <a href="tan-man.html"><span class="en">A Pinch Of Salt</span><span class="vi">Một Nhúm Mặn</span></a>
+        <a href="thia-mat.html"><span class="en">A Spoon Of Honey</span><span class="vi">Một Thìa Mật</span></a>
+      </div>
+    </details>
+    <a href="gioi-thieu.html">Giới thiệu</a>
+    <a class="nav__yt" href="https://www.youtube.com/@am_bar-no_more_negroni" target="_blank" rel="noopener">YouTube</a>
+  </nav>
+  <button class="bell" type="button" id="bell" aria-label="Rung chuông" title="Rung chuông">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5a5.2 5.2 0 0 0-5.2 5.2v3.1c0 1.1-.4 2.1-1.2 2.9l-.6.6c-.5.5-.2 1.4.6 1.4h12.8c.8 0 1.1-.9.6-1.4l-.6-.6a4.1 4.1 0 0 1-1.2-2.9V8.7A5.2 5.2 0 0 0 12 3.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M10 19.2a2 2 0 0 0 4 0" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+  </button>
+</header>
+<main id="main">
+<section class="drink-hero">
+  <div class="wrap">
+    <a class="back" href="nhac.html"><span aria-hidden="true">←</span> Menu đêm</a>
+    <p class="kicker">Ly 9 · No More Martini</p>
+    <p class="drink-hero__en">Classic Coldbrew</p>
+    <h1 class="drink-hero__vi">Cà Phê Ủ Lạnh</h1>
+    <p class="drink-hero__album">Chưa có album trên kênh</p>
+    <p class="drink-hero__text">Ủ lạnh mười hai tiếng. Ly này chờ ngày album mới lên kênh.</p>
+    <p class="drink-hero__count" id="drink-count" data-drink="classic-coldbrew">sắp mở</p>
+  </div>
+</section>
+
+<section class="band band--tight" data-drink-page="classic-coldbrew" style="border-top:0;padding-top:0">
+  <div class="wrap">
+    <h2 class="band__title">Trong ly này</h2>
+    <div class="grid" id="drink-songs"></div>
+    <p class="empty" id="drink-empty" hidden>Ly này chưa mở. Khi album lên kênh, bài sẽ nằm ở đây.</p>
+    <div id="drink-also-wrap" hidden>
+      <h2 class="band__title">Cũng phục vụ ở đây</h2>
+      <p class="lede">Những bài có ly chính ở chỗ khác, nhưng quán vẫn rót ly này.</p>
+      <div class="rows" id="drink-also"></div>
+    </div>
+    <nav class="drink-nav" aria-label="Ly trước và ly sau">
+      <a href="doppio.html"><span aria-hidden="true">←</span> Doppio</a>
+      <a href="redwine.html">Redwine <span aria-hidden="true">→</span></a>
+    </nav>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div>
+        <h3>Minh Đan · Quỳnh Cafe</h3>
+        <ul class="credits credits--footer">
+  <li>Lời &amp; thơ: <strong>Minh Đan Poetry</strong></li>
+  <li>Nhạc &amp; hoà âm: <strong>Thường Duệ Hi</strong>, dàn dựng cùng AI</li>
+  <li>Giọng hát: <strong>Synthetic Muse (AI)</strong></li>
+</ul>
+        <p style="margin-top:1rem">Kênh chọn sự an lặng: thay bình luận mở bằng thư riêng.</p>
+        <div class="footer__links">
+          <a href="https://www.youtube.com/@am_bar-no_more_negroni" target="_blank" rel="noopener">YouTube</a>
+          <a href="nhac.html">Nhạc</a>
+          <a href="tho.html">Thơ</a>
+          <a href="gioi-thieu.html">Giới thiệu</a>
+        </div>
+        <div class="footer__shelves">
+          <a href="gallery.html"><span class="en">A Lump Of Sugar</span><span class="vi">Một Viên Đường</span></a>
+          <a href="mot-chut-men.html"><span class="en">A Dash Of Ferment</span><span class="vi">Một Chút Men</span></a>
+          <a href="tan-man.html"><span class="en">A Pinch Of Salt</span><span class="vi">Một Nhúm Mặn</span></a>
+          <a href="thia-mat.html"><span class="en">A Spoon Of Honey</span><span class="vi">Một Thìa Mật</span></a>
+        </div>
+      </div>
+      <div>
+        <h3>Viết cho quán</h3>
+        <p>Mọi thư gửi về <a href="mailto:ambar.nomoremartini@gmail.com">ambar.nomoremartini@gmail.com</a>. Dùng địa chỉ này cho cả việc xin phép dùng lời.</p>
+        <p>Lời nhạc bảo hộ từ các tập thơ của Minh Đan. Vui lòng không sao chép khi chưa có sự đồng ý.</p>
+        <p class="bell-line">Chuông thanh tịnh: <button class="bell-toggle" type="button" id="bell-toggle" aria-pressed="true">Chuông đang bật</button></p>
+      </div>
+    </div>
+    <p class="hashtags">#MinhDanPoetry&nbsp; #QuynhCafe&nbsp; #ThuongDueHi&nbsp; #NguoiVietXaXu&nbsp; #Canada</p>
+    <div class="colophon">
+      <span>Menu và danh sách bài lấy từ kênh YouTube ngày 9 tháng 12, 2026.</span>
+      <span>© Minh Đan &amp; Thường Duệ Hi.</span>
+    </div>
+  </div>
+</footer>
+<audio id="bell-audio" src="assets/audio/chuong.mp3" preload="none"></audio>
+  <script src="data/menu.js" defer></script>
+  <script src="data/bai-hat.js" defer></script>
+  <script src="data/trich-dan.js" defer></script>
+  <script src="data/tho.js" defer></script>
+  <script src="data/gallery.js" defer></script>
+  <script src="data/tan-van.js" defer></script>
+  <script src="data/tan-man.js" defer></script>
+  <script src="data/thia-mat.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,418 @@
+/* Minh Đan · Quỳnh Cafe — phần chạy của trang.
+   Đọc dữ liệu trong thư mục data/ rồi dựng menu đêm, danh sách bài, trang một ly,
+   trang một bài hát, thơ, gallery, tản văn, và nút chuông. Không cần bước build nào. */
+
+(function () {
+  "use strict";
+
+  var S = window.DATA_BAI_HAT || [];
+  var MENU = (window.DATA_MENU || []).slice().sort(function (a, b) { return a.thu_tu - b.thu_tu; });
+  var Q = window.DATA_TRICH_DAN || [];
+  var THO = window.DATA_THO || [];
+  var GAL = window.DATA_GALLERY || [];
+  var TV = window.DATA_TAN_VAN || [];
+  var TM = window.DATA_TAN_MAN || [];
+  var THM = window.DATA_THIA_MAT || [];
+
+  var YT = "https://www.youtube.com/watch?v=";
+  var CHANNEL = "https://www.youtube.com/@am_bar_no_more_negroni";
+
+  /* ---------- tiện ích ---------- */
+
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function norm(s) {
+    return String(s || "")
+      .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .replace(/đ/g, "d").replace(/Đ/g, "D")
+      .toLowerCase().trim();
+  }
+
+  function byId(id) { for (var i = 0; i < S.length; i++) if (S[i].id === id) return S[i]; return null; }
+  function poemForSong(id) { for (var i = 0; i < THO.length; i++) if (THO[i].bai_hat === id) return THO[i]; return null; }
+
+  function drinkById(id) { for (var i = 0; i < MENU.length; i++) if (MENU[i].id === id) return MENU[i]; return null; }
+  function drinkLabel(d) { return d ? (d.ten_vn ? d.ten_en + " · " + d.ten_vn : d.ten_en) : ""; }
+  function homeSongs(did) { return S.filter(function (s) { return s.ly === did; }); }
+  function alsoSongs(did) {
+    return S.filter(function (s) { return (s.cung_phuc_vu || []).indexOf(did) !== -1; });
+  }
+
+  function param(name) {
+    var m = new RegExp("[?&]" + name + "=([^&]*)").exec(window.location.search);
+    return m ? decodeURIComponent(m[1].replace(/\+/g, " ")) : "";
+  }
+
+  function coverOf(id) { return "assets/img/thumbs/" + id + ".jpg"; }
+
+  /* dựng các khổ từ mảng dòng: chuỗi rỗng "" ngăn khổ */
+  function stanzas(lines) {
+    var out = [], cur = [];
+    (lines || []).forEach(function (line) {
+      if (String(line).trim() === "") { if (cur.length) { out.push(cur); cur = []; } }
+      else cur.push(line);
+    });
+    if (cur.length) out.push(cur);
+    return out;
+  }
+
+  function lyricsHtml(song) {
+    var st = stanzas(song.loi);
+    return st.map(function (block, i) {
+      var cls = song.diep_khuc && Number(song.diep_khuc) === i + 1 ? ' class="refrain"' : "";
+      return "<p" + cls + ">" + block.map(esc).join("<br>") + "</p>";
+    }).join("");
+  }
+
+  /* ---------- thẻ bài hát ---------- */
+
+  function cardHtml(song, showDrink) {
+    var hasLyrics = !!(song.loi && song.loi.length);
+    var lyricsLink = hasLyrics
+      ? '<a class="card__lyrics" href="vo-vi.html?v=' + encodeURIComponent(song.id) + '">Lời bài hát</a>'
+      : '<a class="card__lyrics" href="vo-vi.html?v=' + encodeURIComponent(song.id) + '">Mở bài</a>';
+    var no = song.album && song.so ? '<span class="card__no">' + song.so + "</span>" : "";
+    var d = showDrink ? drinkById(song.ly) : null;
+    var drinkLine = d
+      ? '<a class="card__drink" href="' + d.id + '.html">' + esc(d.ten_en) + "</a>"
+      : "";
+    var url = YT + song.id;
+    return '<div class="card">' +
+      '<a class="card__frame" href="' + url + '" target="_blank" rel="noopener" data-title="' + esc(song.ten) + '" data-drink="' + esc(song.ly || "") + '" aria-label="Nghe ' + esc(song.ten) + ' trên YouTube">' + no +
+      '<img src="' + coverOf(song.id) + '" alt="Ảnh bìa bài ' + esc(song.ten) + '" loading="lazy" width="640" height="360"></a>' +
+      '<a class="card__title" href="' + url + '" target="_blank" rel="noopener">' + esc(song.ten) + "</a>" +
+      '<span class="card__meta">' + drinkLine + lyricsLink + "</span>" +
+      "</div>";
+  }
+
+  function renderCards(container, list, showDrink) {
+    if (!container) return;
+    container.innerHTML = list.map(function (s) { return cardHtml(s, showDrink); }).join("");
+  }
+
+  /* ---------- bảng menu: đếm bài trong từng ly ---------- */
+
+  $$("[data-count]").forEach(function (el) {
+    var id = el.getAttribute("data-count");
+    var d = drinkById(id);
+    if (d && d.trang_thai === "sap-mo") { el.textContent = "sắp mở"; return; }
+    var n = homeSongs(id).length;
+    el.textContent = n ? n + " bài" : "chưa có bài";
+  });
+
+  /* ---------- trang chủ: bảy bài mới ---------- */
+
+  var latestGrid = $("#grid-moi");
+  if (latestGrid) renderCards(latestGrid, S.slice(0, 7), true);
+
+  /* ---------- gian đêm: tất cả bài, lọc theo ly ---------- */
+
+  var songGrid = $("#song-grid");
+  if (songGrid) {
+    renderCards(songGrid, S, true);
+    var input = $("#q"), count = $("#count"), empty = $("#empty"), sel = $("#loc-ly");
+    var cards = $$(".card", songGrid);
+    cards.forEach(function (c) {
+      var f = $(".card__frame", c);
+      c.dataset.norm = norm(f.dataset.title);
+      c.dataset.drink = f.dataset.drink;
+    });
+    function apply() {
+      var term = norm(input.value || "");
+      var pick = sel ? sel.value : "all";
+      var shown = 0;
+      cards.forEach(function (c) {
+        var ok = (pick === "all" || c.dataset.drink === pick) && (!term || c.dataset.norm.indexOf(term) !== -1);
+        c.hidden = !ok;
+        if (ok) shown++;
+      });
+      count.textContent = shown === cards.length ? cards.length + " bài" : shown + " / " + cards.length + " bài";
+      if (empty) empty.hidden = shown > 0;
+    }
+    input.addEventListener("input", apply);
+    input.addEventListener("keydown", function (e) { if (e.key === "Escape") { input.value = ""; apply(); } });
+    if (sel) sel.addEventListener("change", apply);
+    apply();
+  }
+
+  /* ---------- trang một ly ---------- */
+
+  var drinkPageEl = $("[data-drink-page]");
+  if (drinkPageEl) {
+    var did = drinkPageEl.getAttribute("data-drink-page");
+    var drink = drinkById(did);
+    var mine = homeSongs(did);
+    var others = alsoSongs(did);
+    var grid = $("#drink-songs");
+    var emptyEl = $("#drink-empty");
+    var countEl = $("#drink-count");
+
+    if (grid) renderCards(grid, mine, false);
+    if (emptyEl) emptyEl.hidden = mine.length > 0;
+    if (countEl && !(drink && drink.trang_thai === "sap-mo")) {
+      countEl.textContent = mine.length + (mine.length === 1 ? " bài" : " bài");
+    }
+
+    var alsoWrap = $("#drink-also-wrap");
+    var alsoList = $("#drink-also");
+    if (alsoWrap && alsoList && others.length) {
+      alsoWrap.hidden = false;
+      alsoList.innerHTML = others.map(function (s) {
+        var home = drinkById(s.ly);
+        return '<a class="row-link" href="vo-vi.html?v=' + encodeURIComponent(s.id) + '">' +
+          '<span class="row-link__title">' + esc(s.ten) + "</span>" +
+          '<span class="row-link__meta">ly chính: ' + esc(home ? home.ten_en : "—") + "</span></a>";
+      }).join("");
+    }
+  }
+
+  /* ---------- trang một bài hát ---------- */
+
+  var songTitle = $("#song-title");
+  if (songTitle) {
+    var song = byId(param("v")) || byId("IjKiwrpVebs") || S[0];
+    if (!song) return;
+
+    document.title = song.ten + " — Minh Đan · Quỳnh Cafe";
+    songTitle.textContent = song.ten;
+    $("#song-cover img").src = "assets/img/vo-vi.jpg";
+    $("#song-cover img").alt = "Ảnh bìa bài " + song.ten;
+    var yt = $("#song-yt");
+    yt.href = YT + song.id;
+    $("#song-id-note").textContent = song.album && song.so ? "Album Lá Từ Bi, bài " + song.so : "Bài lẻ";
+
+    var drinkLine = $("#song-drink");
+    if (drinkLine) {
+      var homeDrink = drinkById(song.ly);
+      var also = (song.cung_phuc_vu || []).map(drinkById).filter(Boolean);
+      var html = "";
+      if (homeDrink) {
+        html += 'Ly chính: <a href="' + homeDrink.id + '.html">' + esc(drinkLabel(homeDrink)) + "</a>";
+      }
+      if (also.length) {
+        html += '<span class="song-meta__sep"> · </span>cũng phục vụ ở ' +
+          also.map(function (d) { return '<a href="' + d.id + '.html">' + esc(d.ten_en) + "</a>"; }).join(", ");
+      }
+      drinkLine.innerHTML = html;
+    }
+
+    var poem = poemForSong(song.id);
+    var panelLoi = $("#panel-loi"), panelTho = $("#panel-tho");
+    var tabLoi = $('[data-tab="loi"]'), tabTho = $('[data-tab="tho"]');
+    var note = $("#tab-note");
+
+    if (song.loi && song.loi.length) {
+      panelLoi.innerHTML = '<div class="lyrics__stanzas">' + lyricsHtml(song) + "</div>";
+    } else {
+      panelLoi.innerHTML = '<p class="empty">Lời bài này chưa có trong dữ liệu. Nghe trên YouTube, hoặc thêm lời vào <code>data/bai-hat.js</code>.</p>';
+    }
+
+    if (poem) {
+      panelTho.innerHTML = '<div class="lyrics__stanzas">' + stanzas(poem.dong).map(function (b) {
+        return "<p>" + b.map(esc).join("<br>") + "</p>";
+      }).join("") + "</div>" +
+        '<p class="credit-note">Bản thơ đầy đủ. <a href="tho.html?p=' + encodeURIComponent(poem.id) + '">Mở trang thơ</a></p>';
+      note.textContent = "Bản thơ dài hơn phần lời; một số câu không có trong bài hát.";
+    } else {
+      panelTho.innerHTML = '<p class="empty">Bản thơ của bài này chưa có trong dữ liệu. Khi bạn thêm vào <code>data/tho.js</code>, phần này tự hiện.</p>';
+      note.textContent = "Bài này chưa có bản thơ trong dữ liệu.";
+      tabTho.classList.add("is-empty");
+    }
+
+    function selectTab(name) {
+      var isLoi = name === "loi";
+      tabLoi.setAttribute("aria-selected", isLoi ? "true" : "false");
+      tabTho.setAttribute("aria-selected", isLoi ? "false" : "true");
+      panelLoi.hidden = !isLoi;
+      panelTho.hidden = isLoi;
+    }
+    tabLoi.addEventListener("click", function () { selectTab("loi"); });
+    tabTho.addEventListener("click", function () { selectTab("tho"); });
+    tabTho.addEventListener("keydown", function (e) { if (e.key === "ArrowRight") { selectTab("tho"); tabTho.focus(); } });
+    tabLoi.addEventListener("keydown", function (e) { if (e.key === "ArrowLeft") { selectTab("loi"); tabLoi.focus(); } });
+  }
+
+  /* ---------- câu thơ mỗi ngày ---------- */
+
+  var quoteBox = $("#trich-dan");
+  if (quoteBox && Q.length) {
+    var vnDate = "";
+    try {
+      vnDate = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Ho_Chi_Minh", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+    } catch (e) {
+      var d = new Date();
+      vnDate = d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+    }
+    var seed = 0;
+    for (var i = 0; i < vnDate.length; i++) seed = (seed * 31 + vnDate.charCodeAt(i)) % 100000;
+    var q = Q[seed % Q.length];
+    quoteBox.innerHTML = '<div class="ornament" aria-hidden="true">✦</div>' +
+      '<blockquote class="quote">' + (q.dong || []).map(esc).join("<br>") +
+      (q.nguon ? "<cite>" + esc(q.nguon) + "</cite>" : "") + "</blockquote>" +
+      '<p class="quote-date">Thơ của ngày ' + esc(vnDate.split("-").reverse().join("/")) + "</p>";
+  }
+
+  /* ---------- thơ ---------- */
+
+  var poemIndex = $("#tho-index");
+  if (poemIndex) {
+    var pid = param("p");
+    var one = null;
+    for (var k = 0; k < THO.length; k++) if (THO[k].id === pid) one = THO[k];
+    if (one) {
+      $("#tho-index-wrap").hidden = true;
+      var single = $("#tho-single");
+      single.hidden = false;
+      document.title = one.ten + " — Thơ Minh Đan";
+      $("#tho-title").textContent = one.ten;
+      $("#tho-note").textContent = one.ghi_chu || "";
+      $("#tho-body").innerHTML = stanzas(one.dong).map(function (b) {
+        return "<p>" + b.map(esc).join("<br>") + "</p>";
+      }).join("");
+      var link = $("#tho-song");
+      var s2 = one.bai_hat ? byId(one.bai_hat) : null;
+      if (s2) {
+        link.href = "vo-vi.html?v=" + encodeURIComponent(s2.id);
+        link.textContent = "Nghe bài hát " + s2.ten;
+        link.hidden = false;
+      }
+    } else if (!THO.length) {
+      poemIndex.innerHTML = '<p class="empty">Gian sáng đang để trống. Bản thơ đầy đủ sẽ được đưa lên đây, mỗi bài một trang, dẫn sang bài hát làm từ nó. Thêm bài thơ đầu tiên trong <code>data/tho.js</code>.</p>';
+    } else {
+      poemIndex.innerHTML = THO.map(function (p) {
+        var s3 = p.bai_hat ? byId(p.bai_hat) : null;
+        return '<a class="row-link" href="tho.html?p=' + encodeURIComponent(p.id) + '">' +
+          '<span class="row-link__title">' + esc(p.ten) + "</span>" +
+          '<span class="row-link__meta">' + (s3 ? esc(s3.ten) : "chưa có bài hát") + "</span></a>";
+      }).join("");
+    }
+  }
+
+  /* ---------- gallery ---------- */
+
+  var galGrid = $("#gallery-grid");
+  if (galGrid) {
+    if (!GAL.length) {
+      galGrid.innerHTML = '<p class="empty">Ngăn trưng bày đang trống.</p>';
+    } else {
+      galGrid.innerHTML = GAL.map(function (g) {
+        return '<figure class="exhibit"><a href="' + esc(g.anh) + '" target="_blank" rel="noopener">' +
+          '<img src="' + esc(g.anh) + '" alt="' + esc(g.ghi_chu || g.ten) + '" loading="lazy"></a>' +
+          "<figcaption><strong>" + esc(g.ten) + "</strong>" + (g.ghi_chu ? "<span>" + esc(g.ghi_chu) + "</span>" : "") + "</figcaption></figure>";
+      }).join("");
+    }
+  }
+
+  /* ---------- tản văn ---------- */
+
+  var tvList = $("#tan-van-list");
+  if (tvList) {
+    if (!TV.length) {
+      tvList.innerHTML = '<div class="empty-state"><p class="empty">Chưa có bài nào. Ngăn này để dành cho những đoạn ngắn viết vội, khi cà phê còn ấm.</p><p class="credit-note">Bài đầu tiên sẽ nằm ở đây khi bạn thêm vào <code>data/tan-van.js</code>.</p></div>';
+    } else {
+      tvList.innerHTML = TV.map(function (t) {
+        return '<article class="prose-piece"><h2 class="prose-piece__title">' + esc(t.ten) + "</h2>" +
+          (t.ngay ? '<p class="prose-piece__date">' + esc(String(t.ngay).split("-").reverse().join("/")) + "</p>" : "") +
+          (t.than || []).map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("") + "</article>";
+      }).join("");
+    }
+  }
+
+  /* ---------- tản mạn và thìa mật: cùng một kiểu bài, khác phần ghi công ---------- */
+
+  function pieceHTML(piece, nguonMacDinh, xung) {
+    var nguon = piece.nguon || nguonMacDinh;
+    var meta = [nguon, piece.ngay ? String(piece.ngay).split("-").reverse().join("/") : ""]
+      .filter(function (x) { return x; }).join(" · ");
+    var bai = piece.bai_hat ? byId(piece.bai_hat) : null;
+    var link = "";
+    if (piece.bai_hat) {
+      link = '<p class="prose-piece__song"><a href="vo-vi.html?v=' + encodeURIComponent(piece.bai_hat) + '">' +
+        (bai ? "Nghe bài hát: " + esc(bai.ten) : "Nghe bài hát") + ' <span aria-hidden="true">→</span></a></p>';
+    }
+    return '<article class="prose-piece"><h2 class="prose-piece__title">' + esc(piece.ten) + "</h2>" +
+      '<p class="prose-piece__meta">' + esc(meta) + (xung ? " · " + esc(xung) : "") + "</p>" +
+      (piece.than || []).map(function (t) { return "<p>" + esc(t) + "</p>"; }).join("") + link + "</article>";
+  }
+
+  var tmList = $("#tan-man-list");
+  if (tmList) {
+    tmList.innerHTML = TM.length
+      ? TM.map(function (t) { return pieceHTML(t, "Minh Đan", ""); }).join("")
+      : '<div class="empty-state"><p class="empty">Chưa có bài nào. Ngăn này để dành cho cảm nhận về từng bài hát, mở đầu bằng bài của Minh Đan, sau đó là bài của người nghe gửi về.</p><p class="credit-note">Bài đầu tiên sẽ nằm ở đây khi bạn thêm vào <code>data/tan-man.js</code>.</p></div>';
+  }
+
+  var thmList = $("#thia-mat-list");
+  if (thmList) {
+    thmList.innerHTML = THM.length
+      ? THM.map(function (t) { return pieceHTML(t, "Thường Duệ Hi", ""); }).join("")
+      : '<div class="empty-state"><p class="empty">Chưa có bài nào. Ngăn này để dành cho những đoạn Thường Duệ Hi viết.</p><p class="credit-note">Bài đầu tiên sẽ nằm ở đây khi bạn thêm vào <code>data/thia-mat.js</code>. Người viết luôn được ghi là Thường Duệ Hi.</p></div>';
+  }
+
+  /* ---------- menu ngăn: đóng khi bấm ra ngoài hoặc bấm một mục ---------- */
+
+  var shelfMenu = $("#shelfmenu");
+  if (shelfMenu) {
+    document.addEventListener("click", function (e) {
+      if (shelfMenu.open && !shelfMenu.contains(e.target)) shelfMenu.open = false;
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && shelfMenu.open) { shelfMenu.open = false; shelfMenu.querySelector("summary").focus(); }
+    });
+  }
+
+  /* ---------- chuông ---------- */
+
+  var bell = $("#bell"), toggle = $("#bell-toggle"), audio = $("#bell-audio");
+  if (bell && audio) {
+    var KEY = "quynh-cafe-chuong";
+    function getPref() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+    function setPref(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+
+    function applyPref() {
+      var off = getPref() === "off";
+      bell.hidden = off;
+      if (toggle) {
+        toggle.setAttribute("aria-pressed", off ? "false" : "true");
+        toggle.textContent = off ? "Chuông đang tắt" : "Chuông đang bật";
+      }
+    }
+    applyPref();
+
+    bell.addEventListener("click", function () {
+      try {
+        bell.classList.add("is-ringing");
+        setTimeout(function () { bell.classList.remove("is-ringing"); }, 1400);
+        audio.load();
+        audio.currentTime = 0;
+        var p = audio.play();
+        if (p && p.catch) p.catch(function () {});
+      } catch (e) {}
+    });
+
+    if (toggle) {
+      toggle.addEventListener("click", function () {
+        setPref(getPref() === "off" ? "on" : "off");
+        applyPref();
+      });
+    }
+  }
+
+  /* ---------- thanh trên cùng ---------- */
+
+  var bar = $("#topbar");
+  if (bar) {
+    var onScroll = function () {
+      if (window.scrollY > 24) bar.classList.add("is-solid");
+      else bar.classList.remove("is-solid");
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+  }
+})();
