@@ -1629,7 +1629,7 @@ a.menu-board__row:hover .menu-board__en { color: var(--moss); }
   font-weight: 300;
   font-size: 0.9rem;
   line-height: 1.6;
-  color: var(--muted);
+  color: #6f5942;
 }
 .menu-board__about[hidden] { display: none; }
 .menu-board__count {
@@ -1651,7 +1651,7 @@ a.menu-board__row:hover .menu-board__en { color: var(--moss); }
 .band--moss .menu-board__en { color: var(--gold-cream); }
 .band--moss .menu-board__vn,
 .band--moss .menu-board__album { color: rgba(242, 228, 196, 0.74); }
-.band--moss .menu-board__about { color: rgba(242, 228, 196, 0.7); }
+.band--moss .menu-board__about { color: rgba(242, 228, 196, 0.84); }
 .band--moss .menu-board__count { color: var(--gold-soft); }
 .band--moss .menu-board__no { color: var(--gold-soft); }
 .band--moss a.menu-board__row:hover { background: rgba(255, 255, 255, 0.06); }
