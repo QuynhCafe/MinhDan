@@ -19,6 +19,8 @@
   --brass-light: #d9be84;
   --gold-cream: #f2e4c4;
   --gold-soft: #eeddb0;
+  --verse-ink: #7f6446;
+  --verse-light: #e6d3a8;
   --line: rgba(74, 52, 35, 0.16);
   --line-strong: rgba(74, 52, 35, 0.32);
   --line-pale: rgba(239, 231, 215, 0.18);
@@ -229,9 +231,10 @@ a { color: var(--sea); }
   max-width: 24ch;
   font-family: var(--serif);
   font-style: italic;
+  font-weight: 300;
   font-size: clamp(1.1rem, 3.4vw, 1.42rem);
-  line-height: 1.55;
-  color: var(--brown-soft);
+  line-height: 1.62;
+  color: var(--verse-ink);
 }
 
 .hero__src {
@@ -583,8 +586,8 @@ h2 em {
   font-style: italic;
   font-weight: 300;
   font-size: clamp(1.4rem, 4.2vw, 2.25rem);
-  line-height: 1.5;
-  color: var(--gold-cream);
+  line-height: 1.55;
+  color: var(--verse-light);
 }
 
 .quote cite {
@@ -1617,6 +1620,18 @@ a.menu-board__row:hover .menu-board__en { color: var(--moss); }
   line-height: 1.5;
   color: var(--muted);
 }
+.menu-board__about {
+  display: block;
+  margin-top: 0.45rem;
+  max-width: 46ch;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.menu-board__about[hidden] { display: none; }
 .menu-board__count {
   font-family: var(--sans);
   font-size: 0.74rem;
@@ -1636,6 +1651,7 @@ a.menu-board__row:hover .menu-board__en { color: var(--moss); }
 .band--moss .menu-board__en { color: var(--gold-cream); }
 .band--moss .menu-board__vn,
 .band--moss .menu-board__album { color: rgba(242, 228, 196, 0.74); }
+.band--moss .menu-board__about { color: rgba(242, 228, 196, 0.7); }
 .band--moss .menu-board__count { color: var(--gold-soft); }
 .band--moss .menu-board__no { color: var(--gold-soft); }
 .band--moss a.menu-board__row:hover { background: rgba(255, 255, 255, 0.06); }
@@ -1753,6 +1769,7 @@ a.menu-board__row:hover .menu-board__en { color: var(--moss); }
   }
   .menu-board__row--head { display: none; }
   .menu-board__album { grid-column: 2 / -1; font-size: 0.76rem; }
+  .menu-board__about { font-size: 0.86rem; }
   .menu-board__count { font-size: 0.68rem; }
 }
 

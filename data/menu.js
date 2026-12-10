@@ -8,6 +8,8 @@
      playlist    mã danh sách phát YouTube (để trống "" nếu chưa có album)
      trang_thai  "mo" là đang mở, "sap-mo" là sắp mở
      mo_ta       một hai câu giới thiệu
+     gioi_thieu_album  nguyên văn phần giới thiệu album trong mục About trên YouTube
+                 (để trống "" nếu album chưa có phần giới thiệu)
    Thêm ly: chép một khối, sửa nội dung, nhớ dấu phẩy giữa các khối.
    Ly nào chưa có album thì để playlist: "" và trang_thai: "sap-mo". */
 
@@ -21,6 +23,7 @@ window.DATA_MENU = [
     playlist: "PLNw-vRfq5py1nrVdUarjIuko5wZbGim71",
     trang_thai: "mo",
     mo_ta: "Cacao nguyên chất, không đường. Ly của những đêm Sài Gòn khuya.",
+    gioi_thieu_album: "Mỗi thành phố đều giữ lại một phần tuổi trẻ của ai đó. Con hẻm cũ, tiếng còi xe. Bữa cơm khuya, tiếng rao ăn sâu vào ký ức, những chiếc lá gòn rơi trên vai áo... Phải chăng, không gian đô thị, sự hiện đại và nỗi cô đơn luôn tồn tại song song. Những giai điệu Neo-Blues kết hợp cùng flow Rap thủ thỉ như nhịp thở của thành phố, như sự bối rối của trái tim người... giữa xô xát thế thời, giữa tục luỵ phồn hoa.",
   },
   {
     id: "long-black",
@@ -31,6 +34,7 @@ window.DATA_MENU = [
     playlist: "PLNw-vRfq5py2wmKZPP1e-onhS27K7GMD1",
     trang_thai: "mo",
     mo_ta: "Cà phê đen rót thẳng, không sữa. Vị mặn của khói và của đêm.",
+    gioi_thieu_album: "Cùng lắng chìm vào thứ ma lực của sự từng trải. Căn phòng tình ca, có men, khói, nến và nỗi nhớ - quên. Những mùa cũ đã đi qua từ rất lâu, trầm đắng như vị Negroni trong lòng đêm. Nghe Slow Blues, nghe những vết sẹo đã vắt kiệt lòng qua cay đắng. Uống trọn đêm, để rồi mai... lại nồng nàn ôm đón lấy bình minh.",
   },
   {
     id: "negroni-cigar",
@@ -41,16 +45,18 @@ window.DATA_MENU = [
     playlist: "PLJRwBPulPl0s",
     trang_thai: "mo",
     mo_ta: "Danh sách sau nửa đêm. Quán không rót rượu, chỉ rót chuyện.",
+    gioi_thieu_album: "Là dòng chảy vô tận của ngôn từ và thời gian, mộc mạc mà tự do như ly cà phê đen đá tan gắt giữa ngày nắng, như nhịp thở tinh khôi của thành phố buổi sớm mai. Album này gói gọn những chiếc beats nhẹ và từng khoảng lặng rất sâu của lòng người. Vốn dĩ, ai rồi cũng muốn gột rửa đi muôn vàn chao chát cuộc trần ai, chắt chiu giữ lại một tuổi trẻ rực rỡ. Nơi những khờ dại ngây ngô vẫn còn vẹn nguyên, long lanh như bình minh.",
   },
   {
     id: "ca-phe-sua-da",
     thu_tu: 4,
     ten_en: "Cà Phê Sữa Đá",
     ten_vn: "",
-    album: "Homesick Beats",
+    album: "Homesick Beats - Nhà - Quê Hương",
     playlist: "PLRaAsKh1mdB8",
     trang_thai: "mo",
     mo_ta: "Ly của người nhớ nhà. Đá nhiều, sữa vừa, uống mau.",
+    gioi_thieu_album: "Tiếng bếp lửa, tiếng mưa rơi trên mái tôn, tiếng gọi ăn cơm, thời gian như đánh đố. Nỗi nhớ nhà chưa bao giờ là dễ dàng cho những kẻ tha hương. Như chiếc vé tàu về muộn, như kỹ ức tuổi thơ còn giăng kín phố phường. Ta về thôi, về với những người ta rất thương.",
   },
   {
     id: "a-cup-of-tea",
@@ -61,6 +67,7 @@ window.DATA_MENU = [
     playlist: "PLNw-vRfq5py0QnIEOk7NjAgM6BEuAsODO",
     trang_thai: "mo",
     mo_ta: "Album Lá Từ Bi, mười một bài đi cùng một mạch.",
+    gioi_thieu_album: "Âm hưởng Ambient trải dài, như trái tim người giữa muôn vàn biến thiên. Sự tự mị nào soi rọi được phận đời, xoa dịu được những chấp niệm để trả tim người về với sự thanh thản vô vi?",
   },
   {
     id: "slow-drip",
@@ -71,6 +78,7 @@ window.DATA_MENU = [
     playlist: "PLBrCV-VNZ9i4",
     trang_thai: "mo",
     mo_ta: "Cà phê nhỏ giọt, chờ. Chậm như một câu thơ phương Đông.",
+    gioi_thieu_album: "",
   },
   {
     id: "mot-shot-espresso",
@@ -81,6 +89,7 @@ window.DATA_MENU = [
     playlist: "PLNhzLjS5ojQU",
     trang_thai: "mo",
     mo_ta: "Một bài, một shot. Uống đứng, nghe xong thì đi.",
+    gioi_thieu_album: "Trả âm nhạc về với bản ngã nguyên sơ nhất. Mộc mạc, chân thật và nhói buốt, album này là tri kỷ thinh lặng, ngồi lại cùng ta trong những đêm dài độc thoại, nghe giọt buồn rơi miên man giữa vũng lầy năm tháng.",
   },
   {
     id: "doppio",
@@ -91,6 +100,7 @@ window.DATA_MENU = [
     playlist: "PLHdlgX_IhP-I",
     trang_thai: "mo",
     mo_ta: "Hai shot. Blues đậm gấp đôi, không đường.",
+    gioi_thieu_album: "",
   },
   {
     id: "classic-coldbrew",
@@ -101,6 +111,7 @@ window.DATA_MENU = [
     playlist: "",
     trang_thai: "sap-mo",
     mo_ta: "Ủ lạnh mười hai tiếng. Ly này chờ ngày album mới lên kênh.",
+    gioi_thieu_album: "",
   },
   {
     id: "redwine",
@@ -111,5 +122,6 @@ window.DATA_MENU = [
     playlist: "",
     trang_thai: "sap-mo",
     mo_ta: "Nhạc nhà thờ, không cồn. Ly này quán còn để trống.",
+    gioi_thieu_album: "",
   },
 ];

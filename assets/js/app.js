@@ -112,6 +112,14 @@
     el.textContent = n ? n + " bài" : "chưa có bài";
   });
 
+  /* ---------- bảng menu: dòng giới thiệu album (nguyên văn mục About trên YouTube) ---------- */
+
+  $$("[data-about]").forEach(function (el) {
+    var d = drinkById(el.getAttribute("data-about"));
+    var t = d && d.gioi_thieu_album;
+    if (t) { el.textContent = t; } else { el.hidden = true; }
+  });
+
   /* ---------- trang chủ: bảy bài mới ---------- */
 
   var latestGrid = $("#grid-moi");
