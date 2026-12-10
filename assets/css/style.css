@@ -1717,3 +1717,42 @@ a.menu-board__row:hover .menu-board__en { color: var(--moss); }
   .menu-board__album { grid-column: 2 / -1; font-size: 0.76rem; }
   .menu-board__count { font-size: 0.68rem; }
 }
+
+/* --- nhãn điều hướng: bản đầy đủ trên máy lớn, bản ngắn trên điện thoại --- */
+.nav__short { display: none; }
+.nav__long { display: inline; }
+
+@media (max-width: 1200px) {
+  .nav__long { display: none; }
+  .nav__short { display: inline; }
+  .nav { gap: 0.85rem; }
+}
+
+/* tên quán không xuống dòng khi thanh trên cùng chật */
+.brand__name { white-space: nowrap; }
+
+/* ---------- nhãn song ngữ: một màu, hai độ đậm ----------
+   Việt: nâu đậm. Anh: nâu nhạt. Cùng một sắc nâu, chỉ khác độ. */
+.bi { white-space: nowrap; }
+.bi__vn { color: var(--brown); }
+.bi__en { color: var(--brown-soft); }
+.bi__sep { color: var(--brown-soft); margin: 0 0.3em; font-weight: 400; }
+
+/* rê chuột: phần tiếng Anh đậm lên cho bằng tiếng Việt */
+.nav a:hover .bi__en,
+.nav a:focus-visible .bi__en,
+.nav a:hover .bi__sep,
+.nav a:focus-visible .bi__sep { color: var(--brown); }
+
+/* bảng ngăn trong menu: cũng là cặp song ngữ, cùng sắc nâu */
+.shelfmenu__panel .vi { color: var(--brown); }
+.shelfmenu__panel .en { color: var(--brown-soft); }
+.shelfmenu__panel a:hover .en,
+.shelfmenu__panel a:hover .vi { color: var(--brown); }
+
+/* chân trang nền nâu đậm: cùng một sắc vàng, hai độ, để còn đọc được */
+.footer .bi__vn { color: var(--gold-cream); }
+.footer .bi__en,
+.footer .bi__sep { color: rgba(242, 228, 196, 0.6); }
+.footer__shelves .vi { color: var(--gold-cream); }
+.footer__shelves .en { color: rgba(242, 228, 196, 0.6); }
