@@ -1,4 +1,4 @@
-# Minh Đan · Quỳnh Cafe — website
+# Thơ Minh Đan - Nơi Quỳnh Cafe — website
 
 Bản tháng 12 năm 2026, dựng lại theo ý quán cà phê: hai gian, một bảng menu đêm, và khay gia vị bốn ngăn trên bàn.
 Trang tĩnh: mở `index.html` là xem được, không cần cài gì, không cần máy chủ. Sửa chữ và thêm bài bằng cách sửa các tệp trong thư mục `data/`.

@@ -1756,3 +1756,19 @@ a.menu-board__row:hover .menu-board__en { color: var(--moss); }
 .footer .bi__sep { color: rgba(242, 228, 196, 0.6); }
 .footer__shelves .vi { color: var(--gold-cream); }
 .footer__shelves .en { color: rgba(242, 228, 196, 0.6); }
+
+/* trên điện thoại vẫn giữ tên quán cạnh ô MĐ, thu nhỏ lại cho vừa một hàng */
+@media (max-width: 560px) {
+  .brand { gap: 0.55rem; min-width: 0; }
+  .brand__name {
+    display: inline-block;
+    font-size: 0.82rem;
+    letter-spacing: 0.005em;
+  }
+}
+
+@media (max-width: 380px) {
+  .nav { gap: 0.6rem; }
+  .nav a { font-size: 0.72rem; }
+  .brand__name { font-size: 0.76rem; }
+}
