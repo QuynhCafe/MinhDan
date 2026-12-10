@@ -371,6 +371,7 @@
 
   var bell = $("#bell"), toggle = $("#bell-toggle"), audio = $("#bell-audio");
   if (bell && audio) {
+    var CHUONG = "assets/audio/nhung-buoc-tran-mong-mi.mp3";
     var KEY = "quynh-cafe-chuong";
     function getPref() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
     function setPref(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
@@ -389,6 +390,7 @@
       try {
         bell.classList.add("is-ringing");
         setTimeout(function () { bell.classList.remove("is-ringing"); }, 1400);
+        if (audio.getAttribute("src") !== CHUONG) audio.setAttribute("src", CHUONG);
         audio.load();
         audio.currentTime = 0;
         var p = audio.play();
