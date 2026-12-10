@@ -35,7 +35,13 @@
   }
 
   function byId(id) { for (var i = 0; i < S.length; i++) if (S[i].id === id) return S[i]; return null; }
-  function poemForSong(id) { for (var i = 0; i < THO.length; i++) if (THO[i].bai_hat === id) return THO[i]; return null; }
+  function poemForSong(id) {
+    for (var i = 0; i < THO.length; i++) {
+      if (THO[i].bai_hat === id) return THO[i];
+      if ((THO[i].bai_hat_khac || []).indexOf(id) !== -1) return THO[i];
+    }
+    return null;
+  }
 
   function drinkById(id) { for (var i = 0; i < MENU.length; i++) if (MENU[i].id === id) return MENU[i]; return null; }
   function drinkLabel(d) { return d ? (d.ten_vn ? d.ten_en + " · " + d.ten_vn : d.ten_en) : ""; }
@@ -208,7 +214,8 @@
     var note = $("#tab-note");
 
     if (song.loi && song.loi.length) {
-      panelLoi.innerHTML = '<div class="lyrics__stanzas">' + lyricsHtml(song) + "</div>";
+      panelLoi.innerHTML = '<div class="lyrics__stanzas">' + lyricsHtml(song) + "</div>" +
+        '<p class="credit-note"><a href="lyric.html?b=' + encodeURIComponent(song.id) + '">Mở trang lời bài hát</a></p>';
     } else {
       panelLoi.innerHTML = '<p class="empty">Lời bài này chưa có trong dữ liệu. Nghe trên YouTube, hoặc thêm lời vào <code>data/bai-hat.js</code>.</p>';
     }
@@ -260,6 +267,13 @@
 
   /* ---------- thơ ---------- */
 
+  function songsOfPoem(p) {
+    var ids = [p.bai_hat].concat(p.bai_hat_khac || []).filter(Boolean);
+    var out = [];
+    for (var i = 0; i < ids.length; i++) { var s = byId(ids[i]); if (s) out.push(s); }
+    return out;
+  }
+
   var poemIndex = $("#tho-index");
   if (poemIndex) {
     var pid = param("p");
@@ -275,21 +289,73 @@
       $("#tho-body").innerHTML = stanzas(one.dong).map(function (b) {
         return "<p>" + b.map(esc).join("<br>") + "</p>";
       }).join("");
-      var link = $("#tho-song");
-      var s2 = one.bai_hat ? byId(one.bai_hat) : null;
-      if (s2) {
-        link.href = "vo-vi.html?v=" + encodeURIComponent(s2.id);
-        link.textContent = "Nghe bài hát " + s2.ten;
-        link.hidden = false;
+      var box = $("#tho-songs");
+      if (box) {
+        var html = songsOfPoem(one).map(function (s) {
+          return '<a class="btn btn--moss" href="vo-vi.html?v=' + encodeURIComponent(s.id) + '">Nghe bài hát ' + esc(s.ten) + "</a>";
+        }).join("");
+        if (!html && one.bai_hat_ten) {
+          html = '<span class="poem-note">Bài hát: ' + esc(one.bai_hat_ten) + " — chưa có trong danh sách trang.</span>";
+        }
+        box.innerHTML = html;
+        box.hidden = !html;
       }
     } else if (!THO.length) {
       poemIndex.innerHTML = '<p class="empty">Gian sáng đang để trống. Bản thơ đầy đủ sẽ được đưa lên đây, mỗi bài một trang, dẫn sang bài hát làm từ nó. Thêm bài thơ đầu tiên trong <code>data/tho.js</code>.</p>';
     } else {
       poemIndex.innerHTML = THO.map(function (p) {
-        var s3 = p.bai_hat ? byId(p.bai_hat) : null;
+        var names = songsOfPoem(p).map(function (s) { return s.ten; });
+        if (!names.length && p.bai_hat_ten) names = [p.bai_hat_ten];
         return '<a class="row-link" href="tho.html?p=' + encodeURIComponent(p.id) + '">' +
           '<span class="row-link__title">' + esc(p.ten) + "</span>" +
-          '<span class="row-link__meta">' + (s3 ? esc(s3.ten) : "chưa có bài hát") + "</span></a>";
+          '<span class="row-link__meta">' + esc(names.join(" · ") || "chưa có bài hát") + "</span></a>";
+      }).join("");
+    }
+  }
+
+  /* ---------- lời bài hát ---------- */
+
+  var lyricIndex = $("#lyric-index");
+  if (lyricIndex) {
+    var withLoi = S.filter(function (s) { return s.loi && s.loi.length; });
+    var bid = param("b");
+    var oneL = null;
+    for (var li = 0; li < withLoi.length; li++) if (withLoi[li].id === bid) oneL = withLoi[li];
+    if (oneL) {
+      $("#lyric-index-wrap").hidden = true;
+      var singleL = $("#lyric-single");
+      singleL.hidden = false;
+      document.title = oneL.ten + " — Lời bài hát";
+      $("#lyric-title").textContent = oneL.ten;
+      var drinkL = drinkById(oneL.ly);
+      $("#lyric-note").textContent = drinkL ? drinkLabel(drinkL) : "";
+      $("#lyric-body").innerHTML = stanzas(oneL.loi).map(function (b) {
+        return "<p>" + b.map(esc).join("<br>") + "</p>";
+      }).join("");
+      $("#lyric-song").href = "vo-vi.html?v=" + encodeURIComponent(oneL.id);
+      $("#lyric-yt").href = YT + oneL.id;
+    } else if (!withLoi.length) {
+      lyricIndex.innerHTML = '<p class="empty">Chưa có lời bài nào trong dữ liệu.</p>';
+    } else {
+      var groups = [];
+      MENU.forEach(function (d) {
+        var list = withLoi.filter(function (s) { return s.ly === d.id; });
+        if (list.length) groups.push({ d: d, list: list });
+      });
+      var loose = withLoi.filter(function (s) { return !drinkById(s.ly); });
+      if (loose.length) groups.push({ d: null, list: loose });
+      lyricIndex.innerHTML = groups.map(function (g) {
+        var head = g.d
+          ? '<a href="' + g.d.id + '.html">' + esc(drinkLabel(g.d)) + "</a>"
+          : "<span>Chưa xếp ly</span>";
+        var rows = g.list.map(function (s) {
+          return '<a class="row-link" href="lyric.html?b=' + encodeURIComponent(s.id) + '">' +
+            '<span class="row-link__title">' + esc(s.ten) + "</span>" +
+            '<span class="row-link__meta">' + (s.album && s.so ? "Lá Từ Bi, bài " + s.so : "") + "</span></a>";
+        }).join("");
+        return '<div class="lyric-group"><p class="lyric-group__head">' + head +
+          "<span>" + g.list.length + " bài</span></p>" +
+          '<div class="rows">' + rows + "</div></div>";
       }).join("");
     }
   }

@@ -18,6 +18,7 @@ Khay gia vị trên bàn, bốn ngăn, **không** phải món trong menu: Một 
 index.html               Trang chủ: mở đầu, câu thơ mỗi ngày, hai gian, bảng menu đêm, khay gia vị, bảy bài mới
 nhac.html                Gian đêm: bảng menu + toàn bộ bài hát, có ô tìm và ô lọc theo ly
 tho.html                 Gian sáng: danh sách bài thơ, mỗi bài một trang (?p=<id>)
+lyric.html               Gian đêm: lời bài hát, xếp theo ly, mỗi bài một trang (?b=<mã video>)
 vo-vi.html               Một bài hát (?v=<mã video>): lời, bản thơ, ly chính, dẫn sang YouTube
 bitter-hour.html         Ly 1 · Bitter Hour · 100% Cacao — Urban Midnight, Sài Gòn 2AM
 long-black.html          Ly 2 · Long Black · Cà Phê Đen — Salted Souls
@@ -75,15 +76,20 @@ Mỗi tệp là một danh sách, mỗi mục một khối trong ngoặc nhọn,
 ```
 **Chia lại bài giữa các ly:** sửa `ly` của bài đó. Bài nằm ở nhiều danh sách phát thì chỉ một ly là ly chính, các ly còn lại ghi vào `cung_phuc_vu`; trang của ly đó sẽ liệt kê bài dưới mục "Cũng phục vụ ở đây". Số bài trên menu tự đếm lại, không cần sửa tay.
 
+Trang `lyric.html` đọc đúng trường `ly` đó, nên chia lại bài giữa các ly là mọi chỗ tự theo: trang lời, trang ly, bảng menu, trang chủ. Lời của bài nào nằm trong `loi` của bài đó; bài chưa có `loi` thì không hiện trên trang lời.
+
 Thêm bài: chép một khối, sửa `id`, `ten`, `ly`. Bài chưa có lời vẫn hiện và vẫn nghe được.
 
-**`data/tho.js`** — bản thơ đầy đủ. Đang để trống, có sẵn một khối mẫu đã tắt bằng `// `:
+**`data/tho.js`** — bản thơ đầy đủ, hiện có 32 bài:
 ```
 {
-  id: "vo-vi",              tên ngắn không dấu, dùng cho địa chỉ trang
-  ten: "Vô Vi",
-  bai_hat: "IjKiwrpVebs",   mã video của bài hát làm từ bài thơ này ("" nếu chưa có)
-  ghi_chu: "Bản thơ đầy đủ.",
+  id: "noi-ve-mau-xanh",    tên ngắn không dấu, dùng cho địa chỉ trang
+  ten: "Nói Về Màu Xanh",
+  bai_hat: "Q0_wFdnxZdI",   mã video của bài hát làm từ bài thơ này ("" nếu chưa có trong danh sách trang)
+  bai_hat_khac: [],         bài hát khác cũng lấy từ bài thơ này (một bài thơ, hai bài hát)
+  bai_hat_ten: "NÓI VỀ MÀU XANH",  tên bài hát, hiện khi bài hát chưa có trong data/bai-hat.js
+  tap: "Màu Muôn Trùng Đã Hoá Không",  tập thơ chứa bài thơ
+  ghi_chu: "Tập thơ: ...",  một dòng dưới tên bài
   dong: [ "dòng 1", "dòng 2", "", "khổ mới" ],
 }
 ```
