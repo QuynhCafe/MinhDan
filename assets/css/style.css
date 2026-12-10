@@ -1865,3 +1865,26 @@ a.menu-board__row:hover .menu-board__en { color: var(--moss); }
 }
 .guest__cta { margin-top: clamp(1.6rem, 4vw, 2.1rem); }
 .guest__fine { margin-top: 1.1rem; font-size: 0.82rem; line-height: 1.75; color: var(--muted); }
+
+/* Trang chủ: giữ xuống dòng của thơ và thêm lời dẫn cho Menu Bar. */
+.home-page .home-verse {
+  white-space: pre-wrap;
+  max-width: none;
+}
+.home-page .shelfmenu__hint {
+  margin: 0;
+  padding: 0.45rem 1rem 0.55rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+@media (max-width: 700px) {
+  .home-page .nav { column-gap: 0.65rem; }
+  .home-page .nav { position: relative; }
+  .home-page .shelfmenu { position: static; }
+  .home-page .shelfmenu__panel { left: 0; right: auto; }
+}
+@media (max-width: 400px) {
+  .home-page .nav { column-gap: 0.5rem; }
+  .home-page .hero { padding-top: 185px; }
+}
