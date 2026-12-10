@@ -1397,7 +1397,13 @@ h2 em {
   .shelves { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (min-width: 1040px) {
-  .shelves { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .shelves { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 1180px) {
+  .shelves { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .shelf { padding: 1.15rem 1.05rem 1.25rem; }
+  .shelf__title { font-size: 1.26rem; }
+  .shelf__text { font-size: 0.82rem; }
 }
 
 /* --- chân trang: tên song ngữ --- */
@@ -1772,3 +1778,11 @@ a.menu-board__row:hover .menu-board__en { color: var(--moss); }
   .nav a { font-size: 0.72rem; }
   .brand__name { font-size: 0.76rem; }
 }
+
+/* ngăn còn đóng: viền đứt, chữ chìm hơn một chút */
+.shelf--soon {
+  border-style: dashed;
+  background: rgba(255, 255, 255, 0.16);
+}
+.shelf--soon .shelf__kicker { color: var(--brass); }
+.shelf--soon .shelf__title { color: var(--brown-soft); }
