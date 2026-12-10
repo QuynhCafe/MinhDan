@@ -1782,7 +1782,6 @@ a.menu-board__row:hover .menu-board__en { color: var(--moss); }
     grid-template-columns: 1.5rem minmax(0, 1fr) auto;
     column-gap: 0.6rem;
     align-items: baseline;
-    font-size: 0.56rem;
     letter-spacing: 0.1em;
     padding-bottom: 0.55rem;
   }
