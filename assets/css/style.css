@@ -1777,7 +1777,16 @@ a.menu-board__row:hover .menu-board__en { color: var(--moss); }
     row-gap: 0.3rem;
     padding: 0.85rem 0.1rem;
   }
-  .menu-board__row--head { display: none; }
+  .menu-board__row--head {
+    display: grid;
+    grid-template-columns: 1.5rem minmax(0, 1fr) auto;
+    column-gap: 0.6rem;
+    align-items: baseline;
+    font-size: 0.56rem;
+    letter-spacing: 0.1em;
+    padding-bottom: 0.55rem;
+  }
+  .menu-board__row--head span:last-child { text-align: right; }
   .menu-board__album { grid-column: 2 / -1; font-size: 0.76rem; }
   .menu-board__about { font-size: 0.86rem; }
   .menu-board__count { font-size: 0.68rem; }
