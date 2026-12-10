@@ -78,7 +78,7 @@ window.DATA_MENU = [
     playlist: "PLBrCV-VNZ9i4",
     trang_thai: "mo",
     mo_ta: "Cà phê nhỏ giọt, chờ. Chậm như một câu thơ phương Đông.",
-    gioi_thieu_album: "",
+    gioi_thieu_album: "Từng giọt cà phê rơi chậm, chắt chiu như tiếng đàn kéo dài qua miền hoài cổ. Nơi có những dòng chữ đẫm mật, đặc quánh như nhựa trầm, cổ xưa như rêu phong. Để lòng người nơi viễn phương còn  vẹn nguyên hơi ấm, rất thân quen.",
   },
   {
     id: "mot-shot-espresso",
