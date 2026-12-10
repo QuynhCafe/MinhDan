@@ -23,7 +23,7 @@ window.DATA_MENU = [
     playlist: "PLNw-vRfq5py1nrVdUarjIuko5wZbGim71",
     trang_thai: "mo",
     mo_ta: "Cacao nguyên chất, không đường. Ly của những đêm Sài Gòn khuya.",
-    gioi_thieu_album: "Mỗi thành phố đều giữ lại một phần tuổi trẻ của ai đó. Con hẻm cũ, tiếng còi xe. Bữa cơm khuya, tiếng rao ăn sâu vào ký ức, những chiếc lá gòn rơi trên vai áo... Phải chăng, không gian đô thị, sự hiện đại và nỗi cô đơn luôn tồn tại song song. Những giai điệu Neo-Blues kết hợp cùng flow Rap thủ thỉ như nhịp thở của thành phố, như sự bối rối của trái tim người... giữa xô xát thế thời, giữa tục luỵ phồn hoa.",
+    gioi_thieu_album: "Mỗi thành phố đều giữ lại một phần tuổi trẻ của ai đó. Con hẻm cũ, tiếng còi xe, bữa cơm khuya, tiếng rao ăn sâu vào ký ức, những chiếc lá gòn rơi trên vai áo... Phải chăng, nơi không gian đô thị, sự hiện đại và nỗi cô đơn luôn tồn tại song song. Những giai điệu Neo-Blues kết hợp cùng flow Rap thủ thỉ như nhịp thở, như sự bối rối của trái tim người... giữa xô xát thế thời, giữa tục luỵ phồn hoa.",
   },
   {
     id: "long-black",
@@ -89,7 +89,7 @@ window.DATA_MENU = [
     playlist: "PLNhzLjS5ojQU",
     trang_thai: "mo",
     mo_ta: "Một bài, một shot. Uống đứng, nghe xong thì đi.",
-    gioi_thieu_album: "Trả âm nhạc về với bản ngã nguyên sơ nhất. Mộc mạc, chân thật và nhói buốt, album này là tri kỷ thinh lặng, ngồi lại cùng ta trong những đêm dài độc thoại, nghe giọt buồn rơi miên man giữa vũng lầy năm tháng.",
+    gioi_thieu_album: "Trả âm nhạc về với bản ngã nguyên sơ nhất. Mộc mạc, chân thật và nhói buốt, album này là tri kỷ thinh lặng, ngồi lại cùng ta trong những đêm dài độc thoại, nghe giọt buồn rơi miên man giữa vũng lầy năm tháng. Đắng và đậm vừa đủ để thương ngày.",
   },
   {
     id: "doppio",
@@ -100,7 +100,7 @@ window.DATA_MENU = [
     playlist: "PLHdlgX_IhP-I",
     trang_thai: "mo",
     mo_ta: "Hai shot. Blues đậm gấp đôi, không đường.",
-    gioi_thieu_album: "",
+    gioi_thieu_album: "Blues không vội vã giãi bày, chỉ lặng lẽ ấp ôm những vết xước chưa kịp lành, cho phép nỗi buồn kéo dài thành một thứ âm thanh thản nhiên tự tại. Đắng gắt đầu lưỡi, ấm ran nơi lồng ngực và vừa đủ tỉnh táo để nhìn thẳng vào trái tim mình, vừa đủ đảo chao để thả trôi bao kiềm nén. Để rồi trái tim lại xanh, trong lành, e thẹn, nguyên sơ.",
   },
   {
     id: "classic-coldbrew",
@@ -111,7 +111,7 @@ window.DATA_MENU = [
     playlist: "",
     trang_thai: "sap-mo",
     mo_ta: "Ủ lạnh mười hai tiếng. Ly này chờ ngày album mới lên kênh.",
-    gioi_thieu_album: "",
+    gioi_thieu_album: "Những vần thơ ủ mình trong bóng tối thật lâu, để trở nên ngọt ngào, mượt mà, tĩnh tại. Một không gian dành riêng cho thơ đọc và nhạc nền không lời. Nơi ngôn từ đứng độc lập, mộc mạc, đắng đót, phô bày nỗi niềm của kẻ miết lòng vào con chữ, huyên thuyên.",
   },
   {
     id: "redwine",
@@ -122,6 +122,6 @@ window.DATA_MENU = [
     playlist: "",
     trang_thai: "sap-mo",
     mo_ta: "Nhạc nhà thờ, không cồn. Ly này quán còn để trống.",
-    gioi_thieu_album: "",
+    gioi_thieu_album: "Như tiếng chuông ngân vang qua vòm đá lạnh, như nhịp trống hành hương dội giữa đại ngàn. Giai điệu trầm lại bổng, chát nồng như rượu vang, như một nghi thức say mê.",
   },
 ];
