@@ -56,7 +56,7 @@ window.DATA_MENU = [
     playlist: "PLRaAsKh1mdB8",
     trang_thai: "mo",
     mo_ta: "Ly của người nhớ nhà. Đá nhiều, sữa vừa, uống mau.",
-    gioi_thieu_album: "Tiếng bếp lửa, tiếng mưa rơi trên mái tôn, tiếng gọi ăn cơm, thời gian như đánh đố. Nỗi nhớ nhà chưa bao giờ là dễ dàng cho những kẻ tha hương. Như chiếc vé tàu về muộn, như kỹ ức tuổi thơ còn giăng kín phố phường. Ta về thôi, về với những người ta rất thương.",
+    gioi_thieu_album: "Tiếng bếp lửa, tiếng mưa rơi trên mái tôn, tiếng gọi ăn cơm, thời gian như đánh đố. Nỗi nhớ nhà chưa bao giờ là dễ dàng cho những kẻ tha hương. Như chiếc vé tàu về muộn, như ký ức tuổi thơ còn giăng kín phố phường. Ta về thôi, về với những người ta rất thương.",
   },
   {
     id: "a-cup-of-tea",
