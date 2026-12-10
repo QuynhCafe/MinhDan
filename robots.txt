@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://quynhcafe.github.io/MinhDan/sitemap.xml
