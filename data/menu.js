@@ -11,7 +11,8 @@
      gioi_thieu_album  nguyên văn phần giới thiệu album trong mục About trên YouTube
                  (để trống "" nếu album chưa có phần giới thiệu)
    Thêm ly: chép một khối, sửa nội dung, nhớ dấu phẩy giữa các khối.
-   Ly nào chưa có album thì để playlist: "" và trang_thai: "sap-mo". */
+   Ly nào chưa có album thì để playlist: "" và trang_thai: "sap-mo".
+   Trong mo_ta, chữ nằm giữa [[ và ]] là phần mới thêm, sẽ được tô vàng trên bảng menu. */
 
 window.DATA_MENU = [
   {
@@ -77,7 +78,7 @@ window.DATA_MENU = [
     album: "Mélodie d'Orient – Giai điệu Phương Đông Đầy Hoài Niệm",
     playlist: "PLBrCV-VNZ9i4",
     trang_thai: "mo",
-    mo_ta: "Từng giọt chậm rơi, thời gian… vẫn là thời gian nhắc ta thôi vội vã.",
+    mo_ta: "[[Thời gian đẩy đùa và đắng đót. ]]Từng giọt chậm rơi, thời gian… vẫn là thời gian nhắc ta thôi [[những ]]vội vã.",
     gioi_thieu_album: "Từng giọt cà phê rơi chậm, chắt chiu như tiếng đàn kéo dài qua miền hoài cổ. Nơi có những dòng chữ đẫm mật, đặc quánh như nhựa trầm, cổ xưa như rêu phong. Để lòng người nơi viễn phương còn  vẹn nguyên hơi ấm, rất thân quen.",
   },
   {
@@ -99,7 +100,7 @@ window.DATA_MENU = [
     album: "Nốt Blues",
     playlist: "PLHdlgX_IhP-I",
     trang_thai: "mo",
-    mo_ta: "Những quãng trầm blue note và rubato hoà quyện vào nhau, double shots, đắng quắt quay để lòng kịp lắng hôm nay.",
+    mo_ta: "Những quãng trầm blue note và rubato hoà quyện vào nhau, double shots, đắng quắt quay để lòng kịp lắng.",
     gioi_thieu_album: "Blues không vội vã giãi bày, chỉ lặng lẽ ấp ôm những vết xước chưa kịp lành, cho phép nỗi buồn kéo dài thành một thứ âm thanh thản nhiên tự tại. Đắng gắt đầu lưỡi, ấm ran nơi lồng ngực và vừa đủ tỉnh táo để nhìn thẳng vào trái tim mình, vừa đủ đảo chao để thả trôi bao kiềm nén. Để rồi trái tim lại xanh, trong lành, e thẹn, nguyên sơ.",
   },
   {

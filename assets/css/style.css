@@ -2668,3 +2668,11 @@ body.music-page {
   .soft-page .split--about { row-gap: 1.1rem; }
   .soft-page .band { padding-top: 2rem; padding-bottom: 2rem; }
 }
+
+
+/* bảng menu: phần chữ mới thêm được tô vàng, chữ vẫn đậm để đọc được trên nền giấy kem */
+.mo-ta-moi {
+  background-image: linear-gradient(to top, rgba(224, 186, 62, 0.42) 0%, rgba(224, 186, 62, 0.42) 58%, transparent 58%);
+  border-radius: 2px;
+  padding: 0 0.06em;
+}

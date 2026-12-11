@@ -118,7 +118,9 @@
   $$("[data-about]").forEach(function (el) {
     var d = drinkById(el.getAttribute("data-about"));
     var t = d && d.mo_ta;
-    if (t) { el.textContent = t; } else { el.hidden = true; }
+    if (t && t.indexOf("[[") !== -1) {
+      el.innerHTML = esc(t).replace(/\[\[([\s\S]*?)\]\]/g, '<span class="mo-ta-moi">$1</span>');
+    } else if (t) { el.textContent = t; } else { el.hidden = true; }
   });
 
   /* ---------- trang chủ: bảy bài mới ---------- */
