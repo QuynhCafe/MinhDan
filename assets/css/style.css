@@ -2200,3 +2200,155 @@ html.cua-mo #main { animation: cua-len 700ms cubic-bezier(0.22, 0.61, 0.36, 1) b
   .nav a,
   .shelfmenu > summary { font-size: 0.62rem; }
 }
+
+/* --- Gian Chơi: quẻ thơ, lời nhắn bài, lối sang chiếc ghế trống --- */
+.play { max-width: 42rem; margin: 0 auto; }
+.play__head {
+  font-family: var(--serif);
+  font-size: clamp(1.5rem, 3.6vw, 1.95rem);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--moss-ink);
+}
+.play__note { margin-top: 0.55rem; font-size: 0.92rem; line-height: 1.75; color: var(--muted); }
+.play__yt { margin-top: clamp(1.6rem, 4vw, 2.1rem); }
+
+/* thiệp quẻ */
+.que {
+  margin-top: clamp(1.5rem, 4vw, 2.1rem);
+  display: grid;
+  justify-items: center;
+  gap: clamp(1.1rem, 3vw, 1.5rem);
+}
+.que__card {
+  display: block;
+  width: 100%;
+  max-width: 30rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  perspective: 1400px;
+}
+.que__inner {
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.que__card.is-mo .que__inner { transform: rotateY(180deg); }
+.que__face {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  min-height: clamp(15rem, 48vw, 19rem);
+  padding: clamp(1.5rem, 4.5vw, 2.4rem);
+  border: 1px solid rgba(178, 138, 74, 0.45);
+  border-radius: 3px;
+  background: var(--paper-soft);
+  box-shadow: 0 24px 42px -34px rgba(51, 37, 26, 0.65);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.que__face--back { align-items: center; justify-content: center; text-align: center; gap: 0.6rem; }
+.que__face--front { transform: rotateY(180deg); justify-content: space-between; }
+.que__mark { font-family: var(--serif); font-size: 1.55rem; letter-spacing: 0.12em; color: var(--brass); }
+.que__back-text { font-family: var(--serif); font-size: 1.32rem; line-height: 1.4; color: var(--moss-ink); }
+.que__back-fine {
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.que__label {
+  /* tên bài thơ in đúng như tên bài, không đổi hoa thường */
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+  color: var(--moss-lit);
+}
+.que__lines {
+  display: grid;
+  gap: 0.1rem;
+  font-family: var(--serif);
+  font-size: clamp(1.14rem, 3.6vw, 1.32rem);
+  font-weight: 400;
+  line-height: 1.95;
+  color: var(--body-verse);
+}
+.que__fine { font-size: 0.78rem; line-height: 1.7; color: var(--muted); }
+.que__card:focus-visible { outline: 2px solid var(--moss); outline-offset: 4px; }
+.que__card:hover .que__face--back { border-color: rgba(178, 138, 74, 0.75); }
+
+/* máy bật giảm chuyển động: không lật, hiện thẳng nội dung */
+@media (prefers-reduced-motion: reduce) {
+  .que__inner { transition: none; }
+  .que__card.is-mo .que__inner { transform: none; }
+  .que__face--front { transform: none; display: none; }
+  .que__card.is-mo .que__face--front { display: flex; }
+  .que__card.is-mo .que__face--back { display: none; }
+}
+
+/* ba lời nhắn mẫu, in nhạt như trích dẫn */
+.loi-nhan {
+  margin: clamp(1.4rem, 3.5vw, 2rem) 0 0;
+  padding: 0 0 0 clamp(1rem, 3vw, 1.3rem);
+  border-left: 1px solid rgba(178, 138, 74, 0.5);
+  display: grid;
+  gap: 0.85rem;
+}
+.loi-nhan p {
+  font-family: var(--serif);
+  font-size: clamp(1.06rem, 3.2vw, 1.18rem);
+  font-weight: 300;
+  line-height: 1.9;
+  color: var(--verse-ink);
+}
+
+/* tấm dẫn sang ngăn của người đọc */
+.play-ticket {
+  display: grid;
+  gap: 0.4rem;
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: clamp(1.3rem, 4vw, 1.9rem);
+  border: 1px solid rgba(178, 138, 74, 0.45);
+  border-radius: 3px;
+  background: var(--paper-soft);
+  text-decoration: none;
+  transition: border-color 0.25s ease;
+}
+.play-ticket:hover { border-color: var(--brass); }
+.play-ticket__kind {
+  font-size: 0.67rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--brass);
+}
+.play-ticket__title { font-family: var(--serif); font-size: 1.35rem; line-height: 1.3; color: var(--moss-ink); }
+.play-ticket__text { font-size: 0.95rem; line-height: 1.75; color: var(--body-muted); }
+.play-ticket__more { margin-top: 0.35rem; font-size: 0.82rem; color: var(--moss-lit); }
+
+/* tấm Gian Chơi ở trang chủ */
+.play-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(1rem, 3vw, 2rem);
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: clamp(1.4rem, 4vw, 2.1rem);
+  border: 1px solid rgba(178, 138, 74, 0.45);
+  border-radius: 3px;
+  background: var(--paper-soft);
+  text-decoration: none;
+  transition: border-color 0.25s ease;
+}
+.play-card:hover { border-color: var(--brass); }
+.play-card__text { display: grid; gap: 0.45rem; max-width: 34ch; }
+.play-card__title { font-family: var(--serif); font-size: clamp(1.5rem, 3.6vw, 1.95rem); line-height: 1.2; color: var(--moss-ink); }
+.play-card__lede { font-size: 0.96rem; line-height: 1.75; color: var(--body-muted); }
+.play-card__go { font-size: 0.86rem; letter-spacing: 0.02em; color: var(--moss-lit); white-space: nowrap; }

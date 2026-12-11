@@ -445,7 +445,12 @@
 
   var bell = $("#bell"), toggle = $("#bell-toggle"), audio = $("#bell-audio");
   if (bell && audio) {
-    var CHUONG = "assets/audio/nhung-buoc-tran-mong-mi.mp3";
+    var CHUONG = (function () {
+      /* trang nằm trong thư mục con (như /gian-choi/) tự khai đường dẫn riêng */
+      var el = document.getElementById("bell-audio");
+      var rieng = el && el.getAttribute("data-chuong");
+      return rieng || "assets/audio/nhung-buoc-tran-mong-mi.mp3";
+    })();
     var KEY = "quynh-cafe-chuong";
     function getPref() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
     function setPref(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
