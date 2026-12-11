@@ -2288,10 +2288,10 @@ html.cua-mo #main { animation: cua-len 700ms cubic-bezier(0.22, 0.61, 0.36, 1) b
   right: 20px;
   bottom: 17px;
   font-family: var(--serif);
-  font-size: 0.8rem;
+  font-size: 0.86rem;
   letter-spacing: 0.14em;
   color: var(--brass);
-  opacity: 0.78;
+  opacity: 0.92;
   transform: rotate(-9deg);
   pointer-events: none;
 }
