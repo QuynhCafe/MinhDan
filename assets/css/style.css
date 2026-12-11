@@ -952,7 +952,7 @@ h2 em {
   gap: clamp(1.7rem, 4vw, 3rem);
 }
 
-.footer h3 {
+.footer h2, .footer h3 {
   margin: 0 0 0.75rem;
   font-family: var(--serif);
   font-weight: 400;
@@ -2155,7 +2155,7 @@ html.cua-mo #main { animation: cua-len 700ms cubic-bezier(0.22, 0.61, 0.36, 1) b
 }
 
 /* bậc 1: tiêu đề trắng sữa */
-.footer h3 { color: var(--footer-milk); }
+.footer h2, .footer h3 { color: var(--footer-milk); }
 
 /* bậc 2: chữ thường và dòng nghiêng nâu nhạt ấm */
 .footer p { color: var(--footer-tan); }
@@ -2687,3 +2687,8 @@ body.music-page {
 /* dấu trang trí và mũi tên vẽ bằng SVG để mọi máy hiện giống nhau */
 .ornament svg { width: 0.72rem; height: 0.72rem; display: block; }
 .arw { width: 1em; height: 1em; display: inline-block; vertical-align: -0.12em; }
+
+/* vùng bấm tối thiểu 24px cho các liên kết điều hướng và liên kết chân trang */
+.nav a, .shelfmenu > summary { min-height: 24px; display: inline-flex; align-items: center; }
+a.back { min-height: 24px; display: inline-flex; align-items: center; }
+.footer__links a, .footer p a, .hashtags a, .credits a, .credit-note a { padding-top: 3px; padding-bottom: 3px; display: inline-block; }
