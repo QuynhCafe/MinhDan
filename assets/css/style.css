@@ -1676,10 +1676,10 @@ a.menu-board__row:hover .menu-board__en { color: var(--moss-ink); }
 .band--moss .menu-board { border-top-color: var(--line-pale); }
 .band--moss .menu-board__row { border-bottom-color: var(--line-pale); }
 .band--moss .menu-board__row--head { color: rgba(242, 228, 196, 0.66); }
-.band--moss .menu-board__en { color: var(--gold-cream); }
-.band--moss .menu-board__vn,
-.band--moss .menu-board__album { color: rgba(242, 228, 196, 0.74); }
-.band--moss .menu-board__about { color: rgba(242, 228, 196, 0.84); }
+.band--moss .menu-board__en { color: #fae7c9; font-weight: 500; }
+.band--moss .menu-board__vn { color: #e8dfc6; }
+.band--moss .menu-board__album { color: #f0e8d8; }
+.band--moss .menu-board__about { color: #e6dcc2; }
 .band--moss .menu-board__count { color: var(--gold-soft); }
 .band--moss .menu-board__no { color: var(--gold-soft); }
 .band--moss a.menu-board__row:hover { background: rgba(255, 255, 255, 0.06); }
