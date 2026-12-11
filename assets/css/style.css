@@ -9,6 +9,8 @@
   --moss: #4a6752;
   --moss-deep: #3f5a46;
   --moss-soft: #6b8570;
+  /* rêu đậm, ấm cho chữ tiêu đề (nền giấy #efe7d7: 7,03:1) */
+  --moss-ink: #44502c;
   --brown: #4a3423;
   --brown-soft: #6b5038;
   --ink: #33251a;
@@ -136,7 +138,7 @@ a { color: var(--sea); }
   font-size: 1rem;
   font-weight: 500;
   letter-spacing: 0.1em;
-  color: var(--moss);
+  color: var(--moss-ink);
   border: 1px solid var(--brass);
   border-radius: 5px;
   padding: 0.2rem 0.45rem 0.24rem;
@@ -169,10 +171,10 @@ a { color: var(--sea); }
 }
 
 .nav a:hover,
-.nav a:focus-visible { color: var(--moss); }
+.nav a:focus-visible { color: var(--moss-ink); }
 
 .nav a[aria-current="page"] {
-  color: var(--moss);
+  color: var(--moss-ink);
   border-bottom-color: var(--brass);
 }
 
@@ -208,7 +210,7 @@ a { color: var(--sea); }
   font-size: clamp(3.1rem, 14vw, 6.6rem);
   line-height: 0.92;
   letter-spacing: 0.005em;
-  color: var(--moss);
+  color: var(--moss-ink);
 }
 
 .hero__sub {
@@ -334,7 +336,7 @@ a { color: var(--sea); }
 
 .btn--outline:hover {
   border-color: var(--brass);
-  color: var(--moss);
+  color: var(--moss-ink);
 }
 
 /* ---------- layout ---------- */
@@ -401,7 +403,7 @@ h2 {
   font-size: clamp(1.95rem, 5.4vw, 3.2rem);
   line-height: 1.1;
   letter-spacing: -0.005em;
-  color: var(--moss);
+  color: var(--moss-ink);
 }
 
 h2 em {
@@ -546,7 +548,7 @@ h2 em {
   transition: color 0.3s ease;
 }
 
-.card:hover .card__title { color: var(--moss); }
+.card:hover .card__title { color: var(--moss-ink); }
 
 .card__meta {
   display: flex;
@@ -646,7 +648,7 @@ h2 em {
   font-size: clamp(2.4rem, 8.5vw, 4.2rem);
   line-height: 1;
   letter-spacing: 0.005em;
-  color: var(--moss);
+  color: var(--moss-ink);
 }
 
 .page-head .lede { margin-top: 0.9rem; }
@@ -717,7 +719,7 @@ h2 em {
   transition: color 0.25s ease, border-color 0.25s ease, background 0.25s ease;
 }
 
-.chip:hover { border-color: var(--moss-soft); color: var(--moss); }
+.chip:hover { border-color: var(--moss-soft); color: var(--moss-ink); }
 
 .chip[aria-pressed="true"] {
   color: var(--gold-cream);
@@ -773,7 +775,7 @@ h2 em {
   font-weight: 300;
   font-size: clamp(2.8rem, 10vw, 4.6rem);
   line-height: 0.98;
-  color: var(--moss);
+  color: var(--moss-ink);
 }
 
 .song-meta {
@@ -883,7 +885,7 @@ h2 em {
   text-decoration: none;
 }
 
-.back:hover { color: var(--moss); }
+.back:hover { color: var(--moss-ink); }
 
 /* ---------- footer ---------- */
 
@@ -1054,7 +1056,7 @@ h2 em {
   cursor: pointer;
   transition: color 0.25s ease, border-color 0.25s ease, transform 0.25s ease, background 0.25s ease;
 }
-.bell:hover { color: var(--moss); border-color: var(--brass); }
+.bell:hover { color: var(--moss-ink); border-color: var(--brass); }
 .bell:active { transform: scale(0.94); }
 .bell.is-ringing { color: var(--brass); border-color: var(--brass); }
 
@@ -1116,7 +1118,7 @@ h2 em {
   font-family: var(--serif);
   font-size: clamp(1.35rem, 4vw, 1.6rem);
   line-height: 1.2;
-  color: var(--moss);
+  color: var(--moss-ink);
 }
 .shelf__text { font-size: 0.92rem; line-height: 1.8; color: var(--body-muted); }
 
@@ -1146,7 +1148,7 @@ h2 em {
   cursor: pointer;
   transition: color 0.25s ease, background 0.25s ease, border-color 0.25s ease;
 }
-.tab:hover { color: var(--moss); }
+.tab:hover { color: var(--moss-ink); }
 .tab[aria-selected="true"] {
   color: var(--gold-cream);
   background: var(--moss);
@@ -1180,16 +1182,20 @@ h2 em {
 }
 .row-link__title {
   font-family: var(--serif);
-  font-size: 1.2rem;
+  font-size: 1.08rem;
   color: var(--brown);
+  flex: 1 1 auto;
+  min-width: 0;
 }
-.row-link:hover .row-link__title { color: var(--moss); }
+.row-link:hover .row-link__title { color: var(--moss-ink); }
 .row-link__meta {
-  font-size: 0.68rem;
-  letter-spacing: 0.14em;
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
   text-align: right;
+  white-space: nowrap;
+  flex: 0 0 auto;
 }
 
 .poem-title {
@@ -1198,7 +1204,7 @@ h2 em {
   font-weight: 300;
   font-size: clamp(2.2rem, 7vw, 3.4rem);
   line-height: 1.05;
-  color: var(--moss);
+  color: var(--moss-ink);
 }
 .poem-note { margin: 0.7rem 0 0; font-size: 0.86rem; color: var(--muted); }
 .poem-body { margin-top: clamp(1.4rem, 4vw, 2.2rem); }
@@ -1219,7 +1225,7 @@ h2 em {
   color: var(--muted);
 }
 .lyric-group__head a { color: inherit; text-decoration: none; }
-.lyric-group__head a:hover { color: var(--moss); }
+.lyric-group__head a:hover { color: var(--moss-ink); }
 @media (max-width: 640px) {
   #tho-index .row-link, #lyric-index .row-link { flex-wrap: wrap; row-gap: 0.15rem; }
   #tho-index .row-link__title, #lyric-index .row-link__title { flex: 1 1 100%; }
@@ -1258,7 +1264,7 @@ h2 em {
   font-family: var(--serif);
   font-weight: 400;
   font-size: clamp(1.5rem, 4.4vw, 2rem);
-  color: var(--moss);
+  color: var(--moss-ink);
 }
 .prose-piece__date {
   margin: 0.3rem 0 1rem;
@@ -1351,9 +1357,9 @@ h2 em {
 }
 .shelfmenu[open] > summary,
 .shelfmenu > summary:hover,
-.shelfmenu > summary:focus-visible { color: var(--moss); border-bottom-color: var(--brass); }
+.shelfmenu > summary:focus-visible { color: var(--moss-ink); border-bottom-color: var(--brass); }
 .shelfmenu[open] > summary::after { transform: translateY(0) rotate(225deg); }
-.shelfmenu > summary.is-current { color: var(--moss); border-bottom-color: var(--brass); }
+.shelfmenu > summary.is-current { color: var(--moss-ink); border-bottom-color: var(--brass); }
 .shelfmenu__en {
   font-size: 0.6rem;
   letter-spacing: 0.18em;
@@ -1392,7 +1398,7 @@ h2 em {
 .shelfmenu__panel .vi {
   font-family: var(--serif);
   font-size: 1.06rem;
-  color: var(--moss);
+  color: var(--moss-ink);
 }
 .shelfmenu__panel a[aria-current="page"] .vi { color: var(--brown); }
 .shelfmenu__panel a[aria-current="page"] { background: rgba(217, 190, 132, 0.16); }
@@ -1424,7 +1430,7 @@ h2 em {
   font-size: clamp(2.4rem, 8.5vw, 4.2rem);
   line-height: 1;
   letter-spacing: 0.005em;
-  color: var(--moss);
+  color: var(--moss-ink);
 }
 .section-title__kind {
   margin: 0;
@@ -1578,7 +1584,7 @@ h2 em {
   font-family: var(--serif);
   font-size: clamp(2rem, 4.6vw, 2.9rem);
   line-height: 1;
-  color: var(--moss);
+  color: var(--moss-ink);
 }
 .room__text {
   display: block;
@@ -1612,7 +1618,7 @@ h2 em {
 }
 a.menu-board__row:hover,
 a.menu-board__row:focus-visible { background: rgba(255, 255, 255, 0.5); }
-a.menu-board__row:hover .menu-board__en { color: var(--moss); }
+a.menu-board__row:hover .menu-board__en { color: var(--moss-ink); }
 .menu-board__no {
   font-family: var(--serif);
   font-size: 1rem;
@@ -1688,7 +1694,7 @@ a.menu-board__row:hover .menu-board__en { color: var(--moss); }
   font-family: var(--serif);
   font-size: clamp(2.3rem, 6.6vw, 4.1rem);
   line-height: 1.02;
-  color: var(--moss);
+  color: var(--moss-ink);
 }
 .drink-hero__vi {
   margin: 0.55rem 0 0;
@@ -1742,7 +1748,7 @@ a.menu-board__row:hover .menu-board__en { color: var(--moss); }
   font-family: var(--serif);
   font-weight: 400;
   font-size: clamp(1.4rem, 2.6vw, 1.9rem);
-  color: var(--moss);
+  color: var(--moss-ink);
 }
 #drink-also-wrap { margin-top: clamp(34px, 5vw, 58px); }
 #drink-also-wrap .lede { margin-bottom: 1.2rem; }
@@ -1757,7 +1763,7 @@ a.menu-board__row:hover .menu-board__en { color: var(--moss); }
   font-family: var(--sans);
   font-size: 0.88rem;
 }
-.drink-nav a { color: var(--moss); text-decoration: none; }
+.drink-nav a { color: var(--moss-ink); text-decoration: none; }
 .drink-nav a:hover { color: var(--brass); }
 
 /* --- lọc theo ly --- */
@@ -1787,12 +1793,12 @@ a.menu-board__row:hover .menu-board__en { color: var(--moss); }
   color: var(--sea);
   text-decoration: none;
 }
-.card__drink:hover { color: var(--moss); }
+.card__drink:hover { color: var(--moss-ink); }
 
 /* --- dòng ly trên trang bài hát --- */
 .song-meta--drink { color: var(--brown-soft); }
 .song-meta--drink a { color: var(--sea); text-decoration: none; }
-.song-meta--drink a:hover { color: var(--moss); text-decoration: underline; }
+.song-meta--drink a:hover { color: var(--moss-ink); text-decoration: underline; }
 .song-meta__sep { color: var(--line-strong); }
 
 @media (max-width: 760px) {
@@ -1897,7 +1903,7 @@ a.menu-board__row:hover .menu-board__en { color: var(--moss); }
   font-family: var(--serif);
   font-size: 1.32rem;
   font-weight: 500;
-  color: var(--moss);
+  color: var(--moss-ink);
 }
 .guest__steps {
   margin: 1.1rem 0 0;
