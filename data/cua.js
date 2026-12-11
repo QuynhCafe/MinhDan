@@ -9,7 +9,7 @@
    Để trống cả logo lẫn dong_chinh thì cửa không hiện, trang vào thẳng như cũ. */
 const DATA_CUA = {
   logo: "assets/img/logo-am.webp",
-  logo_mo_ta: "AM Bar - No More Negroni",
+  logo_mo_ta: "AM Bar - No More Martini",
   dong_chinh: "Mời Bạn Ngồi Lại",
   dong_phu: "chạm để bước vào",
   nen: "xanh",
