@@ -2361,7 +2361,7 @@ window.DATA_BAI_HAT = [
   },
 {
     id: "XJU8xYHPyrg",
-    ten: "Đừng Xa Anh Mùa Đông",
+    ten: "Đừng Xa Anh Mùa Đông",
     ly: "bitter-hour",
     album: 0,
     loi: [
@@ -2443,7 +2443,7 @@ window.DATA_BAI_HAT = [
   },
 {
     id: "GgbWBESpVyw",
-    ten: "Thu Trút Lá Miệt Mài",
+    ten: "Thu Trút Lá Miệt Mài",
     ly: "slow-drip",
     album: 0,
     loi: [
@@ -2509,7 +2509,7 @@ window.DATA_BAI_HAT = [
   },
 {
     id: "o9f09bn0LFI",
-    ten: "Một Chén Ái Hững Hờ",
+    ten: "Một Chén Ái Hững Hờ",
     ly: "long-black",
     album: 0,
     loi: [
