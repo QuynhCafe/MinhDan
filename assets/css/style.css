@@ -264,18 +264,20 @@ a { color: var(--sea); }
 .hero__lede {
   margin: 0.9rem 0 0;
   max-width: 42ch;
-  /* cả khối mở đầu dùng chung hệ chữ Cormorant nghiêng của khối thơ */
+  /* cùng hệ Cormorant với khối thơ, nhưng để chữ đứng cho dễ đọc;
+     chỉ đoạn dẫn đầu mới nghiêng (xem .hero__lede--verse) */
   font-family: var(--serif);
-  font-style: italic;
+  font-style: normal;
   font-weight: 300;
-  font-size: clamp(1.12rem, 3.2vw, 1.22rem);
-  line-height: 1.78;
+  font-size: clamp(1.14rem, 3.25vw, 1.24rem);
+  line-height: 1.72;
   color: var(--body-muted);
 }
 
 /* câu dẫn đầu trang chủ: cùng hệ chữ với khối thơ (Cormorant nghiêng, 300) */
 .hero__lede--verse {
   margin: 2.2rem 0 1.9rem; /* khoảng thở trên và dưới đoạn dẫn, không còn hình phía trên */
+  font-style: italic;
   font-size: clamp(1.18rem, 3.6vw, 1.52rem);
   line-height: 1.68;
 }
