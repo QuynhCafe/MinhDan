@@ -245,26 +245,28 @@ async function descriptionText(id) {
 }
 
 /** Khối lời trong mô tả: sau dòng gạch ngang, hoặc giữa dòng email và dòng © Sáng tác. */
-function lyricBlock(desc) {
+function lyricBlock(desc, ten) {
   if (!desc) return null;
   const lines = desc.split("\n");
-  let body = null;
-  const di = lines.findIndex((l) => /^-{10,}$/.test(l.trim()));
-  if (di >= 0) {
-    body = lines.slice(di + 1);
-    while (body.length && !body[0].trim()) body.shift();
-    if (body.length && body[0].trim().startsWith("■")) body.shift();
-  } else {
-    const e = lines.findIndex((l) => /ambar\.nomoremartini@gmail\.com/.test(l));
-    const c = lines.findIndex((l) => l.trim().startsWith("© Sáng tác"));
-    if (e >= 0 && c > e) body = lines.slice(e + 1, c);
+  const email = lines.findIndex((l) => /ambar\.nomoremartini@gmail\.com/.test(l));
+  const cuoi = lines.findIndex((l) => /^\s*©/.test(l) || /^\s*#/.test(l));
+  let start = -1;
+  if (email >= 0) start = email + 1;
+  const dash = lines.reduce((acc, l, i) => (/^\s*-{3,}\s*$/.test(l) ? i : acc), -1);
+  if (dash >= 0 && dash + 1 > start) start = dash + 1;
+  if (start < 0) return null;
+  const end = cuoi > start ? cuoi : lines.length;
+  const norm = (x) =>
+    x.normalize("NFC").toLowerCase().replace(/[■.,!?…"“”'’\-–—:;()\s]/g, "");
+  const t = norm(ten || "");
+  const body = lines.slice(start, end).map((l) => l.trim());
+  while (body.length) {
+    const b = body[0];
+    if (!b || /^-{3,}$/.test(b) || (t && norm(b) === t) || /^■.*■$/.test(b)) body.shift();
+    else break;
   }
-  if (!body) return null;
-  const out = body
-    .map((l) => l.trim())
-    .filter((l) => !/^#/.test(l) && !/^©/.test(l) && !/^https?:/i.test(l));
+  const out = body.filter((l) => l && !/^https?:/i.test(l) && !/^©/.test(l) && !/^#/.test(l));
   while (out.length && !out[out.length - 1]) out.pop();
-  while (out.length && !out[0]) out.shift();
   return out.length >= 4 ? out : null;
 }
 
@@ -272,10 +274,73 @@ const escJs = (s) => s.replace(/\\/g, "\\\\").replace(/"/g, '\\"');
 const loiField = (lines) =>
   "loi: [\n" + lines.map((l) => '      "' + escJs(l) + '",').join("\n") + "\n    ],";
 
+function emptyIdsIn(src) {
+  return parseEntries(src)
+    .filter((e) => !e.loi.length)
+    .map((e) => e.id);
+}
+
+function parseEntries(src) {
+  const out = [];
+  let cur = null;
+  let inLoi = false;
+  for (const ln of src.split("\n")) {
+    let m = ln.match(/^\s*id: "([^"]+)",\s*$/);
+    if (m) {
+      cur = { id: m[1], ten: "", loi: [] };
+      out.push(cur);
+      inLoi = false;
+      continue;
+    }
+    if (!cur) continue;
+    m = ln.match(/^\s*ten: "((?:[^"\\]|\\.)*)",\s*$/);
+    if (m) {
+      cur.ten = m[1];
+      continue;
+    }
+    if (/^\s*loi: \[\],\s*$/.test(ln)) {
+      inLoi = false;
+      continue;
+    }
+    if (/^\s*loi: \[\s*$/.test(ln)) {
+      inLoi = true;
+      continue;
+    }
+    if (inLoi) {
+      if (/^\s*\],\s*$/.test(ln)) {
+        inLoi = false;
+        continue;
+      }
+      m = ln.match(/^\s*"((?:[^"\\]|\\.)*)",\s*$/);
+      if (m) cur.loi.push(m[1]);
+    }
+  }
+  return out;
+}
+
 function fillEmptyLoi(src, id, lines) {
-  const re = new RegExp('(id:\\s*"' + id + '",[\\s\\S]*?)loi: \\[\\],');
-  if (!re.test(src)) return null;
-  return src.replace(re, (m, p1) => p1 + loiField(lines));
+  const arr = src.split("\n");
+  let start = -1;
+  for (let i = 0; i < arr.length; i++) {
+    if (arr[i].match(new RegExp('^\\s*id: "' + id + '",\\s*$'))) {
+      start = i;
+      break;
+    }
+  }
+  if (start < 0) return null;
+  const block = ["    loi: ["].concat(
+    lines.map((l) => '      "' + escJs(l) + '",'),
+    ["    ],"]
+  );
+  for (let i = start + 1; i < arr.length; i++) {
+    if (/^\s*id: "/.test(arr[i])) break;
+    if (/^\s*loi: \[\],\s*$/.test(arr[i]))
+      return arr.slice(0, i).concat(block, arr.slice(i + 1)).join("\n");
+    if (/^\s*loi: \[\s*$/.test(arr[i])) return null; // đã có lời: không đụng
+    if (/^\s*\},?\s*$/.test(arr[i]))
+      return arr.slice(0, i).concat(block, arr.slice(i)).join("\n");
+  }
+  return null;
 }
 
 const plain = (s) =>
@@ -459,11 +524,11 @@ const tenTrang = new Map(
 );
 const tenCua = (id) =>
   (channelVideos.find((v) => v.id === id) || {}).ten || tenTrang.get(id) || id;
-const emptyIds = [...baiHatSrc.matchAll(/id:\s*"([^"]+)",[\s\S]*?loi: \[\]/g)].map((m) => m[1]);
+const emptyIds = emptyIdsIn(baiHatSrc);
 const needLoi = [...new Set([...newEntries.map((e) => e.id), ...emptyIds])];
 const loiMap = new Map();
 for (const id of needLoi) {
-  const lines = lyricBlock(await descriptionText(id));
+  const lines = lyricBlock(await descriptionText(id), tenCua(id));
   if (lines) loiMap.set(id, lines);
 }
 for (const e of newEntries) {
@@ -477,18 +542,17 @@ for (const id of filledExisting) {
 report.trong_loi_con_lai = emptyIds.filter((id) => !loiMap.has(id)).map((id) => ({ id, ten: tenCua(id) }));
 
 // so lời trên trang với lời trong mô tả — chỉ báo, không sửa
-for (const m of baiHatSrc.matchAll(/id:\s*"([^"]+)",\s*\n\s*ten:\s*"((?:[^"\\]|\\.)*)",[\s\S]*?loi:\s*\[([\s\S]*?)\n    \],/g)) {
-  const id = m[1];
-  const ten = m[2];
-  const tren = [...m[3].matchAll(/"((?:[^"\\]|\\.)*)"/g)].map((x) => plain(x[1])).filter(Boolean);
-  const desc = moTaCache[id] && moTaCache[id].mo_ta;
-  if (!tren.length || !desc) continue;
-  const kenh = lyricBlock(desc);
+for (const e of parseEntries(baiHatSrc)) {
+  if (!e.loi.length) continue;
+  const desc = moTaCache[e.id] && moTaCache[e.id].mo_ta;
+  if (!desc) continue;
+  const kenh = lyricBlock(desc, e.ten);
   if (!kenh) continue;
   const blob = plain(kenh.join(" "));
+  const tren = e.loi.map(plain).filter(Boolean);
   const khop = tren.filter((l) => blob.includes(l)).length;
   const tiLe = Math.round((khop / tren.length) * 100);
-  if (tiLe < 50) report.loi_khac.push({ id, ten, ti_le: tiLe });
+  if (tiLe < 50) report.loi_khac.push({ id: e.id, ten: e.ten, ti_le: tiLe });
 }
 
 // 5. ghi
