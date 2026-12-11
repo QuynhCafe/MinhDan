@@ -13,6 +13,10 @@
   --brown-soft: #6b5038;
   --ink: #33251a;
   --muted: #7a6650;
+  /* chữ thân bài: nâu ấm đậm hơn, đủ tương phản trên nền giấy */
+  --body-ink: #2c1f14;
+  --body-muted: #5b4632;
+  --body-verse: #5f4830;
   --sea: #26606e;
   --sea-soft: #3e8595;
   --brass: #a9853f;
@@ -63,8 +67,8 @@ body {
   color: var(--ink);
   font-family: var(--sans);
   font-weight: 300;
-  font-size: 16px;
-  line-height: 1.75;
+  font-size: 17px;
+  line-height: 1.8;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -232,9 +236,9 @@ a { color: var(--sea); }
   font-family: var(--serif);
   font-style: italic;
   font-weight: 300;
-  font-size: clamp(1.1rem, 3.4vw, 1.42rem);
-  line-height: 1.62;
-  color: var(--verse-ink);
+  font-size: clamp(1.18rem, 3.6vw, 1.52rem);
+  line-height: 1.68;
+  color: var(--body-verse);
 }
 
 .hero__src {
@@ -251,9 +255,10 @@ a { color: var(--sea); }
 .hero__lede {
   margin: 0.9rem 0 0;
   max-width: 42ch;
-  font-size: 0.95rem;
-  line-height: 1.85;
-  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.9;
+  font-weight: 400;
+  color: var(--body-muted);
 }
 
 .hero__actions {
@@ -406,17 +411,19 @@ h2 em {
 
 .lede {
   margin: 0;
-  font-size: 0.96rem;
-  line-height: 1.85;
-  color: var(--muted);
+  font-size: 1.06rem;
+  line-height: 1.95;
+  font-weight: 400;
+  color: var(--body-muted);
   max-width: 56ch;
 }
 
 .prose p {
-  margin: 0 0 1.1em;
-  font-size: 0.96rem;
-  line-height: 1.9;
-  color: var(--ink);
+  margin: 0 0 1.15em;
+  font-size: 1.06rem;
+  line-height: 1.95;
+  font-weight: 400;
+  color: var(--body-ink);
   max-width: 60ch;
 }
 
@@ -783,9 +790,9 @@ h2 em {
   border-left: 2px solid var(--brass);
   font-family: var(--serif);
   font-style: italic;
-  font-size: clamp(1.02rem, 3.1vw, 1.26rem);
-  line-height: 1.6;
-  color: var(--brown-soft);
+  font-size: clamp(1.1rem, 3.3vw, 1.34rem);
+  line-height: 1.65;
+  color: var(--body-verse);
 }
 
 .song-actions {
@@ -807,9 +814,9 @@ h2 em {
   max-width: 40ch;
   font-family: var(--serif);
   font-weight: 400;
-  font-size: clamp(1.2rem, 3.6vw, 1.42rem);
-  line-height: 2;
-  color: var(--ink);
+  font-size: clamp(1.32rem, 3.9vw, 1.54rem);
+  line-height: 2.05;
+  color: var(--body-ink);
 }
 
 .lyrics p { margin: 0 0 1.6em; }
@@ -857,9 +864,10 @@ h2 em {
 
 .credit-note {
   margin: 1.1rem 0 0;
-  font-size: 0.74rem;
-  line-height: 1.7;
-  color: var(--muted);
+  font-size: 0.84rem;
+  line-height: 1.75;
+  font-weight: 400;
+  color: var(--body-muted);
 }
 
 .credit-note + .credit-note { margin-top: 0.7rem; }
@@ -1110,7 +1118,7 @@ h2 em {
   line-height: 1.2;
   color: var(--moss);
 }
-.shelf__text { font-size: 0.86rem; line-height: 1.75; color: var(--muted); }
+.shelf__text { font-size: 0.92rem; line-height: 1.8; color: var(--body-muted); }
 
 @media (min-width: 760px) {
   .shelves { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -1153,9 +1161,10 @@ h2 em {
   margin: clamp(1.2rem, 3vw, 1.8rem) 0 0;
   padding-top: 0.9rem;
   border-top: 1px solid var(--line);
-  font-size: 0.76rem;
-  line-height: 1.7;
-  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.8;
+  font-weight: 400;
+  color: var(--body-muted);
 }
 
 /* thơ */
@@ -1259,10 +1268,11 @@ h2 em {
   color: var(--muted);
 }
 .prose-piece p {
-  margin: 0 0 1.1em;
-  font-size: 0.98rem;
-  line-height: 1.95;
-  color: var(--ink);
+  margin: 0 0 1.15em;
+  font-size: 1.08rem;
+  line-height: 2;
+  font-weight: 400;
+  color: var(--body-ink);
 }
 .empty-state {
   padding: clamp(1.6rem, 5vw, 2.6rem);
@@ -1427,9 +1437,10 @@ h2 em {
 .section-title__note {
   margin: 0.35rem 0 0;
   max-width: 52ch;
-  font-size: 0.95rem;
-  line-height: 1.85;
-  color: var(--muted);
+  font-size: 1.04rem;
+  line-height: 1.9;
+  font-weight: 400;
+  color: var(--body-muted);
 }
 
 /* --- thẻ ngăn trên trang chủ --- */
@@ -1699,10 +1710,11 @@ a.menu-board__row:hover .menu-board__en { color: var(--moss); }
   margin: 14px 0 0;
   max-width: 62ch;
   font-family: var(--serif);
-  font-size: 15px;
-  line-height: 1.8;
+  font-size: 16px;
+  line-height: 1.85;
   font-style: italic;
-  color: #1f1f1f;
+  font-weight: 400;
+  color: var(--body-ink);
   background: none;
   border: 0;
   padding: 0;
@@ -1711,8 +1723,8 @@ a.menu-board__row:hover .menu-board__en { color: var(--moss); }
   margin: 1.1rem 0 0;
   max-width: 46ch;
   font-family: var(--serif);
-  font-size: 1.08rem;
-  line-height: 1.75;
+  font-size: 1.16rem;
+  line-height: 1.85;
   color: var(--brown);
 }
 .drink-hero__count {
@@ -1873,9 +1885,9 @@ a.menu-board__row:hover .menu-board__en { color: var(--moss); }
 .guest { max-width: 40rem; margin: 0 auto; }
 .guest__invite {
   font-family: var(--serif);
-  font-size: clamp(1.14rem, 2.3vw, 1.4rem);
-  line-height: 1.95;
-  color: var(--ink);
+  font-size: clamp(1.24rem, 2.5vw, 1.5rem);
+  line-height: 2;
+  color: var(--body-ink);
 }
 .guest__invite p + p { margin-top: 1.05em; }
 .guest__chair { margin-top: clamp(1.8rem, 4.5vw, 2.4rem); }
@@ -1899,9 +1911,10 @@ a.menu-board__row:hover .menu-board__en { color: var(--moss); }
   display: grid;
   grid-template-columns: 1.8rem 1fr;
   gap: 0.1rem;
-  font-size: 0.96rem;
-  line-height: 1.8;
-  color: var(--muted);
+  font-size: 1.04rem;
+  line-height: 1.85;
+  font-weight: 400;
+  color: var(--body-muted);
 }
 .guest__steps li::before {
   content: counter(gstep);
