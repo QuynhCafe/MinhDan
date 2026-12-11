@@ -2233,7 +2233,8 @@ html.cua-mo #main { animation: cua-len 700ms cubic-bezier(0.22, 0.61, 0.36, 1) b
   cursor: pointer;
   perspective: 1400px;
   border-radius: 3px;
-  box-shadow: 0 34px 62px -30px rgba(24, 10, 4, 0.55);
+  /* bóng tối, chỉ toả nhẹ xuống dưới - không toả đều bốn phía, không tạo quầng sáng */
+  box-shadow: 0 16px 26px -20px rgba(0, 0, 0, 0.35);
   transition: box-shadow 0.4s ease;
 }
 .que__inner {
@@ -2258,8 +2259,8 @@ html.cua-mo #main { animation: cua-len 700ms cubic-bezier(0.22, 0.61, 0.36, 1) b
   background-repeat: repeat;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
-  /* mép giấy tan dần vào nền thay cho viền cứng */
-  --que-fade: 15px;
+  /* mép chỉ mờ 3px: đủ để không cắt phựt, không đủ để tạo quầng sáng trên nền tối */
+  --que-fade: 3px;
   -webkit-mask-image:
     linear-gradient(to right, transparent 0, #000 var(--que-fade), #000 calc(100% - var(--que-fade)), transparent 100%),
     linear-gradient(to bottom, transparent 0, #000 var(--que-fade), #000 calc(100% - var(--que-fade)), transparent 100%);
@@ -2323,7 +2324,7 @@ html.cua-mo #main { animation: cua-len 700ms cubic-bezier(0.22, 0.61, 0.36, 1) b
 }
 .que__fine { font-size: 0.78rem; line-height: 1.7; color: var(--muted); }
 .que__card:focus-visible { outline: 2px solid var(--moss); outline-offset: 4px; }
-.que__card:hover { box-shadow: 0 38px 68px -28px rgba(24, 10, 4, 0.62); }
+.que__card:hover { box-shadow: 0 22px 34px -20px rgba(0, 0, 0, 0.45); }
 
 /* máy bật giảm chuyển động: không lật, hiện thẳng nội dung */
 @media (prefers-reduced-motion: reduce) {
