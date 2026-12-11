@@ -964,14 +964,28 @@ h2 em {
   line-height: 1.65;
   color: rgba(239, 231, 215, 0.8);
 }
-.hashtags {
+/* hàng nhãn nhỏ cuối chân trang: cùng bậc với hàng ngăn song ngữ ở khối bên cạnh
+   (vàng kem gần trắng, chữ nhỏ, giãn rộng - 9,23:1 trên nền nâu) */
+.footer .hashtags {
   margin: clamp(1.8rem, 5vw, 2.6rem) 0 0;
-  font-size: 0.73rem;
-  letter-spacing: 0.08em;
-  /* mức 3, cùng độ mờ với email */
-  color: #C9BFA8;
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  color: #F2E4C4;
   line-height: 2;
   word-spacing: 0.35em;
+}
+
+/* Viết cho quán: chỗ nhấn trong câu (địa chỉ thư) lấy bậc gần trắng, đậm hơn
+   một nấc, đúng như tên tác giả trong danh sách credits bên cạnh (9,43:1) */
+.footer__grid > div + div p a {
+  color: rgba(246, 240, 227, 0.95);
+  font-weight: 500;
+  border-bottom-color: rgba(246, 240, 227, 0.45);
+}
+
+.footer__grid > div + div p a:hover {
+  color: #FAE7C9;
+  border-bottom-color: rgba(246, 240, 227, 0.7);
 }
 
 .hashtags a {
