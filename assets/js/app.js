@@ -499,4 +499,53 @@
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
   }
+
+  /* ---------- đệm nội dung theo chiều cao thật của thanh trên ----------
+     Thanh nằm cố định trên đầu trang. Khi chữ hệ thống lớn làm nhãn xuống
+     dòng, thanh cao lên và che dòng chữ đầu trang. Đo chiều cao thật rồi đẩy
+     nội dung xuống đúng phần dôi ra, để không bao giờ che chữ. */
+  (function () {
+    var thanh = $("#topbar");
+    var noiDung = $("#main") || document.querySelector("main");
+    if (!thanh || !noiDung) return;
+
+    /* chỗ bắt đầu của chữ đầu tiên trong nội dung (bỏ qua chữ ẩn, chữ nằm ngoài màn) */
+    function chuDauTien() {
+      var thap = Infinity;
+      var walker = document.createTreeWalker(noiDung, NodeFilter.SHOW_TEXT, null);
+      var nut;
+      while ((nut = walker.nextNode())) {
+        if (!nut.nodeValue || !nut.nodeValue.trim()) continue;
+        var el = nut.parentElement;
+        if (!el) continue;
+        var cs = window.getComputedStyle(el);
+        if (cs.display === "none" || cs.visibility === "hidden" || parseFloat(cs.opacity) === 0) continue;
+        if (cs.position === "absolute" || cs.position === "fixed") continue;
+        var r = el.getBoundingClientRect();
+        if (!r.height || r.bottom <= 0) continue;
+        if (r.top < thap) thap = r.top;
+      }
+      return thap;
+    }
+
+    var cho = 0;
+    function can() {
+      cho = 0;
+      noiDung.style.paddingTop = "0px";
+      var cao = thanh.getBoundingClientRect().height;
+      var dau = chuDauTien();
+      var them = isFinite(dau) ? Math.max(0, Math.round(cao + 10 - dau)) : 0;
+      var moi = them ? them + "px" : "";
+      if (noiDung.style.paddingTop !== moi) noiDung.style.paddingTop = moi;
+    }
+    function hen() {
+      if (cho) return;
+      cho = window.requestAnimationFrame(can);
+    }
+    can();
+    window.addEventListener("resize", hen);
+    window.addEventListener("orientationchange", hen);
+    if (window.ResizeObserver) new ResizeObserver(hen).observe(thanh);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(hen).catch(function () {});
+  })();
 })();
