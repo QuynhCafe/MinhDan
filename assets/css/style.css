@@ -2670,9 +2670,11 @@ body.music-page {
 }
 
 
-/* bảng menu: phần chữ mới thêm được tô vàng, chữ vẫn đậm để đọc được trên nền giấy kem */
+/* bảng menu: phần chữ mới thêm được tô vàng #E0BA3E phủ 42% trên nền giấy;
+   chữ trong dải vàng dùng mực tối #241C10 (tương phản 11,5:1) thay vì chữ kem của bảng menu */
 .mo-ta-moi {
   background-image: linear-gradient(to top, rgba(224, 186, 62, 0.42) 0%, rgba(224, 186, 62, 0.42) 58%, transparent 58%);
+  color: #241C10;
   border-radius: 2px;
   padding: 0 0.06em;
 }
