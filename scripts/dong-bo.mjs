@@ -25,7 +25,15 @@
  *   5. Ghi data/kenh.json (ảnh chụp kênh: mã video, tên, danh sách phát).
  *   6. Nếu có thay đổi: git add, commit, push.
  *
- * Không bao giờ sửa chữ của bài đã có: chỉ thêm khối mới và ghi data/kenh.json.
+ * Lời bài hát (Cách 1 — cô Xuan chọn): chỉ điền vào những bài đang để trống lời
+ * (loi: []). Bài đã có lời thì KHÔNG BAO GIỜ bị ghi đè; script chỉ in ra danh sách
+ * "lời trên kênh khác lời trên trang" để người xem.
+ *
+ * Mô tả video được lưu trong data/mo-ta.json (bản sao lưu), vì YouTube có lúc chặn
+ * máy này đọc mô tả. Có bản lưu thì lần chạy sau vẫn điền lời được.
+ *
+ * Không bao giờ sửa chữ của bài đã có: chỉ thêm khối mới, điền lời cho bài trống,
+ * và ghi data/kenh.json.
  * Video riêng tư / không công khai không bao giờ được thêm vào trang.
  */
 
@@ -40,9 +48,10 @@ const UA =
 const REPO = process.env.REPO_DIR ? path.resolve(process.env.REPO_DIR) : process.cwd();
 const DRY = process.argv.includes("--dry-run");
 const AS_JSON = process.argv.includes("--json");
+const CHI_LOI = process.argv.includes("--chi-loi");
 
 const EXIT = { ok: 0, youtube: 10, git: 20, files: 30 };
-const report = { bat_dau: new Date().toISOString(), thay_doi: [], bo_qua: [], them_bai: [] };
+const report = { bat_dau: new Date().toISOString(), thay_doi: [], bo_qua: [], them_bai: [], dien_loi: [], trong_loi_con_lai: [], loi_khac: [] };
 
 const log = (...a) => {
   if (!AS_JSON) console.log(...a);
@@ -190,6 +199,88 @@ function baiHatIds(src) {
   return set;
 }
 
+/* ------------------------------------------------------- mô tả và lời bài */
+
+const CACHE_PATH = path.join(REPO, "data", "mo-ta.json");
+let moTaCache = {};
+if (existsSync(CACHE_PATH)) {
+  try {
+    moTaCache = JSON.parse(readFileSync(CACHE_PATH, "utf8"));
+  } catch {
+    moTaCache = {};
+  }
+}
+let cacheDirty = false;
+
+async function descriptionText(id) {
+  if (moTaCache[id] && moTaCache[id].mo_ta) return moTaCache[id].mo_ta;
+  for (let i = 0; i < 2; i++) {
+    try {
+      const res = await fetch("https://www.youtube.com/watch?v=" + id + "&hl=vi", {
+        headers: {
+          "User-Agent": UA,
+          "Accept-Language": "vi-VN,vi;q=0.9,en;q=0.8",
+          Cookie: cookieHeader(),
+        },
+        signal: AbortSignal.timeout(20000),
+        redirect: "follow",
+      });
+      if (res.status === 429) {
+        await new Promise((r) => setTimeout(r, 4000));
+        continue;
+      }
+      if (!res.ok) return null;
+      const html = await res.text();
+      const m = html.match(/"shortDescription":"((?:[^"\\]|\\.)*)"/);
+      if (!m) return null;
+      const text = unescapeJson(m[1]);
+      moTaCache[id] = { ten: "", mo_ta: text };
+      cacheDirty = true;
+      return text;
+    } catch {
+      await new Promise((r) => setTimeout(r, 1500));
+    }
+  }
+  return null;
+}
+
+/** Khối lời trong mô tả: sau dòng gạch ngang, hoặc giữa dòng email và dòng © Sáng tác. */
+function lyricBlock(desc) {
+  if (!desc) return null;
+  const lines = desc.split("\n");
+  let body = null;
+  const di = lines.findIndex((l) => /^-{10,}$/.test(l.trim()));
+  if (di >= 0) {
+    body = lines.slice(di + 1);
+    while (body.length && !body[0].trim()) body.shift();
+    if (body.length && body[0].trim().startsWith("■")) body.shift();
+  } else {
+    const e = lines.findIndex((l) => /ambar\.nomoremartini@gmail\.com/.test(l));
+    const c = lines.findIndex((l) => l.trim().startsWith("© Sáng tác"));
+    if (e >= 0 && c > e) body = lines.slice(e + 1, c);
+  }
+  if (!body) return null;
+  const out = body
+    .map((l) => l.trim())
+    .filter((l) => !/^#/.test(l) && !/^©/.test(l) && !/^https?:/i.test(l));
+  while (out.length && !out[out.length - 1]) out.pop();
+  while (out.length && !out[0]) out.shift();
+  return out.length >= 4 ? out : null;
+}
+
+const escJs = (s) => s.replace(/\\/g, "\\\\").replace(/"/g, '\\"');
+const loiField = (lines) =>
+  "loi: [\n" + lines.map((l) => '      "' + escJs(l) + '",').join("\n") + "\n    ],";
+
+function fillEmptyLoi(src, id, lines) {
+  const re = new RegExp('(id:\\s*"' + id + '",[\\s\\S]*?)loi: \\[\\],');
+  if (!re.test(src)) return null;
+  return src.replace(re, (m, p1) => p1 + loiField(lines));
+}
+
+const plain = (s) =>
+  s.normalize("NFC").toLowerCase().replace(/[.,!?…"“”'’\-–—:;()]/g, "").replace(/\s+/g, " ").trim();
+
 function titleCase(raw) {
   return String(raw)
     .replace(/[■▪•]/g, " ")
@@ -200,13 +291,13 @@ function titleCase(raw) {
     .join(" ");
 }
 
-const entryBlock = ({ id, ten, ly }) =>
+const entryBlock = ({ id, ten, ly, loi }) =>
   "{\n" +
   '    id: "' + id + '",\n' +
   '    ten: "' + ten.replace(/"/g, '\\"') + '",\n' +
   '    ly: "' + ly + '",\n' +
   "    album: 0,\n" +
-  "    loi: [],\n" +
+  (loi && loi.length ? "    " + loiField(loi) + "\n" : "    loi: [],\n") +
   "  },\n";
 
 function appendEntries(src, entries) {
@@ -265,26 +356,37 @@ if (!albums.length) fail(EXIT.files, "data/menu.js không có ly nào kèm mã d
 log("Ly có album: " + albums.map((g) => g.ly).join(", "));
 
 // 1. video công khai của kênh, kèm tên bài
-const uploadsHtml = await httpGet(
-  "https://www.youtube.com/playlist?list=" + UPLOADS_PLAYLIST + "&hl=vi"
-);
-const channelVideos = videosFromPage(uploadsHtml);
-if (!channelVideos.length)
-  fail(EXIT.youtube, "không đọc được video nào từ playlist uploads của kênh");
-log("Video công khai trên kênh: " + channelVideos.length);
-
-// 2. thành viên từng danh sách phát
+let channelVideos = [];
 const playlistMembers = new Map();
-for (const g of albums) {
-  const html = await httpGet("https://www.youtube.com/playlist?list=" + g.playlist + "&hl=vi");
-  const ids = videosFromPage(html).map((v) => v.id);
-  playlistMembers.set(g.ly, new Set(ids));
-  log("  " + g.ly + ": " + ids.length + " video");
+if (CHI_LOI) {
+  log("Chế độ --chi-loi: không gọi YouTube, chỉ điền lời từ data/mo-ta.json.");
+  for (const g of albums) playlistMembers.set(g.ly, new Set());
+  try {
+    channelVideos = JSON.parse(readRepo("data/kenh.json")).video || [];
+  } catch {
+    channelVideos = [];
+  }
+} else {
+  const uploadsHtml = await httpGet(
+    "https://www.youtube.com/playlist?list=" + UPLOADS_PLAYLIST + "&hl=vi"
+  );
+  channelVideos = videosFromPage(uploadsHtml);
+  if (!channelVideos.length)
+    fail(EXIT.youtube, "không đọc được video nào từ playlist uploads của kênh");
+  log("Video công khai trên kênh: " + channelVideos.length);
+
+  // 2. thành viên từng danh sách phát
+  for (const g of albums) {
+    const html = await httpGet("https://www.youtube.com/playlist?list=" + g.playlist + "&hl=vi");
+    const ids = videosFromPage(html).map((v) => v.id);
+    playlistMembers.set(g.ly, new Set(ids));
+    log("  " + g.ly + ": " + ids.length + " video");
+  }
 }
 
 // 3. video có trên kênh mà chưa có trên trang
 const known = baiHatIds(baiHatSrc);
-const candidates = channelVideos.filter((v) => !known.has(v.id));
+const candidates = CHI_LOI ? [] : channelVideos.filter((v) => !known.has(v.id));
 log("Video chưa có trên trang: " + candidates.length);
 
 const newEntries = [];
@@ -351,21 +453,78 @@ const strip = (o) => JSON.stringify({ ...o, cap_nhat: null }, null, 2);
 const snapshotChanged = strip(snapshot) !== (oldSnapshot ? strip(oldSnapshot) : "");
 if (!snapshotChanged && oldSnapshot?.cap_nhat) snapshot.cap_nhat = oldSnapshot.cap_nhat;
 
+// 3b. lời bài hát — Cách 1: chỉ điền vào bài đang trống lời
+const tenTrang = new Map(
+  [...baiHatSrc.matchAll(/id:\s*"([^"]+)",\s*\n\s*ten:\s*"((?:[^"\\]|\\.)*)"/g)].map((m) => [m[1], m[2]])
+);
+const tenCua = (id) =>
+  (channelVideos.find((v) => v.id === id) || {}).ten || tenTrang.get(id) || id;
+const emptyIds = [...baiHatSrc.matchAll(/id:\s*"([^"]+)",[\s\S]*?loi: \[\]/g)].map((m) => m[1]);
+const needLoi = [...new Set([...newEntries.map((e) => e.id), ...emptyIds])];
+const loiMap = new Map();
+for (const id of needLoi) {
+  const lines = lyricBlock(await descriptionText(id));
+  if (lines) loiMap.set(id, lines);
+}
+for (const e of newEntries) {
+  const l = loiMap.get(e.id);
+  if (l) e.loi = l;
+}
+const filledExisting = emptyIds.filter((id) => loiMap.has(id) && !newEntries.some((e) => e.id === id));
+for (const id of filledExisting) {
+  report.dien_loi.push({ id, ten: tenCua(id), so_dong: loiMap.get(id).length });
+}
+report.trong_loi_con_lai = emptyIds.filter((id) => !loiMap.has(id)).map((id) => ({ id, ten: tenCua(id) }));
+
+// so lời trên trang với lời trong mô tả — chỉ báo, không sửa
+for (const m of baiHatSrc.matchAll(/id:\s*"([^"]+)",\s*\n\s*ten:\s*"((?:[^"\\]|\\.)*)",[\s\S]*?loi:\s*\[([\s\S]*?)\n    \],/g)) {
+  const id = m[1];
+  const ten = m[2];
+  const tren = [...m[3].matchAll(/"((?:[^"\\]|\\.)*)"/g)].map((x) => plain(x[1])).filter(Boolean);
+  const desc = moTaCache[id] && moTaCache[id].mo_ta;
+  if (!tren.length || !desc) continue;
+  const kenh = lyricBlock(desc);
+  if (!kenh) continue;
+  const blob = plain(kenh.join(" "));
+  const khop = tren.filter((l) => blob.includes(l)).length;
+  const tiLe = Math.round((khop / tren.length) * 100);
+  if (tiLe < 50) report.loi_khac.push({ id, ten, ti_le: tiLe });
+}
+
 // 5. ghi
-if (newEntries.length) {
-  if (DRY) {
-    report.thay_doi.push("(dry-run) sẽ thêm " + newEntries.length + " bài vào data/bai-hat.js");
-  } else {
-    try {
-      writeFileSync(path.join(REPO, "data", "bai-hat.js"), appendEntries(baiHatSrc, newEntries), "utf8");
-      report.thay_doi.push("thêm " + newEntries.length + " bài vào data/bai-hat.js");
-    } catch (e) {
-      fail(EXIT.files, "không ghi được data/bai-hat.js: " + e.message);
+if (DRY) {
+  if (newEntries.length) report.thay_doi.push("(dry-run) sẽ thêm " + newEntries.length + " bài vào data/bai-hat.js");
+  if (filledExisting.length) report.thay_doi.push("(dry-run) sẽ điền lời cho " + filledExisting.length + " bài");
+} else {
+  let src = baiHatSrc;
+  if (newEntries.length) src = appendEntries(src, newEntries);
+  let soDien = 0;
+  for (const id of filledExisting) {
+    const next = fillEmptyLoi(src, id, loiMap.get(id));
+    if (next) {
+      src = next;
+      soDien++;
     }
+  }
+  try {
+    if (src !== baiHatSrc) writeFileSync(path.join(REPO, "data", "bai-hat.js"), src, "utf8");
+    if (newEntries.length) report.thay_doi.push("thêm " + newEntries.length + " bài vào data/bai-hat.js");
+    if (soDien) report.thay_doi.push("điền lời cho " + soDien + " bài đang trống");
+  } catch (e) {
+    fail(EXIT.files, "không ghi được data/bai-hat.js: " + e.message);
   }
 }
 
-if (snapshotChanged) {
+if (cacheDirty && !DRY) {
+  try {
+    writeFileSync(CACHE_PATH, JSON.stringify(moTaCache, null, 1) + "\n", "utf8");
+    report.thay_doi.push("cập nhật data/mo-ta.json");
+  } catch (e) {
+    fail(EXIT.files, "không ghi được data/mo-ta.json: " + e.message);
+  }
+}
+
+if (snapshotChanged && !CHI_LOI) {
   if (DRY) {
     report.thay_doi.push("(dry-run) sẽ cập nhật data/kenh.json");
   } else {
@@ -386,11 +545,14 @@ if (!DRY) {
     if (!process.env.GITHUB_TOKEN && !process.env.GITHUB_TOKEN_FILE)
       fail(EXIT.git, "có thay đổi cần đẩy lên nhưng thiếu GITHUB_TOKEN hoặc GITHUB_TOKEN_FILE");
     git(["pull", "--rebase", "--autostash", "--quiet"], { allowFail: true });
-    git(["add", "data/bai-hat.js", "data/kenh.json"]);
-    const msg =
-      "dong-bo: " +
-      (newEntries.length ? "them " + newEntries.length + " bai moi, " : "") +
-      "cap nhat anh chup kenh";
+    const addFiles = ["data/bai-hat.js", "data/kenh.json"];
+    if (existsSync(CACHE_PATH)) addFiles.push("data/mo-ta.json");
+    git(["add", ...addFiles]);
+    const parts = [];
+    if (newEntries.length) parts.push("them " + newEntries.length + " bai moi");
+    if (report.dien_loi.length) parts.push("dien loi cho " + report.dien_loi.length + " bai");
+    if (snapshotChanged) parts.push("cap nhat anh chup kenh");
+    const msg = "dong-bo: " + (parts.length ? parts.join(", ") : "cap nhat du lieu");
     git(["commit", "-m", msg, "--quiet"]);
     git(["push", "origin", "HEAD:main", "--quiet"]);
     report.thay_doi.push("commit + push: " + msg);
@@ -405,6 +567,21 @@ report.bai_moi = newEntries.length;
 report.dry_run = DRY;
 
 log("");
+if (report.dien_loi.length) {
+  log("");
+  log("Đã điền lời cho " + report.dien_loi.length + " bài đang trống:");
+  for (const x of report.dien_loi) log("  - " + x.ten + "  (" + x.so_dong + " dòng)");
+}
+if (report.trong_loi_con_lai.length) {
+  log("");
+  log("Còn trống lời (chưa có khối lời trong mô tả):");
+  for (const x of report.trong_loi_con_lai) log("  - " + x.ten);
+}
+if (report.loi_khac.length) {
+  log("");
+  log("Lời trên kênh khác lời trên trang (chỉ báo, không sửa):");
+  for (const x of report.loi_khac) log("  - " + x.ten + "  (khớp " + x.ti_le + "%)");
+}
 log("Xong sau " + report.thoi_gian_giay + "s.");
 for (const t of report.thay_doi) log("  - " + t);
 if (report.bo_qua.length) {
