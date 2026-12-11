@@ -1952,17 +1952,25 @@ html.cua-dang-mo { overflow: hidden; }
   padding: 0;
   border: 0;
   border-radius: 0;
-  background: radial-gradient(120% 95% at 50% 36%, #3d2c1e 0%, #2b1e13 46%, #1a110a 100%);
-  color: var(--paper);
+  background: var(--cua-nen, #706134);
+  color: var(--cua-chu, #fae7c9);
   font-family: var(--serif);
   cursor: pointer;
   -webkit-appearance: none;
   appearance: none;
   -webkit-tap-highlight-color: transparent;
-  box-shadow: inset 0 0 160px 30px rgba(0, 0, 0, 0.5);
+  box-shadow: inset 0 0 170px 34px rgba(0, 0, 0, 0.18);
   transition: opacity 700ms ease, transform 700ms ease;
 }
 .cua:focus { outline: none; }
+.cua--xanh { --cua-nen: #706134; --cua-chu: #fae7c9; }
+.cua--gach { --cua-nen: #bc7c5c; --cua-chu: #fae7c9; }
+.cua__logo {
+  display: block;
+  width: min(58vw, 230px);
+  height: auto;
+  margin: 0 auto 1.45rem;
+}
 .cua__trong {
   display: flex;
   flex-direction: column;
@@ -1986,10 +1994,12 @@ html.cua-dang-mo { overflow: hidden; }
   opacity: 0.4;
 }
 .cua__phu {
-  font-family: var(--sans);
-  font-size: 0.72rem;
-  letter-spacing: 0.14em;
-  opacity: 0.62;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(0.92rem, 3.4vw, 1.05rem);
+  letter-spacing: 0.01em;
+  opacity: 0.8;
 }
 .cua--mo { opacity: 0; transform: translateY(-14px); }
 

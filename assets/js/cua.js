@@ -3,7 +3,7 @@
    cửa do JS dựng nên, không nằm sẵn trong HTML. */
 (function () {
   var d = (typeof DATA_CUA !== "undefined") ? DATA_CUA : null;
-  if (!d || !d.dong_chinh) return;
+  if (!d || (!d.logo && !d.dong_chinh)) return;
 
   var KHOA = "quynhcafe.cua";
   try { if (sessionStorage.getItem(KHOA) === "1") return; } catch (e) {}
@@ -14,20 +14,32 @@
   var nut = document.createElement("button");
   nut.type = "button";
   nut.id = "cua";
-  nut.className = "cua";
-  nut.setAttribute("aria-label", d.nhan || (d.dong_chinh + (d.dong_phu ? ", " + d.dong_phu : "")));
+  nut.className = "cua cua--" + (d.nen === "gach" ? "gach" : "xanh");
+  nut.setAttribute("aria-label", d.nhan || [(d.logo_mo_ta || ""), (d.dong_chinh || ""), (d.dong_phu || "")].filter(Boolean).join(", "));
 
   var trong = document.createElement("span");
   trong.className = "cua__trong";
 
+  if (d.logo) {
+    var anh = document.createElement("img");
+    anh.className = "cua__logo";
+    anh.src = d.logo;
+    anh.alt = d.logo_mo_ta || "";
+    anh.width = 760;
+    anh.height = 594;
+    trong.appendChild(anh);
+  }
+
   var chinh = document.createElement("span");
   chinh.className = "cua__dong";
-  chinh.textContent = d.dong_chinh;
-  trong.appendChild(chinh);
+  chinh.textContent = d.dong_chinh || "";
+  if (d.dong_chinh) trong.appendChild(chinh);
 
-  var ke = document.createElement("span");
-  ke.className = "cua__ke";
-  trong.appendChild(ke);
+  if (d.dong_chinh && d.dong_phu) {
+    var ke = document.createElement("span");
+    ke.className = "cua__ke";
+    trong.appendChild(ke);
+  }
 
   if (d.dong_phu) {
     var phu = document.createElement("span");
