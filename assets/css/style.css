@@ -1696,12 +1696,16 @@ a.menu-board__row:hover .menu-board__en { color: var(--moss); }
   color: var(--muted);
 }
 .drink-hero__album-gt {
-  margin: 1.1rem 0 0;
+  margin: 14px 0 0;
+  max-width: 62ch;
   font-family: var(--serif);
   font-size: 15px;
   line-height: 1.8;
   font-style: italic;
   color: #1f1f1f;
+  background: none;
+  border: 0;
+  padding: 0;
 }
 .drink-hero__text {
   margin: 1.1rem 0 0;
