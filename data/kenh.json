@@ -1,0 +1,632 @@
+{
+  "cap_nhat": "2026-12-11T00:38:10.083Z",
+  "kenh": "UCYI6U2c5NcgoDuOSgUqvGwA",
+  "so_video_cong_khai": 65,
+  "video": [
+    {
+      "id": "2qXaYVK4aB0",
+      "ten": "TÔI BƯỚC TRỞ VỀ TỪ BẾN VIỄN PHƯƠNG",
+      "danh_sach_phat": [
+        "long-black",
+        "ca-phe-sua-da"
+      ],
+      "mo_ta_ky_tu": 0,
+      "mo_ta_dong": 0
+    },
+    {
+      "id": "8yk4eqg7hCM",
+      "ten": "ĐÔI MẮT THƯỞ BAN SƠ",
+      "danh_sach_phat": [
+        "bitter-hour",
+        "long-black"
+      ],
+      "mo_ta_ky_tu": 0,
+      "mo_ta_dong": 0
+    },
+    {
+      "id": "XJU8xYHPyrg",
+      "ten": "ĐỪNG XA ANH MÙA ĐÔNG",
+      "danh_sach_phat": [
+        "bitter-hour"
+      ],
+      "mo_ta_ky_tu": 0,
+      "mo_ta_dong": 0
+    },
+    {
+      "id": "deaNWH7Y9zc",
+      "ten": "SÀI GÒN, MỘNG CÒN VẤN VƯƠNG",
+      "danh_sach_phat": [
+        "ca-phe-sua-da"
+      ],
+      "mo_ta_ky_tu": 0,
+      "mo_ta_dong": 0
+    },
+    {
+      "id": "GgbWBESpVyw",
+      "ten": "THU TRÚT LÁ MIỆT MÀI",
+      "danh_sach_phat": [
+        "slow-drip"
+      ],
+      "mo_ta_ky_tu": 0,
+      "mo_ta_dong": 0
+    },
+    {
+      "id": "ICIn8MR72ZU",
+      "ten": "EM VIẾT ĐI, VÀI DÒNG RU NẮNG HẠ",
+      "danh_sach_phat": [
+        "slow-drip"
+      ],
+      "mo_ta_ky_tu": 0,
+      "mo_ta_dong": 0
+    },
+    {
+      "id": "o9f09bn0LFI",
+      "ten": "MỘT CHÉN ÁI HỮNG HỜ",
+      "danh_sach_phat": [
+        "long-black"
+      ],
+      "mo_ta_ky_tu": 0,
+      "mo_ta_dong": 0
+    },
+    {
+      "id": "ioSzyiO_2HM",
+      "ten": "KHÔNG MỘT NGƯỜI THỨ BA",
+      "danh_sach_phat": [
+        "bitter-hour"
+      ],
+      "mo_ta_ky_tu": 0,
+      "mo_ta_dong": 0
+    },
+    {
+      "id": "1ePwQuCYjh0",
+      "ten": "BÃO ĐÊM",
+      "danh_sach_phat": [
+        "bitter-hour"
+      ],
+      "mo_ta_ky_tu": 0,
+      "mo_ta_dong": 0
+    },
+    {
+      "id": "HIM0Vsq0UY8",
+      "ten": "THIÊN THAI CHÌM TRONG MẮT",
+      "danh_sach_phat": [
+        "bitter-hour",
+        "negroni-cigar"
+      ],
+      "mo_ta_ky_tu": 0,
+      "mo_ta_dong": 0
+    },
+    {
+      "id": "7RV3GtbSKvg",
+      "ten": "KHI GIỌT BUỒN NGƯỜI ĐÀN BÀ RƠI",
+      "danh_sach_phat": [
+        "long-black",
+        "doppio"
+      ],
+      "mo_ta_ky_tu": 0,
+      "mo_ta_dong": 0
+    },
+    {
+      "id": "IjKiwrpVebs",
+      "ten": "VÔ VI",
+      "danh_sach_phat": [
+        "a-cup-of-tea"
+      ],
+      "mo_ta_ky_tu": 0,
+      "mo_ta_dong": 0
+    },
+    {
+      "id": "TGlBp9OdRLc",
+      "ten": "EM, VỪA THU BÊN THỀM",
+      "danh_sach_phat": [
+        "bitter-hour",
+        "negroni-cigar"
+      ],
+      "mo_ta_ky_tu": 0,
+      "mo_ta_dong": 0
+    },
+    {
+      "id": "qt5CYhv4Cw4",
+      "ten": "MÙA XUÂN ĐÃ HOÁ HỒNG BÓNG ĐÊM RỒI",
+      "danh_sach_phat": [
+        "bitter-hour"
+      ],
+      "mo_ta_ky_tu": 0,
+      "mo_ta_dong": 0
+    },
+    {
+      "id": "LpnLbQApAMY",
+      "ten": "QUỲNH, EM NÓI GÌ ĐI!",
+      "danh_sach_phat": [
+        "slow-drip"
+      ],
+      "mo_ta_ky_tu": 0,
+      "mo_ta_dong": 0
+    },
+    {
+      "id": "I3wn-G1Ks7w",
+      "ten": "NHỮNG KẺ  MƠ ĐỜI QUA MẮT KHỔ",
+      "danh_sach_phat": [
+        "slow-drip"
+      ],
+      "mo_ta_ky_tu": 0,
+      "mo_ta_dong": 0
+    },
+    {
+      "id": "5QfccHwT4RA",
+      "ten": "MÙA CỎ ƯỚT",
+      "danh_sach_phat": [
+        "slow-drip"
+      ],
+      "mo_ta_ky_tu": 0,
+      "mo_ta_dong": 0
+    },
+    {
+      "id": "z1VlLAAKOgI",
+      "ten": "ĐOÁ MÊNH MAN",
+      "danh_sach_phat": [
+        "slow-drip"
+      ],
+      "mo_ta_ky_tu": 0,
+      "mo_ta_dong": 0
+    },
+    {
+      "id": "ycqKfdTM_FQ",
+      "ten": "VÉ SỐ CHIỀU SỔ",
+      "danh_sach_phat": [
+        "a-cup-of-tea"
+      ],
+      "mo_ta_ky_tu": 0,
+      "mo_ta_dong": 0
+    },
+    {
+      "id": "Tv3QnerTGuI",
+      "ten": "ĐỨA BÉ THỔI LỬA",
+      "danh_sach_phat": [
+        "a-cup-of-tea"
+      ],
+      "mo_ta_ky_tu": 0,
+      "mo_ta_dong": 0
+    },
+    {
+      "id": "IonfHIdjAzA",
+      "ten": "GIỮA VẠN NẺO ĐĂNG TRÌNH",
+      "danh_sach_phat": [
+        "bitter-hour",
+        "a-cup-of-tea"
+      ],
+      "mo_ta_ky_tu": 0,
+      "mo_ta_dong": 0
+    },
+    {
+      "id": "rGz_AYFTyto",
+      "ten": "TÍ TÁCH MƯA CHIỀU",
+      "danh_sach_phat": [
+        "bitter-hour"
+      ],
+      "mo_ta_ky_tu": 0,
+      "mo_ta_dong": 0
+    },
+    {
+      "id": "qGfCNt5w6oM",
+      "ten": "TÀN CUỘC",
+      "danh_sach_phat": [
+        "long-black",
+        "doppio"
+      ],
+      "mo_ta_ky_tu": 0,
+      "mo_ta_dong": 0
+    },
+    {
+      "id": "FYHCOm0YLkA",
+      "ten": "ĐOÁ TƯỜNG VI NGHE GIÓ THỞ",
+      "danh_sach_phat": [
+        "bitter-hour"
+      ],
+      "mo_ta_ky_tu": 0,
+      "mo_ta_dong": 0
+    },
+    {
+      "id": "_xRT0a_AW_Q",
+      "ten": "THÔI TA QUÊN",
+      "danh_sach_phat": [
+        "bitter-hour",
+        "doppio"
+      ],
+      "mo_ta_ky_tu": 0,
+      "mo_ta_dong": 0
+    },
+    {
+      "id": "sNaxvg-FMtM",
+      "ten": "BUỒN THẾ KỶ",
+      "danh_sach_phat": [
+        "bitter-hour",
+        "long-black",
+        "doppio"
+      ],
+      "mo_ta_ky_tu": 0,
+      "mo_ta_dong": 0
+    },
+    {
+      "id": "4WCMDNRDBug",
+      "ten": "VỤN SÁNG HOA",
+      "danh_sach_phat": [
+        "a-cup-of-tea"
+      ],
+      "mo_ta_ky_tu": 0,
+      "mo_ta_dong": 0
+    },
+    {
+      "id": "NtVIoJr3co0",
+      "ten": "ĐÊM CHÁY",
+      "danh_sach_phat": [
+        "bitter-hour",
+        "doppio"
+      ],
+      "mo_ta_ky_tu": 0,
+      "mo_ta_dong": 0
+    },
+    {
+      "id": "x11EJ4Im55w",
+      "ten": "CÁNH CHIM BAY NGANG TRỜI NHẬT THỰC",
+      "danh_sach_phat": [
+        "bitter-hour",
+        "long-black"
+      ],
+      "mo_ta_ky_tu": 0,
+      "mo_ta_dong": 0
+    },
+    {
+      "id": "ZHrKUL_FmCE",
+      "ten": "MAI EM ĐI",
+      "danh_sach_phat": [
+        "long-black",
+        "a-cup-of-tea",
+        "doppio"
+      ],
+      "mo_ta_ky_tu": 0,
+      "mo_ta_dong": 0
+    },
+    {
+      "id": "3YsXaBKjkFc",
+      "ten": "GIỌT MẮT HOANG ĐƯỜNG",
+      "danh_sach_phat": [
+        "long-black",
+        "doppio"
+      ],
+      "mo_ta_ky_tu": 0,
+      "mo_ta_dong": 0
+    },
+    {
+      "id": "8FQLRca7SzM",
+      "ten": "■ CHIỀU CÒN VƯƠNG MÀU ÁI ÂN ■",
+      "danh_sach_phat": [
+        "long-black",
+        "doppio"
+      ],
+      "mo_ta_ky_tu": 0,
+      "mo_ta_dong": 0
+    },
+    {
+      "id": "xaCzyPPhsco",
+      "ten": "GIÃ BIỆT",
+      "danh_sach_phat": [
+        "long-black",
+        "doppio"
+      ],
+      "mo_ta_ky_tu": 0,
+      "mo_ta_dong": 0
+    },
+    {
+      "id": "7-JNuRbLsEY",
+      "ten": "JANE, ÁM ẢNH ĐÊM!",
+      "danh_sach_phat": [
+        "bitter-hour",
+        "negroni-cigar",
+        "doppio"
+      ],
+      "mo_ta_ky_tu": 0,
+      "mo_ta_dong": 0
+    },
+    {
+      "id": "HELNa6xXZac",
+      "ten": "LÁ TRÊN CÀNH NGỦ MƠ",
+      "danh_sach_phat": [
+        "bitter-hour"
+      ],
+      "mo_ta_ky_tu": 0,
+      "mo_ta_dong": 0
+    },
+    {
+      "id": "l-k_Lj6tWcw",
+      "ten": "DẬY ĐI EM",
+      "danh_sach_phat": [
+        "bitter-hour",
+        "doppio"
+      ],
+      "mo_ta_ky_tu": 0,
+      "mo_ta_dong": 0
+    },
+    {
+      "id": "V_6FyqEeV5U",
+      "ten": "SÀI GÒN ĐANG GỐI ĐẦU LÊN TIẾNG SẤM",
+      "danh_sach_phat": [
+        "bitter-hour",
+        "ca-phe-sua-da"
+      ],
+      "mo_ta_ky_tu": 0,
+      "mo_ta_dong": 0
+    },
+    {
+      "id": "ZyUVETwF9yg",
+      "ten": "KỆ THÁNG NĂM ĐÃ LÀM TA XƯỚC XÁT",
+      "danh_sach_phat": [
+        "long-black",
+        "a-cup-of-tea",
+        "doppio"
+      ],
+      "mo_ta_ky_tu": 0,
+      "mo_ta_dong": 0
+    },
+    {
+      "id": "kxtWpoZ7P5M",
+      "ten": "MỘT KHOẢNG KHÔNG ĐẦY GIÓ",
+      "danh_sach_phat": [
+        "bitter-hour",
+        "long-black"
+      ],
+      "mo_ta_ky_tu": 0,
+      "mo_ta_dong": 0
+    },
+    {
+      "id": "3Ryqrb2BTkw",
+      "ten": "ĐỪNG BẮT ĐẦU TÌNH YÊU NÀY",
+      "danh_sach_phat": [
+        "bitter-hour",
+        "doppio"
+      ],
+      "mo_ta_ky_tu": 0,
+      "mo_ta_dong": 0
+    },
+    {
+      "id": "gyC5JFQFLfQ",
+      "ten": "QUỲNH",
+      "danh_sach_phat": [
+        "long-black",
+        "a-cup-of-tea"
+      ],
+      "mo_ta_ky_tu": 0,
+      "mo_ta_dong": 0
+    },
+    {
+      "id": "l9R2CV5TN4o",
+      "ten": "YÊU MỘT CÁNH CHIM BAY",
+      "danh_sach_phat": [
+        "long-black",
+        "doppio"
+      ],
+      "mo_ta_ky_tu": 0,
+      "mo_ta_dong": 0
+    },
+    {
+      "id": "Q0_wFdnxZdI",
+      "ten": "NÓI VỀ MÀU XANH",
+      "danh_sach_phat": [
+        "bitter-hour",
+        "a-cup-of-tea"
+      ],
+      "mo_ta_ky_tu": 0,
+      "mo_ta_dong": 0
+    },
+    {
+      "id": "D0w9Fe-T5Rk",
+      "ten": "VẪN LÀ EM - MY DARLING, JAZZ & ROSES",
+      "danh_sach_phat": [
+        "bitter-hour"
+      ],
+      "mo_ta_ky_tu": 0,
+      "mo_ta_dong": 0
+    },
+    {
+      "id": "UMH0VOEJFG0",
+      "ten": "Em Yêu Dấu, Đừng Trốn Trong Chiếc Kén Sầu",
+      "danh_sach_phat": [
+        "bitter-hour"
+      ],
+      "mo_ta_ky_tu": 0,
+      "mo_ta_dong": 0
+    },
+    {
+      "id": "6pAxUua53Vs",
+      "ten": "Rót, Rót Nữa Đi!",
+      "danh_sach_phat": [
+        "long-black"
+      ],
+      "mo_ta_ky_tu": 0,
+      "mo_ta_dong": 0
+    },
+    {
+      "id": "MkuoObBMVjI",
+      "ten": "Em Yêu Rồi À?",
+      "danh_sach_phat": [
+        "bitter-hour"
+      ],
+      "mo_ta_ky_tu": 0,
+      "mo_ta_dong": 0
+    },
+    {
+      "id": "yUSAAsWRjrE",
+      "ten": "THÀNH PHỐ QUEN MÙI XA VẮNG",
+      "danh_sach_phat": [
+        "bitter-hour",
+        "negroni-cigar"
+      ],
+      "mo_ta_ky_tu": 0,
+      "mo_ta_dong": 0
+    },
+    {
+      "id": "qMLBGffxXZ0",
+      "ten": "HƯƠNG TẾT CÒN VƯƠNG TRÊN MÁI NGÓI",
+      "danh_sach_phat": [
+        "negroni-cigar",
+        "ca-phe-sua-da"
+      ],
+      "mo_ta_ky_tu": 0,
+      "mo_ta_dong": 0
+    },
+    {
+      "id": "ORYPZGyf-4w",
+      "ten": "MAI ĐÃ NỞ TRONG ĐÊM 30",
+      "danh_sach_phat": [
+        "negroni-cigar",
+        "ca-phe-sua-da"
+      ],
+      "mo_ta_ky_tu": 0,
+      "mo_ta_dong": 0
+    },
+    {
+      "id": "k_Lv06RTj1c",
+      "ten": "SÀI GÒN, THÁNG 12, TÔI VỀ NGHE CƠN GIÓ ĐỔ DÀI - |  DON'T CRY DEAR STRANGERS |",
+      "danh_sach_phat": [
+        "negroni-cigar",
+        "ca-phe-sua-da"
+      ],
+      "mo_ta_ky_tu": 0,
+      "mo_ta_dong": 0
+    },
+    {
+      "id": "7TibtJ-jVfk",
+      "ten": "LÁ TỪ BI",
+      "danh_sach_phat": [
+        "long-black",
+        "a-cup-of-tea"
+      ],
+      "mo_ta_ky_tu": 0,
+      "mo_ta_dong": 0
+    },
+    {
+      "id": "Mvo-ARHBR9w",
+      "ten": "MÙA ĐÔNG BÊN NGOÀI SÂN MÂY",
+      "danh_sach_phat": [
+        "bitter-hour",
+        "long-black"
+      ],
+      "mo_ta_ky_tu": 0,
+      "mo_ta_dong": 0
+    },
+    {
+      "id": "BjOq_m4GbCQ",
+      "ten": "ĐƯỢC ANH YÊU MỘT KHẮC",
+      "danh_sach_phat": [
+        "bitter-hour",
+        "long-black"
+      ],
+      "mo_ta_ky_tu": 0,
+      "mo_ta_dong": 0
+    },
+    {
+      "id": "BSWJdLDDTTI",
+      "ten": "NHỮNG BƯỚC TRẦN MỘNG MỊ",
+      "danh_sach_phat": [
+        "a-cup-of-tea"
+      ],
+      "mo_ta_ky_tu": 0,
+      "mo_ta_dong": 0
+    },
+    {
+      "id": "vjjoR889pU0",
+      "ten": "ĐÊM - NỖI BUỒN NGƯỜI CỨ THẾ DÀY SÂU",
+      "danh_sach_phat": [
+        "bitter-hour"
+      ],
+      "mo_ta_ky_tu": 0,
+      "mo_ta_dong": 0
+    },
+    {
+      "id": "paMGmGP4Www",
+      "ten": "CÓ PHẢI EM QUÁ MONG MANH?",
+      "danh_sach_phat": [
+        "long-black"
+      ],
+      "mo_ta_ky_tu": 0,
+      "mo_ta_dong": 0
+    },
+    {
+      "id": "BH-6p_eE7OA",
+      "ten": "NHỮNG BƯỚC XÔ DÀY EM ĐÃ QUA",
+      "danh_sach_phat": [
+        "bitter-hour"
+      ],
+      "mo_ta_ky_tu": 0,
+      "mo_ta_dong": 0
+    },
+    {
+      "id": "oUYTJJ-pDCE",
+      "ten": "TÔI  EM  BITTERSWEET",
+      "danh_sach_phat": [
+        "bitter-hour",
+        "doppio"
+      ],
+      "mo_ta_ky_tu": 0,
+      "mo_ta_dong": 0
+    },
+    {
+      "id": "9LLUbNILH1k",
+      "ten": "Đắng!",
+      "danh_sach_phat": [
+        "long-black"
+      ],
+      "mo_ta_ky_tu": 0,
+      "mo_ta_dong": 0
+    },
+    {
+      "id": "yZUicrexp0o",
+      "ten": "RU MÙA EM TRÊN ĐỈNH MUỘN SẦU",
+      "danh_sach_phat": [
+        "long-black",
+        "doppio"
+      ],
+      "mo_ta_ky_tu": 0,
+      "mo_ta_dong": 0
+    },
+    {
+      "id": "vrWXDpVI8C8",
+      "ten": "RU NHAU QUA VẾT LẦM THAN",
+      "danh_sach_phat": [
+        "long-black",
+        "doppio"
+      ],
+      "mo_ta_ky_tu": 0,
+      "mo_ta_dong": 0
+    },
+    {
+      "id": "Fc10sVdgo0U",
+      "ten": "ĐỪNG BẮT ĐỀN ĐÊM TÌM HUYÊN NÁO",
+      "danh_sach_phat": [
+        "long-black",
+        "doppio"
+      ],
+      "mo_ta_ky_tu": 0,
+      "mo_ta_dong": 0
+    },
+    {
+      "id": "AwGKH3Z35JU",
+      "ten": "XIN EM ĐÔI CHÚT DẠI KHỜ",
+      "danh_sach_phat": [
+        "bitter-hour",
+        "long-black"
+      ],
+      "mo_ta_ky_tu": 0,
+      "mo_ta_dong": 0
+    },
+    {
+      "id": "tyXVHHrpG9o",
+      "ten": "NƠI EM BỒNG BỀNH MỘT TRÁI TIM HOANG VU",
+      "danh_sach_phat": [
+        "bitter-hour"
+      ],
+      "mo_ta_ky_tu": 0,
+      "mo_ta_dong": 0
+    }
+  ]
+}
