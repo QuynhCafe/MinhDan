@@ -112,11 +112,11 @@
     el.textContent = n ? n + " bài" : "chưa có bài";
   });
 
-  /* ---------- bảng menu: dòng giới thiệu album (nguyên văn mục About trên YouTube) ---------- */
+  /* ---------- bảng menu: chỉ một câu mô tả ngắn, đoạn dài để ở trang riêng của ly ---------- */
 
   $$("[data-about]").forEach(function (el) {
     var d = drinkById(el.getAttribute("data-about"));
-    var t = d && d.gioi_thieu_album;
+    var t = d && d.mo_ta;
     if (t) { el.textContent = t; } else { el.hidden = true; }
   });
 
