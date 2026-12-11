@@ -2364,6 +2364,8 @@ html.cua-mo #main { animation: cua-len 700ms cubic-bezier(0.22, 0.61, 0.36, 1) b
 }
 .event-page main .section-title__vi,
 .event-page main .play__head { color: var(--brick); }
+/* tên trang dài hơn các trang khác: hạ cỡ chữ để không gãy chữ "Tác" xuống dòng riêng */
+.event-page main .section-title__vi { font-size: clamp(1.95rem, 7.6vw, 4.2rem); }
 .event-page main .que__face { border-color: rgba(143, 86, 59, 0.55); }
 .event-page main .que__card:hover .que__face--back { border-color: var(--brick); }
 .event-page main .que__card:focus-visible { outline-color: var(--brick); }
