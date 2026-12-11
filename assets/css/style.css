@@ -13,6 +13,8 @@
   --moss-ink: #44502c;
   --brown: #4a3423;
   --brown-soft: #6b5038;
+  /* nâu vàng cho tên quán dưới tiêu đề khối mở đầu (nền giấy #efe7d7: 4,51:1) */
+  --brown-gold: #85622f;
   --ink: #33251a;
   --muted: #7a6650;
   /* chữ thân bài: nâu ấm đậm hơn, đủ tương phản trên nền giấy */
@@ -226,7 +228,7 @@ a { color: var(--sea); }
   font-size: clamp(1.4rem, 5.8vw, 2.35rem);
   line-height: 1.15;
   letter-spacing: 0.01em;
-  color: var(--brown-soft);
+  color: var(--brown-gold);
 }
 
 .hero__rule {
