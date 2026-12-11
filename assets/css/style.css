@@ -299,8 +299,8 @@ a { color: var(--sea); }
 
 /* ---------- hình mở đầu: tách cà phê phin có hơi nước (SVG + CSS, không dùng ảnh) ---------- */
 .hero__phin {
-  margin: 2.4rem auto 0.6rem; /* đứng giữa, chừa khoảng lặng hai bên */
-  max-width: 300px;
+  margin: 2.6rem auto 0.6rem; /* đứng giữa, chừa khoảng lặng hai bên */
+  max-width: 320px;
   color: rgba(74, 52, 35, 0.68); /* nâu, nét mảnh cho hợp chất giấy */
 }
 .hero__phin svg { display: block; width: 100%; height: auto; }
