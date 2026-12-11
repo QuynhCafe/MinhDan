@@ -2353,42 +2353,87 @@ html.cua-mo #main { animation: cua-len 700ms cubic-bezier(0.22, 0.61, 0.36, 1) b
 .play-card__lede { font-size: 0.96rem; line-height: 1.75; color: var(--body-muted); }
 .play-card__go { font-size: 0.86rem; letter-spacing: 0.02em; color: var(--moss-lit); white-space: nowrap; }
 
-/* ---------- trang Event - Quầy Tương Tác: bảng màu theo ảnh J gửi ---------- */
-/* đỏ gạch gốc #ae7150 chỉ được 3.24:1 nên tối lại cho đủ 4.5:1, vẫn giữ tông gạch */
+/* ---------- trang Event - Quầy Tương Tác: nền đỏ gạch đậm, chữ kem ---------- */
+/* chỉ trang này; mọi trang khác vẫn nền giấy */
 .event-page {
-  --brick: #8f563b;                         /* tên trang, tiêu đề mục, viền thiệp, nút */
-  --taupe: #715c4a;                         /* nhãn nhỏ, chữ phụ */
-  --taupe-line: rgba(131, 107, 89, 0.42);   /* đường kẻ */
-  --olive: #5a6738;                         /* riêng mục Phòng Trà */
-  --wood: #472b1c;                          /* chữ để đọc */
+  --clay: #5e3223;                        /* nền tường đất nung */
+  --cream: #f2e4d0;                       /* chữ để đọc */
+  --cream-soft: #d9c3ac;                  /* chữ phụ, nhãn nhỏ */
+  --cream-line: rgba(242, 228, 208, 0.26);/* đường kẻ, viền */
+  --olive-lit: #aab97f;                   /* mục Phòng Trà trên nền tối */
+  --taupe: #715c4a;                       /* chữ phụ trong thiệp (nền giấy) */
+  --wood: #472b1c;                        /* chữ đọc trong thiệp */
 }
+body.event-page {
+  background-color: var(--clay);
+  background-image:
+    radial-gradient(80% 55% at 10% 0%, rgba(196, 122, 86, 0.20), transparent 62%),
+    radial-gradient(70% 50% at 100% 8%, rgba(120, 62, 40, 0.34), transparent 60%),
+    radial-gradient(120% 80% at 50% 120%, rgba(60, 30, 18, 0.55), transparent 60%);
+  color: var(--cream);
+}
+.event-page .page-head {
+  background:
+    radial-gradient(70% 120% at 12% 0%, rgba(196, 122, 86, 0.16), transparent 60%),
+    radial-gradient(50% 100% at 92% 10%, rgba(90, 44, 28, 0.28), transparent 60%);
+  border-bottom-color: var(--cream-line);
+}
+/* thanh trên cùng tối theo trang, không để dải sáng chỏi lên */
+.event-page .topbar {
+  background: linear-gradient(180deg, rgba(60, 30, 18, 0.96), rgba(60, 30, 18, 0.84) 70%, rgba(60, 30, 18, 0));
+}
+.event-page .topbar.is-solid {
+  background: rgba(60, 30, 18, 0.94);
+  border-bottom-color: var(--cream-line);
+}
+.event-page .brand__mark {
+  color: var(--cream);
+  border-color: rgba(242, 228, 208, 0.4);
+  background: rgba(242, 228, 208, 0.08);
+}
+.event-page .brand__name { color: var(--cream); }
+.event-page .nav a,
+.event-page .shelfmenu > summary { color: var(--cream-soft); }
+.event-page .nav a:hover,
+.event-page .nav a:focus-visible,
+.event-page .nav a[aria-current="page"],
+.event-page .shelfmenu > summary:hover,
+.event-page .shelfmenu > summary:focus-visible,
+.event-page .shelfmenu > summary.is-current { color: var(--cream); border-bottom-color: var(--cream-line); }
+.event-page .nav__yt { color: var(--cream) !important; }
+.event-page .bell { color: var(--cream); border-color: rgba(242, 228, 208, 0.35); }
+.event-page .shelfmenu__panel { background: var(--paper-soft); }
+/* tiêu đề mục và nút: kem */
 .event-page main .section-title__vi,
-.event-page main .play__head { color: var(--brick); }
-/* tên trang dài hơn các trang khác: hạ cỡ chữ để không gãy chữ "Tác" xuống dòng riêng */
-.event-page main .section-title__vi { font-size: clamp(1.95rem, 7.6vw, 4.2rem); }
-.event-page main .que__face { border-color: rgba(143, 86, 59, 0.55); }
-.event-page main .que__card:hover .que__face--back { border-color: var(--brick); }
-.event-page main .que__card:focus-visible { outline-color: var(--brick); }
-.event-page main .btn--outline { color: var(--brick); border-color: rgba(143, 86, 59, 0.5); }
-.event-page main .btn--outline:hover {
-  color: var(--brick);
-  border-color: var(--brick);
-  background: rgba(143, 86, 59, 0.07);
-}
-.event-page main .section-title__en,
-.event-page main .play__note,
-.event-page main .que__label,
-.event-page main .que__fine,
-.event-page main .que__back-fine,
-.event-page main .credit-note { color: var(--taupe); }
-.event-page main .section-title__en::after { background: var(--taupe-line); opacity: 1; }
-.event-page main .band { border-top-color: var(--taupe-line); }
-.event-page main .loi-nhan { border-left-color: var(--taupe-line); }
-.event-page main .credit-note a { color: var(--brick); }
+.event-page main .play__head { color: var(--cream); }
+.event-page main .section-title__en { color: var(--cream-soft); }
+.event-page main .section-title__en::after { background: var(--cream-line); opacity: 1; }
 .event-page main .section-title__note,
 .event-page main .guest__invite,
-.event-page main .loi-nhan p,
+.event-page main .loi-nhan p { color: var(--cream); }
+.event-page main .play__note,
+.event-page main .credit-note { color: var(--cream-soft); }
+.event-page main .credit-note a { color: var(--cream); text-decoration-color: var(--cream-line); }
+.event-page main .band { border-top-color: var(--cream-line); }
+.event-page main .loi-nhan { border-left-color: var(--cream-line); }
+.event-page main .btn--outline { color: var(--cream); border-color: rgba(242, 228, 208, 0.45); }
+.event-page main .btn--outline:hover {
+  color: var(--cream);
+  border-color: var(--cream);
+  background: rgba(242, 228, 208, 0.1);
+}
+.event-page main .que__card:focus-visible { outline-color: var(--cream); }
+/* thiệp là vật đặt trên bàn: vẫn giấy kem, chữ nâu gỗ, MĐ vàng đồng */
+.event-page main .que__face {
+  border-color: rgba(143, 86, 59, 0.5);
+  box-shadow: 0 22px 48px rgba(24, 10, 4, 0.42);
+}
+.event-page main .que__card:hover .que__face--back { border-color: #8f563b; }
+.event-page main .que__label,
+.event-page main .que__fine,
+.event-page main .que__back-fine { color: var(--taupe); }
 .event-page main .que__lines,
 .event-page main .que__back-text { color: var(--wood); }
+/* riêng mục Phòng Trà: ô liu nâng sáng cho hợp nền tối */
 .event-page main #phong-tra .play__head,
-.event-page main #phong-tra .play__note { color: var(--olive); }
+.event-page main #phong-tra .play__note { color: var(--olive-lit); }
