@@ -8,12 +8,14 @@
      diep_khuc  số thứ tự khổ điệp khúc (để trống nếu không có)
      ly     mã ly chính của bài (xem data/menu.js) — quyết định bài nằm ở trang ly nào
      cung_phuc_vu  các ly khác cũng rót bài này, ghi dạng mảng: ["doppio"]
+     ngay   ngày đăng trên YouTube, đã đổi sang giờ Việt Nam, dạng YYYY-MM-DD (để trống nếu chưa có ngày công khai)
    Thêm bài: chép một khối, sửa nội dung, nhớ dấu phẩy giữa các khối. */
 
 window.DATA_BAI_HAT = [
   {
     id: "7T4S-iBpttQ",
     ten: "Hoang Ảnh",
+    ngay: "", // video đang để riêng tư, chưa có ngày công khai
     loi: [
       "Ôi anh không thể... kể tội với chơi vơi",
       "Khi mưa bên đời, ướt mềm mùa Hạ cuối",
@@ -70,6 +72,7 @@ window.DATA_BAI_HAT = [
   {
     id: "ioSzyiO_2HM",
     ten: "Không Một Người Thứ Ba",
+    ngay: "2026-12-09",
     loi: [
       "Hãy để tôi ngồi bên cạnh người hôm nay",
       "Rồi mai, như vô cùng xa lạ",
@@ -122,6 +125,7 @@ window.DATA_BAI_HAT = [
   {
     id: "1ePwQuCYjh0",
     ten: "Bão Đêm",
+    ngay: "2026-12-09",
     loi: [
       "Lời ru đêm của sóng...",
       "Có đủ mặn nồng một giấc mơ?",
@@ -168,6 +172,7 @@ window.DATA_BAI_HAT = [
   {
     id: "HIM0Vsq0UY8",
     ten: "Thiên Thai Chìm Trong Mắt",
+    ngay: "2026-12-09",
     loi: [
       "Tôi ru em... lời ru đêm hoa nắng thần tiên",
       "Tay vợi xa, níu lời yêu hiu hắt",
@@ -218,6 +223,7 @@ window.DATA_BAI_HAT = [
   {
     id: "7RV3GtbSKvg",
     ten: "Khi Giọt Buồn Ngừoi Đàn Bà Rơi",
+    ngay: "2026-12-09",
     loi: [
       "Vâng anh...",
       "Ta không thuộc về nhau!",
@@ -271,6 +277,7 @@ window.DATA_BAI_HAT = [
   {
     id: "IjKiwrpVebs",
     ten: "Vô Vi",
+    ngay: "2026-12-09",
     ly: "a-cup-of-tea",
     album: 1,
     so: 1,
@@ -316,6 +323,7 @@ window.DATA_BAI_HAT = [
   {
     id: "TGlBp9OdRLc",
     ten: "Em, Vừa Thu Bên Thềm",
+    ngay: "2026-12-09",
     loi: [
       "Em đã từng dời núi, lấp biển",
       "Em tát cạn sóng triều",
@@ -361,6 +369,7 @@ window.DATA_BAI_HAT = [
   {
     id: "qt5CYhv4Cw4",
     ten: "Mùa Xuân Đã Hoá Hồng Bóng Đêm Rồi",
+    ngay: "2026-10-23",
     loi: [
       "My darling do you see",
       "The darkest turning rose",
@@ -406,6 +415,7 @@ window.DATA_BAI_HAT = [
   {
     id: "LpnLbQApAMY",
     ten: "Quỳnh, Em Nói Gì Đi!",
+    ngay: "2026-10-23",
     loi: [
       "Đêm rơi trên vách giao mùa, Tôi ngồi nghe thinh lặng",
       "Chữ nghĩa chênh vênh",
@@ -442,6 +452,7 @@ window.DATA_BAI_HAT = [
   {
     id: "I3wn-G1Ks7w",
     ten: "Những Kẻ Mơ Đời Qua Mắt Khổ",
+    ngay: "2026-10-23",
     loi: [
       "Mưa giăng mắc mây buồn mùa tịch lặng",
       "Âm thanh đời ngả nghiêng ngoài phố vắng",
@@ -492,6 +503,7 @@ window.DATA_BAI_HAT = [
   {
     id: "5QfccHwT4RA",
     ten: "Mùa Cỏ Ướt",
+    ngay: "2026-10-23",
     loi: [
       "Lại gần đây em",
       "Bên đời nhau mùa cỏ ướt",
@@ -534,6 +546,7 @@ window.DATA_BAI_HAT = [
   {
     id: "z1VlLAAKOgI",
     ten: "Đoá Mênh Man",
+    ngay: "2026-10-23",
     loi: [
       "Em đến từ tiền kiếp trước, cho ta dịu ngọt vạn nỗi đau",
       "Em đến như cơn mưa rào gột rửa tim ta bằng niềm yêu dấu",
@@ -564,6 +577,7 @@ window.DATA_BAI_HAT = [
   {
     id: "ycqKfdTM_FQ",
     ten: "Vé Số Chiều Sổ",
+    ngay: "2026-10-20",
     loi: [
       "Giọt mồ hôi trên khuôn mặt con",
       "Giọt mồ hôi giòn vị nắng",
@@ -626,6 +640,7 @@ window.DATA_BAI_HAT = [
   {
     id: "Tv3QnerTGuI",
     ten: "Đứa Bé Thổi Lửa",
+    ngay: "2026-10-20",
     loi: [
       "Trong đôi dép mòn quai, đứa bé gầy hao lê mình trên phố",
       "Những ngọn lửa điên soi tuổi đời nức nở",
@@ -668,6 +683,7 @@ window.DATA_BAI_HAT = [
   {
     id: "IonfHIdjAzA",
     ten: "Giữa Vạn Nẻo Đăng Trình",
+    ngay: "2026-10-20",
     loi: [
       "Và chúng ta sẽ là ai giữa vạn nẻo đăng trình?",
       "Và chúng ta sẽ là ai giữa tháng ngày tấp nập",
@@ -715,12 +731,14 @@ window.DATA_BAI_HAT = [
   {
     id: "rGz_AYFTyto",
     ten: "Tí Tách Mưa Chiều",
+    ngay: "2026-10-20",
     ly: "bitter-hour",
     album: 0,
   },
   {
     id: "qGfCNt5w6oM",
     ten: "Tàn Cuộc",
+    ngay: "2026-10-20",
     loi: [
       "Đừng nói nữa đừng nói nữa anh",
       "Những lời ngọt ngào đầu môi, gian dối",
@@ -750,6 +768,7 @@ window.DATA_BAI_HAT = [
   {
     id: "FYHCOm0YLkA",
     ten: "Đoá Tường Vi Nghe Gió Thở",
+    ngay: "2026-10-20",
     loi: [
       "Hát lên em giai điệu hiền như đêm!",
       "Những nốt mềm ru mùa xuân phát sáng",
@@ -795,6 +814,7 @@ window.DATA_BAI_HAT = [
   {
     id: "_xRT0a_AW_Q",
     ten: "Thôi Ta Quên",
+    ngay: "2026-10-20",
     loi: [
       "Thôi em, đừng ru nữa",
       "Lời tình nào thơm môi",
@@ -854,6 +874,7 @@ window.DATA_BAI_HAT = [
   {
     id: "sNaxvg-FMtM",
     ten: "Buồn Thế Kỷ",
+    ngay: "2026-10-20",
     loi: [
       "Rót đi buồn thế kỷ",
       "Vào lòng điên,",
@@ -907,6 +928,7 @@ window.DATA_BAI_HAT = [
   {
     id: "4WCMDNRDBug",
     ten: "Vụn Sáng Hoa",
+    ngay: "2026-10-20",
     loi: [
       "Đêm đã trùng khơi",
       "Gió khua tàn, trăng rụng mặn kiếp rêu",
@@ -952,6 +974,7 @@ window.DATA_BAI_HAT = [
   {
     id: "NtVIoJr3co0",
     ten: "Đêm Cháy",
+    ngay: "2026-10-20",
     ly: "doppio",
     cung_phuc_vu: ["bitter-hour"],
     album: 0,
@@ -1002,6 +1025,7 @@ window.DATA_BAI_HAT = [
   {
     id: "x11EJ4Im55w",
     ten: "Cánh Chim Bay Ngang Trời Nhật Thực",
+    ngay: "2026-10-20",
     loi: [
       "Anh vẫn muốn vẽ em trong phản màu mộng tưởng",
       "Người đàn bà bước ra từ mất được thuộc về anh",
@@ -1058,6 +1082,7 @@ window.DATA_BAI_HAT = [
   {
     id: "ZHrKUL_FmCE",
     ten: "Mai Em Đi",
+    ngay: "2026-10-16",
     loi: [
       "Ôm em đi",
       "Hoàng hôn tắt màu mây",
@@ -1103,6 +1128,7 @@ window.DATA_BAI_HAT = [
   {
     id: "3YsXaBKjkFc",
     ten: "Giọt Mắt Hoang Đường",
+    ngay: "2026-10-16",
     loi: [
       "Mưa bão trong lòng ta",
       "Em là vì tinh tú nơi vườn cổ tích",
@@ -1152,6 +1178,7 @@ window.DATA_BAI_HAT = [
   {
     id: "8FQLRca7SzM",
     ten: "Chiều Còn Vương Màu Ái Ân",
+    ngay: "2026-10-14",
     ly: "doppio",
     cung_phuc_vu: ["long-black"],
     album: 0,
@@ -1159,6 +1186,7 @@ window.DATA_BAI_HAT = [
   {
     id: "xaCzyPPhsco",
     ten: "Giã Biệt",
+    ngay: "2026-10-14",
     loi: [
       "Một làn khói bay dày đêm mộng tưởng",
       "Vầng trăng cong môi ngả xuống",
@@ -1187,6 +1215,7 @@ window.DATA_BAI_HAT = [
   {
     id: "7-JNuRbLsEY",
     ten: "Jane, Ám Ảnh Đêm!",
+    ngay: "2026-10-14",
     ly: "negroni-cigar",
     cung_phuc_vu: ["doppio", "bitter-hour"],
     album: 0,
@@ -1251,6 +1280,7 @@ window.DATA_BAI_HAT = [
   {
     id: "HELNa6xXZac",
     ten: "Lá Trên Cành Ngủ Mơ",
+    ngay: "2026-10-14",
     loi: [
       "Ta ru em mùa thu",
       "Ru vết thời gian nghiêng lòng tình tự",
@@ -1284,6 +1314,7 @@ window.DATA_BAI_HAT = [
   {
     id: "l-k_Lj6tWcw",
     ten: "Dậy Đi Em",
+    ngay: "2026-10-14",
     loi: [
       "Bình minh trong đôi mắt trần gian",
       "Lấp lánh",
@@ -1358,6 +1389,7 @@ window.DATA_BAI_HAT = [
   {
     id: "V_6FyqEeV5U",
     ten: "Sài Gòn Đang Gối Đầu Lên Tiếng Sấm",
+    ngay: "2026-10-14",
     loi: [
       "Mưa",
       "Sài Gòn sũng ướt, mưa trút màn đêm trôi",
@@ -1390,6 +1422,7 @@ window.DATA_BAI_HAT = [
   {
     id: "ZyUVETwF9yg",
     ten: "Kệ Tháng Năm Đã Làm Ta Xước Xát",
+    ngay: "2026-10-14",
     loi: [
       "Em qua phố, dấu son màu kiêu hãnh",
       "Dẫu áo đời còn bụi lấm, gió chung chiêng",
@@ -1419,6 +1452,7 @@ window.DATA_BAI_HAT = [
   {
     id: "kxtWpoZ7P5M",
     ten: "Một Khoảng Không Đầy Gió",
+    ngay: "2026-10-14",
     ly: "long-black",
     cung_phuc_vu: ["bitter-hour"],
     album: 0,
@@ -1450,6 +1484,7 @@ window.DATA_BAI_HAT = [
   {
     id: "3Ryqrb2BTkw",
     ten: "Đừng Bắt Đầu Tình Yêu Này",
+    ngay: "2026-10-14",
     loi: [
       "Thành phố huyên náo đến dại khờ",
       "Dầm dề sau cơn mưa",
@@ -1491,6 +1526,7 @@ window.DATA_BAI_HAT = [
   {
     id: "gyC5JFQFLfQ",
     ten: "Quỳnh",
+    ngay: "2026-10-14",
     loi: [
       "Gió đã thắp đêm trên tòa tháp cao",
       "Quỳnh, sấp mình xưng tội",
@@ -1536,6 +1572,7 @@ window.DATA_BAI_HAT = [
   {
     id: "l9R2CV5TN4o",
     ten: "Yêu Một Cánh Chim Bay",
+    ngay: "2026-10-14",
     loi: [
       "Ta yêu em, một cánh chim bay",
       "Dù không biết nơi về là rừng thiêng, hay cơn mộng",
@@ -1583,6 +1620,7 @@ window.DATA_BAI_HAT = [
   {
     id: "Q0_wFdnxZdI",
     ten: "Nói Về Màu Xanh",
+    ngay: "2026-10-14",
     loi: [
       "Anh muốn nói về màu xanh, về sức sống bất diệt của rừng",
       "Nét dịu dàng của lá",
@@ -1625,6 +1663,7 @@ window.DATA_BAI_HAT = [
   {
     id: "D0w9Fe-T5Rk",
     ten: "Vẫn Là Em - My Darling, Jazz & Roses",
+    ngay: "2026-09-22",
     ly: "long-black",
     cung_phuc_vu: ["bitter-hour"],
     album: 0,
@@ -1632,6 +1671,7 @@ window.DATA_BAI_HAT = [
   {
     id: "UMH0VOEJFG0",
     ten: "Em Yêu Dấu, Đừng Trốn Trong Chiếc Kén Sầu",
+    ngay: "2026-09-22",
     ly: "bitter-hour",
     album: 0,
     loi: [
@@ -1693,6 +1733,7 @@ window.DATA_BAI_HAT = [
   {
     id: "6pAxUua53Vs",
     ten: "Rót, Rót Nữa Đi!",
+    ngay: "2026-09-22",
     loi: [
       "Hãy ngồi xuống đây bên tôi",
       "Bình yên ngày vừa vào mới",
@@ -1723,12 +1764,14 @@ window.DATA_BAI_HAT = [
   {
     id: "MkuoObBMVjI",
     ten: "Em Yêu Rồi À?",
+    ngay: "2026-09-18",
     ly: "bitter-hour",
     album: 0,
   },
   {
     id: "yUSAAsWRjrE",
     ten: "Thành Phố Quen Mùi Xa Vắng",
+    ngay: "2026-09-17",
     ly: "negroni-cigar",
     cung_phuc_vu: ["bitter-hour"],
     album: 0,
@@ -1736,6 +1779,7 @@ window.DATA_BAI_HAT = [
   {
     id: "qMLBGffxXZ0",
     ten: "Hương Tết Còn Vương Trên Mái Ngói",
+    ngay: "2026-09-17",
     ly: "ca-phe-sua-da",
     cung_phuc_vu: ["negroni-cigar"],
     album: 0,
@@ -1791,6 +1835,7 @@ window.DATA_BAI_HAT = [
   {
     id: "ORYPZGyf-4w",
     ten: "Mai Đã Nở Trong Đêm 30",
+    ngay: "2026-09-17",
     ly: "ca-phe-sua-da",
     cung_phuc_vu: ["negroni-cigar"],
     album: 0,
@@ -1798,6 +1843,7 @@ window.DATA_BAI_HAT = [
   {
     id: "k_Lv06RTj1c",
     ten: "Sài Gòn, Tháng 12 Tôi Về Nghe Cơn Gió Đổ Dài - Don'T Cry Dear Strangers",
+    ngay: "2026-09-17",
     loi: [
       "''December, Saigon city breathes slow",
       "Yellow lights melting on old balconies",
@@ -1862,6 +1908,7 @@ window.DATA_BAI_HAT = [
   {
     id: "7TibtJ-jVfk",
     ten: "Lá Từ Bi",
+    ngay: "2026-09-15",
     ly: "a-cup-of-tea",
     cung_phuc_vu: ["long-black"],
     album: 1,
@@ -1893,6 +1940,7 @@ window.DATA_BAI_HAT = [
   {
     id: "Mvo-ARHBR9w",
     ten: "Mùa Đông Bên Ngoài Sân Mây",
+    ngay: "2026-09-15",
     ly: "long-black",
     cung_phuc_vu: ["bitter-hour"],
     album: 0,
@@ -1922,6 +1970,7 @@ window.DATA_BAI_HAT = [
   {
     id: "BjOq_m4GbCQ",
     ten: "Được Anh Yêu Một Khắc",
+    ngay: "2026-09-15",
     ly: "long-black",
     cung_phuc_vu: ["bitter-hour"],
     album: 0,
@@ -1968,6 +2017,7 @@ window.DATA_BAI_HAT = [
   {
     id: "BSWJdLDDTTI",
     ten: "Những Bước Trần Mộng Mị",
+    ngay: "2026-09-14",
     ly: "a-cup-of-tea",
     album: 1,
     so: 11,
@@ -1975,12 +2025,14 @@ window.DATA_BAI_HAT = [
   {
     id: "vjjoR889pU0",
     ten: "Đêm - Nỗi Buồn Người Cứ Thế Dày Sâu",
+    ngay: "2026-09-14",
     ly: "bitter-hour",
     album: 0,
   },
   {
     id: "paMGmGP4Www",
     ten: "Có Phải Em Quá Mong Manh?",
+    ngay: "2026-09-14",
     ly: "long-black",
     album: 0,
     loi: [
@@ -2025,6 +2077,7 @@ window.DATA_BAI_HAT = [
   {
     id: "BH-6p_eE7OA",
     ten: "Những Bước Xô Dày Em Đã Qua",
+    ngay: "2026-09-14",
     ly: "bitter-hour",
     album: 0,
     loi: [
@@ -2070,6 +2123,7 @@ window.DATA_BAI_HAT = [
   {
     id: "oUYTJJ-pDCE",
     ten: "Tôi Em Bittersweet",
+    ngay: "2026-09-14",
     ly: "doppio",
     cung_phuc_vu: ["bitter-hour"],
     album: 0,
@@ -2114,6 +2168,7 @@ window.DATA_BAI_HAT = [
   {
     id: "9LLUbNILH1k",
     ten: "Đắng!",
+    ngay: "2026-09-14",
     ly: "long-black",
     album: 0,
     loi: [
@@ -2133,6 +2188,7 @@ window.DATA_BAI_HAT = [
   {
     id: "yZUicrexp0o",
     ten: "Ru Mùa Em Trên Đỉnh Muộn Sầu",
+    ngay: "2026-09-14",
     ly: "doppio",
     cung_phuc_vu: ["long-black"],
     album: 0,
@@ -2172,6 +2228,7 @@ window.DATA_BAI_HAT = [
   {
     id: "vrWXDpVI8C8",
     ten: "Ru Nhau Qua Vết Lầm Than",
+    ngay: "2026-09-14",
     ly: "doppio",
     cung_phuc_vu: ["long-black"],
     album: 0,
@@ -2217,6 +2274,7 @@ window.DATA_BAI_HAT = [
   {
     id: "Fc10sVdgo0U",
     ten: "Đừng Bắt Đền Đêm Tìm Huyên Náo",
+    ngay: "2026-05-19",
     ly: "doppio",
     cung_phuc_vu: ["long-black"],
     album: 0,
@@ -2261,6 +2319,7 @@ window.DATA_BAI_HAT = [
   {
     id: "AwGKH3Z35JU",
     ten: "Xin Em Đôi Chút Dại Khờ",
+    ngay: "2026-05-17",
     ly: "long-black",
     cung_phuc_vu: ["bitter-hour"],
     album: 0,
@@ -2308,6 +2367,7 @@ window.DATA_BAI_HAT = [
   {
     id: "tyXVHHrpG9o",
     ten: "Nơi Em Bồng Bềnh Một Trái Tim Hoang Vu",
+    ngay: "2026-05-15",
     ly: "bitter-hour",
     album: 0,
     loi: [
@@ -2362,6 +2422,7 @@ window.DATA_BAI_HAT = [
 {
     id: "XJU8xYHPyrg",
     ten: "Đừng Xa Anh Mùa Đông",
+    ngay: "2026-12-10",
     ly: "bitter-hour",
     album: 0,
     loi: [
@@ -2413,6 +2474,7 @@ window.DATA_BAI_HAT = [
 {
     id: "deaNWH7Y9zc",
     ten: "Sài Gòn, Mộng Còn Vấn Vương",
+    ngay: "2026-12-10",
     ly: "ca-phe-sua-da",
     album: 0,
     loi: [
@@ -2444,6 +2506,7 @@ window.DATA_BAI_HAT = [
 {
     id: "GgbWBESpVyw",
     ten: "Thu Trút Lá Miệt Mài",
+    ngay: "2026-12-10",
     ly: "slow-drip",
     album: 0,
     loi: [
@@ -2479,6 +2542,7 @@ window.DATA_BAI_HAT = [
 {
     id: "ICIn8MR72ZU",
     ten: "Em Viết Đi, Vài Dòng Ru Nắng Hạ",
+    ngay: "2026-12-10",
     ly: "slow-drip",
     album: 0,
     loi: [
@@ -2510,6 +2574,7 @@ window.DATA_BAI_HAT = [
 {
     id: "o9f09bn0LFI",
     ten: "Một Chén Ái Hững Hờ",
+    ngay: "2026-12-10",
     ly: "long-black",
     album: 0,
     loi: [
