@@ -1807,7 +1807,12 @@ a.menu-board__row:hover .menu-board__en { color: var(--moss-ink); }
     grid-template-columns: 1.5rem minmax(0, 1fr) auto;
     row-gap: 0.3rem;
     padding: 0.85rem 0.1rem;
+    align-items: start;
   }
+  /* số thứ tự bám dòng đầu của tựa bài, không trôi xuống dòng dưới */
+  .menu-board__no { align-self: start; line-height: 1.2; padding-top: 0.1em; }
+  /* số bài của từng ly nằm trên dòng đầu, canh phải; album xuống dòng dưới */
+  .menu-board__count { grid-row: 1; grid-column: 3; align-self: start; }
   .menu-board__row--head {
     display: grid;
     grid-template-columns: 1.5rem minmax(0, 1fr) auto;
@@ -1817,7 +1822,7 @@ a.menu-board__row:hover .menu-board__en { color: var(--moss-ink); }
     padding-bottom: 0.55rem;
   }
   .menu-board__row--head span:last-child { text-align: right; }
-  .menu-board__album { grid-column: 2 / -1; font-size: 0.76rem; }
+  .menu-board__album { grid-column: 2 / -1; grid-row: 2; font-size: 0.76rem; }
   .menu-board__about { font-size: 0.86rem; }
   .menu-board__count { font-size: 0.68rem; }
 }
