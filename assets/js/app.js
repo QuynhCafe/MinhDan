@@ -1,4 +1,4 @@
-/* Minh Dan · Quỳnh Cafe — phần chạy của trang.
+/* Minh Đan · Quỳnh Cafe — phần chạy của trang.
    Đọc dữ liệu trong thư mục data/ rồi dựng menu đêm, danh sách bài, trang một ly,
    trang một bài hát, thơ, gallery, tản văn, và nút chuông. Không cần bước build nào. */
 
@@ -193,7 +193,7 @@
     var song = byId(param("v")) || byId("IjKiwrpVebs") || S[0];
     if (!song) return;
 
-    document.title = song.ten + " — Minh Dan · Quỳnh Cafe";
+    document.title = song.ten + " — Minh Đan · Quỳnh Cafe";
     songTitle.textContent = song.ten;
     $("#song-cover img").src = "assets/img/vo-vi.jpg";
     $("#song-cover img").alt = "Ảnh bìa bài " + song.ten;
@@ -291,7 +291,7 @@
       $("#tho-index-wrap").hidden = true;
       var single = $("#tho-single");
       single.hidden = false;
-      document.title = one.ten + " — Thơ Minh Dan";
+      document.title = one.ten + " — Thơ Minh Đan";
       $("#tho-title").textContent = one.ten;
       $("#tho-note").textContent = one.ghi_chu || "";
       $("#tho-body").innerHTML = stanzas(one.dong).map(function (b) {
@@ -418,8 +418,8 @@
   var tmList = $("#tan-man-list");
   if (tmList) {
     tmList.innerHTML = TM.length
-      ? TM.map(function (t) { return pieceHTML(t, "Minh Dan", ""); }).join("")
-      : '<div class="empty-state"><p class="empty">Chưa có bài nào. Ngăn này để dành cho cảm nhận về từng bài hát, mở đầu bằng bài của Minh Dan, sau đó là bài của người nghe gửi về.</p><p class="credit-note">Bài đầu tiên sẽ nằm ở đây khi bạn thêm vào <code>data/tan-man.js</code>.</p></div>';
+      ? TM.map(function (t) { return pieceHTML(t, "Minh Đan", ""); }).join("")
+      : '<div class="empty-state"><p class="empty">Chưa có bài nào. Ngăn này để dành cho cảm nhận về từng bài hát, mở đầu bằng bài của Minh Đan, sau đó là bài của người nghe gửi về.</p><p class="credit-note">Bài đầu tiên sẽ nằm ở đây khi bạn thêm vào <code>data/tan-man.js</code>.</p></div>';
   }
 
   var thmList = $("#thia-mat-list");
