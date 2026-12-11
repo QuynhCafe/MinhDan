@@ -2429,6 +2429,10 @@ body.event-page {
   background: rgba(242, 228, 208, 0.1);
 }
 .event-page main .que__card:focus-visible { outline-color: var(--cream); }
+/* tên trang dài: trên khổ hẹp hạ cỡ để vừa đúng một dòng (đo ở 360: 324px khung, cần <=32.9px) */
+@media (max-width: 560px) {
+  .event-page main .section-title__vi { font-size: clamp(1.45rem, 8.6vw, 2.2rem); }
+}
 /* thiệp là vật đặt trên bàn: vẫn giấy kem, chữ nâu gỗ, MĐ vàng đồng */
 .event-page main .que__face {
   border-color: rgba(143, 86, 59, 0.5);
