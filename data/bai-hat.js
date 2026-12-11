@@ -2602,4 +2602,20 @@ window.DATA_BAI_HAT = [
       "Ru lầm than... ru giấc ái lỡ làng.",
     ],
   },
+  {
+    id: "8yk4eqg7hCM",
+    ten: "Đôi Mắt Thưở Ban Sơ",
+    ngay: "2026-12-10",
+    ly: "long-black",
+    cung_phuc_vu: ["bitter-hour"],
+    album: 0,
+  },
+  {
+    id: "2qXaYVK4aB0",
+    ten: "Tôi Bước Trở Về Từ Bến Viễn Phương",
+    ngay: "2026-12-10",
+    ly: "ca-phe-sua-da",
+    cung_phuc_vu: ["long-black"],
+    album: 0,
+  },
 ];
