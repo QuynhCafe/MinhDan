@@ -2644,3 +2644,35 @@ body.music-page {
   font-style: italic;
   color: var(--brown-soft);
 }
+
+
+/* Lời Thì Thầm — nhịp chữ mềm hơn, tiêu đề mục đặt trong ngoặc */
+.soft-page .section-head {
+  gap: 0.6rem;
+  margin-bottom: clamp(1.4rem, 3.4vw, 2.2rem);
+}
+.soft-page .section-head h2.soft-title {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(1.28rem, 3.4vw, 1.62rem);
+  line-height: 1.45;
+  letter-spacing: 0.006em;
+  color: var(--moss-ink);
+}
+.soft-page .prose p {
+  max-width: 56ch;
+  font-size: 1.04rem;
+  line-height: 2.1;
+  letter-spacing: 0.002em;
+  margin: 0 0 1.55em;
+}
+.soft-page .prose .signature { margin-top: 1.9em; }
+.soft-page .band {
+  padding-top: clamp(2.3rem, 5vw, 3.5rem);
+  padding-bottom: clamp(2.3rem, 5vw, 3.5rem);
+}
+@media (max-width: 820px) {
+  .soft-page .prose p { font-size: 1rem; line-height: 2.15; margin-bottom: 1.45em; }
+  .soft-page .split--about { row-gap: 1.1rem; }
+  .soft-page .band { padding-top: 2rem; padding-bottom: 2rem; }
+}
