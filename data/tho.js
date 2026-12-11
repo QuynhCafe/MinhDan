@@ -519,7 +519,7 @@ window.DATA_THO = [
   {
     id: "dung-xa-anh-mua-dong",
     ten: "Đừng Xa Anh Mùa Đông",
-    bai_hat: "",
+    bai_hat: "XJU8xYHPyrg",
     bai_hat_ten: "ĐỪNG XA ANH MÙA ĐÔNG",
     tap: "Nắng Mật",
     ghi_chu: "Tập thơ: Nắng Mật.",
@@ -635,7 +635,7 @@ window.DATA_THO = [
   {
     id: "hoang-vu-mot-mua-thu",
     ten: "Hoang Vu Một Mùa Thu",
-    bai_hat: "",
+    bai_hat: "GgbWBESpVyw",
     bai_hat_ten: "THU TRÚT LÁ MIỆT MÀI",
     tap: "Lòng Đã Cháy Khản Mùa Hoang",
     ghi_chu: "Tập thơ: Lòng Đã Cháy Khản Mùa Hoang.",
@@ -935,7 +935,7 @@ window.DATA_THO = [
   {
     id: "pho-ha",
     ten: "Phố Hạ",
-    bai_hat: "",
+    bai_hat: "ICIn8MR72ZU",
     bai_hat_ten: "EM VIẾT ĐI, VÀI DÒNG RU NẮNG HẠ",
     tap: "Mưa Ngang Dòng Phố Cũ",
     ghi_chu: "Tập thơ: Mưa Ngang Dòng Phố Cũ.",
