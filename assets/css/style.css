@@ -1935,3 +1935,76 @@ a.menu-board__row:hover .menu-board__en { color: var(--moss); }
   .home-page .nav { column-gap: 0.5rem; }
   .home-page .hero { padding-top: 185px; }
 }
+
+/* ---------- tấm cửa trang chủ ---------- */
+html.cua-dang-mo { overflow: hidden; }
+
+.cua {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: radial-gradient(120% 95% at 50% 36%, #3d2c1e 0%, #2b1e13 46%, #1a110a 100%);
+  color: var(--paper);
+  font-family: var(--serif);
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  box-shadow: inset 0 0 160px 30px rgba(0, 0, 0, 0.5);
+  transition: opacity 700ms ease, transform 700ms ease;
+}
+.cua:focus { outline: none; }
+.cua__trong {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 2rem;
+  animation: cua-hien 420ms ease-out both;
+}
+.cua__dong {
+  font-size: clamp(2.2rem, 8.4vw, 3.6rem);
+  font-weight: 300;
+  line-height: 1.08;
+  letter-spacing: 0.005em;
+}
+.cua__ke {
+  display: block;
+  width: 66px;
+  height: 1px;
+  margin: 1.1rem 0 0.95rem;
+  background: currentColor;
+  opacity: 0.4;
+}
+.cua__phu {
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  opacity: 0.62;
+}
+.cua--mo { opacity: 0; transform: translateY(-14px); }
+
+html.cua-mo #main { animation: cua-len 700ms cubic-bezier(0.22, 0.61, 0.36, 1) both; }
+
+@keyframes cua-hien {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes cua-len {
+  from { opacity: 0.001; transform: translateY(22px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cua, .cua__trong { transition: none !important; animation: none !important; }
+  html.cua-mo #main { animation: none !important; }
+}
