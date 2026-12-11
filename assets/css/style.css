@@ -975,16 +975,15 @@ h2 em {
   word-spacing: 0.35em;
 }
 
-/* Viết cho quán: chỗ nhấn trong câu (địa chỉ thư) lấy bậc gần trắng, đậm hơn
-   một nấc, đúng như tên tác giả trong danh sách credits bên cạnh (9,43:1) */
+/* Viết cho quán: địa chỉ thư là chỗ bấm được, lấy sắc rêu sáng của chân trang */
 .footer__grid > div + div p a {
-  color: rgba(246, 240, 227, 0.95);
+  color: var(--footer-moss);
   font-weight: 500;
-  border-bottom-color: rgba(246, 240, 227, 0.45);
+  border-bottom-color: rgba(162, 190, 115, 0.55);
 }
 
 .footer__grid > div + div p a:hover {
-  color: #FAE7C9;
+  color: var(--footer-milk);
   border-bottom-color: rgba(246, 240, 227, 0.7);
 }
 
@@ -2099,3 +2098,46 @@ html.cua-mo #main { animation: cua-len 700ms cubic-bezier(0.22, 0.61, 0.36, 1) b
   .cua, .cua__trong { transition: none !important; animation: none !important; }
   html.cua-mo #main { animation: none !important; }
 }
+
+/* ---------- chân trang: bốn sắc riêng, không chỉ bốn độ mờ ---------- */
+/* Nền nâu đậm #4a3423 giữ nguyên. Ba sắc chữ, đo trên chính nền đó:
+   trắng sữa #F6F0E3  10,24:1
+   nâu nhạt #D2B48C    5,89:1
+   rêu sáng #A2BE73    5,62:1
+   rêu nhạt #C3CD92    6,90:1 (chỉ cho chữ phụ trong hàng nhãn nhỏ) */
+:root {
+  --footer-milk: #F6F0E3;
+  --footer-tan: #D2B48C;
+  --footer-moss: #A2BE73;
+  --footer-moss-soft: #C3CD92;
+}
+
+/* bậc 1: tiêu đề trắng sữa */
+.footer h3 { color: var(--footer-milk); }
+
+/* bậc 2: chữ thường và dòng nghiêng nâu nhạt ấm */
+.footer p { color: var(--footer-tan); }
+.footer__thanks,
+.colophon__thanks { color: var(--footer-tan); }
+.colophon { color: var(--footer-tan); }
+.credits--footer li {
+  color: var(--footer-tan);
+  border-bottom-color: rgba(210, 180, 140, 0.2);
+}
+.credits--footer li strong { color: var(--footer-milk); }
+.footer__shelves .vi { color: var(--footer-tan); }
+
+/* bậc 3: nhãn nhỏ in hoa và chỗ bấm được xanh rêu sáng */
+.footer a { color: var(--footer-moss); border-bottom-color: rgba(162, 190, 115, 0.5); }
+.footer a:hover { color: var(--footer-milk); border-bottom-color: var(--footer-milk); }
+.footer__links a,
+.footer__links a .en { color: var(--footer-moss); }
+.footer .bi__vn { color: var(--footer-moss); }
+.footer .bi__en,
+.footer .bi__sep { color: var(--footer-moss-soft); }
+.footer__shelves .en { color: var(--footer-moss-soft); }
+.footer .hashtags { color: var(--footer-moss); }
+
+/* nút chuông: viền và chữ trắng sữa, cùng bậc với tiêu đề */
+.bell-toggle { color: var(--footer-milk); border-color: rgba(246, 240, 227, 0.6); }
+.bell-toggle[aria-pressed="false"] { color: var(--footer-milk); border-color: rgba(246, 240, 227, 0.4); }
