@@ -23,7 +23,8 @@
  *        - bài đã có trên trang, nếu thành viên playlist thay đổi và hiện nằm trong
  *          ĐÚNG MỘT danh sách phát, cập nhật ly chính cho khớp.
  *        - bài nằm trong nhiều danh sách phát hoặc không còn danh sách nào thì
- *          giữ nguyên ly để người quyết định.
+ *          giữ nguyên ly để người quyết định. Bài chỉ được thêm ly phụ thủ công;
+ *          thay đổi nhiều playlist luôn được báo và không ghi đè ly phụ đã có.
  *        - video mới nằm trong nhiều danh sách phát, hoặc không nằm trong danh sách
  *          nào -> KHÔNG tự thêm, chỉ ghi vào báo cáo để người quyết định ly.
  *   5. Ghi data/kenh.json (ảnh chụp kênh: mã video, tên, danh sách phát).
