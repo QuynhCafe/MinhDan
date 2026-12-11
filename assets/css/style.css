@@ -1211,10 +1211,12 @@ h2 em {
 }
 .row-link:hover .row-link__title { color: var(--moss-ink); }
 .row-link__meta {
-  font-size: 0.6rem;
-  letter-spacing: 0.08em;
+  /* nhãn "ly chính": chữ có chân, cùng hệ với tên bài */
+  font-family: var(--serif);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--body-muted);
   text-align: right;
   white-space: nowrap;
   flex: 0 0 auto;
@@ -1773,7 +1775,14 @@ a.menu-board__row:hover .menu-board__en { color: var(--moss-ink); }
   color: var(--moss-ink);
 }
 #drink-also-wrap { margin-top: clamp(34px, 5vw, 58px); }
-#drink-also-wrap .lede { margin-bottom: 1.2rem; }
+#drink-also-wrap .lede {
+  /* cùng hệ chữ có chân với tiêu đề và tên bài trong khối này */
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 1.18rem;
+  line-height: 1.9;
+  margin-bottom: 1.2rem;
+}
 
 .drink-nav {
   display: flex;
@@ -1818,7 +1827,14 @@ a.menu-board__row:hover .menu-board__en { color: var(--moss-ink); }
 .card__drink:hover { color: var(--moss-ink); }
 
 /* --- dòng ly trên trang bài hát --- */
-.song-meta--drink { color: var(--brown-soft); }
+.song-meta--drink {
+  /* dòng "Ly chính" ở trang bài hát: cùng hệ chữ có chân */
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 0.92rem;
+  letter-spacing: 0.09em;
+  color: var(--brown-soft);
+}
 .song-meta--drink a { color: var(--sea); text-decoration: none; }
 .song-meta--drink a:hover { color: var(--moss-ink); text-decoration: underline; }
 .song-meta__sep { color: var(--line-strong); }
