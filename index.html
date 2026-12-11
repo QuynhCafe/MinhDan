@@ -105,7 +105,7 @@
 }
 </script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/style.css?v=20261211ab">
+<link rel="stylesheet" href="assets/css/style.css?v=20261211ad">
 </head>
 <body class="home-page">
 <script src="data/cua.js?v=20261211b"></script>
@@ -146,11 +146,28 @@
       <h1 class="hero__title">Minh Đan</h1>
       <p class="hero__sub">Quỳnh Cafe</p>
       <hr class="hero__rule">
-      <blockquote class="hero__epigraph home-verse">“Và ta đi...&#32;
-Những bước chân trần mộng mị Mang trái tim thương đời suy lụy
-Như phận phàm trần
-Sống còn vẫn phải đi..." <cite class="hero__src">— Minh Đan </cite></blockquote>
-      <p class="hero__lede">Lẩn khuất sau những ngã rẽ vội vàng của phố thị, có một hiên thơ nhỏ lặng lẽ mở cửa đón những bước chân tìm về. Chậm, rất chậm. Quỳnh Cafe.</p>
+      <figure class="hero__phin" aria-hidden="true">
+        <svg viewBox="0 0 260 170" width="260" height="170" fill="none" xmlns="http://www.w3.org/2000/svg" role="presentation">
+          <g class="phin__steam" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <path class="phin__curl phin__curl--1" d="M120 70c-7-8 6-13-1-21-6-7 5-11-1-19-3-4-2-8 0-11"/>
+            <path class="phin__curl phin__curl--2" d="M132 68c8-9-6-14 1-23 6-8-5-12 0-19 3-4 3-8 1-11"/>
+            <path class="phin__curl phin__curl--3" d="M144 71c-6-8 5-12-1-19-5-6 4-10 0-16-2-3-2-6-1-8"/>
+          </g>
+          <g class="phin__line" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M113 99h34v30a6 6 0 0 1-6 6h-22a6 6 0 0 1-6-6V99Z"/>
+            <path class="phin__ca-phe" d="M113 120h34v9a6 6 0 0 1-6 6h-22a6 6 0 0 1-6-6v-9Z" fill="currentColor" fill-opacity=".16" stroke="none"/>
+            <path d="M116 99h28"/>
+            <path d="M116 82h28v17h-28z"/>
+            <path d="M110 82h40"/>
+            <path d="M110 99h40" stroke-opacity=".55"/>
+            <ellipse cx="130" cy="82" rx="19" ry="3"/>
+            <path d="M130 79v-4"/>
+            <circle cx="130" cy="72" r="2"/>
+            <ellipse class="phin__saucer" cx="130" cy="138" rx="44" ry="4.5" stroke-opacity=".5"/>
+          </g>
+        </svg>
+      </figure>
+      <p class="hero__lede hero__lede--verse">Lẩn khuất sau những ngã rẽ vội vàng của phố thị, có một hiên thơ nhỏ lặng lẽ mở cửa đón những bước chân tìm về. Chậm, rất chậm. Quỳnh Cafe.</p>
       <p class="hero__lede">​Bình minh, bên chiếc bàn kê nghiêng ra khoảng sân tĩnh, mắt dõi theo những phiến nắng vỡ đôi đang vùi mình lên lá, nắng ánh lên nền gạch cũ, nắng soi rõ từng hạt bụi thời gian lơ lửng, bay bay. Tôi yêu hương giấy cũ quyện đặc trong vị cà phê đắng, chút sương đêm trì trệ bám trên mảng tường rêu, hòa cùng mùi đất ẩm sau một cơn mưa dầm. </p>
       <p class="hero__lede">​Những con chữ tôi viết lặng lẽ tằm kén từ góc hiên ấy. Thường Duệ Hi bắt gặp, và cô ấy muốn thơ được ngân lên giữa lòng Quỳnh Cafe — nơi gạt bỏ mọi định kiến, danh xưng, mặc cho nếp thời gian và không gian đang vô cùng hay hữu hạn. Để nỗi buồn được vang lên bộc trực, niềm vui được tỉ mỉ thêu thùa. </p>
       <p class="hero__lede">​Phía cuối quán, tại Gian AM Bar, Thường Duệ Hi đã chuẩn bị sẵn những ly thức uống không cồn thấm đẫm vị men. Ghé lại, chọn một vị vừa lòng, trầm lắng... và say.</p>
@@ -386,5 +403,24 @@ Ru tàn phai rực rỡ một thiên đàng<cite> -  | Vô Vi |  - Minh Đan </c
   <script src="data/tan-man.js" defer></script>
   <script src="data/thia-mat.js" defer></script>
   <script src="assets/js/app.js?v=20261210e" defer></script>
+  <script>
+  /* trang chủ: chữ phía dưới hiện nhẹ dần khi cuộn tới. Không có script này thì chữ vẫn hiện. */
+  (function () {
+    var ds = document.querySelectorAll(".hero__lede, .hero__actions");
+    if (!ds.length) return;
+    var giam = false;
+    try { giam = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+    if (giam || !("IntersectionObserver" in window)) return;
+    document.documentElement.classList.add("js-hien");
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("is-hien"); io.unobserve(e.target); }
+      });
+    }, { rootMargin: "0px 0px -6% 0px", threshold: 0.1 });
+    ds.forEach(function (d) { io.observe(d); });
+    /* lưới an toàn: sau 2,6 giây thì hiện hết, phòng khi trình duyệt không báo cuộn */
+    setTimeout(function () { ds.forEach(function (d) { d.classList.add("is-hien"); }); }, 2600);
+  })();
+  </script>
 </body>
 </html>
