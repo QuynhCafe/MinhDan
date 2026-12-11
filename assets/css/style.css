@@ -2353,23 +2353,40 @@ html.cua-mo #main { animation: cua-len 700ms cubic-bezier(0.22, 0.61, 0.36, 1) b
 .play-card__lede { font-size: 0.96rem; line-height: 1.75; color: var(--body-muted); }
 .play-card__go { font-size: 0.86rem; letter-spacing: 0.02em; color: var(--moss-lit); white-space: nowrap; }
 
-/* ---------- trang Event - Quầy Tương Tác: tông đỏ gạch riêng ---------- */
-/* chỉ áp cho trang này; các trang khác giữ nguyên bảng màu */
+/* ---------- trang Event - Quầy Tương Tác: bảng màu theo ảnh J gửi ---------- */
+/* đỏ gạch gốc #ae7150 chỉ được 3.24:1 nên tối lại cho đủ 4.5:1, vẫn giữ tông gạch */
 .event-page {
-  --brick: #a0522d;            /* đỏ gạch ấm, hơi ngả nâu */
-  --brick-line: rgba(160, 82, 45, 0.5);
+  --brick: #8f563b;                         /* tên trang, tiêu đề mục, viền thiệp, nút */
+  --taupe: #715c4a;                         /* nhãn nhỏ, chữ phụ */
+  --taupe-line: rgba(131, 107, 89, 0.42);   /* đường kẻ */
+  --olive: #5a6738;                         /* riêng mục Phòng Trà */
+  --wood: #472b1c;                          /* chữ để đọc */
 }
-.event-page .section-title__en,
-.event-page .section-title__vi,
-.event-page .play__head,
-.event-page .que__label { color: var(--brick); }
-.event-page .section-title__en::after { background: var(--brick); opacity: 0.55; }
-.event-page .que__face { border-color: var(--brick-line); }
-.event-page .que__card:hover .que__face--back { border-color: var(--brick); }
-.event-page .que__card:focus-visible { outline-color: var(--brick); }
-.event-page .btn--outline { color: var(--brick); border-color: var(--brick-line); }
-.event-page .btn--outline:hover {
+.event-page main .section-title__vi,
+.event-page main .play__head { color: var(--brick); }
+.event-page main .que__face { border-color: rgba(143, 86, 59, 0.55); }
+.event-page main .que__card:hover .que__face--back { border-color: var(--brick); }
+.event-page main .que__card:focus-visible { outline-color: var(--brick); }
+.event-page main .btn--outline { color: var(--brick); border-color: rgba(143, 86, 59, 0.5); }
+.event-page main .btn--outline:hover {
   color: var(--brick);
   border-color: var(--brick);
-  background: rgba(160, 82, 45, 0.07);
+  background: rgba(143, 86, 59, 0.07);
 }
+.event-page main .section-title__en,
+.event-page main .play__note,
+.event-page main .que__label,
+.event-page main .que__fine,
+.event-page main .que__back-fine,
+.event-page main .credit-note { color: var(--taupe); }
+.event-page main .section-title__en::after { background: var(--taupe-line); opacity: 1; }
+.event-page main .band { border-top-color: var(--taupe-line); }
+.event-page main .loi-nhan { border-left-color: var(--taupe-line); }
+.event-page main .credit-note a { color: var(--brick); }
+.event-page main .section-title__note,
+.event-page main .guest__invite,
+.event-page main .loi-nhan p,
+.event-page main .que__lines,
+.event-page main .que__back-text { color: var(--wood); }
+.event-page main #phong-tra .play__head,
+.event-page main #phong-tra .play__note { color: var(--olive); }
