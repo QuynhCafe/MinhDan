@@ -2486,3 +2486,135 @@ body.event-page {
 /* riêng mục Phòng Trà: ô liu nâng sáng cho hợp nền tối */
 .event-page main #phong-tra .play__head,
 .event-page main #phong-tra .play__note { color: var(--olive-lit); }
+
+
+/* ---------- trang Nhạc: nền xanh rêu đậm, chữ kem ---------- */
+/* chỉ trang Nhạc đổi; Thơ, Lời Thì Thầm, mười trang ly, trang chủ vẫn nền giấy */
+.music-page {
+  --moss-night: #26301f;                  /* nền rêu đậm, ấm */
+  --cream: #f2e4d0;                       /* chữ để đọc: 11,01:1 */
+  --cream-soft: #d9c3ac;                  /* chữ phụ, nhãn nhỏ: 8,10:1 */
+  --cream-line: rgba(242, 228, 208, 0.24);
+  --brass-lit: #d9be84;                   /* điểm nhấn vàng đồng: 7,64:1 */
+}
+body.music-page {
+  background-color: var(--moss-night);
+  background-image:
+    radial-gradient(80% 55% at 8% 0%, rgba(150, 168, 110, 0.14), transparent 62%),
+    radial-gradient(70% 50% at 100% 6%, rgba(60, 78, 44, 0.40), transparent 60%),
+    radial-gradient(120% 80% at 50% 120%, rgba(10, 14, 8, 0.60), transparent 62%);
+  color: var(--cream);
+}
+.music-page .page-head {
+  background:
+    radial-gradient(70% 120% at 12% 0%, rgba(150, 168, 110, 0.14), transparent 60%),
+    radial-gradient(50% 100% at 92% 10%, rgba(26, 36, 20, 0.35), transparent 60%);
+  border-bottom-color: var(--cream-line);
+}
+/* thanh trên cùng tối theo trang */
+.music-page .topbar {
+  background: linear-gradient(180deg, rgba(26, 35, 20, 0.96), rgba(26, 35, 20, 0.84) 70%, rgba(26, 35, 20, 0));
+}
+.music-page .topbar.is-solid {
+  background: rgba(26, 35, 20, 0.94);
+  border-bottom-color: var(--cream-line);
+}
+.music-page .brand__mark {
+  color: var(--cream);
+  border-color: rgba(242, 228, 208, 0.4);
+  background: rgba(242, 228, 208, 0.08);
+}
+.music-page .brand__name { color: var(--cream); }
+.music-page .nav a,
+.music-page .shelfmenu > summary { color: var(--cream-soft); }
+.music-page .nav a:hover,
+.music-page .nav a:focus-visible,
+.music-page .nav a[aria-current="page"],
+.music-page .shelfmenu > summary:hover,
+.music-page .shelfmenu > summary:focus-visible,
+.music-page .shelfmenu > summary.is-current { color: var(--cream); border-bottom-color: var(--cream-line); }
+.music-page .nav__yt { color: var(--cream) !important; }
+.music-page .topbar .nav a .bi__vn,
+.music-page .topbar .shelfmenu > summary .bi__vn { color: var(--cream); }
+.music-page .topbar .nav a .bi__en,
+.music-page .topbar .shelfmenu > summary .bi__en { color: var(--cream-soft); }
+.music-page .topbar .nav .bi__sep,
+.music-page .topbar .shelfmenu > summary .bi__sep { color: rgba(242, 228, 208, 0.5); }
+.music-page .bell { color: var(--cream); border-color: rgba(242, 228, 208, 0.35); }
+.music-page .shelfmenu__panel { background: var(--paper-soft); }
+/* tiêu đề trang và tiêu đề mục */
+.music-page main .page-head h1,
+.music-page main .section-title__vi { color: var(--cream); }
+.music-page main .section-title__en { color: var(--cream-soft); }
+.music-page main .section-title__en::after { background: var(--cream-line); opacity: 1; }
+.music-page main .section-title__kind { color: var(--brass-lit); opacity: 1; }
+.music-page main .section-title__note { color: var(--cream); }
+.music-page main .kicker { color: var(--brass-lit); }
+.music-page main h2 { color: var(--cream); }
+.music-page main h2 em { color: var(--cream-soft); }
+.music-page main .lede { color: var(--cream-soft); }
+/* bảng sáu ly */
+.music-page .menu-board { border-top-color: var(--cream-line); }
+.music-page .menu-board__row { border-bottom-color: var(--cream-line); }
+.music-page .menu-board__row--head { color: rgba(242, 228, 208, 0.62); }
+.music-page .menu-board__en { color: var(--cream); }
+.music-page .menu-board__vn { color: var(--cream); }
+.music-page .menu-board__album { color: var(--cream-soft); }
+.music-page .menu-board__about { color: var(--cream-soft); }
+.music-page .menu-board__count { color: var(--brass-lit); }
+.music-page .menu-board__no { color: var(--brass-lit); }
+.music-page .menu-board__row.is-soon .menu-board__count { color: var(--brass-lit); }
+.music-page a.menu-board__row:hover,
+.music-page a.menu-board__row:focus-visible { background: rgba(242, 228, 208, 0.06); }
+.music-page a.menu-board__row:hover .menu-board__en { color: #fff8e6; }
+/* ô tìm và ô lọc */
+.music-page .search input {
+  border-color: var(--cream-line);
+  background: rgba(242, 228, 208, 0.07);
+  color: var(--cream);
+}
+.music-page .search input::placeholder { color: rgba(217, 195, 172, 0.78); }
+.music-page .search input:focus {
+  border-color: rgba(242, 228, 208, 0.55);
+  background: rgba(242, 228, 208, 0.12);
+  box-shadow: 0 0 0 3px rgba(242, 228, 208, 0.1);
+}
+.music-page .search__icon { color: var(--cream-soft); }
+.music-page .select {
+  background-color: rgba(242, 228, 208, 0.07);
+  border-color: var(--cream-line);
+  color: var(--cream);
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--cream-soft) 50%),
+    linear-gradient(135deg, var(--cream-soft) 50%, transparent 50%);
+}
+.music-page .select option { background: #1c2517; color: var(--cream); }
+.music-page .count { color: var(--cream-soft); }
+.music-page .empty { color: var(--cream-soft); }
+.music-page main .empty a { color: var(--cream); text-decoration-color: var(--cream-line); }
+/* thẻ bài: ảnh bìa giữ nguyên, chỉ đổi chữ quanh ảnh */
+.music-page .card__title { color: var(--cream); }
+.music-page .card:hover .card__title,
+.music-page .card:focus-visible .card__title { color: #fff8e6; }
+.music-page .card__meta { color: var(--cream-soft); }
+.music-page .card__meta .dot { color: var(--brass-lit); }
+.music-page .card__lyrics { color: var(--cream); border-bottom-color: rgba(242, 228, 208, 0.4); }
+.music-page .card__lyrics:hover { border-bottom-color: var(--cream); }
+.music-page .card__drink { color: var(--brass-lit); }
+.music-page .card__drink:hover { color: var(--cream); }
+.music-page .card__frame {
+  background: rgba(242, 228, 208, 0.08);
+  box-shadow: 0 22px 34px -26px rgba(0, 0, 0, 0.78);
+}
+.music-page .card__frame::after { border-color: rgba(242, 228, 208, 0.18); }
+.music-page .card:hover .card__frame::after,
+.music-page .card:focus-visible .card__frame::after { border-color: var(--brass-lit); }
+/* nút */
+.music-page main .btn--moss {
+  background: rgba(242, 228, 208, 0.1);
+  color: var(--cream);
+  border: 1px solid rgba(242, 228, 208, 0.45);
+  box-shadow: none;
+}
+.music-page main .btn--moss:hover { background: rgba(242, 228, 208, 0.18); color: #fff8e6; }
+.music-page main .band { border-top-color: var(--cream-line); }
