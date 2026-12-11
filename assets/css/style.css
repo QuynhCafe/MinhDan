@@ -1695,6 +1695,14 @@ a.menu-board__row:hover .menu-board__en { color: var(--moss); }
   line-height: 1.6;
   color: var(--muted);
 }
+.drink-hero__album-gt {
+  margin: 1.1rem 0 0;
+  font-family: var(--serif);
+  font-size: 15px;
+  line-height: 1.8;
+  font-style: italic;
+  color: #1f1f1f;
+}
 .drink-hero__text {
   margin: 1.1rem 0 0;
   max-width: 46ch;
