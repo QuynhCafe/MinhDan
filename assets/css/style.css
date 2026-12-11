@@ -2197,6 +2197,9 @@ html.cua-mo #main { animation: cua-len 700ms cubic-bezier(0.22, 0.61, 0.36, 1) b
 }
 @media (max-width: 380px) {
   .nav { gap: 0.5rem; }
+  /* trang chủ giữ nhãn dài hơn ("Giai Điệu", "Lời Thơ") nên phải siết thêm một chút
+     mới đủ một dòng ở khổ 360; chỉ bớt khoảng thở, không đổi cỡ chữ. */
+  .home-page .nav { column-gap: 0.45rem; }
   .nav a,
   .shelfmenu > summary { font-size: 0.68rem; }
 }
