@@ -1585,7 +1585,8 @@ h2 em {
   margin-top: 1.1rem;
   font-size: 0.94rem;
   line-height: 1.7;
-  color: var(--brown-soft);
+  font-weight: 300;
+  color: #705a44;
 }
 
 /* --- bảng menu --- */
