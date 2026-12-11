@@ -2706,8 +2706,8 @@ window.DATA_BAI_HAT = [
     id: "2qXaYVK4aB0",
     ten: "Tôi Bước Trở Về Từ Bến Viễn Phương",
     ngay: "2026-12-10",
-    ly: "ca-phe-sua-da",
-    cung_phuc_vu: ["long-black"],
+    ly: "long-black",
+    cung_phuc_vu: ["ca-phe-sua-da"],
     album: 0,
   },
 ];
