@@ -297,38 +297,22 @@ a { color: var(--sea); }
   }
 }
 
-/* ---------- hình mở đầu: tách cà phê phin có hơi nước (SVG + CSS, không dùng ảnh) ---------- */
-.hero__phin {
-  margin: 2.6rem auto 0.6rem; /* đứng giữa, chừa khoảng lặng hai bên */
-  max-width: 320px;
-  color: rgba(74, 52, 35, 0.68); /* nâu, nét mảnh cho hợp chất giấy */
+/* ---------- hình mở đầu: vệt cà phê loang và hàng thông, vẽ bằng SVG ---------- */
+.hero__vet {
+  margin: 2.3rem 0 0.5rem; /* lệch trái, chừa khoảng trống bên phải */
+  max-width: 200px;
+  animation: vet-hien 2.8s ease-out both; /* vệt loang hiện rất chậm, một lần */
 }
-.hero__phin svg { display: block; width: 100%; height: auto; }
+.hero__vet svg { display: block; width: 100%; height: auto; filter: sepia(0.18) saturate(1.25); }
 
-.phin__steam {
-  color: var(--moss-lit); /* rêu sáng cho làn hơi */
-  stroke-opacity: 0.6;
-}
-.phin__curl {
-  stroke-dasharray: 54 240;
-  transform-box: fill-box;
-  transform-origin: 50% 100%;
-  animation: phin-hoi 7.5s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
-  opacity: 0;
-}
-.phin__curl--2 { animation-delay: 1.7s; animation-duration: 8.4s; }
-.phin__curl--3 { animation-delay: 3.4s; animation-duration: 9.2s; }
-
-@keyframes phin-hoi {
-  0%   { opacity: 0;    transform: translateY(7px);  stroke-dashoffset: 0; }
-  18%  { opacity: 0.6; }
-  55%  { opacity: 0.42; }
-  80%  { opacity: 0.16; }
-  100% { opacity: 0;    transform: translateY(-13px); stroke-dashoffset: -54; }
+@keyframes vet-hien {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .phin__curl { animation: none; opacity: 0.42; stroke-dashoffset: 0; transform: none; }
+  .hero__vet { animation: none; }
+}
 }
 
 .hero__actions {
