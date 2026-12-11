@@ -19,8 +19,11 @@
   --body-ink: #2c1f14;
   --body-muted: #5b4632;
   --body-verse: #5f4830;
-  --sea: #26606e;
-  --sea-soft: #3e8595;
+  /* rêu sáng, ấm, có ánh: dùng cho nhãn nhỏ in hoa và liên kết nằm trong câu
+     (nền giấy #efe7d7: 4,91:1; nền thẻ #f6f1e8: 5,37:1; nền crema #FAE7C9: 4,99:1) */
+  --moss-lit: #5c6830;
+  --sea: var(--moss-lit); /* tên cũ, giữ nguyên để mọi chỗ đang dùng vẫn chạy */
+  --sea-soft: #6a7538;
   --brass: #a9853f;
   --brass-light: #d9be84;
   --gold-cream: #f2e4c4;
@@ -444,7 +447,7 @@ h2 em {
 .prose a {
   color: var(--sea);
   text-decoration: none;
-  border-bottom: 1px solid rgba(38, 96, 110, 0.32);
+  border-bottom: 1px solid rgba(92, 104, 48, 0.38);
 }
 
 .prose a:hover { border-bottom-color: var(--sea); }
@@ -460,7 +463,7 @@ h2 em {
   text-transform: uppercase;
   color: var(--sea);
   text-decoration: none;
-  border-bottom: 1px solid rgba(38, 96, 110, 0.35);
+  border-bottom: 1px solid rgba(92, 104, 48, 0.42);
   padding-bottom: 0.3rem;
 }
 
