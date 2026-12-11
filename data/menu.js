@@ -33,7 +33,7 @@ window.DATA_MENU = [
     album: "Tình Ca | Khói & Vị Mặn Của Đêm – Salted Souls",
     playlist: "PLNw-vRfq5py2wmKZPP1e-onhS27K7GMD1",
     trang_thai: "mo",
-    mo_ta: "Dành cho những trái tim đã qua biết bao thăng trầm, lặng câm trong đắng đót. Một góc riêng, kể những câu chuyện rất riêng vơí chính mình.",
+    mo_ta: "Dành cho những trái tim đã qua nhiều thăng trầm, lặng yên trong vị đắng sâu. Một góc riêng để kể những câu chuyện với chính mình.",
     gioi_thieu_album: "Cùng lắng chìm vào thứ ma lực của sự từng trải. Căn phòng tình ca, có men, khói, nến và nỗi nhớ - quên. Những mùa cũ đã đi qua từ rất lâu, trầm đắng như vị Negroni trong lòng đêm. Nghe Slow Blues, nghe những vết sẹo đã vắt kiệt lòng qua cay đắng. Uống trọn đêm, để rồi mai... lại nồng nàn ôm đón lấy bình minh.",
   },
   {
@@ -44,7 +44,7 @@ window.DATA_MENU = [
     album: "Rap For Lovers & Kin",
     playlist: "PLJRwBPulPl0s",
     trang_thai: "mo",
-    mo_ta: "Vị giác sau nửa đêm. Quán không rót rượu, chỉ rót những câu chuyện cho người đang say, bạn có thích Negroni không?",
+    mo_ta: "Vị giác sắc gọn sau nửa đêm. Quán không rót rượu, chỉ rót những câu chữ thật lòng cho người đang say. Và… bạn có thích Negroni không?",
     gioi_thieu_album: "Là dòng chảy vô tận của ngôn từ và thời gian, mộc mạc mà tự do như ly cà phê đen đá tan gắt giữa ngày nắng, như nhịp thở tinh khôi của thành phố buổi sớm mai. Album này gói gọn những chiếc beats nhẹ và từng khoảng lặng rất sâu của lòng người. Vốn dĩ, ai rồi cũng muốn gột rửa đi muôn vàn chao chát cuộc trần ai, chắt chiu giữ lại một tuổi trẻ rực rỡ. Nơi những khờ dại ngây ngô vẫn còn vẹn nguyên, long lanh như bình minh.",
   },
   {
@@ -55,7 +55,7 @@ window.DATA_MENU = [
     album: "Homesick Beats - Quê Hương Trong Hành Lý",
     playlist: "PLRaAsKh1mdB8",
     trang_thai: "mo",
-    mo_ta: "Ly của những người nhớ nhà. Sự ngọt ngào và đắng đậm của đêm, nhớ quá, hiên xưa, bên thềm.",
+    mo_ta: "Ly của những người nhớ nhà. Vị ngọt dịu và đắng đậm quyện vào nhau như nụ cười của Mẹ, ánh mắt của Cha, một góc phố rong rêu, một ngày xưa thương quen đến lạ.",
     gioi_thieu_album: "Tiếng bếp lửa, tiếng mưa rơi trên mái tôn, tiếng gọi ăn cơm, thời gian như đánh đố. Nỗi nhớ nhà chưa bao giờ là dễ dàng cho những kẻ tha hương. Như chiếc vé tàu về muộn, như ký ức tuổi thơ còn giăng kín phố phường. Ta về thôi, về với những người ta rất thương.",
   },
   {
@@ -66,7 +66,7 @@ window.DATA_MENU = [
     album: "Lá Từ Bi - Những dòng nhạc yên",
     playlist: "PLNw-vRfq5py0QnIEOk7NjAgM6BEuAsODO",
     trang_thai: "mo",
-    mo_ta: "Album Lá Từ Bi - thanh dịu như em, trầm lắng như tôi, những kẻ mơ đời qua mắt khổ.",
+    mo_ta: "Thanh dịu như người, trầm lắng như tôi - những kẻ mơ đời qua mắt khổ.",
     gioi_thieu_album: "Âm hưởng Ambient trải dài, như trái tim người giữa muôn vàn biến thiên. Sự tự mị nào soi rọi được phận đời, xoa dịu được những chấp niệm để trả tim người về với sự thanh thản vô vi?",
   },
   {
@@ -77,7 +77,7 @@ window.DATA_MENU = [
     album: "Mélodie d'Orient – Giai điệu Phương Đông Đầy Hoài Niệm",
     playlist: "PLBrCV-VNZ9i4",
     trang_thai: "mo",
-    mo_ta: "Những giọt chậm rơi, người thấy không, trong tầm mắt đời, chúng ta là những người vô cùng vội và. Ngồi lâu hơn một chút nơi đây, ký ức này, người đã từng nghe những điều như thế.",
+    mo_ta: "Từng giọt chậm rơi, thời gian… vẫn là thời gian nhắc ta thôi vội vã.",
     gioi_thieu_album: "Từng giọt cà phê rơi chậm, chắt chiu như tiếng đàn kéo dài qua miền hoài cổ. Nơi có những dòng chữ đẫm mật, đặc quánh như nhựa trầm, cổ xưa như rêu phong. Để lòng người nơi viễn phương còn  vẹn nguyên hơi ấm, rất thân quen.",
   },
   {
@@ -88,7 +88,7 @@ window.DATA_MENU = [
     album: "Guitar – Những Ngón Gầy",
     playlist: "PLNhzLjS5ojQU",
     trang_thai: "mo",
-    mo_ta: "Một bài, một shot. Uống đứng, nghe xong thì đi.",
+    mo_ta: "Guitar - mộc mạc và chân thành, như cà phê trong một shot cô đặc, rất ít, đậm và da diết như đêm.",
     gioi_thieu_album: "Trả âm nhạc về với bản ngã nguyên sơ nhất. Mộc mạc, chân thật và nhói buốt, album này là tri kỷ thinh lặng, ngồi lại cùng ta trong những đêm dài độc thoại, nghe giọt buồn rơi miên man giữa vũng lầy năm tháng. Đắng và đậm vừa đủ để thương ngày.",
   },
   {
@@ -99,7 +99,7 @@ window.DATA_MENU = [
     album: "Nốt Blues",
     playlist: "PLHdlgX_IhP-I",
     trang_thai: "mo",
-    mo_ta: "Hai shot. Blues đậm gấp đôi, không đường.",
+    mo_ta: "Những quãng trầm blue note và rubato hoà quyện vào nhau, double shots, đắng quắt quay để lòng kịp lắng hôm nay.",
     gioi_thieu_album: "Blues không vội vã giãi bày, chỉ lặng lẽ ấp ôm những vết xước chưa kịp lành, cho phép nỗi buồn kéo dài thành một thứ âm thanh thản nhiên tự tại. Đắng gắt đầu lưỡi, ấm ran nơi lồng ngực và vừa đủ tỉnh táo để nhìn thẳng vào trái tim mình, vừa đủ đảo chao để thả trôi bao kiềm nén. Để rồi trái tim lại xanh, trong lành, e thẹn, nguyên sơ.",
   },
   {
@@ -110,7 +110,7 @@ window.DATA_MENU = [
     album: "Thơ và giọng đọc  – nhạc không lời",
     playlist: "",
     trang_thai: "sap-mo",
-    mo_ta: "Ủ lạnh mười hai tiếng. Ly này chờ ngày album mới lên kênh.",
+    mo_ta: "Những vần thơ ủ thật lâu, nguyên vẹn và cổ điển như vị cafe rang mộc. Tự thân thơ đã có giai điệu rất riêng vốn dĩ.",
     gioi_thieu_album: "Những vần thơ ủ mình trong bóng tối thật lâu, để trở nên ngọt ngào, mượt mà, tĩnh tại. Một không gian dành riêng cho thơ đọc và nhạc nền không lời. Nơi ngôn từ đứng độc lập, mộc mạc, đắng đót, phô bày nỗi niềm của kẻ miết lòng vào con chữ, huyên thuyên.",
   },
   {
@@ -121,7 +121,7 @@ window.DATA_MENU = [
     album: "Đơn ca & hợp xướng",
     playlist: "",
     trang_thai: "sap-mo",
-    mo_ta: "Nhạc nhà thờ, không cồn. Ly này quán còn để trống.",
+    mo_ta: "Không khí của chorale cùng orchestra, nồng nàn và kiều diễm. Như tình đầu, như trăm năm, như những đoá tình chín mọng âm thầm.",
     gioi_thieu_album: "Như tiếng chuông ngân vang qua vòm đá lạnh, như nhịp trống hành hương dội giữa đại ngàn. Giai điệu trầm lại bổng, chát nồng như rượu vang, như một nghi thức say mê.",
   },
 ];
