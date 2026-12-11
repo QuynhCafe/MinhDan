@@ -2352,3 +2352,24 @@ html.cua-mo #main { animation: cua-len 700ms cubic-bezier(0.22, 0.61, 0.36, 1) b
 .play-card__title { font-family: var(--serif); font-size: clamp(1.5rem, 3.6vw, 1.95rem); line-height: 1.2; color: var(--moss-ink); }
 .play-card__lede { font-size: 0.96rem; line-height: 1.75; color: var(--body-muted); }
 .play-card__go { font-size: 0.86rem; letter-spacing: 0.02em; color: var(--moss-lit); white-space: nowrap; }
+
+/* ---------- trang Event - Quầy Tương Tác: tông đỏ gạch riêng ---------- */
+/* chỉ áp cho trang này; các trang khác giữ nguyên bảng màu */
+.event-page {
+  --brick: #a0522d;            /* đỏ gạch ấm, hơi ngả nâu */
+  --brick-line: rgba(160, 82, 45, 0.5);
+}
+.event-page .section-title__en,
+.event-page .section-title__vi,
+.event-page .play__head,
+.event-page .que__label { color: var(--brick); }
+.event-page .section-title__en::after { background: var(--brick); opacity: 0.55; }
+.event-page .que__face { border-color: var(--brick-line); }
+.event-page .que__card:hover .que__face--back { border-color: var(--brick); }
+.event-page .que__card:focus-visible { outline-color: var(--brick); }
+.event-page .btn--outline { color: var(--brick); border-color: var(--brick-line); }
+.event-page .btn--outline:hover {
+  color: var(--brick);
+  border-color: var(--brick);
+  background: rgba(160, 82, 45, 0.07);
+}
