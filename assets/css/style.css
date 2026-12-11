@@ -2635,3 +2635,12 @@ body.music-page {
 }
 .music-page main .btn--moss:hover { background: rgba(242, 228, 208, 0.18); color: #fff8e6; }
 .music-page main .band { border-top-color: var(--cream-line); }
+
+/* Lời Thì Thầm: hai mục HAI GIAN và CÁCH LÀM đã bỏ nhãn và tiêu đề, chữ chiếm hết bề ngang */
+.split--about > .prose:only-child { grid-column: 1 / -1; max-width: 68ch; }
+.prose .signature {
+  margin-top: 0.4rem;
+  font-family: var(--serif);
+  font-style: italic;
+  color: var(--brown-soft);
+}
