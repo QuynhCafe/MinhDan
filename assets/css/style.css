@@ -268,7 +268,7 @@ a { color: var(--sea); }
 
 /* câu dẫn đầu trang chủ: cùng hệ chữ với khối thơ (Cormorant nghiêng, 300) */
 .hero__lede--verse {
-  margin-top: 2.8rem; /* chữ xuống thấp, nhường màn hình đầu cho hình vòng cà phê */
+  margin: 2.2rem 0 1.9rem; /* khoảng thở trên và dưới đoạn dẫn, không còn hình phía trên */
   font-family: var(--serif);
   font-style: italic;
   font-weight: 300;
@@ -295,41 +295,6 @@ a { color: var(--sea); }
     transform: none;
     transition: none;
   }
-}
-
-/* ---------- hình mở đầu: hai vòng cà phê do ly để lại, vẽ bằng SVG ---------- */
-.hero__vet {
-  position: relative;
-  margin: 2.2rem 0 0.6rem; /* lệch trái, chừa khoảng trống bên phải */
-  width: min(80vw, 300px);
-  animation: vet-hien 2.8s ease-out both; /* vòng cà phê hiện rất chậm, một lần */
-}
-.hero__vet svg { display: block; width: 100%; height: auto; filter: sepia(0.12) saturate(1.15); }
-
-/* câu chữ đặt trong hai vòng cà phê: canh giữa sẵn, chỉ cần dán chữ */
-.hero__vet-loi {
-  position: absolute;
-  margin: 0;
-  transform: translate(-50%, -50%);
-  text-align: center;
-  font-family: var(--serif);
-  font-style: italic;
-  font-weight: 400;
-  font-size: clamp(1.08rem, 4.6vw, 1.26rem);
-  line-height: 1.4;
-  color: #4a3423;
-  text-wrap: balance;
-}
-.hero__vet-loi--1 { left: 33.8%; top: 45%; width: 43%; } /* vòng thứ nhất */
-.hero__vet-loi--2 { left: 72.7%; top: 66%; width: 30%; } /* vòng thứ hai */
-
-@keyframes vet-hien {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero__vet { animation: none; }
 }
 
 .hero__actions {
