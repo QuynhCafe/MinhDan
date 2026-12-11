@@ -270,7 +270,7 @@
     var seed = 0;
     for (var i = 0; i < vnDate.length; i++) seed = (seed * 31 + vnDate.charCodeAt(i)) % 100000;
     var q = Q[seed % Q.length];
-    quoteBox.innerHTML = '<div class="ornament" aria-hidden="true">✦</div>' +
+    quoteBox.innerHTML = '<div class="ornament" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 0c.75 6.2 5.05 10.5 12 12-6.95 1.5-11.25 5.8-12 12-.75-6.2-5.05-10.5-12-12C6.95 10.5 11.25 6.2 12 0z" fill="currentColor"/></svg></div>' +
       '<blockquote class="quote">' + (q.dong || []).map(esc).join("<br>") +
       (q.nguon ? "<cite>" + esc(q.nguon) + "</cite>" : "") + "</blockquote>" +
       '<p class="quote-date">Thơ của ngày ' + esc(vnDate.split("-").reverse().join("/")) + "</p>";
