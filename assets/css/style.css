@@ -2232,6 +2232,9 @@ html.cua-mo #main { animation: cua-len 700ms cubic-bezier(0.22, 0.61, 0.36, 1) b
   text-align: left;
   cursor: pointer;
   perspective: 1400px;
+  border-radius: 3px;
+  box-shadow: 0 34px 62px -30px rgba(24, 10, 4, 0.55);
+  transition: box-shadow 0.4s ease;
 }
 .que__inner {
   display: grid;
@@ -2246,13 +2249,53 @@ html.cua-mo #main { animation: cua-len 700ms cubic-bezier(0.22, 0.61, 0.36, 1) b
   gap: 0.85rem;
   min-height: clamp(15rem, 48vw, 19rem);
   padding: clamp(1.5rem, 4.5vw, 2.4rem);
-  border: 1px solid rgba(178, 138, 74, 0.45);
-  border-radius: 3px;
-  background: var(--paper-soft);
-  box-shadow: 0 24px 42px -34px rgba(51, 37, 26, 0.65);
+  position: relative;
+  border: 0;
+  border-radius: 2px;
+  /* vân giấy rất nhẹ, nhúng thẳng bằng SVG, không dùng ảnh ngoài */
+  background-color: var(--paper-soft);
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='140'%20height='140'%3E%3Cfilter%20id='g'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='0.85'%20numOctaves='2'%20stitchTiles='stitch'/%3E%3CfeColorMatrix%20type='saturate'%20values='0'/%3E%3C/filter%3E%3Crect%20width='140'%20height='140'%20filter='url(%23g)'%20opacity='0.055'/%3E%3C/svg%3E");
+  background-repeat: repeat;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
+  /* mép giấy tan dần vào nền thay cho viền cứng */
+  --que-fade: 15px;
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0, #000 var(--que-fade), #000 calc(100% - var(--que-fade)), transparent 100%),
+    linear-gradient(to bottom, transparent 0, #000 var(--que-fade), #000 calc(100% - var(--que-fade)), transparent 100%);
+  mask-image:
+    linear-gradient(to right, transparent 0, #000 var(--que-fade), #000 calc(100% - var(--que-fade)), transparent 100%),
+    linear-gradient(to bottom, transparent 0, #000 var(--que-fade), #000 calc(100% - var(--que-fade)), transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
 }
+
+/* khung trong mảnh, mờ dần theo mép giấy */
+.que__face::after {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(71, 43, 28, 0.16);
+  border-radius: 1px;
+  pointer-events: none;
+}
+
+/* con dấu MĐ ở góc dưới bên phải, chỉ trên mặt trong */
+.que__seal {
+  position: absolute;
+  right: 20px;
+  bottom: 17px;
+  font-family: var(--serif);
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  color: var(--brass);
+  opacity: 0.78;
+  transform: rotate(-9deg);
+  pointer-events: none;
+}
+.que__face--front .que__fine { padding-right: 2.6rem; }
 .que__face--back { align-items: center; justify-content: center; text-align: center; gap: 0.6rem; }
 .que__face--front { transform: rotateY(180deg); justify-content: space-between; }
 .que__mark { font-family: var(--serif); font-size: 1.55rem; letter-spacing: 0.12em; color: var(--brass); }
@@ -2280,7 +2323,7 @@ html.cua-mo #main { animation: cua-len 700ms cubic-bezier(0.22, 0.61, 0.36, 1) b
 }
 .que__fine { font-size: 0.78rem; line-height: 1.7; color: var(--muted); }
 .que__card:focus-visible { outline: 2px solid var(--moss); outline-offset: 4px; }
-.que__card:hover .que__face--back { border-color: rgba(178, 138, 74, 0.75); }
+.que__card:hover { box-shadow: 0 38px 68px -28px rgba(24, 10, 4, 0.62); }
 
 /* máy bật giảm chuyển động: không lật, hiện thẳng nội dung */
 @media (prefers-reduced-motion: reduce) {
@@ -2434,11 +2477,7 @@ body.event-page {
   .event-page main .section-title__vi { font-size: clamp(1.45rem, 8.6vw, 2.2rem); }
 }
 /* thiệp là vật đặt trên bàn: vẫn giấy kem, chữ nâu gỗ, MĐ vàng đồng */
-.event-page main .que__face {
-  border-color: rgba(143, 86, 59, 0.5);
-  box-shadow: 0 22px 48px rgba(24, 10, 4, 0.42);
-}
-.event-page main .que__card:hover .que__face--back { border-color: #8f563b; }
+
 .event-page main .que__label,
 .event-page main .que__fine,
 .event-page main .que__back-fine { color: var(--taupe); }
