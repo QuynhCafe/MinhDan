@@ -9,12 +9,14 @@
      ly     mã ly chính của bài (xem data/menu.js) — quyết định bài nằm ở trang ly nào
      cung_phuc_vu  các ly khác cũng rót bài này, ghi dạng mảng: ["doppio"]
      ngay   ngày đăng trên YouTube, đã đổi sang giờ Việt Nam, dạng YYYY-MM-DD (để trống nếu chưa có ngày công khai)
+     an     1 nếu tạm gỡ bài khỏi trang (dữ liệu vẫn giữ nguyên, đổi lại thành 0 để hiện lại)
    Thêm bài: chép một khối, sửa nội dung, nhớ dấu phẩy giữa các khối. */
 
 window.DATA_BAI_HAT = [
   {
     id: "7T4S-iBpttQ",
     ten: "Hoang Ảnh",
+    an: true, // tạm gỡ khỏi trang, dữ liệu giữ nguyên
     ngay: "", // video đang để riêng tư, chưa có ngày công khai
     loi: [
       "Ôi anh không thể... kể tội với chơi vơi",
@@ -118,7 +120,7 @@ window.DATA_BAI_HAT = [
       "Tất tay",
       "Là sầu miên....",
     ],
-    ly: "long-black",
+    ly: "redwine",
     cung_phuc_vu: ["bitter-hour"],
     album: 0,
   },
@@ -2033,8 +2035,8 @@ window.DATA_BAI_HAT = [
     id: "Mvo-ARHBR9w",
     ten: "Mùa Đông Bên Ngoài Sân Mây",
     ngay: "2026-09-15",
-    ly: "long-black",
-    cung_phuc_vu: ["bitter-hour"],
+    ly: "bitter-hour",
+    cung_phuc_vu: [],
     album: 0,
     loi: [
       "Em đi, bỏ mặc mùa đông bên ngoài khung cửa lặng yên ôm ấp trái tim mình",
@@ -2063,8 +2065,8 @@ window.DATA_BAI_HAT = [
     id: "BjOq_m4GbCQ",
     ten: "Được Anh Yêu Một Khắc",
     ngay: "2026-09-15",
-    ly: "long-black",
-    cung_phuc_vu: ["bitter-hour"],
+    ly: "bitter-hour",
+    cung_phuc_vu: [],
     album: 0,
     loi: [
       "Trong thế giới cuồng quay",
@@ -2170,7 +2172,7 @@ window.DATA_BAI_HAT = [
     id: "BH-6p_eE7OA",
     ten: "Những Bước Xô Dày Em Đã Qua",
     ngay: "2026-09-14",
-    ly: "bitter-hour",
+    ly: "long-black",
     album: 0,
     loi: [
       "Những bước xô dày em đã qua",
@@ -2216,8 +2218,8 @@ window.DATA_BAI_HAT = [
     id: "oUYTJJ-pDCE",
     ten: "Tôi Em Bittersweet",
     ngay: "2026-09-14",
-    ly: "doppio",
-    cung_phuc_vu: ["bitter-hour"],
+    ly: "bitter-hour",
+    cung_phuc_vu: [],
     album: 0,
     loi: [
       "tôi - em bên giọt cà phê rơi khuấy mãi cho vừa lòng phố cho vừa lòng người cho vừa tuổi mấy mươi",
@@ -2412,8 +2414,8 @@ window.DATA_BAI_HAT = [
     id: "AwGKH3Z35JU",
     ten: "Xin Em Đôi Chút Dại Khờ",
     ngay: "2026-05-17",
-    ly: "long-black",
-    cung_phuc_vu: ["bitter-hour"],
+    ly: "bitter-hour",
+    cung_phuc_vu: [],
     album: 0,
     loi: [
       "Xin em còn đó nồng nàn",
@@ -2515,7 +2517,7 @@ window.DATA_BAI_HAT = [
     id: "XJU8xYHPyrg",
     ten: "Đừng Xa Anh Mùa Đông",
     ngay: "2026-12-10",
-    ly: "bitter-hour",
+    ly: "redwine",
     album: 0,
     loi: [
       "Chuông giáo đường vọng vang",

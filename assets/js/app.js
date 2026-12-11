@@ -5,7 +5,8 @@
 (function () {
   "use strict";
 
-  var S = window.DATA_BAI_HAT || [];
+  // bài có an: 1 là bài tạm gỡ: giữ dữ liệu nhưng không dựng ra trang
+  var S = (window.DATA_BAI_HAT || []).filter(function (s) { return !s.an; });
   var MENU = (window.DATA_MENU || []).slice().sort(function (a, b) { return a.thu_tu - b.thu_tu; });
   var Q = window.DATA_TRICH_DAN || [];
   var THO = window.DATA_THO || [];
