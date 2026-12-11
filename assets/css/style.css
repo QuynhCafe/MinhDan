@@ -2401,6 +2401,12 @@ body.event-page {
 .event-page .shelfmenu > summary:focus-visible,
 .event-page .shelfmenu > summary.is-current { color: var(--cream); border-bottom-color: var(--cream-line); }
 .event-page .nav__yt { color: var(--cream) !important; }
+.event-page .topbar .nav a .bi__vn,
+.event-page .topbar .shelfmenu > summary .bi__vn { color: var(--cream); }
+.event-page .topbar .nav a .bi__en,
+.event-page .topbar .shelfmenu > summary .bi__en { color: var(--cream-soft); }
+.event-page .topbar .nav .bi__sep,
+.event-page .topbar .shelfmenu > summary .bi__sep { color: rgba(242, 228, 208, 0.5); }
 .event-page .bell { color: var(--cream); border-color: rgba(242, 228, 208, 0.35); }
 .event-page .shelfmenu__panel { background: var(--paper-soft); }
 /* tiêu đề mục và nút: kem */
