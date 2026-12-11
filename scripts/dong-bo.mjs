@@ -20,7 +20,11 @@
  *        - video công khai, chưa có trong trang, và nằm trong ĐÚNG MỘT danh sách
  *          phát -> thêm một khối bài mới, ly lấy theo danh sách phát đó,
  *          lời để trống (loi: []), album: 0.
- *        - video nằm trong nhiều danh sách phát, hoặc không nằm trong danh sách
+ *        - bài đã có trên trang, nếu thành viên playlist thay đổi và hiện nằm trong
+ *          ĐÚNG MỘT danh sách phát, cập nhật ly chính cho khớp.
+ *        - bài nằm trong nhiều danh sách phát hoặc không còn danh sách nào thì
+ *          giữ nguyên ly để người quyết định.
+ *        - video mới nằm trong nhiều danh sách phát, hoặc không nằm trong danh sách
  *          nào -> KHÔNG tự thêm, chỉ ghi vào báo cáo để người quyết định ly.
  *   5. Ghi data/kenh.json (ảnh chụp kênh: mã video, tên, danh sách phát).
  *   6. Nếu có thay đổi: git add, commit, push.
@@ -32,8 +36,9 @@
  * Mô tả video được lưu trong data/mo-ta.json (bản sao lưu), vì YouTube có lúc chặn
  * máy này đọc mô tả. Có bản lưu thì lần chạy sau vẫn điền lời được.
  *
- * Không bao giờ sửa chữ của bài đã có: chỉ thêm khối mới, điền lời cho bài trống,
- * và ghi data/kenh.json.
+ * Không sửa lời hoặc tên bài đã có. Nếu danh sách phát của bài cũ đổi và còn đúng
+ * một ly, script cập nhật ly chính và bỏ ly phụ để khớp; thay đổi mơ hồ thì giữ
+ * nguyên và báo để người quyết định. Các video mới được thêm theo quy tắc trên.
  * Video riêng tư / không công khai không bao giờ được thêm vào trang.
  */
 
@@ -51,7 +56,7 @@ const AS_JSON = process.argv.includes("--json");
 const CHI_LOI = process.argv.includes("--chi-loi");
 
 const EXIT = { ok: 0, youtube: 10, git: 20, files: 30 };
-const report = { bat_dau: new Date().toISOString(), thay_doi: [], bo_qua: [], them_bai: [], dien_loi: [], trong_loi_con_lai: [], loi_khac: [] };
+const report = { bat_dau: new Date().toISOString(), thay_doi: [], bo_qua: [], them_bai: [], doi_ly: [], playlist_thay_doi: [], dien_loi: [], trong_loi_con_lai: [], loi_khac: [] };
 
 const log = (...a) => {
   if (!AS_JSON) console.log(...a);
@@ -346,6 +351,42 @@ function fillEmptyLoi(src, id, lines) {
 const plain = (s) =>
   s.normalize("NFC").toLowerCase().replace(/[.,!?…"“”'’\-–—:;()]/g, "").replace(/\s+/g, " ").trim();
 
+function eachSongBlock(src, visit) {
+  const re = /(\n  \{\n)([\s\S]*?)(\n  \},)/g;
+  return src.replace(re, (whole, open, body, close) => {
+    const idMatch = /\bid:\s*"([A-Za-z0-9_-]{11})"/.exec(body);
+    return idMatch ? visit({ id: idMatch[1], body, whole }) : whole;
+  });
+}
+
+function songLy(src, id) {
+  let ly = null;
+  eachSongBlock(src, ({ id: blockId, body, whole }) => {
+    if (blockId === id) {
+      const m = /\bly:\s*"([^"]*)"/.exec(body);
+      ly = m ? m[1] : null;
+    }
+    return whole;
+  });
+  return ly;
+}
+
+function updateSongLys(src, updates) {
+  const remaining = new Set(updates.keys());
+  const result = eachSongBlock(src, ({ id, whole }) => {
+    if (!updates.has(id)) return whole;
+    const mainPattern = /(\bly:\s*")[^"]*(")/;
+    if (!mainPattern.test(whole)) fail(EXIT.files, "bài " + id + " không có trường ly trong data/bai-hat.js");
+    let next = whole.replace(mainPattern, "$1" + updates.get(id) + "$2");
+    const servicePattern = /(\bcung_phuc_vu:\s*\[)[^\]]*(\])/;
+    if (servicePattern.test(next)) next = next.replace(servicePattern, "$1$2");
+    remaining.delete(id);
+    return next;
+  });
+  if (remaining.size) fail(EXIT.files, "không tìm thấy bài cần cập nhật ly: " + [...remaining].join(", "));
+  return result;
+}
+
 function titleCase(raw) {
   return String(raw)
     .replace(/[■▪•]/g, " ")
@@ -486,6 +527,28 @@ if (existsSync(snapshotPath)) {
   }
 }
 const oldVideo = new Map((oldSnapshot?.video || []).map((v) => [v.id, v]));
+const lyUpdates = new Map();
+for (const v of channelVideos) {
+  if (!known.has(v.id) || CHI_LOI) continue;
+  const currentMembership = albums.filter((g) => playlistMembers.get(g.ly)?.has(v.id)).map((g) => g.ly).sort();
+  const previousMembership = oldVideo.get(v.id)?.danh_sach_phat;
+  const membershipChanged = Array.isArray(previousMembership) &&
+    JSON.stringify([...previousMembership].sort()) !== JSON.stringify(currentMembership);
+  if (membershipChanged) {
+    report.playlist_thay_doi.push({ id: v.id, ten: v.ten, truoc: previousMembership, hien_tai: currentMembership });
+  }
+  if (membershipChanged && currentMembership.length === 1) {
+    const previousLy = songLy(baiHatSrc, v.id);
+    if (previousLy && previousLy !== currentMembership[0]) {
+      lyUpdates.set(v.id, currentMembership[0]);
+      report.doi_ly.push({ id: v.id, ten: v.ten, tu: previousLy, sang: currentMembership[0] });
+    }
+  } else if (membershipChanged && currentMembership.length > 1) {
+    report.bo_qua.push({ id: v.id, ten: v.ten, ly_do: "danh sách phát vừa đổi nhưng video vẫn nằm trong nhiều danh sách; giữ nguyên ly để người quyết định: " + currentMembership.join(", ") });
+  } else if (membershipChanged && currentMembership.length === 0) {
+    report.bo_qua.push({ id: v.id, ten: v.ten, ly_do: "đã rời mọi danh sách phát; giữ nguyên ly để người quyết định" });
+  }
+}
 const snapshotVideos = [];
 let descUsed = 0;
 for (const v of channelVideos) {
@@ -558,10 +621,12 @@ for (const e of parseEntries(baiHatSrc)) {
 // 5. ghi
 if (DRY) {
   if (newEntries.length) report.thay_doi.push("(dry-run) sẽ thêm " + newEntries.length + " bài vào data/bai-hat.js");
+  if (lyUpdates.size) report.thay_doi.push("(dry-run) sẽ cập nhật ly chính cho " + lyUpdates.size + " bài trong data/bai-hat.js");
   if (filledExisting.length) report.thay_doi.push("(dry-run) sẽ điền lời cho " + filledExisting.length + " bài");
 } else {
   let src = baiHatSrc;
   if (newEntries.length) src = appendEntries(src, newEntries);
+  if (lyUpdates.size) src = updateSongLys(src, lyUpdates);
   let soDien = 0;
   for (const id of filledExisting) {
     const next = fillEmptyLoi(src, id, loiMap.get(id));
@@ -573,6 +638,7 @@ if (DRY) {
   try {
     if (src !== baiHatSrc) writeFileSync(path.join(REPO, "data", "bai-hat.js"), src, "utf8");
     if (newEntries.length) report.thay_doi.push("thêm " + newEntries.length + " bài vào data/bai-hat.js");
+    if (lyUpdates.size) report.thay_doi.push("cập nhật ly chính cho " + lyUpdates.size + " bài trong data/bai-hat.js");
     if (soDien) report.thay_doi.push("điền lời cho " + soDien + " bài đang trống");
   } catch (e) {
     fail(EXIT.files, "không ghi được data/bai-hat.js: " + e.message);
@@ -615,6 +681,7 @@ if (!DRY) {
     const parts = [];
     if (newEntries.length) parts.push("them " + newEntries.length + " bai moi");
     if (report.dien_loi.length) parts.push("dien loi cho " + report.dien_loi.length + " bai");
+    if (lyUpdates.size) parts.push("cap nhat ly cho " + lyUpdates.size + " bai");
     if (snapshotChanged) parts.push("cap nhat anh chup kenh");
     const msg = "dong-bo: " + (parts.length ? parts.join(", ") : "cap nhat du lieu");
     git(["commit", "-m", msg, "--quiet"]);
@@ -648,6 +715,14 @@ if (report.loi_khac.length) {
 }
 log("Xong sau " + report.thoi_gian_giay + "s.");
 for (const t of report.thay_doi) log("  - " + t);
+if (report.doi_ly.length) {
+  log("  Đổi ly chính:");
+  for (const d of report.doi_ly) log("    " + d.id + "  " + d.ten + " — " + d.tu + " -> " + d.sang);
+}
+if (report.playlist_thay_doi.length) {
+  log("  Thay đổi danh sách phát:");
+  for (const d of report.playlist_thay_doi) log("    " + d.id + "  " + d.ten + " — " + (d.truoc || []).join(", ") + " -> " + (d.hien_tai || []).join(", "));
+}
 if (report.bo_qua.length) {
   log("  Bỏ qua (cần người quyết định):");
   for (const b of report.bo_qua) log("    " + b.id + "  " + (b.ten || "") + " — " + b.ly_do);
