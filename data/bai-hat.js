@@ -68,7 +68,7 @@ window.DATA_BAI_HAT = [
       "Không thể kể tội với thênh thang...",
     ],
     ly: "long-black",
-    cung_phuc_vu: ["bitter-hour"],
+    cung_phuc_vu: [],
     album: 0,
   },
   {
