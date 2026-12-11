@@ -784,10 +784,13 @@ h2 em {
 
 .song-meta {
   margin: 0.8rem 0 0;
-  font-size: 0.76rem;
-  letter-spacing: 0.13em;
+  /* hai dòng meta của trang bài hát dùng chữ có chân, cùng hệ với tiêu đề và lời */
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 0.88rem;
+  letter-spacing: 0.11em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--body-muted);
 }
 
 .song-epigraph {
@@ -1828,14 +1831,12 @@ a.menu-board__row:hover .menu-board__en { color: var(--moss-ink); }
 
 /* --- dòng ly trên trang bài hát --- */
 .song-meta--drink {
-  /* dòng "Ly chính" ở trang bài hát: cùng hệ chữ có chân */
-  font-family: var(--serif);
-  font-weight: 400;
+  /* dòng "Ly chính" ở trang bài hát */
   font-size: 0.92rem;
   letter-spacing: 0.09em;
   color: var(--brown-soft);
 }
-.song-meta--drink a { color: var(--sea); text-decoration: none; }
+.song-meta--drink a { color: var(--moss-ink); text-decoration: none; }
 .song-meta--drink a:hover { color: var(--moss-ink); text-decoration: underline; }
 .song-meta__sep { color: var(--line-strong); }
 
