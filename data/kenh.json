@@ -1,5 +1,5 @@
 {
-  "cap_nhat": "2026-12-11T12:55:29.296Z",
+  "cap_nhat": "2026-12-12T01:12:48.311Z",
   "kenh": "UCYI6U2c5NcgoDuOSgUqvGwA",
   "so_video_cong_khai": 65,
   "video": [
@@ -26,9 +26,7 @@
     {
       "id": "XJU8xYHPyrg",
       "ten": "ĐỪNG XA ANH MÙA ĐÔNG",
-      "danh_sach_phat": [
-        "bitter-hour"
-      ],
+      "danh_sach_phat": [],
       "mo_ta_ky_tu": 0,
       "mo_ta_dong": 0
     },
@@ -71,9 +69,7 @@
     {
       "id": "ioSzyiO_2HM",
       "ten": "KHÔNG MỘT NGƯỜI THỨ BA",
-      "danh_sach_phat": [
-        "bitter-hour"
-      ],
+      "danh_sach_phat": [],
       "mo_ta_ky_tu": 0,
       "mo_ta_dong": 0
     },
@@ -508,8 +504,7 @@
       "id": "Mvo-ARHBR9w",
       "ten": "MÙA ĐÔNG BÊN NGOÀI SÂN MÂY",
       "danh_sach_phat": [
-        "bitter-hour",
-        "long-black"
+        "bitter-hour"
       ],
       "mo_ta_ky_tu": 0,
       "mo_ta_dong": 0
@@ -518,8 +513,7 @@
       "id": "BjOq_m4GbCQ",
       "ten": "ĐƯỢC ANH YÊU MỘT KHẮC",
       "danh_sach_phat": [
-        "bitter-hour",
-        "long-black"
+        "bitter-hour"
       ],
       "mo_ta_ky_tu": 0,
       "mo_ta_dong": 0
@@ -555,7 +549,7 @@
       "id": "BH-6p_eE7OA",
       "ten": "NHỮNG BƯỚC XÔ DÀY EM ĐÃ QUA",
       "danh_sach_phat": [
-        "bitter-hour"
+        "long-black"
       ],
       "mo_ta_ky_tu": 0,
       "mo_ta_dong": 0
@@ -564,8 +558,7 @@
       "id": "oUYTJJ-pDCE",
       "ten": "TÔI  EM  BITTERSWEET",
       "danh_sach_phat": [
-        "bitter-hour",
-        "doppio"
+        "bitter-hour"
       ],
       "mo_ta_ky_tu": 0,
       "mo_ta_dong": 0
@@ -613,8 +606,7 @@
       "id": "AwGKH3Z35JU",
       "ten": "XIN EM ĐÔI CHÚT DẠI KHỜ",
       "danh_sach_phat": [
-        "bitter-hour",
-        "long-black"
+        "bitter-hour"
       ],
       "mo_ta_ky_tu": 0,
       "mo_ta_dong": 0
