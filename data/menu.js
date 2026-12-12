@@ -89,7 +89,7 @@ window.DATA_MENU = [
     album: "Salted Souls",
     playlist: "PLJRwBPulPl0s",
     trang_thai: "mo",
-    mo_ta: "",
+    mo_ta: "Vị giác sắc gọn sau nửa đêm. Quán không rót rượu, chỉ rót những câu chữ thật lòng cho người đang say. Và… bạn có thích Negroni không?",
     gioi_thieu_album: "Cùng lắng chìm vào thứ ma lực của sự từng trải. Căn phòng tình ca, có men, khói, nến và nỗi nhớ - quên. Những mùa cũ đã đi qua từ rất lâu, trầm đắng như vị Negroni trong lòng đêm. Nghe Slow Blues, nghe những vết sẹo đã vắt kiệt lòng qua cay đắng. Uống trọn đêm, để rồi mai... lại nồng nàn ôm đón lấy bình minh.",
   },
   {
