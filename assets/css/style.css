@@ -878,6 +878,7 @@ h2 em {
   color: var(--body-ink);
 }
 
+#tho-body .poem-line { display: block; white-space: nowrap; }
 .lyrics p { margin: 0 0 1.6em; }
 /* Thơ: ở khổ hẹp, cỡ chữ nhỏ lại để không câu nào bị trình duyệt ngắt giữa dòng.
    Cỡ chữ khai bằng rem nên vẫn phóng theo cỡ chữ hệ thống; bề rộng cột giữ nguyên. */

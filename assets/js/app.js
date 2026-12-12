@@ -285,6 +285,36 @@
     return out;
   }
 
+  /* Mỗi câu thơ nằm gọn trên một dòng: câu nào dài hơn bề rộng cột thì tự thu cỡ
+     chữ của riêng câu đó cho vừa, không cắt chữ, không xuống dòng, sàn 12px. */
+  function fitPoemLines(host) {
+    if (!host) return;
+    var w = host.clientWidth;
+    if (!w) return;
+    var lines = host.querySelectorAll(".poem-line");
+    for (var i = 0; i < lines.length; i++) {
+      var el = lines[i];
+      el.style.fontSize = "";
+      var base = parseFloat(getComputedStyle(el).fontSize) || 16;
+      if (el.scrollWidth > w + 0.5) {
+        var size = Math.max(12, base * (w / el.scrollWidth));
+        el.style.fontSize = size.toFixed(2) + "px";
+        if (el.scrollWidth > w + 0.5) {
+          el.style.fontSize = Math.max(12, size * (w / el.scrollWidth)).toFixed(2) + "px";
+        }
+      }
+    }
+  }
+  window.fitPoemLines = fitPoemLines;
+  var fitTimer = null;
+  function refitPoem() {
+    clearTimeout(fitTimer);
+    fitTimer = setTimeout(function () { fitPoemLines($("#tho-body")); }, 120);
+  }
+  window.addEventListener("resize", refitPoem);
+  window.addEventListener("orientationchange", refitPoem);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(refitPoem);
+
   var poemIndex = $("#tho-index");
   if (poemIndex) {
     var pid = param("p");
@@ -298,8 +328,11 @@
       $("#tho-title").textContent = one.ten;
       $("#tho-note").textContent = one.ghi_chu || "";
       $("#tho-body").innerHTML = stanzas(one.dong).map(function (b) {
-        return "<p>" + b.map(esc).join("<br>") + "</p>";
+        return "<p>" + b.map(function (l) {
+          return '<span class="poem-line">' + esc(l) + "</span>";
+        }).join("") + "</p>";
       }).join("");
+      fitPoemLines($("#tho-body"));
       var box = $("#tho-songs");
       if (box) {
         var html = songsOfPoem(one).map(function (s) {
