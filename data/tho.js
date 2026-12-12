@@ -663,13 +663,12 @@ window.DATA_THO = [
   },
   {
     id: "ke-thang-nam",
-    ten: "Kệ Tháng Năm",
+    ten: "Kệ Tháng Năm Từng Làm Ta Xước Xát",
     bai_hat: "ZyUVETwF9yg",
     bai_hat_ten: "KỆ THÁNG NĂM ĐÃ LÀM TA XƯỚC XÁT",
     tap: "Mưa Ngang Dòng Phố Cũ",
     ghi_chu: "Tập thơ: Mưa Ngang Dòng Phố Cũ.",
     dong: [
-      "Từng Làm Ta Xước Xát",
       "Em qua phố,",
       "dấu son màu kiêu hãnh",
       "dẫu áo đời còn bụi lấm, gió chung chiêng",
