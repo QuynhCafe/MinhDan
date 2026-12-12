@@ -1157,6 +1157,10 @@ h2 em {
 .bell:active { transform: scale(0.94); }
 .bell.is-ringing { color: #FAE7C9; background: var(--moss-ink); border-color: var(--moss-ink); }
 
+/* nút nhạc nền nằm ngay cạnh chuông, cùng cỡ */
+.bell--nhac { margin-left: 0.45rem; }
+.bell--nhac[aria-pressed="true"] { color: #FAE7C9; background: var(--moss-ink); border-color: var(--moss-ink); }
+
 .bell-line {
   display: flex;
   align-items: center;
@@ -1416,6 +1420,11 @@ h2 em {
     padding-bottom: 0.1rem;
   }
   .bell { order: 2; margin-left: auto; }
+  .bell--nhac { order: 2; margin-left: 0.35rem; }
+  /* hai nút cạnh nhau trên điện thoại: thu nhỏ một chút để tên quán không bị chen */
+  .bell, .bell--nhac { width: 36px; height: 36px; }
+  .brand { min-width: 0; gap: 0.5rem; }
+  .brand__name { font-size: 0.9rem; letter-spacing: 0.01em; overflow: hidden; text-overflow: ellipsis; }
   .hero { padding-top: 152px; }
   .page-head { padding-top: 148px; }
   .song-hero { padding-top: 142px; }

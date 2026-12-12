@@ -112,6 +112,12 @@ Khi thêm, tab "Bản thơ" trong trang bài hát tự hiện nội dung, và b�
 
 Nút chuông ở góc phải thanh trên cùng: bấm thì rung một tiếng chuông ngắn. Trình duyệt chặn âm thanh tự phát khi mở trang, nên chuông chỉ kêu khi bấm. Nút "Chuông đang bật / Chuông đang tắt" ở chân trang để tắt hẳn; lựa chọn được nhớ trong trình duyệt của người đọc. Tệp tiếng chuông: `assets/audio/chuong.mp3`.
 
+## Nhạc nền
+
+Nút nhạc ở góc phải thanh trên cùng, ngay cạnh chuông: bấm thì phát một đoạn nhạc nền ngắn, bấm lần nữa thì tắt. Mặc định tắt, không tự phát khi mở trang; ai đã bật lần trước thì trang nhớ và phát lại ở cú chạm đầu tiên trên trang.
+
+Tệp: `assets/audio/dem-chay-45s.mp3` — 45 giây, cắt từ giây 19,2 của bản gốc "Đêm Cháy" trong Drive, mp3 96 kbps mono, 528 KB, lặp lại, âm lượng 0,28. Muốn đổi đoạn khác thì cắt lại tệp đó, không cần sửa mã.
+
 ## Đăng lên mạng
 
 Nhà chính thức là **GitHub Pages**, miễn phí, địa chỉ dạng `https://<tên-tài-khoản>.github.io/<tên-kho>/`. Hướng dẫn từng bước nằm trong tệp riêng gửi kèm.

@@ -521,6 +521,52 @@
     }
   }
 
+  /* ---------- nhạc nền ---------- */
+
+  var nhac = $("#nhac"), nhacAudio = $("#nhac-audio");
+  if (nhac && nhacAudio) {
+    var NHAC_KEY = "quynh-cafe-nhac";
+    function nhacGet() { try { return localStorage.getItem(NHAC_KEY); } catch (e) { return null; } }
+    function nhacSet(v) { try { localStorage.setItem(NHAC_KEY, v); } catch (e) {} }
+
+    nhacAudio.volume = 0.28;
+
+    function nhacPaint() {
+      var on = !nhacAudio.paused;
+      nhac.setAttribute("aria-pressed", on ? "true" : "false");
+      nhac.setAttribute("aria-label", on ? "Tắt nhạc nền" : "Bật nhạc nền");
+      nhac.setAttribute("title", on ? "Tắt nhạc nền" : "Bật nhạc nền");
+    }
+
+    function nhacPlay() {
+      var p = nhacAudio.play();
+      if (p && p.catch) p.catch(function () {});
+      nhacPaint();
+    }
+
+    nhac.addEventListener("click", function () {
+      if (nhacAudio.paused) { nhacSet("on"); nhacPlay(); }
+      else { nhacSet("off"); nhacAudio.pause(); nhacPaint(); }
+    });
+
+    nhacAudio.addEventListener("play", nhacPaint);
+    nhacAudio.addEventListener("pause", nhacPaint);
+    nhacPaint();
+
+    /* lần trước đã bật: đợi cú chạm đầu tiên trên trang rồi mới phát,
+       vì trình duyệt chặn âm thanh tự phát khi vừa mở trang */
+    if (nhacGet() === "on") {
+      var nhacStart = function (e) {
+        if (nhac.contains(e.target)) return;
+        document.removeEventListener("pointerdown", nhacStart, true);
+        document.removeEventListener("keydown", nhacStart, true);
+        nhacPlay();
+      };
+      document.addEventListener("pointerdown", nhacStart, true);
+      document.addEventListener("keydown", nhacStart, true);
+    }
+  }
+
   /* ---------- thanh trên cùng ---------- */
 
   var bar = $("#topbar");
