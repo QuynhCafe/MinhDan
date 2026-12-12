@@ -295,7 +295,8 @@
       var conDau = document.querySelector(".que__seal");
       if (conDau) {
         var rDau = conDau.getBoundingClientRect();
-        if (rDau.width) rong = rong - rDau.width - 12;
+        var rTrai = el.getBoundingClientRect().left;
+        if (rDau.width) rong = Math.min(rong, rDau.left - rTrai - 8);
       }
       if (!rong || rong < 40) return;
       /* ghim bề rộng để câu không tự làm thiệp rộng ra, rồi mới đo */
@@ -308,7 +309,7 @@
         if (el.scrollWidth > rong + 0.5) {
           el.style.fontSize = "10px";
           el.style.whiteSpace = "normal";
-          el.style.width = "auto";
+          el.style.width = rong + "px";
         }
       }
     }
