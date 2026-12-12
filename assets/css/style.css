@@ -2817,7 +2817,7 @@ a.back { min-height: 24px; display: inline-flex; align-items: center; }
 }
 .thu__error { margin: 1rem 0 0; font-size: 0.92rem; color: #8a2f22; }
 .thu__error a { color: #8a2f22; }
-.thu__done { margin: 0; font-size: 0.95rem; color: var(--body-muted); text-align: center; }
+.thu__done { margin: 0.9rem 0 0; font-size: 0.95rem; color: var(--gold-cream); text-align: center; }
 .thu__frame { display: none; }
 @media (max-width: 560px) {
   .thu__envelope { padding: 2.6rem 1.1rem 2rem; }
