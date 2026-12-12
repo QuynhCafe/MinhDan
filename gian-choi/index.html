@@ -45,7 +45,7 @@
 </script>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/playwrite-vn.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/style.css?v=20261213b">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261213c">
 </head>
 <body class="event-page">
 <a class="skip" href="#main">Tới nội dung</a>
@@ -214,6 +214,7 @@
         </button>
         <p class="hoa__dem"><span class="hoa__so" id="hoa-so">0</span> <span id="hoa-chu">bông hoa đã gửi về quán</span></p>
         <span class="hoa__roi" id="hoa-roi" aria-hidden="true"></span>
+        <iframe class="hoa__frame" name="hoa-gui" id="hoa-gui" title="Khung gửi hoa" hidden></iframe>
       </div>
 
       <noscript>
@@ -558,6 +559,8 @@
 
     function datSo(n) {
       if (typeof n !== "number" || !isFinite(n) || n < 0) return;
+      /* không để số tụt xuống: trang tính đã xuất bản cập nhật chậm hơn lúc bấm */
+      if (n < dangHien) return;
       dangHien = n;
       so.textContent = String(n);
     }
@@ -600,19 +603,34 @@
       so.classList.add("is-nhay");
     }
 
+    /* gửi bằng một biểu mẫu thật, đăng vào khung ẩn: cùng cách trang vẫn gửi thư,
+       nên không vướng mã fbzx mà kiểu fetch hay bị chặn */
+    function guiThat() {
+      try {
+        var f = document.createElement("form");
+        f.method = "POST";
+        f.action = FORM;
+        f.target = "hoa-gui";
+        f.style.display = "none";
+        var o = document.createElement("input");
+        o.type = "hidden";
+        o.name = ENTRY;
+        o.value = DICH;
+        f.appendChild(o);
+        document.body.appendChild(f);
+        f.submit();
+        setTimeout(function () {
+          if (f.parentNode) f.parentNode.removeChild(f);
+        }, 3000);
+      } catch (e) {}
+    }
+
     nut.addEventListener("click", function () {
       if (!gui()) return;
       roiBong();
       datSo(dangHien + 1);
-      try {
-        fetch(FORM, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
-          body: ENTRY + "=" + encodeURIComponent(DICH)
-        }).catch(function () {});
-      } catch (e) {}
-      setTimeout(docSo, 2500);
+      guiThat();
+      setTimeout(docSo, 4000);
     });
 
     docSo();
