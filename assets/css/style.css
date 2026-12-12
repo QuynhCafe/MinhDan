@@ -675,6 +675,24 @@ h2 em {
   .quote__sign { font-size: 0.85em; letter-spacing: 0; }
 }
 
+/* chữ ký tay (ảnh nền trong) */
+.signature-mark {
+  display: block;
+  height: clamp(96px, 9.5vw, 136px);
+  width: auto;
+  margin-top: 30px;
+}
+
+.signature-mark--hi {
+  margin: 24px auto 0;
+  height: clamp(88px, 8.5vw, 120px);
+}
+
+@media (max-width: 700px) {
+  .signature-mark { height: 104px; margin-top: 26px; }
+  .signature-mark--hi { height: 96px; }
+}
+
 .ornament {
   display: flex;
   align-items: center;
