@@ -700,8 +700,7 @@ h2 em {
 }
 
 @media (max-width: 700px) {
-  .signature-mark { height: 104px; margin-top: 26px; }
-  .signature-mark--hi { height: 96px; }
+  .signature-mark { margin-top: 26px; }
 }
 
 .ornament {
