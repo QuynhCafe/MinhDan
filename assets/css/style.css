@@ -2835,7 +2835,21 @@ a.back { min-height: 24px; display: inline-flex; align-items: center; }
   font-display: block;
 }
 
-/* chữ viết tay CHỈ ở tiêu đề lá thư và ô người ta viết; phần còn lại giữ font của trang */
+/* chữ viết tay CHỈ ở tiêu đề lá thư */
 .thu__env-label { font-family: "Thu Tay", "Cormorant Garamond", serif; font-size: clamp(1.02rem, 5.2vw, 1.3rem); }
-.thu__input { font-family: "Thu Tay", "Cormorant Garamond", serif; font-size: 1.1rem; line-height: 1.6; }
-.thu__input::placeholder { font-family: "Thu Tay", "Cormorant Garamond", serif; }
+/* mọi chữ còn lại của lá thư dùng đúng font của khối mở đầu video (Cormorant Garamond) */
+.thu__paper,
+.thu__head,
+.thu__label,
+.thu__hint,
+.thu__choice,
+.thu__choice span,
+.thu__send,
+.thu__close,
+.thu__done,
+.thu__env-hint,
+.thu__error,
+.thu__input {
+  font-family: var(--serif);
+}
+.thu__input { font-size: 1.1rem; line-height: 1.6; }
