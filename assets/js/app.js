@@ -126,7 +126,10 @@
   /* ---------- trang chủ: bảy bài mới ---------- */
 
   var latestGrid = $("#grid-moi");
-  if (latestGrid) renderCards(latestGrid, S.slice(0, 7), true);
+  if (latestGrid) {
+    var newest = S.slice().sort(function (a, b) { return String(b.ngay || "").localeCompare(String(a.ngay || "")); });
+    renderCards(latestGrid, newest.slice(0, 7), true);
+  }
 
   /* ---------- gian đêm: tất cả bài, lọc theo ly ---------- */
 
