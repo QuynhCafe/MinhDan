@@ -2955,7 +2955,7 @@ a.back { min-height: 24px; display: inline-flex; align-items: center; }
   white-space: nowrap;
 }
 .hi-title__steps { display: block; }
-.hi-title__step { margin-left: 5.3em; }
+.hi-title__step { margin-left: 5.78em; }
 .signature-mark--hi-paper {
   position: absolute;
   left: 0;
@@ -2967,7 +2967,7 @@ a.back { min-height: 24px; display: inline-flex; align-items: center; }
 
 /* Máy tính: kéo khối tên lại gần chữ ký, chừa thêm chỗ trước cột chữ */
 @media (min-width: 900px) {
-  .hi-title__step { margin-left: 4.99em; }
+  .hi-title__step { margin-left: 5.13em; }
 }
 
 /* Trang Một Chiếc Ghế Trống: khối luật và form gửi bài */
