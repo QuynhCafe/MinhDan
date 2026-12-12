@@ -2984,3 +2984,10 @@ a.back { min-height: 24px; display: inline-flex; align-items: center; }
   line-height: 1.85;
   color: var(--body-muted);
 }
+.ghe__done {
+  margin-top: clamp(1.6rem, 4vw, 2.1rem);
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  line-height: 1.7;
+  color: var(--moss-ink);
+}
