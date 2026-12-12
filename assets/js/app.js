@@ -1,6 +1,6 @@
 /* Minh Đan · Quỳnh Cafe — phần chạy của trang.
    Đọc dữ liệu trong thư mục data/ rồi dựng menu đêm, danh sách bài, trang một ly,
-   trang một bài hát, thơ, gallery, tản văn, và nút chuông. Không cần bước build nào. */
+   trang một bài hát, thơ, gallery, tản văn, và nút nhạc nền. Không cần bước build nào. */
 
 (function () {
   "use strict";
@@ -475,50 +475,6 @@
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && shelfMenu.open) { shelfMenu.open = false; shelfMenu.querySelector("summary").focus(); }
     });
-  }
-
-  /* ---------- chuông ---------- */
-
-  var bell = $("#bell"), toggle = $("#bell-toggle"), audio = $("#bell-audio");
-  if (bell && audio) {
-    var CHUONG = (function () {
-      /* trang nằm trong thư mục con (như /gian-choi/) tự khai đường dẫn riêng */
-      var el = document.getElementById("bell-audio");
-      var rieng = el && el.getAttribute("data-chuong");
-      return rieng || "assets/audio/nhung-buoc-tran-mong-mi.mp3";
-    })();
-    var KEY = "quynh-cafe-chuong";
-    function getPref() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
-    function setPref(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
-
-    function applyPref() {
-      var off = getPref() === "off";
-      bell.hidden = off;
-      if (toggle) {
-        toggle.setAttribute("aria-pressed", off ? "false" : "true");
-        toggle.textContent = off ? "Chuông đang tắt" : "Chuông đang bật";
-      }
-    }
-    applyPref();
-
-    bell.addEventListener("click", function () {
-      try {
-        bell.classList.add("is-ringing");
-        setTimeout(function () { bell.classList.remove("is-ringing"); }, 1400);
-        if (audio.getAttribute("src") !== CHUONG) audio.setAttribute("src", CHUONG);
-        audio.load();
-        audio.currentTime = 0;
-        var p = audio.play();
-        if (p && p.catch) p.catch(function () {});
-      } catch (e) {}
-    });
-
-    if (toggle) {
-      toggle.addEventListener("click", function () {
-        setPref(getPref() === "off" ? "on" : "off");
-        applyPref();
-      });
-    }
   }
 
   /* ---------- nhạc nền ---------- */
