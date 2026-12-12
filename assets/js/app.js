@@ -94,6 +94,7 @@
       '<a class="card__frame" href="' + url + '" target="_blank" rel="noopener" data-title="' + esc(song.ten) + '" data-drink="' + esc(song.ly || "") + '" aria-label="Nghe ' + esc(song.ten) + ' trên YouTube">' + no +
       '<img src="' + coverOf(song.id) + '" alt="Ảnh bìa bài ' + esc(song.ten) + '" loading="lazy" width="640" height="360"></a>' +
       '<a class="card__title" href="' + url + '" target="_blank" rel="noopener">' + esc(song.ten) + "</a>" +
+      '<span class="card__byline">Thơ: Minh Đan · Nhạc: Thường Duệ Hi</span>' +
       '<span class="card__meta">' + drinkLine + lyricsLink + "</span>" +
       "</div>";
   }
@@ -358,7 +359,8 @@
     } else {
       poemIndex.innerHTML = THO.map(function (p) {
         return '<a class="row-link" href="tho.html?p=' + encodeURIComponent(p.id) + '">' +
-          '<span class="row-link__title">' + esc(p.ten) + "</span></a>";
+          '<span class="row-link__title">' + esc(p.ten) + "</span>" +
+          '<span class="row-link__meta">Minh Đan</span></a>';
       }).join("");
     }
   }
