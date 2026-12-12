@@ -690,7 +690,7 @@ h2 em {
 
 .signature-mark--hi-paper {
   margin: 18px auto 0;
-  height: clamp(36px, 9vw, 56px);
+  height: clamp(48px, 11vw, 72px);
   width: auto;
 }
 
