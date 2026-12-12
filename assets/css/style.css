@@ -1284,6 +1284,21 @@ h2 em {
   text-underline-offset: 0.18em;
 }
 .tab-note a:hover { color: var(--brown); }
+.nhat-ky {
+  margin: clamp(2.4rem, 5vw, 3.4rem) 0 0;
+  padding-top: clamp(1.4rem, 3vw, 2rem);
+  border-top: 1px solid var(--line);
+}
+.nhat-ky .kicker { margin: 0 0 0.9rem; }
+.nhat-ky__body {
+  max-width: 62ch;
+  font-family: var(--serif);
+  font-size: 1.02rem;
+  line-height: 1.9;
+  color: var(--body-ink);
+}
+.nhat-ky__body p { margin: 0 0 1.1em; }
+.nhat-ky__body p:last-child { margin-bottom: 0; }
 .tab-note {
   margin: clamp(1.2rem, 3vw, 1.8rem) 0 0;
   padding-top: 0.9rem;

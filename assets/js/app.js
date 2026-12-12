@@ -384,6 +384,13 @@
       }).join("");
       $("#lyric-song").href = "vo-vi.html?v=" + encodeURIComponent(oneL.id);
       $("#lyric-yt").href = YT + oneL.id;
+      var nk = (window.DATA_NHAT_KY || {})[oneL.id];
+      var nkParas = Array.isArray(nk) ? nk : (typeof nk === "string" ? [nk] : []);
+      var nkBox = $("#nhat-ky"), nkBody = $("#nhat-ky-body");
+      if (nkBox && nkBody && nkParas.length) {
+        nkBody.innerHTML = nkParas.map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("");
+        nkBox.hidden = false;
+      }
     } else if (!withLoi.length) {
       lyricIndex.innerHTML = '<p class="empty">Chưa có lời bài nào trong dữ liệu.</p>';
     } else {
