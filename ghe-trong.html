@@ -122,7 +122,7 @@
 }
 </script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/style.css?v=20261214n">
+<link rel="stylesheet" href="assets/css/style.css?v=20261214o">
 </head>
 <body>
 <a class="skip" href="#main">Tới nội dung</a>
@@ -181,14 +181,59 @@
 
       <h2 class="guest__head">Cách gửi</h2>
       <ol class="guest__steps">
-        <li><span>Viết xong, gửi về <a href="mailto:ambar.nomoremartini@gmail.com">ambar.nomoremartini@gmail.com</a>. Thư riêng, như mọi thư khác gửi về quán.</span></li>
         <li><span>Quán đọc trước, rồi mới quyết định. Nếu hợp, lời của bạn được đặt lên trang này, dưới tên bạn hoặc không tên, tuỳ bạn dặn trong thư.</span></li>
         <li><span>Trang này không tự đăng. Lời gửi đến không hiện ra ngay, và không phải lời nào cũng lên đây. Nếu chưa hợp, quán vẫn giữ lại và trả lời bạn.</span></li>
       </ol>
 
-      <p class="guest__cta"><a class="btn btn--moss" href="mailto:ambar.nomoremartini@gmail.com?subject=M%E1%BB%99t%20Chi%E1%BA%BFc%20Gh%E1%BA%BF%20Tr%E1%BB%91ng%20%E2%80%94%20l%E1%BB%9Di%20g%E1%BB%ADi&body=T%C3%AAn%20mu%E1%BB%91n%20k%C3%BD%20(ho%E1%BA%B7c%20%22kh%C3%B4ng%20t%C3%AAn%22)%3A%0A%0AL%E1%BB%9Di%20g%E1%BB%ADi%3A%0A">Viết cho chiếc ghế trống</a></p>
+      <form class="thu__paper ghe__form" id="ghe-form" action="https://docs.google.com/forms/d/e/1FAIpQLSdrnhgxP4dXu1D48GNnwLyIw3UzJS-XbpWARpgJYvjp81AkUg/formResponse" method="post" target="ghe-gui">
+        <p class="thu__head">Viết cho chiếc ghế trống</p>
+
+        <div class="thu__field">
+          <label class="thu__label" for="ghe-butdanh">Bút danh</label>
+          <p class="thu__hint" id="ghe-butdanh-hint">Để trống nếu muốn ẩn danh</p>
+          <input class="thu__input" id="ghe-butdanh" name="entry.1760340428" type="text" autocomplete="nickname" aria-describedby="ghe-butdanh-hint">
+        </div>
+
+        <div class="thu__field">
+          <label class="thu__label" for="ghe-bai">Bài gửi</label>
+          <textarea class="thu__input thu__input--area" id="ghe-bai" name="entry.1281627774" rows="8" required aria-required="true"></textarea>
+        </div>
+
+        <fieldset class="thu__field thu__field--set">
+          <legend class="thu__label">Đăng thế nào</legend>
+          <div class="thu__choices">
+            <label class="thu__choice"><input type="radio" name="entry.910200707" value="Nêu bút danh" checked><span>Nêu bút danh</span></label>
+            <label class="thu__choice"><input type="radio" name="entry.910200707" value="Ẩn danh"><span>Ẩn danh</span></label>
+          </div>
+        </fieldset>
+
+        <div class="thu__field">
+          <label class="thu__choice thu__choice--single"><input type="checkbox" name="entry.87291901" value="Đồng ý"><span>Tôi cho phép quán đăng bài này lên trang</span></label>
+        </div>
+
+        <p class="thu__error" id="ghe-loi" role="alert" hidden>Chưa gửi được. <a href="https://docs.google.com/forms/d/e/1FAIpQLSdrnhgxP4dXu1D48GNnwLyIw3UzJS-XbpWARpgJYvjp81AkUg/viewform" target="_blank" rel="noopener">Gửi qua đây</a>.</p>
+
+        <div class="thu__actions">
+          <button class="thu__send" type="submit">Gửi bài</button>
+        </div>
+      </form>
+
+      <p class="thu__done" id="ghe-xong" role="status" hidden>Cảm ơn bạn đã gửi bài về quán.</p>
+
+      <iframe class="thu__frame" name="ghe-gui" id="ghe-gui" title="Khung gửi bài" hidden></iframe>
 
       <p class="guest__fine">Địa chỉ thư của bạn không được đăng ở đâu trên trang này. Không có phí gì, và không cần tài khoản.</p>
+
+      <h2 class="guest__head">Luật của chiếc ghế</h2>
+      <ul class="ghe__rules">
+        <li>1. Bài gửi về đây là để xin đăng lên trang này, không phải để xin một bài hát hay một lời đáp riêng. Muốn vậy thì qua Quầy Tương Tác.</li>
+        <li>2. Quán đọc trước, chọn sau. Không phải bài nào cũng lên trang.</li>
+        <li>3. Được ký tên thật, ký bút danh, hoặc để trống. Ghi rõ ngay trong bài gửi.</li>
+        <li>4. Quán sửa lỗi chính tả và cắt gọn cho sáng, không đổi ý của bạn. Chỗ nào sửa nhiều, quán hỏi lại trước.</li>
+        <li>5. Bài vẫn là của bạn. Đăng rồi, quán không dùng bài vào việc khác như đọc thành nhạc, in, hay đăng nơi khác, nếu bạn không đồng ý riêng.</li>
+        <li>6. Không nhận bài chép của người khác, bài xúc phạm ai, hay bài có thông tin riêng của người khác chưa được họ cho phép.</li>
+      </ul>
+      <p class="guest__fine">Địa chỉ thư của bạn không hiện ở đâu trên trang.</p>
       <p class="credit-note">Những ngăn khác trên khay: <a href="gallery.html">Một Viên Đường</a>, <a href="mot-chut-men.html">Một Chút Men</a>, <a href="tan-man.html">Một Nhúm Mặn</a>, <a href="thia-mat.html">Một Thìa Mật</a>, <a href="giot-dang.html">Một Giọt Đắng</a>.</p>
     </div>
   </div>
@@ -245,5 +290,35 @@
   <script src="data/tan-man.js" defer></script>
   <script src="data/thia-mat.js" defer></script>
   <script src="assets/js/app.js?v=20261212d" defer></script>
+  <script>
+  /* Gửi bài cho chiếc ghế trống: ghi vào biểu mẫu "Bài Ghế Trống" (tab riêng trong bảng Thư Gửi Quán). */
+  (function () {
+    var form = document.getElementById("ghe-form");
+    if (!form) return;
+    var xong = document.getElementById("ghe-xong");
+    var loi = document.getElementById("ghe-loi");
+    var khung = document.getElementById("ghe-gui");
+    var daGui = false, henLoi = null;
+
+    form.addEventListener("submit", function (e) {
+      if (!form.checkValidity()) { e.preventDefault(); form.reportValidity(); return; }
+      daGui = true;
+      loi.hidden = true;
+      clearTimeout(henLoi);
+      henLoi = setTimeout(function () { if (xong.hidden) loi.hidden = false; }, 9000);
+    });
+
+    khung.addEventListener("load", function () {
+      if (!daGui) return;
+      daGui = false;
+      clearTimeout(henLoi);
+      form.hidden = true;
+      form.reset();
+      xong.hidden = false;
+      xong.setAttribute("tabindex", "-1");
+      xong.focus();
+    });
+  })();
+  </script>
 </body>
 </html>
