@@ -2374,7 +2374,7 @@ html.cua-mo #main { animation: cua-len 700ms cubic-bezier(0.22, 0.61, 0.36, 1) b
 /* ba lời nhắn mẫu, in nhạt như trích dẫn */
 .loi-nhan {
   margin: clamp(1.4rem, 3.5vw, 2rem) 0 0;
-  padding: 0 0 0 clamp(1rem, 3vw, 1.3rem);
+  padding: 0 0 0 clamp(1.15rem, 3.4vw, 1.5rem);
   border-left: 1px solid rgba(178, 138, 74, 0.5);
   display: grid;
   gap: 0.85rem;
@@ -2386,23 +2386,12 @@ html.cua-mo #main { animation: cua-len 700ms cubic-bezier(0.22, 0.61, 0.36, 1) b
   line-height: 1.9;
   color: var(--verse-ink);
 }
-/* nhãn nhỏ cho rõ đây là thư mẫu: font thường của trang, in hoa nhỏ, không lẫn với tiêu đề mục */
-.loi-nhan p.loi-nhan__label {
-  font-family: var(--sans);
-  font-size: 0.7rem;
-  font-weight: 500;
-  font-style: normal;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  line-height: 1.4;
-  color: var(--moss-lit);
-  margin: 0 0 -0.35rem;
-}
-/* ba đoạn mẫu: nghiêng, nhạt hơn chữ nội dung, lùi vào sau đường kẻ mảnh bên trái */
-.loi-nhan p:not(.loi-nhan__label) {
+/* ba đoạn thư mẫu: chỉ khác đi bằng hình thức, không thêm chữ nào
+   - lùi vào so với mép nội dung, sau một đường kẻ mảnh chạy suốt khối
+   - chữ nghiêng, màu nhạt hơn chữ thường của trang */
+.loi-nhan p {
   font-style: italic;
   color: var(--body-muted);
-  padding-left: 0.15rem;
 }
 
 /* tấm dẫn sang ngăn của người đọc */
@@ -2513,8 +2502,7 @@ body.event-page {
 .event-page main .section-title__en::after { background: var(--cream-line); opacity: 1; }
 .event-page main .section-title__note,
 .event-page main .guest__invite,
-.event-page main .loi-nhan p:not(.loi-nhan__label) { color: var(--cream-soft); }
-.event-page main .loi-nhan p.loi-nhan__label { color: var(--cream-soft); }
+.event-page main .loi-nhan p { color: var(--cream-soft); }
 .event-page main .play__note,
 .event-page main .credit-note { color: var(--cream-soft); }
 .event-page main .credit-note a { color: var(--cream); text-decoration-color: var(--cream-line); }
