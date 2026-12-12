@@ -437,7 +437,7 @@
   var tvList = $("#tan-van-list");
   if (tvList) {
     if (!TV.length) {
-      tvList.innerHTML = '<div class="empty-state"><p class="empty">Chưa có bài nào. Ngăn này để dành cho những đoạn ngắn viết vội, khi cà phê còn ấm.</p><p class="credit-note">Bài đầu tiên sẽ nằm ở đây khi bạn thêm vào <code>data/tan-van.js</code>.</p></div>';
+      tvList.innerHTML = '<div class="empty-state"><p class="empty">... vài ngày nữa chúng ta sẽ gặp lại nơi này, Hi sẽ mời bạn ngắm bình minh.</p></div>';
     } else {
       tvList.innerHTML = TV.map(function (t) {
         return '<article class="prose-piece"><h2 class="prose-piece__title">' + esc(t.ten) + "</h2>" +
@@ -468,14 +468,14 @@
   if (tmList) {
     tmList.innerHTML = TM.length
       ? TM.map(function (t) { return pieceHTML(t, "Minh Đan", ""); }).join("")
-      : '<div class="empty-state"><p class="empty">Chưa có bài nào. Ngăn này để dành cho cảm nhận về từng bài hát, mở đầu bằng bài của Minh Đan, sau đó là bài của người nghe gửi về.</p><p class="credit-note">Bài đầu tiên sẽ nằm ở đây khi bạn thêm vào <code>data/tan-man.js</code>.</p></div>';
+      : '<div class="empty-state"><p class="empty">... vài ngày nữa chúng ta sẽ gặp lại nơi này, Hi sẽ mời bạn ngắm bình minh.</p></div>';
   }
 
   var thmList = $("#thia-mat-list");
   if (thmList) {
     thmList.innerHTML = THM.length
       ? THM.map(function (t) { return pieceHTML(t, "Thường Duệ Hi", ""); }).join("")
-      : '<div class="empty-state"><p class="empty">Chưa có bài nào. Ngăn này để dành cho những đoạn Thường Duệ Hi viết.</p><p class="credit-note">Bài đầu tiên sẽ nằm ở đây khi bạn thêm vào <code>data/thia-mat.js</code>. Người viết luôn được ghi là Thường Duệ Hi.</p></div>';
+      : '<div class="empty-state"><p class="empty">... vài ngày nữa chúng ta sẽ gặp lại nơi này, Hi sẽ mời bạn ngắm bình minh.</p></div>';
   }
 
   /* ---------- menu ngăn: đóng khi bấm ra ngoài hoặc bấm một mục ---------- */
