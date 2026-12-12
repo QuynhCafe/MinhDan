@@ -44,7 +44,7 @@
 }
 </script>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/css/style.css?v=20261212l">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261212m">
 </head>
 <body class="event-page">
 <a class="skip" href="#main">Tới nội dung</a>
@@ -351,22 +351,16 @@
       var cs = getComputedStyle(host);
       var rong = host.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
       /* con dấu nằm ở góc dưới bên phải: chừa chỗ cho nó, không để chữ chạy xuống dưới */
-      var conDau = document.querySelector(".que__seal");
-      if (conDau) {
-        var rDau = conDau.getBoundingClientRect();
-        var rTrai = el.getBoundingClientRect().left;
-        if (rDau.width) rong = Math.min(rong, rDau.left - rTrai - 8);
-      }
       if (!rong || rong < 40) return;
       /* ghim bề rộng để câu không tự làm thiệp rộng ra, rồi mới đo */
       el.style.whiteSpace = "nowrap";
       el.style.width = rong + "px";
       if (el.scrollWidth > rong + 0.5) {
         var co = parseFloat(getComputedStyle(el).fontSize) || 12;
-        var moi = Math.max(10, co * (rong / el.scrollWidth));
+        var moi = Math.max(9.5, co * (rong / el.scrollWidth));
         el.style.fontSize = moi.toFixed(2) + "px";
         if (el.scrollWidth > rong + 0.5) {
-          el.style.fontSize = "10px";
+          el.style.fontSize = "9.5px";
           el.style.whiteSpace = "normal";
           el.style.width = rong + "px";
         }
