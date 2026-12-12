@@ -45,7 +45,7 @@
 </script>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/playwrite-vn.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/style.css?v=20261212y">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261212z">
 </head>
 <body class="event-page">
 <a class="skip" href="#main">Tới nội dung</a>
@@ -198,6 +198,23 @@
       <p class="thu__done" id="thu-xong" role="status" hidden>Cảm ơn bạn đã gửi thư về quán.</p>
 
       <iframe class="thu__frame" name="thu-gui" id="thu-gui" title="Khung gửi thư" hidden></iframe>
+
+      <div class="hoa" id="hoa">
+        <button class="hoa__btn" id="hoa-tang" type="button" aria-label="Tặng quán một bông hoa">
+          <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+            <g fill="none" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round">
+              <ellipse cx="24" cy="15.5" rx="4.2" ry="7.5"/>
+              <ellipse cx="24" cy="15.5" rx="4.2" ry="7.5" transform="rotate(72 24 24)"/>
+              <ellipse cx="24" cy="15.5" rx="4.2" ry="7.5" transform="rotate(144 24 24)"/>
+              <ellipse cx="24" cy="15.5" rx="4.2" ry="7.5" transform="rotate(216 24 24)"/>
+              <ellipse cx="24" cy="15.5" rx="4.2" ry="7.5" transform="rotate(288 24 24)"/>
+              <circle cx="24" cy="24" r="2.4"/>
+            </g>
+          </svg>
+        </button>
+        <p class="hoa__dem"><span class="hoa__so" id="hoa-so">0</span> <span id="hoa-chu">bông hoa đã gửi về quán</span></p>
+        <span class="hoa__roi" id="hoa-roi" aria-hidden="true"></span>
+      </div>
 
       <noscript>
         <p class="thu__hint">Trình duyệt đang tắt JavaScript. <a href="https://docs.google.com/forms/d/e/1FAIpQLSed-Apj9dWqMlHtDyT0aw7QBNaVPIAjNfQLy4ISamsRluV7BA/viewform" target="_blank" rel="noopener">Gửi qua đây</a>.</p>
@@ -517,6 +534,91 @@
       xong.focus();
     });
   })();
+  <script>
+  /* Tặng hoa cho quán.
+     Ghi: mỗi bông là một dòng mới trong biểu mẫu "Tặng hoa cho quán"
+          (câu trả lời chảy vào trang tính "Hoa" của bảng Thư Gửi Quán).
+     Đọc: đếm số dòng của trang tính "Hoa" đã xuất bản lên web (chỉ trang Hoa, không phải cả bảng).
+     Sau này tặng hoa cho một tác phẩm Phòng Trà: đổi DICH thành mã của tác phẩm đó. */
+  (function () {
+    var FORM = "https://docs.google.com/forms/d/e/1FAIpQLSdOq_F1XdMvzrbUvlP-5g58uW7vIZWJKAqKXNTi1T_sh3-dfg/formResponse";
+    var CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSv5kz3tnO1ewVs4EvhlsyrfAn8GuEFG8o1UTkhfZ51ucDvYF2to2l_grT_JHlEb4cy-O3puIyq63WY/pub?gid=1551782318&single=true&output=csv";
+    var ENTRY = "entry.1802386050";
+    var DICH = "quan";
+    var KHOA = "hoa-quan-lan-cuoi";
+    var CHO = 2000;
+
+    var nut = document.getElementById("hoa-tang");
+    var so = document.getElementById("hoa-so");
+    var roi = document.getElementById("hoa-roi");
+    if (!nut || !so) return;
+    var dangHien = 0;
+
+    function datSo(n) {
+      if (typeof n !== "number" || !isFinite(n) || n < 0) return;
+      dangHien = n;
+      so.textContent = String(n);
+    }
+
+    function demDong(text) {
+      var dong = String(text).split(/\r?\n/);
+      var n = 0;
+      for (var i = 0; i < dong.length; i++) {
+        var d = dong[i].trim();
+        if (!d) continue;
+        if (i === 0 && /^"?Dấu thời gian/i.test(d)) continue;
+        n++;
+      }
+      return n;
+    }
+
+    function docSo() {
+      return fetch(CSV, { cache: "no-store" })
+        .then(function (r) { return r.ok ? r.text() : Promise.reject(new Error("http")); })
+        .then(function (t) { datSo(demDong(t)); })
+        .catch(function () { /* mạng lỗi: giữ số đang hiện */ });
+    }
+
+    function gui() {
+      try {
+        var cu = parseInt(localStorage.getItem(KHOA) || "0", 10);
+        if (cu && Date.now() - cu < CHO) return false;
+        localStorage.setItem(KHOA, String(Date.now()));
+      } catch (e) {}
+      return true;
+    }
+
+    function roiBong() {
+      if (!roi) return;
+      roi.classList.remove("is-roi");
+      void roi.offsetWidth;
+      roi.classList.add("is-roi");
+      so.classList.remove("is-nhay");
+      void so.offsetWidth;
+      so.classList.add("is-nhay");
+    }
+
+    nut.addEventListener("click", function () {
+      if (!gui()) return;
+      roiBong();
+      datSo(dangHien + 1);
+      try {
+        fetch(FORM, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+          body: ENTRY + "=" + encodeURIComponent(DICH)
+        }).catch(function () {});
+      } catch (e) {}
+      setTimeout(docSo, 2500);
+    });
+
+    docSo();
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden) docSo();
+    });
+  })();
+  </script>
   </script>
 </body>
 </html>
