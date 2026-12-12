@@ -693,6 +693,11 @@ h2 em {
   height: clamp(96px, 7vw, 110px);
 }
 
+.signature-mark--dan {
+  height: auto;
+  width: clamp(150px, 40vw, 168px);
+}
+
 @media (max-width: 700px) {
   .signature-mark { height: 104px; margin-top: 26px; }
   .signature-mark--hi { height: 96px; }
