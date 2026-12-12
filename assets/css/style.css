@@ -2046,6 +2046,8 @@ a.menu-board__row:hover .menu-board__en { color: var(--moss-ink); }
   line-height: 1.35;
   color: var(--moss-ink);
 }
+/* câu dài trong bảng xổ xuống phải xuống dòng, không được nới rộng bảng */
+.shelfmenu__title .bi { white-space: normal; }
 
 .home-page .shelfmenu__hint {
   margin: 0;
