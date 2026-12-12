@@ -879,6 +879,15 @@ h2 em {
 }
 
 .lyrics p { margin: 0 0 1.6em; }
+/* Thơ: ở khổ hẹp, cỡ chữ nhỏ lại để không câu nào bị trình duyệt ngắt giữa dòng.
+   Cỡ chữ khai bằng rem nên vẫn phóng theo cỡ chữ hệ thống; bề rộng cột giữ nguyên. */
+@media (max-width: 639px) { #tho-body { max-width: 25.17rem; font-size: 1.04rem; } }
+@media (max-width: 414px) { #tho-body { font-size: 0.98rem; } }
+@media (max-width: 389px) { #tho-body { font-size: 0.90rem; } }
+@media (max-width: 359px) { #tho-body { font-size: 0.82rem; } }
+@media (max-width: 329px) { #tho-body { font-size: 0.79rem; } }
+
+
 .lyrics p:last-child { margin-bottom: 0; }
 
 .lyrics .refrain {
