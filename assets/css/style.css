@@ -1925,7 +1925,7 @@ a.menu-board__row:hover .menu-board__en { color: var(--moss-ink); }
 /* hẹp hơn mức này thì mục YouTube rơi xuống dòng dưới, nên ẩn khỏi thanh trên;
    chân trang vẫn giữ liên kết YouTube */
 @media (max-width: 470px) {
-  .nav__yt { display: none; }
+  .nav a.nav__yt { display: none; }
 }
 
 /* --- nhãn điều hướng: bản đầy đủ trên máy lớn, bản ngắn trên điện thoại --- */
