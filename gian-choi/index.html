@@ -44,7 +44,7 @@
 }
 </script>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/css/style.css?v=20261212j">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261212k">
 </head>
 <body class="event-page">
 <a class="skip" href="#main">Tới nội dung</a>
@@ -169,7 +169,66 @@
 
 <section class="band band--tight" id="viet-cho-quan">
   <div class="wrap">
-    <p class="credit-note">Viết cho quán: <a href="../ghe-trong.html">một chiếc ghế trống, nơi này bạn ngồi xuống và viết</a>.</p>
+    <div class="thu" id="thu">
+
+      <button class="thu__envelope" id="thu-mo" type="button" aria-expanded="false" aria-controls="thu-to">
+        <span class="thu__flap" aria-hidden="true"></span>
+        <span class="thu__env-label">Một lá thư gửi về quán</span>
+        <span class="thu__env-hint">Bấm để mở thư</span>
+        <span class="thu__heart" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M12 21s-7.5-4.7-9.5-9A5.3 5.3 0 0 1 12 6.6 5.3 5.3 0 0 1 21.5 12c-2 4.3-9.5 9-9.5 9z" fill="currentColor"/></svg></span>
+      </button>
+
+      <form class="thu__paper" id="thu-to" action="https://docs.google.com/forms/d/e/1FAIpQLSed-Apj9dWqMlHtDyT0aw7QBNaVPIAjNfQLy4ISamsRluV7BA/formResponse" method="post" target="thu-gui" hidden>
+        <p class="thu__head">Viết cho quán</p>
+
+        <div class="thu__field">
+          <label class="thu__label" for="thu-bietdanh">Biệt danh</label>
+          <p class="thu__hint" id="thu-bietdanh-hint">Để trống nếu muốn ẩn danh</p>
+          <input class="thu__input" id="thu-bietdanh" name="entry.1913702280" type="text" autocomplete="nickname" aria-describedby="thu-bietdanh-hint">
+        </div>
+
+        <fieldset class="thu__field thu__field--set">
+          <legend class="thu__label">Bạn muốn gửi gì</legend>
+          <div class="thu__choices">
+            <label class="thu__choice"><input type="radio" name="entry.29153373" value="Yêu cầu một bài hát" checked><span>Yêu cầu một bài hát</span></label>
+            <label class="thu__choice"><input type="radio" name="entry.29153373" value="Nhắn cho quán"><span>Nhắn cho quán</span></label>
+            <label class="thu__choice"><input type="radio" name="entry.29153373" value="Gửi lời thơ"><span>Gửi lời thơ</span></label>
+            <label class="thu__choice"><input type="radio" name="entry.29153373" value="Cảm nhận về quán"><span>Cảm nhận về quán</span></label>
+          </div>
+        </fieldset>
+
+        <div class="thu__field">
+          <label class="thu__label" for="thu-noidung">Nội dung</label>
+          <textarea class="thu__input thu__input--area" id="thu-noidung" name="entry.1235865213" rows="6" required aria-required="true"></textarea>
+        </div>
+
+        <div class="thu__field">
+          <label class="thu__label" for="thu-email">Email nếu muốn quán trả lời</label>
+          <input class="thu__input" id="thu-email" name="entry.54922661" type="email" autocomplete="email">
+        </div>
+
+        <div class="thu__field">
+          <label class="thu__choice thu__choice--single"><input type="checkbox" name="entry.1209274509" value="Đồng ý"><span>Cho phép quán đăng nội dung thư này lên trang</span></label>
+          <label class="thu__choice thu__choice--single"><input type="checkbox" name="entry.883448779" value="Đồng ý" aria-describedby="thu-anon"><span>Được nêu biệt danh khi đăng</span></label>
+          <p class="thu__hint" id="thu-anon">Không đánh thì đăng ẩn danh</p>
+        </div>
+
+        <p class="thu__error" id="thu-loi" role="alert" hidden>Chưa gửi được. <a href="https://docs.google.com/forms/d/e/1FAIpQLSed-Apj9dWqMlHtDyT0aw7QBNaVPIAjNfQLy4ISamsRluV7BA/viewform" target="_blank" rel="noopener">Gửi qua đây</a>.</p>
+
+        <div class="thu__actions">
+          <button class="thu__send" type="submit">Gửi thư</button>
+          <button class="thu__close" id="thu-dong" type="button">Khép thư lại</button>
+        </div>
+      </form>
+
+      <p class="thu__done" id="thu-xong" role="status" hidden>Cảm ơn bạn đã gửi thư về quán.</p>
+
+      <iframe class="thu__frame" name="thu-gui" id="thu-gui" title="Khung gửi thư" hidden></iframe>
+
+      <noscript>
+        <p class="thu__hint">Trình duyệt đang tắt JavaScript. <a href="https://docs.google.com/forms/d/e/1FAIpQLSed-Apj9dWqMlHtDyT0aw7QBNaVPIAjNfQLy4ISamsRluV7BA/viewform" target="_blank" rel="noopener">Gửi qua đây</a>.</p>
+      </noscript>
+    </div>
   </div>
 </section>
 </main>
@@ -332,6 +391,63 @@
     /* data/tho.js nạp bằng defer nên phải đợi DOM xong mới có kho thơ */
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", chay);
     else chay();
+  })();
+  </script>
+
+  <script>
+  (function () {
+    var goc = document.getElementById("thu");
+    if (!goc) return;
+    var nutMo = document.getElementById("thu-mo");
+    var to = document.getElementById("thu-to");
+    var xong = document.getElementById("thu-xong");
+    var loi = document.getElementById("thu-loi");
+    var khung = document.getElementById("thu-gui");
+    var nutDong = document.getElementById("thu-dong");
+    var daGui = false, henLoi = null;
+
+    function moThu() {
+      goc.classList.add("is-mo");
+      nutMo.setAttribute("aria-expanded", "true");
+      xong.hidden = true;
+      to.hidden = false;
+      var o = document.getElementById("thu-noidung");
+      if (o) setTimeout(function () { o.focus(); }, 80);
+    }
+    function dongThu() {
+      goc.classList.remove("is-mo");
+      nutMo.setAttribute("aria-expanded", "false");
+      to.hidden = true;
+    }
+    nutMo.addEventListener("click", function () {
+      if (goc.classList.contains("is-xong")) return;
+      moThu();
+    });
+    if (nutDong) nutDong.addEventListener("click", dongThu);
+
+    to.addEventListener("submit", function (e) {
+      if (!to.checkValidity()) { e.preventDefault(); to.reportValidity(); return; }
+      daGui = true;
+      loi.hidden = true;
+      clearTimeout(henLoi);
+      henLoi = setTimeout(function () {
+        if (!goc.classList.contains("is-xong")) loi.hidden = false;
+      }, 9000);
+    });
+
+    khung.addEventListener("load", function () {
+      if (!daGui) return;
+      daGui = false;
+      clearTimeout(henLoi);
+      goc.classList.remove("is-mo");
+      goc.classList.add("is-xong");
+      nutMo.setAttribute("aria-expanded", "false");
+      to.hidden = true;
+      to.reset();
+      xong.hidden = false;
+      xong.setAttribute("tabindex", "-1");
+      xong.focus();
+    });
   })();
   </script>
 </body>
