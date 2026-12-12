@@ -660,6 +660,21 @@ h2 em {
   color: rgba(238, 221, 176, 0.92);
 }
 
+/* khối trích dẫn dời xuống dưới "Đôi dòng từ Minh Đan": dùng trọn bề rộng nội dung,
+   dòng ký tên luôn nằm một dòng */
+.quote-band--wide .quote { max-width: 100%; }
+
+.quote__sign {
+  display: block;
+  margin-top: clamp(0.5rem, 1.4vw, 0.9rem);
+  white-space: nowrap;
+  letter-spacing: 0.02em;
+}
+
+@media (max-width: 400px) {
+  .quote__sign { font-size: 0.85em; letter-spacing: 0; }
+}
+
 .ornament {
   display: flex;
   align-items: center;
