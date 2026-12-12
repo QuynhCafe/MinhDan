@@ -2998,12 +2998,22 @@ a.back { min-height: 24px; display: inline-flex; align-items: center; }
 .hi-title__steps { display: block; }
 .hi-title__step { margin-left: 5.78em; }
 .signature-mark--hi-paper {
+  /* chữ ký là mặt nạ: nét lấy màu chữ xung quanh (nền sáng -> nét tối, nền tối -> nét sáng) */
   position: absolute;
   left: 0;
   bottom: 0;
   height: 2.9em;
-  width: auto;
+  width: calc(2.9em * 961 / 619);
   margin: 0;
+  background-color: currentColor;
+  -webkit-mask-image: url("../img/chu-ky-hi-ngang6.png");
+  mask-image: url("../img/chu-ky-hi-ngang6.png");
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
 }
 
 /* Máy tính: kéo khối tên lại gần chữ ký, chừa thêm chỗ trước cột chữ */
