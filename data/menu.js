@@ -40,7 +40,7 @@ window.DATA_MENU = [
   {
     id: "negroni-cigar",
     thu_tu: 3,
-    ten_en: "Negroni & Cigar",
+    ten_en: "Negroni",
     ten_vn: "Sau 0 giờ · không cồn",
     album: "Rap For Lovers & Kin",
     playlist: "PLJRwBPulPl0s",
