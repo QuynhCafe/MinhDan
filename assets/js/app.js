@@ -205,19 +205,25 @@
     $("#song-cover img").alt = "Ảnh bìa bài " + song.ten;
     var yt = $("#song-yt");
     yt.href = YT + song.id;
-    $("#song-id-note").textContent = song.album && song.so ? "Album Lá Từ Bi, bài " + song.so : "Bài lẻ";
+    var noteEl = $("#song-id-note");
+    if (song.album && song.so) {
+      noteEl.textContent = "Album Lá Từ Bi, bài " + song.so;
+    } else {
+      var excerpt = (song.loi || []).filter(function (l) { return l && l.trim(); }).slice(0, 2);
+      if (excerpt.length) {
+        noteEl.classList.add("song-meta--quote");
+        noteEl.innerHTML = excerpt.map(esc).join("<br>");
+      } else {
+        noteEl.textContent = "";
+      }
+    }
 
     var drinkLine = $("#song-drink");
     if (drinkLine) {
       var homeDrink = drinkById(song.ly);
-      var also = (song.cung_phuc_vu || []).map(drinkById).filter(Boolean);
       var html = "";
       if (homeDrink) {
         html += 'Ly chính: <a href="' + homeDrink.id + '.html">' + esc(drinkLabel(homeDrink)) + "</a>";
-      }
-      if (also.length) {
-        html += '<span class="song-meta__sep"> · </span>cũng phục vụ ở ' +
-          also.map(function (d) { return '<a href="' + d.id + '.html">' + esc(d.ten_en) + "</a>"; }).join(", ");
       }
       drinkLine.innerHTML = html;
     }

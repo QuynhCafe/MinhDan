@@ -1929,6 +1929,15 @@ a.menu-board__row:hover .menu-board__en { color: var(--moss-ink); }
 .card__drink:hover { color: var(--moss-ink); }
 
 /* --- dòng ly trên trang bài hát --- */
+.song-meta--quote {
+  /* hai câu trích lời bài hát ở chỗ dòng "Bài lẻ" cũ */
+  text-transform: none;
+  letter-spacing: 0.01em;
+  font-style: italic;
+  font-size: 1.02rem;
+  line-height: 1.7;
+  color: var(--brown-soft);
+}
 .song-meta--drink {
   /* dòng "Ly chính" ở trang bài hát */
   font-size: 0.92rem;
