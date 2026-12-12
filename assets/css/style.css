@@ -2835,23 +2835,7 @@ a.back { min-height: 24px; display: inline-flex; align-items: center; }
   font-display: block;
 }
 
-/* áp font viết tay cho tờ thư */
-.thu__paper,
-.thu__input,
-.thu__choice span,
-.thu__label,
-.thu__head,
-.thu__hint,
-.thu__done,
-.thu__env-label {
-  font-family: "Thu Tay", "Cormorant Garamond", serif;
-}
-.thu__paper { font-size: 1.1rem; }
-.thu__head { font-size: 1.7rem; }
-.thu__label { font-size: 1.08rem; }
-.thu__hint { font-size: 0.95rem; }
-.thu__input { font-size: 1.1rem; line-height: 1.6; padding: 0.45rem 0.2rem 0.55rem; }
-.thu__input--area { padding: 0.7rem; line-height: 1.7; }
-.thu__choice { font-size: 1.06rem; }
-.thu__choice span { line-height: 1.5; }
-.thu__env-label { font-size: 1.7rem; }
+/* chữ viết tay CHỈ ở tiêu đề lá thư và ô người ta viết; phần còn lại giữ font của trang */
+.thu__env-label { font-family: "Thu Tay", "Cormorant Garamond", serif; font-size: 1.6rem; }
+.thu__input { font-family: "Thu Tay", "Cormorant Garamond", serif; font-size: 1.1rem; line-height: 1.6; }
+.thu__input::placeholder { font-family: "Thu Tay", "Cormorant Garamond", serif; }
