@@ -2007,17 +2007,17 @@ a.menu-board__row:hover .menu-board__en { color: var(--moss-ink); }
 /* khung phát video trong mục Phòng Trà: đúng tỉ lệ 16:9, không có link thì ẩn hẳn */
 .pt-video { margin-top: clamp(1.1rem, 3vw, 1.6rem); }
 /* tặng hoa cho quán: hoa nét mảnh cùng giọng con dấu, số bông bằng chữ */
-.hoa { position: relative; display: flex; align-items: center; gap: 0.65rem; margin-top: clamp(1.2rem, 3.2vw, 1.6rem); }
-.hoa__btn { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--body-muted); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.hoa { position: relative; display: flex; align-items: center; gap: 0.65rem; margin-top: clamp(1.2rem, 3.2vw, 1.6rem); color: var(--cream-soft); }
+.hoa__btn { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .hoa__btn svg { width: 32px; height: 32px; display: block; transition: transform 0.22s ease; }
 .hoa__btn:hover svg { transform: scale(1.06); }
 .hoa__btn:active svg { transform: scale(0.9); }
 .hoa__btn:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 50%; }
-.hoa__dem { margin: 0; font-family: var(--sans); font-size: 0.92rem; line-height: 1.5; color: var(--body-muted); }
+.hoa__dem { margin: 0; font-family: var(--sans); font-size: 0.92rem; line-height: 1.5; color: inherit; }
 .hoa__so { font-weight: 500; font-variant-numeric: tabular-nums; }
 .hoa__so.is-nhay { display: inline-block; animation: hoa-nhay 0.45s ease; }
 @keyframes hoa-nhay { 0% { transform: translateY(0); } 40% { transform: translateY(-4px); } 100% { transform: translateY(0); } }
-.hoa__roi { position: absolute; left: 15px; top: 12px; width: 9px; height: 9px; border-radius: 60% 40% 55% 45%; background: currentColor; opacity: 0; pointer-events: none; color: var(--body-muted); }
+.hoa__roi { position: absolute; left: 15px; top: 12px; width: 9px; height: 9px; border-radius: 60% 40% 55% 45%; background: currentColor; opacity: 0; pointer-events: none; color: inherit; }
 .hoa__roi.is-roi { animation: hoa-roi 0.8s ease forwards; }
 @keyframes hoa-roi { 0% { opacity: 0.9; transform: translate(0, 0) rotate(0deg); } 70% { opacity: 0.9; } 100% { opacity: 0; transform: translate(6px, 30px) rotate(140deg); } }
 @media (prefers-reduced-motion: reduce) {
