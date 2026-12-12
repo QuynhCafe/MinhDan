@@ -45,7 +45,7 @@
 </script>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/playwrite-vn.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/style.css?v=20261212u">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261212v">
 </head>
 <body class="event-page">
 <a class="skip" href="#main">Tới nội dung</a>
@@ -335,7 +335,7 @@
       });
       the.setAttribute("aria-label", "Quẻ " + chon.so + ", bài " + chon.bai.ten + ". Bấm để rút quẻ khác.");
       the.classList.add("is-mo");
-      setTimeout(vuaDongCuoi, giam ? 0 : 420);
+      setTimeout(function () { vuaDongCuoi(); vuaDongTho(); }, giam ? 0 : 420);
     }
 
     /* Dòng cuối trên thiệp: thu cỡ chữ cho nằm gọn một hàng, sàn 10px.
@@ -368,6 +368,29 @@
     }
     window.vuaDongCuoi = vuaDongCuoi;
 
+    /* Câu thơ nào dài hơn bề rộng thiệp thì tự thu cỡ chữ của riêng câu đó cho
+       vừa đúng một hàng, không cắt chữ, không xuống dòng, sàn 12px như trang Thơ. */
+    function vuaDongTho() {
+      var host = document.getElementById("que-lines");
+      if (!host) return;
+      var w = host.clientWidth;
+      if (!w) return;
+      var lines = host.querySelectorAll(".que__line");
+      for (var i = 0; i < lines.length; i++) {
+        var el = lines[i];
+        el.style.fontSize = "";
+        var base = parseFloat(getComputedStyle(el).fontSize) || 16;
+        if (el.scrollWidth > w + 0.5) {
+          var size = Math.max(12, base * (w / el.scrollWidth));
+          el.style.fontSize = size.toFixed(2) + "px";
+          if (el.scrollWidth > w + 0.5) {
+            el.style.fontSize = Math.max(12, size * (w / el.scrollWidth)).toFixed(2) + "px";
+          }
+        }
+      }
+    }
+    window.vuaDongTho = vuaDongTho;
+
     function rutLai() {
       var dangMo = the.classList.contains("is-mo");
       the.classList.remove("is-mo");
@@ -378,8 +401,8 @@
     the.addEventListener("click", rutLai);
     lai.addEventListener("click", rutLai);
     var hen = null;
-    window.addEventListener("resize", function () { clearTimeout(hen); hen = setTimeout(vuaDongCuoi, 150); });
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(vuaDongCuoi);
+    window.addEventListener("resize", function () { clearTimeout(hen); hen = setTimeout(function () { vuaDongCuoi(); vuaDongTho(); }, 150); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { vuaDongCuoi(); vuaDongTho(); });
     vuaDongCuoi();
     }
     /* data/tho.js nạp bằng defer nên phải đợi DOM xong mới có kho thơ */
