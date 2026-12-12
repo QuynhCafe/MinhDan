@@ -2851,7 +2851,9 @@ a.back { min-height: 24px; display: inline-flex; align-items: center; }
 }
 
 /* chữ viết tay CHỈ ở tiêu đề lá thư */
-.thu__env-label { font-family: "Thu Tay", "Cormorant Garamond", serif; font-size: clamp(1.02rem, 5.2vw, 1.3rem); }
+/* chữ mời trên phong bì: cùng font với lá thư (font dòng thơ trên thiệp quẻ).
+   Chữ in hoa có dấu (Ấ, Đ, Ể, MỞ, Ư) cần nới khoảng chữ để dấu không chạm nhau. */
+.thu__env-label { font-family: var(--serif); font-size: clamp(1.02rem, 5.2vw, 1.3rem); letter-spacing: 0.14em; }
 /* mọi chữ còn lại của lá thư dùng đúng font của khối mở đầu video (Cormorant Garamond) */
 .thu__paper,
 .thu__head,
