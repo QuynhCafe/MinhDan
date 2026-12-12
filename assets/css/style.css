@@ -688,6 +688,11 @@ h2 em {
   height: clamp(88px, 8.5vw, 120px);
 }
 
+.signature-mark--hi-paper {
+  margin: 22px auto 0;
+  height: clamp(96px, 7vw, 110px);
+}
+
 @media (max-width: 700px) {
   .signature-mark { height: 104px; margin-top: 26px; }
   .signature-mark--hi { height: 96px; }
