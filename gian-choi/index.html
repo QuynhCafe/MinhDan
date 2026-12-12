@@ -291,6 +291,12 @@
       el.style.fontSize = "";
       var cs = getComputedStyle(host);
       var rong = host.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      /* con dấu nằm ở góc dưới bên phải: chừa chỗ cho nó, không để chữ chạy xuống dưới */
+      var conDau = document.querySelector(".que__seal");
+      if (conDau) {
+        var rDau = conDau.getBoundingClientRect();
+        if (rDau.width) rong = rong - rDau.width - 12;
+      }
       if (!rong || rong < 40) return;
       /* ghim bề rộng để câu không tự làm thiệp rộng ra, rồi mới đo */
       el.style.whiteSpace = "nowrap";

@@ -2331,8 +2331,7 @@ html.cua-mo #main { animation: cua-len 700ms cubic-bezier(0.22, 0.61, 0.36, 1) b
   transform: rotate(-9deg);
   pointer-events: none;
 }
-/* câu cuối dài hơn con dấu: cho xuống dòng và chừa chỗ cho con dấu, không đè chữ */
-.que__face--front .que__fine { padding-right: 8.8rem; white-space: normal; }
+.que__face--front .que__fine { padding-right: 2.6rem; }
 .que__face--back { align-items: center; justify-content: center; text-align: center; gap: 0.6rem; }
 .que__face--front { transform: rotateY(180deg); justify-content: space-between; }
 .que__mark { font-family: var(--serif); font-size: 1.55rem; letter-spacing: 0.12em; color: var(--brass); }
