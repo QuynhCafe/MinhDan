@@ -690,7 +690,8 @@ h2 em {
 
 .signature-mark--hi-paper {
   margin: 22px auto 0;
-  height: clamp(96px, 7vw, 110px);
+  height: auto;
+  width: clamp(150px, 40vw, 168px);
 }
 
 .signature-mark--dan {
