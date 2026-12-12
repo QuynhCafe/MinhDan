@@ -2991,3 +2991,8 @@ a.back { min-height: 24px; display: inline-flex; align-items: center; }
   line-height: 1.7;
   color: var(--moss-ink);
 }
+
+/* Màn hình rất hẹp: bớt lại để khối tên không sát mép cột chữ */
+@media (max-width: 340px) {
+  .hi-title__step { margin-left: 5.27em; }
+}
