@@ -78,7 +78,7 @@ window.DATA_MENU = [
     album: "Mélodie d'Orient – Giai điệu Phương Đông Đầy Hoài Niệm",
     playlist: "PLBrCV-VNZ9i4",
     trang_thai: "mo",
-    mo_ta: "[[Thời gian thêu thùa đắng đót. ]]Từng giọt chậm rơi, thời gian… vẫn là thời gian nhắc ta thôi [[những ]]vội vàng.",
+    mo_ta: "Thời gian thêu thùa đắng đót. Từng giọt chậm rơi, thời gian… vẫn là thời gian nhắc ta thôi những vội vàng.",
     gioi_thieu_album: "Từng giọt cà phê rơi chậm, chắt chiu như tiếng đàn kéo dài qua miền hoài cổ. Nơi có những dòng chữ đẫm mật, đặc quánh như nhựa trầm, cổ xưa như rêu phong. Để lòng người nơi viễn phương còn  vẹn nguyên hơi ấm, rất thân quen.",
   },
   {
