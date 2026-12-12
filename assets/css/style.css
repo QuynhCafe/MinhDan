@@ -1922,6 +1922,12 @@ a.menu-board__row:hover .menu-board__en { color: var(--moss-ink); }
   .menu-board__count { font-size: 0.68rem; }
 }
 
+/* hẹp hơn mức này thì mục YouTube rơi xuống dòng dưới, nên ẩn khỏi thanh trên;
+   chân trang vẫn giữ liên kết YouTube */
+@media (max-width: 470px) {
+  .nav__yt { display: none; }
+}
+
 /* --- nhãn điều hướng: bản đầy đủ trên máy lớn, bản ngắn trên điện thoại --- */
 .nav__short { display: none; }
 .nav__long { display: inline; }
