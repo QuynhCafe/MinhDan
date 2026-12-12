@@ -130,7 +130,7 @@
               </svg>
               <span class="que__label" id="que-label"></span>
               <span class="que__lines" id="que-lines"></span>
-              <span class="que__fine">Quẻ thơ của ngày dành tặng bạn, ngày rồi sẽ bình minh! An vui nhé!</span>
+              <span class="que__fine">Quẻ thơ dành tặng bạn, ngày rồi sẽ bình minh. An vui nhé!</span>
               <span class="que__seal" aria-hidden="true">MĐ</span>
             </span>
           </span>
@@ -280,7 +280,29 @@
       });
       the.setAttribute("aria-label", "Quẻ " + chon.so + ", bài " + chon.bai.ten + ". Bấm để rút quẻ khác.");
       the.classList.add("is-mo");
+      setTimeout(vuaDongCuoi, giam ? 0 : 420);
     }
+
+    /* Dòng cuối trên thiệp: thu cỡ chữ cho nằm gọn một hàng, sàn 10px.
+       Không cắt chữ, không ellipsis; nếu 10px vẫn không vừa thì để xuống hàng. */
+    function vuaDongCuoi() {
+      var el = document.querySelector(".que__fine");
+      if (!el) return;
+      el.style.whiteSpace = "nowrap";
+      el.style.fontSize = "";
+      var rong = el.clientWidth;
+      if (!rong) return;
+      if (el.scrollWidth > rong + 0.5) {
+        var co = parseFloat(getComputedStyle(el).fontSize) || 12;
+        var moi = Math.max(10, co * (rong / el.scrollWidth));
+        el.style.fontSize = moi.toFixed(2) + "px";
+        if (el.scrollWidth > rong + 0.5) {
+          el.style.fontSize = "10px";
+          el.style.whiteSpace = "normal";
+        }
+      }
+    }
+    window.vuaDongCuoi = vuaDongCuoi;
 
     function rutLai() {
       var dangMo = the.classList.contains("is-mo");
@@ -291,6 +313,10 @@
 
     the.addEventListener("click", rutLai);
     lai.addEventListener("click", rutLai);
+    var hen = null;
+    window.addEventListener("resize", function () { clearTimeout(hen); hen = setTimeout(vuaDongCuoi, 150); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(vuaDongCuoi);
+    vuaDongCuoi();
     }
     /* data/tho.js nạp bằng defer nên phải đợi DOM xong mới có kho thơ */
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", chay);
