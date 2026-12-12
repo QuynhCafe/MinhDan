@@ -288,10 +288,17 @@
     function vuaDongCuoi() {
       var el = document.querySelector(".que__fine");
       if (!el) return;
-      el.style.whiteSpace = "nowrap";
+      var host = el.parentElement;
+      /* trả về trạng thái thường trước, để đo đúng bề rộng thật của thiệp */
+      el.style.whiteSpace = "normal";
+      el.style.width = "auto";
       el.style.fontSize = "";
-      var rong = el.clientWidth;
-      if (!rong) return;
+      var cs = getComputedStyle(host);
+      var rong = host.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      if (!rong || rong < 40) return;
+      /* ghim bề rộng để câu không tự làm thiệp rộng ra, rồi mới đo */
+      el.style.whiteSpace = "nowrap";
+      el.style.width = rong + "px";
       if (el.scrollWidth > rong + 0.5) {
         var co = parseFloat(getComputedStyle(el).fontSize) || 12;
         var moi = Math.max(10, co * (rong / el.scrollWidth));
@@ -299,6 +306,7 @@
         if (el.scrollWidth > rong + 0.5) {
           el.style.fontSize = "10px";
           el.style.whiteSpace = "normal";
+          el.style.width = "auto";
         }
       }
     }
