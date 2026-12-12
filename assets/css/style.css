@@ -2964,3 +2964,8 @@ a.back { min-height: 24px; display: inline-flex; align-items: center; }
   width: auto;
   margin: 0;
 }
+
+/* Máy tính: kéo khối tên lại gần chữ ký, chừa thêm chỗ trước cột chữ */
+@media (min-width: 900px) {
+  .hi-title__step { margin-left: 4.99em; }
+}
