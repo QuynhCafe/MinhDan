@@ -2939,3 +2939,30 @@ a.back { min-height: 24px; display: inline-flex; align-items: center; }
   font-family: var(--serif);
 }
 .thu__input { font-size: 1.1rem; line-height: 1.6; }
+
+/* Tiêu đề mục Thường Duệ Hi: bậc thang, chữ ký nằm trong khoảng trống bên trái */
+.section-head--hi {
+  font-size: clamp(1.95rem, 5.4vw, 3.2rem);
+  position: relative;
+}
+.section-head--hi .hi-title {
+  font-size: 1em;
+  line-height: 1.1;
+}
+.hi-title__lead,
+.hi-title__step {
+  display: block;
+  white-space: nowrap;
+}
+.hi-title__steps { display: block; }
+.hi-title__step:nth-child(1) { margin-left: 5em; }
+.hi-title__step:nth-child(2) { margin-left: 5.6em; }
+.hi-title__step:nth-child(3) { margin-left: 6.2em; }
+.signature-mark--hi-paper {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2.9em;
+  width: auto;
+  margin: 0;
+}
