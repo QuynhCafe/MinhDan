@@ -245,10 +245,10 @@
         return "<p>" + b.map(esc).join("<br>") + "</p>";
       }).join("") + "</div>" +
         '<p class="credit-note">Bản thơ đầy đủ. <a href="tho.html?p=' + encodeURIComponent(poem.id) + '">Mở trang thơ</a></p>';
-      note.textContent = "Bản thơ dài hơn phần lời; một số câu không có trong bài hát.";
+      note.innerHTML = 'Bạn có đôi dòng <a href="gian-choi/#thu">góp ý hay cảm nhận</a> về bài hát này?';
     } else {
       panelTho.innerHTML = '<p class="empty">Bản thơ của bài này chưa có trong dữ liệu. Khi bạn thêm vào <code>data/tho.js</code>, phần này tự hiện.</p>';
-      note.textContent = "Bài này chưa có bản thơ trong dữ liệu.";
+      note.innerHTML = 'Bạn có đôi dòng <a href="gian-choi/#thu">góp ý hay cảm nhận</a> về bài hát này?';
       tabTho.classList.add("is-empty");
     }
 
