@@ -695,8 +695,19 @@ h2 em {
 }
 
 .signature-mark--dan {
-  height: clamp(36px, 9vw, 56px);
-  width: auto;
+  /* chữ ký là mặt nạ: nét lấy màu chữ xung quanh (nền sáng -> nét tối, nền tối -> nét sáng) */
+  --sig-h: clamp(36px, 9vw, 56px);
+  height: var(--sig-h);
+  width: calc(var(--sig-h) * 1740 / 278);
+  background-color: currentColor;
+  -webkit-mask-image: url("../img/chu-ky-dan-ngang4.png");
+  mask-image: url("../img/chu-ky-dan-ngang4.png");
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
 }
 
 @media (max-width: 700px) {
