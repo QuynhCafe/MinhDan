@@ -2996,3 +2996,12 @@ a.back { min-height: 24px; display: inline-flex; align-items: center; }
 @media (max-width: 340px) {
   .hi-title__step { margin-left: 5.27em; }
 }
+
+/* Gallery: câu dặn dùng tranh, một bậc nhỏ hơn câu dẫn */
+.gallery__fine {
+  display: block;
+  margin-top: 0.45rem;
+  font-size: 0.9rem;
+  line-height: 1.75;
+  color: var(--muted);
+}
