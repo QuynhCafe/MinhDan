@@ -1188,7 +1188,6 @@ window.DATA_BAI_HAT = [
     ten: "Một Khoảng Không Đầy Gió",
     ngay: "2026-10-14",
     ly: "bitter-hour",
-    cung_phuc_vu: ["bitter-hour"],
     album: 0,
     loi: [
       "khi đã thương nhiều hơn chữ yêu trái tim bỗng dịu dàng đến lạ như em",
@@ -1220,7 +1219,6 @@ window.DATA_BAI_HAT = [
     ten: "Vẫn Là Em - My Darling, Jazz & Roses",
     ngay: "2026-09-22",
     ly: "bitter-hour",
-    cung_phuc_vu: ["bitter-hour"],
     album: 0,
   },
   {
@@ -1542,7 +1540,6 @@ window.DATA_BAI_HAT = [
       "Từ lúc ta lần nữa vì nhau.",
     ],
     ly: "bitter-hour",
-    cung_phuc_vu: ["bitter-hour"],
     album: 0,
   },
   {
@@ -1550,7 +1547,6 @@ window.DATA_BAI_HAT = [
     ten: "Đôi Mắt Thưở Ban Sơ",
     ngay: "2026-12-10",
     ly: "bitter-hour",
-    cung_phuc_vu: ["bitter-hour"],
     album: 0,
     loi: [
       "Mùa thu đã chết ngoài hiên đời",
