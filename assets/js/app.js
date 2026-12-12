@@ -348,11 +348,8 @@
       poemIndex.innerHTML = '<p class="empty">Gian sáng đang để trống. Bản thơ đầy đủ sẽ được đưa lên đây, mỗi bài một trang, dẫn sang bài hát làm từ nó. Thêm bài thơ đầu tiên trong <code>data/tho.js</code>.</p>';
     } else {
       poemIndex.innerHTML = THO.map(function (p) {
-        var names = songsOfPoem(p).map(function (s) { return s.ten; });
-        if (!names.length && p.bai_hat_ten) names = [p.bai_hat_ten];
         return '<a class="row-link" href="tho.html?p=' + encodeURIComponent(p.id) + '">' +
-          '<span class="row-link__title">' + esc(p.ten) + "</span>" +
-          '<span class="row-link__meta">' + esc(names.join(" · ") || "chưa có bài hát") + "</span></a>";
+          '<span class="row-link__title">' + esc(p.ten) + "</span></a>";
       }).join("");
     }
   }
