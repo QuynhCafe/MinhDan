@@ -221,7 +221,9 @@
   <script src="../assets/js/app.js?v=20261211e" defer></script>
   <script>
   /* Quầy Tarot: rút một quẻ thơ từ chính kho thơ của trang (data/tho.js).
-     Không thêm câu nào do mình viết; chỉ lấy nguyên văn 2 đến 4 dòng liền nhau. */
+     Mỗi quẻ là MỘT KHỔ NGUYÊN VẸN của một bài, không cắt giữa khổ, không ghép câu rời.
+     Khổ phải từ bốn câu trở lên; khổ ngắn hơn thì bỏ, không rút.
+     Không thêm chữ nào do mình viết: chỉ khổ thơ, tên quẻ, tên bài. */
   (function () {
     function chay() {
     var kho = window.DATA_THO || [];
@@ -243,7 +245,7 @@
         cur.push(t);
       });
       if (cur.length) khoi.push(cur);
-      return khoi.filter(function (k) { return k.length >= 2; });
+      return khoi.filter(function (k) { return k.length >= 4; });
     }
 
     var chonDuoc = [];
@@ -252,12 +254,9 @@
     });
     if (!chonDuoc.length) return;
 
-    function rutMotDoan(bai) {
+    function rutMotKhoi(bai) {
       var khoi = khoCuaBai(bai);
-      var k = khoi[Math.floor(Math.random() * khoi.length)];
-      var dai = Math.min(k.length, 2 + Math.floor(Math.random() * 3));
-      var dau = Math.floor(Math.random() * (k.length - dai + 1));
-      return k.slice(dau, dau + dai);
+      return khoi[Math.floor(Math.random() * khoi.length)];
     }
 
     var vuaRoi = null;
@@ -266,10 +265,10 @@
       for (var lan = 0; lan < 14; lan++) {
         var thu = chonDuoc[Math.floor(Math.random() * chonDuoc.length)];
         if (thu === vuaRoi && chonDuoc.length > 1) continue;
-        chon = thu; doan = rutMotDoan(thu.bai);
+        chon = thu; doan = rutMotKhoi(thu.bai);
         break;
       }
-      if (!chon || !doan) { chon = chonDuoc[0]; doan = rutMotDoan(chon.bai); }
+      if (!chon || !doan) { chon = chonDuoc[0]; doan = rutMotKhoi(chon.bai); }
       vuaRoi = chon;
       nhan.textContent = "Quẻ " + chon.so + " · " + chon.bai.ten;
       dong.innerHTML = "";
