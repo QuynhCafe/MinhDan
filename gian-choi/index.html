@@ -45,7 +45,7 @@
 </script>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/playwrite-vn.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/style.css?v=20261212w">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261212x">
 </head>
 <body class="event-page">
 <a class="skip" href="#main">Tới nội dung</a>
@@ -211,6 +211,7 @@
     <div class="play">
       <h2 class="play__head">Phòng Trà</h2>
       <p class="play__note">Nơi những bài hát được viết theo lời nhắn sẽ được phát.</p>
+      <div class="pt-video" id="pt-video" hidden></div>
     </div>
   </div>
 </section>
@@ -275,6 +276,7 @@
   </div>
 </footer>
   <script src="../data/tho.js" defer></script>
+  <script src="../data/phong-tra.js" defer></script>
   <script src="../assets/js/app.js?v=20261212d" defer></script>
   <script>
   /* Quầy Tarot: rút một quẻ thơ từ chính kho thơ của trang (data/tho.js).
@@ -410,6 +412,53 @@
     /* data/tho.js nạp bằng defer nên phải đợi DOM xong mới có kho thơ */
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", chay);
     else chay();
+  })();
+  </script>
+
+  <script>
+  /* Phòng Trà: dựng khung phát video từ data/phong-tra.js.
+     Không có link thì không dựng gì, mục Phòng Trà hiện y như cũ. */
+  (function () {
+    var host = document.getElementById("pt-video");
+    if (!host) return;
+    var d = window.PHONG_TRA || {};
+    var link = (d.link || "").trim();
+    if (!link) return;
+    var ten = d.title || "";
+    var yt = link.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/);
+    var el;
+    if (yt) {
+      var id = yt[1];
+      el = document.createElement("button");
+      el.type = "button";
+      el.className = "pt-video__cover";
+      el.setAttribute("aria-label", "Phát video" + (ten ? ": " + ten : ""));
+      var anh = document.createElement("img");
+      anh.src = "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg";
+      anh.alt = "";
+      anh.loading = "lazy";
+      el.appendChild(anh);
+      el.addEventListener("click", function () {
+        var khung = document.createElement("iframe");
+        khung.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0";
+        khung.title = ten || "Video";
+        khung.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
+        khung.allowFullscreen = true;
+        khung.loading = "lazy";
+        host.innerHTML = "";
+        host.appendChild(khung);
+      });
+    } else {
+      el = document.createElement("video");
+      el.controls = true;
+      el.preload = "metadata";
+      el.playsInline = true;
+      el.setAttribute("playsinline", "");
+      if (ten) el.title = ten;
+      el.src = link;
+    }
+    host.appendChild(el);
+    host.hidden = false;
   })();
   </script>
 

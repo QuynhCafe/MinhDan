@@ -2004,6 +2004,14 @@ a.menu-board__row:hover .menu-board__en { color: var(--moss-ink); }
 }
 .guest__invite p + p { margin-top: 1.05em; }
 .guest__chair { margin-top: clamp(1.8rem, 4.5vw, 2.4rem); }
+/* khung phát video trong mục Phòng Trà: đúng tỉ lệ 16:9, không có link thì ẩn hẳn */
+.pt-video { margin-top: clamp(1.1rem, 3vw, 1.6rem); }
+.pt-video iframe,
+.pt-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0; border-radius: 10px; background: #000; }
+.pt-video__cover { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 10px; overflow: hidden; }
+.pt-video__cover img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.pt-video__cover:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
 .guest__head {
   margin-top: clamp(2rem, 5vw, 2.8rem);
   font-family: var(--serif);
