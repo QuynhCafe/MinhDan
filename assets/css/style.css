@@ -246,10 +246,10 @@ a { color: var(--sea); }
   font-weight: 300;
   letter-spacing: 0.02em;
   line-height: 1.2;
-  /* dòng nhỏ trang chủ: cỡ chữ tính theo cỡ chữ Quỳnh Cafe để mép phải chữ "n" của Đan
-     dừng đúng dưới chữ "ỳ" của Quỳnh: 0,355 x cỡ chữ Quỳnh Cafe. Đo trên trang thật:
-     khổ 390 được 17,3px (mép phải 124,1 / chữ ỳ ở 124,0), khổ 1280 được 31,8px (304,9 / 304,6). */
-  font-size: clamp(0.9rem, calc(14px + 1.3865vw), 2.2rem);
+  /* dòng nhỏ trang chủ: cỡ lớn nhất mà mép phải chữ "n" của Đan vẫn nằm trong khoảng
+     từ chữ "u" tới hết chữ "ỳ" của Quỳnh. Đo trên trang thật, chữ ỳ ở:
+     khổ 390 x=137,9 -> dòng nhỏ 19,6px; khổ 1280 x=305,8 -> dòng nhỏ 31,9px. */
+  font-size: clamp(1.0625rem, calc(4.8px + 3.79vw), 1.996rem);
   margin-bottom: clamp(1.05rem, 3.2vw, 1.55rem);
 }
 
