@@ -910,6 +910,8 @@ h2 em {
 
 .song-cover--empty { aspect-ratio: 16 / 9; background: rgba(74, 52, 35, 0.06); }
 
+#song-missing { padding-top: clamp(112px, 16vh, 164px); padding-bottom: clamp(40px, 6vw, 72px); }
+
 .song-cover::after {
   content: "";
   position: absolute;
