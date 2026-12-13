@@ -15,8 +15,7 @@ window.DATA_THO = [
     ten: "Anh Có Muốn Nói Điều Gì Với Em Thêm?",
     bai_hat: "3Ryqrb2BTkw",
     bai_hat_ten: "ĐỪNG BẮT ĐẦU TÌNH YÊU NÀY",
-    tap: "Lòng Đã Cháy Khản Mùa Hoang",
-    ghi_chu: "Tập thơ: Lòng Đã Cháy Khản Mùa Hoang.",
+    ghi_chu: "",
     dong: [
       "• Is There Anything Else You'd Like to Tell Me? -",
       "",
@@ -53,8 +52,7 @@ window.DATA_THO = [
     ten: "Anh Có Muốn Vẽ Em?",
     bai_hat: "x11EJ4Im55w",
     bai_hat_ten: "CÁNH CHIM BAY NGANG TRỜI NHẬT THỰC",
-    tap: "Lòng Đã Cháy Khản Mùa Hoang",
-    ghi_chu: "Tập thơ: Lòng Đã Cháy Khản Mùa Hoang.",
+    ghi_chu: "",
     dong: [
       "Anh có muốn vẽ em trong phản màu mộng tưởng?",
       "Người đàn bà bước ra từ mất - được, thuộc về anh",
@@ -124,8 +122,7 @@ window.DATA_THO = [
     ten: "Buồn Thế Kỷ",
     bai_hat: "sNaxvg-FMtM",
     bai_hat_ten: "BUỒN THẾ KỶ",
-    tap: "Lòng Đã Cháy Khản Mùa Hoang",
-    ghi_chu: "Tập thơ: Lòng Đã Cháy Khản Mùa Hoang.",
+    ghi_chu: "",
     dong: [
       "Rót đi buồn thế kỷ",
       "Vào lòng điên,",
@@ -187,8 +184,7 @@ window.DATA_THO = [
     ten: "Dậy Đi Em",
     bai_hat: "l-k_Lj6tWcw",
     bai_hat_ten: "DẬY ĐI EM",
-    tap: "Nắng Mật",
-    ghi_chu: "Tập thơ: Nắng Mật.",
+    ghi_chu: "",
     dong: [
       "Bình minh trong đôi mắt trần gian",
       "Lấp lánh...",
@@ -243,8 +239,7 @@ window.DATA_THO = [
     ten: "Diễm Tình Một Cơn Đau",
     bai_hat: "",
     bai_hat_ten: "CUỐN HẾT LÁ HỒ MƠ",
-    tap: "Lòng Đã Cháy Khản Mùa Hoang",
-    ghi_chu: "Tập thơ: Lòng Đã Cháy Khản Mùa Hoang.",
+    ghi_chu: "",
     dong: [
       "Ta vẫn bước… giữa đời hoang",
       "Nghe lá hát nụ tình khan",
@@ -272,8 +267,7 @@ window.DATA_THO = [
     ten: "Đắng",
     bai_hat: "9LLUbNILH1k",
     bai_hat_ten: "Đắng",
-    tap: "Lòng Đã Cháy Khản Mùa Hoang",
-    ghi_chu: "Tập thơ: Lòng Đã Cháy Khản Mùa Hoang.",
+    ghi_chu: "",
     dong: [
       "giọt cà phê rót vào đáy ly",
       "nỗi buồn nhỏ giọt",
@@ -323,8 +317,7 @@ window.DATA_THO = [
     ten: "ĐÊM CHÁY",
     bai_hat: "NtVIoJr3co0",
     bai_hat_ten: "ĐÊM CHÁY",
-    tap: "Mưa Ngang Dòng Phố Cũ",
-    ghi_chu: "Tập thơ: Mưa Ngang Dòng Phố Cũ.",
+    ghi_chu: "",
     dong: [
       "Đêm trôi như vị rượu",
       "Vừa kịp nồng cơn say....",
@@ -392,8 +385,7 @@ window.DATA_THO = [
     ten: "Đêm Hồng Hạc",
     bai_hat: "5QfccHwT4RA",
     bai_hat_ten: "MÙA CỎ ƯỚT",
-    tap: "Lòng Đã Cháy Khản Mùa Hoang",
-    ghi_chu: "Tập thơ: Lòng Đã Cháy Khản Mùa Hoang.",
+    ghi_chu: "",
     dong: [
       "Lại gần đây em, bên đời nhau mùa cỏ ướt",
       "Mưa đã... lấm lem",
@@ -442,8 +434,7 @@ window.DATA_THO = [
     ten: "Đêm Và Khói",
     bai_hat: "6pAxUua53Vs",
     bai_hat_ten: "Rót, Rót Nữa Đi",
-    tap: "Trăm Năm Lòng Ta Trên Đất Lạ",
-    ghi_chu: "Tập thơ: Trăm Năm Lòng Ta Trên Đất Lạ.",
+    ghi_chu: "",
     dong: [
       "Xin đôi lần ngồi xuống bên nhau thôi",
       "nghe thật thà tiếng cười trên môi hiền vừa mới",
@@ -466,8 +457,7 @@ window.DATA_THO = [
     ten: "Đoá Mênh Mang",
     bai_hat: "z1VlLAAKOgI",
     bai_hat_ten: "ĐOÁ MÊNH MAN",
-    tap: "Lòng Đã Cháy Khản Mùa Hoang",
-    ghi_chu: "Tập thơ: Lòng Đã Cháy Khản Mùa Hoang.",
+    ghi_chu: "",
     dong: [
       "Em đến từ tiền kiếp trước",
       "cho ta dịu ngọt những nỗi đau",
@@ -506,8 +496,7 @@ window.DATA_THO = [
     ten: "Đừng Xa Anh Mùa Đông",
     bai_hat: "XJU8xYHPyrg",
     bai_hat_ten: "ĐỪNG XA ANH MÙA ĐÔNG",
-    tap: "Nắng Mật",
-    ghi_chu: "Tập thơ: Nắng Mật.",
+    ghi_chu: "",
     dong: [
       "Chuông giáo đường vọng vang",
       "Ánh đèn vàng lấp lánh đêm nhiệm mầu",
@@ -542,8 +531,7 @@ window.DATA_THO = [
     ten: "Được Anh Yêu Một Khắc",
     bai_hat: "BjOq_m4GbCQ",
     bai_hat_ten: "ĐƯỢC ANH YÊU MỘT KHẮC",
-    tap: "Lòng Đã Cháy Khản Mùa Hoang",
-    ghi_chu: "Tập thơ: Lòng Đã Cháy Khản Mùa Hoang.",
+    ghi_chu: "",
     dong: [
       "Trong thế giới cuồng quay",
       "Tháng năm tháng đổ đầy",
@@ -586,8 +574,7 @@ window.DATA_THO = [
     ten: "Giã Biệt",
     bai_hat: "xaCzyPPhsco",
     bai_hat_ten: "GIÃ BIỆT",
-    tap: "Lòng Đã Cháy Khản Mùa Hoang",
-    ghi_chu: "Tập thơ: Lòng Đã Cháy Khản Mùa Hoang.",
+    ghi_chu: "",
     dong: [
       "Một làn khói bay dày đêm mộng tưởng",
       "Vầng trăng cong môi ngả xuống",
@@ -622,8 +609,7 @@ window.DATA_THO = [
     ten: "Hoang Vu Một Mùa Thu",
     bai_hat: "GgbWBESpVyw",
     bai_hat_ten: "THU TRÚT LÁ MIỆT MÀI",
-    tap: "Lòng Đã Cháy Khản Mùa Hoang",
-    ghi_chu: "Tập thơ: Lòng Đã Cháy Khản Mùa Hoang.",
+    ghi_chu: "",
     dong: [
       "Mùa thu co ro trên phố vắng",
       "Lá rụng muôn trùng trăm năm",
@@ -666,8 +652,7 @@ window.DATA_THO = [
     ten: "Kệ Tháng Năm Từng Làm Ta Xước Xát",
     bai_hat: "ZyUVETwF9yg",
     bai_hat_ten: "KỆ THÁNG NĂM ĐÃ LÀM TA XƯỚC XÁT",
-    tap: "Mưa Ngang Dòng Phố Cũ",
-    ghi_chu: "Tập thơ: Mưa Ngang Dòng Phố Cũ.",
+    ghi_chu: "",
     dong: [
       "Em qua phố,",
       "dấu son màu kiêu hãnh",
@@ -713,8 +698,7 @@ window.DATA_THO = [
     ten: "Lá Trên Cành Ngủ Mơ",
     bai_hat: "HELNa6xXZac",
     bai_hat_ten: "LÁ TRÊN CÀNH NGỦ MƠ",
-    tap: "Lòng Đã Cháy Khản Mùa Hoang",
-    ghi_chu: "Tập thơ: Lòng Đã Cháy Khản Mùa Hoang.",
+    ghi_chu: "",
     dong: [
       "Ta ru em mùa thu...",
       "Ru vết thời gian nghiêng lòng tình tự",
@@ -747,8 +731,7 @@ window.DATA_THO = [
     bai_hat: "qt5CYhv4Cw4",
     bai_hat_khac: ["FYHCOm0YLkA"],
     bai_hat_ten: "MÙA XUÂN ĐÃ HOÁ HỒNG BÓNG ĐÊM RỒI",
-    tap: "Mưa Ngang Dòng Phố Cũ",
-    ghi_chu: "Tập thơ: Mưa Ngang Dòng Phố Cũ. Hai bài hát lấy từ cùng một bài thơ.",
+    ghi_chu: "Hai bài hát lấy từ cùng một bài thơ.",
     dong: [
       "Vẫn là em lặng lẽ trong chính vết thương mình",
       "Ngọt ngào",
@@ -798,8 +781,7 @@ window.DATA_THO = [
     ten: "Những Kẻ Mơ Đời Qua Mắt Khổ",
     bai_hat: "I3wn-G1Ks7w",
     bai_hat_ten: "NHỮNG KẺ MƠ ĐỜI QUA MẮT KHỔ",
-    tap: "Lòng Đã Cháy Khản Mùa Hoang",
-    ghi_chu: "Tập thơ: Lòng Đã Cháy Khản Mùa Hoang.",
+    ghi_chu: "",
     dong: [
       "Mưa giăng mắc",
       "Áng mây buồn tịch lặng",
@@ -844,8 +826,7 @@ window.DATA_THO = [
     ten: "Nỗi Dã Dầm",
     bai_hat: "V_6FyqEeV5U",
     bai_hat_ten: "SÀI GÒN ĐANG GỐI ĐẦU LÊN TIẾNG SẤM",
-    tap: "Mưa Ngang Dòng Phố Cũ",
-    ghi_chu: "Tập thơ: Mưa Ngang Dòng Phố Cũ.",
+    ghi_chu: "",
     dong: [
       "Sài Gòn sũng ướt, mưa trút màn đêm trôi",
       "Mưa dầm dã thân người",
@@ -874,8 +855,7 @@ window.DATA_THO = [
     ten: "Nói Về Màu Xanh",
     bai_hat: "Q0_wFdnxZdI",
     bai_hat_ten: "NÓI VỀ MÀU XANH",
-    tap: "Màu Muôn Trùng Đã Hoá Không",
-    ghi_chu: "Tập thơ: Màu Muôn Trùng Đã Hoá Không.",
+    ghi_chu: "",
     dong: [
       "Anh muốn nói về màu xanh",
       "Về sức sống bất diệt của rừng",
@@ -921,8 +901,7 @@ window.DATA_THO = [
     ten: "Phố Hạ",
     bai_hat: "ICIn8MR72ZU",
     bai_hat_ten: "EM VIẾT ĐI, VÀI DÒNG RU NẮNG HẠ",
-    tap: "Mưa Ngang Dòng Phố Cũ",
-    ghi_chu: "Tập thơ: Mưa Ngang Dòng Phố Cũ.",
+    ghi_chu: "",
     dong: [
       "Em viết đi, vài dòng ru nắng Hạ",
       "Gió thở dài trên từng tán cây cong",
@@ -945,8 +924,7 @@ window.DATA_THO = [
     ten: "Ru Mùa Em Trên Đỉnh Muộn Sầu",
     bai_hat: "yZUicrexp0o",
     bai_hat_ten: "RU MÙA EM TRÊN ĐỈNH MUỘN SẦU",
-    tap: "Lòng Đã Cháy Khản Mùa Hoang",
-    ghi_chu: "Tập thơ: Lòng Đã Cháy Khản Mùa Hoang.",
+    ghi_chu: "",
     dong: [
       "Tình yêu này, anh viết cho em",
       "ru mùa em trên đỉnh muộn sầu",
@@ -1003,8 +981,7 @@ window.DATA_THO = [
     ten: "Ru Nhau Qua Vết Lầm Than",
     bai_hat: "vrWXDpVI8C8",
     bai_hat_ten: "RU NHAU QUA VẾT LẦM THAN",
-    tap: "Lòng Đã Cháy Khản Mùa Hoang",
-    ghi_chu: "Tập thơ: Lòng Đã Cháy Khản Mùa Hoang.",
+    ghi_chu: "",
     dong: [
       "Tôi ngồi đây...",
       "nghe lá buồn bay qua phố nhỏ",
@@ -1058,8 +1035,7 @@ window.DATA_THO = [
     ten: "Sài Gòn Tháng 12.",
     bai_hat: "k_Lv06RTj1c",
     bai_hat_ten: "SÀI GÒN, THÁNG 12, TÔI VỀ NGHE CƠN GIÓ ĐỔ DÀI - | DON'T CRY DEAR STRANGERS |",
-    tap: "Mưa Ngang Dòng Phố Cũ",
-    ghi_chu: "Tập thơ: Mưa Ngang Dòng Phố Cũ.",
+    ghi_chu: "",
     dong: [
       "Sài Gòn tháng mười hai,",
       "Tôi về nghe cơn gió đổ dài",
@@ -1101,8 +1077,7 @@ window.DATA_THO = [
     ten: "Thành phố quen mùi xa vắng",
     bai_hat: "yUSAAsWRjrE",
     bai_hat_ten: "THÀNH PHỐ QUEN MÙI XA VẮNG",
-    tap: "Mưa Ngang Dòng Phố Cũ",
-    ghi_chu: "Tập thơ: Mưa Ngang Dòng Phố Cũ.",
+    ghi_chu: "",
     dong: [
       "Ôi thế nhân miệt mài đôi chân",
       "Là chính ta gối đầu lên ký ức",
@@ -1140,8 +1115,7 @@ window.DATA_THO = [
     ten: "Thiên Thai Chìm Trong Mắt",
     bai_hat: "HIM0Vsq0UY8",
     bai_hat_ten: "THIÊN THAI CHÌM TRONG MẮT",
-    tap: "Trăm Năm Lòng Ta Trên Đất Lạ",
-    ghi_chu: "Tập thơ: Trăm Năm Lòng Ta Trên Đất Lạ.",
+    ghi_chu: "",
     dong: [
       "Nhẹ buông đêm",
       "trăng hoán ngã bên thềm",
@@ -1175,8 +1149,7 @@ window.DATA_THO = [
     ten: "Thôi ta quên!",
     bai_hat: "_xRT0a_AW_Q",
     bai_hat_ten: "THÔI TA QUÊN",
-    tap: "Lòng Đã Cháy Khản Mùa Hoang",
-    ghi_chu: "Tập thơ: Lòng Đã Cháy Khản Mùa Hoang.",
+    ghi_chu: "",
     dong: [
       "Thôi em.... đừng ru nữa",
       "Lời tình nào thơm môi",
@@ -1233,8 +1206,7 @@ window.DATA_THO = [
     ten: "Tí Tách Mưa",
     bai_hat: "rGz_AYFTyto",
     bai_hat_ten: "TÍ TÁCH MƯA CHIỀU",
-    tap: "Mưa Ngang Dòng Phố Cũ",
-    ghi_chu: "Tập thơ: Mưa Ngang Dòng Phố Cũ.",
+    ghi_chu: "",
     dong: [
       "Tí tách và miên man",
       "Cơn mưa chiều gột gội",
@@ -1265,8 +1237,7 @@ window.DATA_THO = [
     ten: "Tôi Bước Trở Về Từ Bến Viễn Phương",
     bai_hat: "",
     bai_hat_ten: "TÔI BƯỚC TRỞ VỀ TỪ BẾN VIỄN PHƯƠNG",
-    tap: "Mưa Ngang Dòng Phố Cũ",
-    ghi_chu: "Tập thơ: Mưa Ngang Dòng Phố Cũ.",
+    ghi_chu: "",
     dong: [
       "Tôi bước trở về từ bến viễn phương",
       "dầm dã mộng chiêm bao, gió mùa trời hun hút",
@@ -1311,8 +1282,7 @@ window.DATA_THO = [
     ten: "Trái Tim Hoang Vu",
     bai_hat: "tyXVHHrpG9o",
     bai_hat_ten: "NƠI EM BỒNG BỀNH MỘT TRÁI TIM HOANG VU",
-    tap: "Lòng Đã Cháy Khản Mùa Hoang",
-    ghi_chu: "Tập thơ: Lòng Đã Cháy Khản Mùa Hoang.",
+    ghi_chu: "",
     dong: [
       "Chiều nhạt nắng",
       "Miền tôi, mùa Thu về ngang",
@@ -1351,8 +1321,7 @@ window.DATA_THO = [
     ten: "Vụn Sáng Hoa",
     bai_hat: "4WCMDNRDBug",
     bai_hat_ten: "VỤN SÁNG HOA",
-    tap: "Trăm Năm Lòng Ta Trên Đất Lạ",
-    ghi_chu: "Tập thơ: Trăm Năm Lòng Ta Trên Đất Lạ.",
+    ghi_chu: "",
     dong: [
       "Đêm trùng khơi, gió đã khua tàn",
       "Trăng rụng mặn kiếp rêu",
@@ -1394,8 +1363,7 @@ window.DATA_THO = [
     ten: "Yêu Một Cánh Chim Bay",
     bai_hat: "l9R2CV5TN4o",
     bai_hat_ten: "YÊU MỘT CÁNH CHIM BAY",
-    tap: "Trăm Năm Lòng Ta Trên Đất Lạ",
-    ghi_chu: "Tập thơ: Trăm Năm Lòng Ta Trên Đất Lạ.",
+    ghi_chu: "",
     dong: [
       "Ta yêu em một cánh chim bay",
       "Dù không biết nơi về là rừng thiêng hay cơn mộng",
