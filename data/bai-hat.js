@@ -974,21 +974,21 @@ window.DATA_BAI_HAT = [
       "Thao thiết, mùa bão đêm",
       "Mùa... Bão... Đêm...",
     ],
-    ly: "long-black",
+    ly: "bitter-hour",
     album: 0,
   },
   {
     id: "rGz_AYFTyto",
     ten: "Tí Tách Mưa Chiều",
     ngay: "2026-10-20",
-    ly: "long-black",
+    ly: "bitter-hour",
     album: 0,
   },
   {
     id: "UMH0VOEJFG0",
     ten: "Em Yêu Dấu, Đừng Trốn Trong Chiếc Kén Sầu",
     ngay: "2026-09-22",
-    ly: "long-black",
+    ly: "bitter-hour",
     album: 0,
     loi: [
       "Em yêu dấu đừng trốn trong chiếc kén sầu",
@@ -1050,7 +1050,7 @@ window.DATA_BAI_HAT = [
     id: "MkuoObBMVjI",
     ten: "Em Yêu Rồi À?",
     ngay: "2026-09-18",
-    ly: "long-black",
+    ly: "bitter-hour",
     album: 0,
   },
   {
@@ -1249,7 +1249,7 @@ window.DATA_BAI_HAT = [
     id: "BH-6p_eE7OA",
     ten: "Những Bước Xô Dày Em Đã Qua",
     ngay: "2026-09-14",
-    ly: "bitter-hour",
+    ly: "long-black",
     album: 0,
     loi: [
       "Những bước xô dày em đã qua",
@@ -1966,7 +1966,7 @@ window.DATA_BAI_HAT = [
     id: "BjOq_m4GbCQ",
     ten: "Được Anh Yêu Một Khắc",
     ngay: "2026-09-15",
-    ly: "negroni-cigar",
+    ly: "bitter-hour",
     cung_phuc_vu: [],
     album: 0,
     loi: [
@@ -2013,7 +2013,7 @@ window.DATA_BAI_HAT = [
     id: "vjjoR889pU0",
     ten: "Đêm - Nỗi Buồn Người Cứ Thế Dày Sâu",
     ngay: "2026-09-14",
-    ly: "negroni-cigar",
+    ly: "bitter-hour",
     album: 0,
   },
   {
@@ -2085,7 +2085,7 @@ window.DATA_BAI_HAT = [
     id: "oUYTJJ-pDCE",
     ten: "Tôi Em Bittersweet",
     ngay: "2026-09-14",
-    ly: "negroni-cigar",
+    ly: "bitter-hour",
     cung_phuc_vu: [],
     album: 0,
     loi: [
@@ -2130,7 +2130,7 @@ window.DATA_BAI_HAT = [
     id: "AwGKH3Z35JU",
     ten: "Xin Em Đôi Chút Dại Khờ",
     ngay: "2026-05-17",
-    ly: "negroni-cigar",
+    ly: "bitter-hour",
     cung_phuc_vu: [],
     album: 0,
     loi: [
@@ -2178,7 +2178,7 @@ window.DATA_BAI_HAT = [
     id: "tyXVHHrpG9o",
     ten: "Nơi Em Bồng Bềnh Một Trái Tim Hoang Vu",
     ngay: "2026-05-15",
-    ly: "negroni-cigar",
+    ly: "bitter-hour",
     album: 0,
     loi: [
       "Chiều nhạt nắng",
