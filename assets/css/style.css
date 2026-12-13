@@ -246,10 +246,11 @@ a { color: var(--sea); }
 .hero__noi {
   font-family: var(--serif);
   font-weight: 400;
-  font-size: 0.3em;
-  letter-spacing: 0.16em;
+  /* đúng bằng cỡ chữ của dòng nhỏ "Thơ Minh Đan" phía trên */
+  font-size: clamp(0.5rem, 2.72vw, 0.7rem);
+  letter-spacing: 0.2em;
   color: var(--moss-ink);
-  margin-right: 0.32em;
+  margin-right: 0.9em;
 }
 
 /* Trang chủ: Quỳnh Cafe là chữ lớn nhất khối mở đầu */
