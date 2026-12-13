@@ -253,7 +253,7 @@
       panelLoi.innerHTML = '<div class="lyrics__stanzas">' + lyricsHtml(song) + "</div>" +
         '<p class="credit-note"><a href="lyric.html?b=' + encodeURIComponent(song.id) + '">Mở trang lời bài hát</a></p>';
     } else {
-      panelLoi.innerHTML = '<p class="empty">Lời bài này chưa có trong dữ liệu. Nghe trên YouTube, hoặc thêm lời vào <code>data/bai-hat.js</code>.</p>';
+      panelLoi.innerHTML = '<p class="empty">Lời bài này chưa có.</p>';
     }
 
     if (poem) {
@@ -263,7 +263,7 @@
         '<p class="credit-note">Bản thơ đầy đủ. <a href="tho.html?p=' + encodeURIComponent(poem.id) + '">Mở trang thơ</a></p>';
       note.innerHTML = 'Bạn có đôi dòng <a href="gian-choi/#thu">góp ý hay cảm nhận</a> về bài hát này?';
     } else {
-      panelTho.innerHTML = '<p class="empty">Bản thơ của bài này chưa có trong dữ liệu. Khi bạn thêm vào <code>data/tho.js</code>, phần này tự hiện.</p>';
+      panelTho.innerHTML = '<p class="empty">Bản thơ của bài này chưa có.</p>';
       note.innerHTML = 'Bạn có đôi dòng <a href="gian-choi/#thu">góp ý hay cảm nhận</a> về bài hát này?';
       tabTho.classList.add("is-empty");
     }
@@ -364,13 +364,13 @@
           return '<a class="btn btn--moss" href="vo-vi.html?v=' + encodeURIComponent(s.id) + '">Nghe bài hát ' + esc(s.ten) + "</a>";
         }).join("");
         if (!html && one.bai_hat_ten) {
-          html = '<span class="poem-note">Bài hát: ' + esc(one.bai_hat_ten) + " — chưa có trong danh sách trang.</span>";
+          html = '<span class="poem-note">Bài hát: ' + esc(one.bai_hat_ten) + " — chưa có trên trang.</span>";
         }
         box.innerHTML = html;
         box.hidden = !html;
       }
     } else if (!THO.length) {
-      poemIndex.innerHTML = '<p class="empty">Gian sáng đang để trống. Bản thơ đầy đủ sẽ được đưa lên đây, mỗi bài một trang, dẫn sang bài hát làm từ nó. Thêm bài thơ đầu tiên trong <code>data/tho.js</code>.</p>';
+      poemIndex.innerHTML = '<p class="empty">Gian sáng đang để trống. Bản thơ đầy đủ sẽ được đưa lên đây, mỗi bài một trang, dẫn sang bài hát làm từ nó.</p>';
     } else {
       poemIndex.innerHTML = THO.map(function (p) {
         return '<a class="row-link" href="tho.html?p=' + encodeURIComponent(p.id) + '">' +
@@ -409,7 +409,7 @@
         nkBox.hidden = false;
       }
     } else if (!withLoi.length) {
-      lyricIndex.innerHTML = '<p class="empty">Chưa có lời bài nào trong dữ liệu.</p>';
+      lyricIndex.innerHTML = '<p class="empty">Chưa có lời bài nào.</p>';
     } else {
       var groups = [];
       MENU.forEach(function (d) {
