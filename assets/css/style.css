@@ -241,7 +241,11 @@ a { color: var(--sea); }
 /* Trang chủ: dòng nhỏ trên cùng, chữ thường như cô viết */
 .eyebrow--plain {
   text-transform: none;
-  letter-spacing: 0.14em;
+  /* cùng họ chữ với dòng "Minh Đan" cũ: Cormorant Garamond, chữ thường, không giãn chữ */
+  font-family: var(--serif);
+  font-weight: 300;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
   /* dòng nhỏ trang chủ: lớn hơn để đọc được trên điện thoại (14,5px ở khổ 390) */
   font-size: clamp(0.9rem, 3.72vw, 1.0625rem);
   margin-bottom: clamp(1.05rem, 3.2vw, 1.55rem);
@@ -255,7 +259,8 @@ a { color: var(--sea); }
   font-size: clamp(0.9rem, 3.72vw, 1.0625rem);
   letter-spacing: 0.2em;
   color: var(--moss-ink);
-  margin-right: 0.9em;
+  /* kéo Quỳnh Cafe lại gần NƠI; phần hở còn lại là dấu cách trong câu */
+  margin-right: 0.1em;
 }
 
 /* Trang chủ: Quỳnh Cafe là chữ lớn nhất khối mở đầu */
