@@ -109,10 +109,10 @@ window.DATA_MENU = [
     ten_en: "A Glass Of Redwine",
     ten_vn: "Rượu Chát Không Cồn",
     album: "Đơn ca & hợp xướng",
-    playlist: "",
+    playlist: "PLLbW5jjhEgOE",
     trang_thai: "mo",
     mo_ta: "Không khí của chorale cùng orchestra, nồng nàn và kiều diễm. Như tình đầu, như trăm năm, như những đoá tình chín mọng âm thầm.",
-    gioi_thieu_album: "Như tiếng chuông ngân vang qua vòm đá lạnh, như nhịp trống hành hương dội giữa đại ngàn. Giai điệu trầm lại bổng, chát nồng như rượu vang, như một nghi thức say mê.",
+    gioi_thieu_album: "Như tiếng chuông ngân vang qua triền đá lạnh, như nhịp trống hành hương dội giữa đại ngàn. Trầm lại bỏng, chát nồng như vang. Mời em.",
   },
   {
     id: "classic-coldbrew",
