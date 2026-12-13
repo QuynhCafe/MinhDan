@@ -236,7 +236,23 @@ a { color: var(--sea); }
   color: var(--brown-gold);
 }
 
-/* Trang chủ: Quỳnh Cafe là chữ lớn nhất, Minh Đan xuống dưới, nhỏ hơn */
+/* Trang chủ: dòng nhỏ trên cùng, chữ thường như cô viết */
+.eyebrow--plain {
+  text-transform: none;
+  letter-spacing: 0.14em;
+}
+
+/* Trang chủ: chữ NƠI nhỏ đứng trước Quỳnh Cafe, canh theo đường chân chữ */
+.hero__noi {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 0.3em;
+  letter-spacing: 0.16em;
+  color: var(--moss-ink);
+  margin-right: 0.32em;
+}
+
+/* Trang chủ: Quỳnh Cafe là chữ lớn nhất khối mở đầu */
 .hero__title--qc {
   font-family: "Playball", "Cormorant Garamond", "Noto Serif", "Times New Roman", Georgia, serif;
   font-weight: 400;
