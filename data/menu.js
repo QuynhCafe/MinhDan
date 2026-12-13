@@ -65,7 +65,7 @@ window.DATA_MENU = [
     ten_en: "Long Black",
     ten_vn: "Cà Phê Đen",
     album: "Beat For Lovers & Kin",
-    playlist: "PLNw-vRfq5py2wmKZPP1e-onhS27K7GMD1",
+    playlist: "PLJRwBPulPl0s",
     trang_thai: "mo",
     mo_ta: "Dành cho những trái tim đã qua nhiều thăng trầm, lặng yên trong vị đắng sâu. Một góc riêng để kể những câu chuyện với chính mình.",
     gioi_thieu_album: "Là dòng chảy vô tận của ngôn từ và thời gian, mộc mạc mà tự do như ly cà phê đen đá tan gắt giữa ngày nắng, như nhịp thở tinh khôi của thành phố buổi sớm mai. Album này gói gọn những chiếc beats nhẹ và từng khoảng lặng rất sâu của lòng người. Vốn dĩ, ai rồi cũng muốn gột rửa đi muôn vàn chao chát cuộc trần ai, chắt chiu giữ lại một tuổi trẻ rực rỡ. Nơi những khờ dại ngây ngô vẫn còn vẹn nguyên, long lanh như bình minh.",
