@@ -2529,7 +2529,7 @@ window.DATA_BAI_HAT = [
       "Ngồi đếm nỗi hoang tàn",
       "Ta qua nhau lãng quên lời yêu dấu",
       "Đường cũ in đầy bước chân",
-      "Chiều vấn vương mùa ái ân...",
+      "Chiều vấn vương màu ái ân...",
       "Mà em... đã quên",
       "",
       "ôi cơn mưa vỡ tan",
