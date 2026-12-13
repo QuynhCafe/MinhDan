@@ -197,13 +197,28 @@
 
   var songTitle = $("#song-title");
   if (songTitle) {
-    var song = byId(param("v")) || byId("IjKiwrpVebs") || S[0];
-    if (!song) return;
+    var wanted = param("v");
+    var song = byId(wanted) || (wanted ? null : (byId("IjKiwrpVebs") || S[0]));
+    if (!song) {
+      var miss = $("#song-missing"), heroEl = $(".song-hero"), docEl = $("#doc");
+      if (miss) miss.hidden = false;
+      if (heroEl) heroEl.style.display = "none";
+      if (docEl) docEl.style.display = "none";
+      document.title = "Bài này không còn trên trang — Minh Đan · Quỳnh Cafe";
+      return;
+    }
 
     document.title = song.ten + " — Minh Đan · Quỳnh Cafe";
     songTitle.textContent = song.ten;
-    $("#song-cover img").src = "assets/img/vo-vi.jpg";
-    $("#song-cover img").alt = "Ảnh bìa bài " + song.ten;
+    var coverImg = $("#song-cover img"), coverFrame = $("#song-cover");
+    if (coverImg) {
+      coverImg.alt = "Ảnh bìa bài " + song.ten;
+      coverImg.onerror = function () {
+        this.style.display = "none";
+        if (coverFrame) coverFrame.classList.add("song-cover--empty");
+      };
+      coverImg.src = coverOf(song.id);
+    }
     var yt = $("#song-yt");
     yt.href = YT + song.id;
     var noteEl = $("#song-id-note");

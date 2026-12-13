@@ -908,6 +908,8 @@ h2 em {
 
 .song-cover img { width: 100%; height: auto; }
 
+.song-cover--empty { aspect-ratio: 16 / 9; background: rgba(74, 52, 35, 0.06); }
+
 .song-cover::after {
   content: "";
   position: absolute;
@@ -3113,6 +3115,7 @@ a.back { min-height: 24px; display: inline-flex; align-items: center; }
   letter-spacing: 0.02em;
   color: var(--body-muted);
 }
+.music-page .card__byline { color: var(--cream-soft); }
 .credit-line {
   margin: 0.9rem 0 0;
   font-family: var(--serif);
