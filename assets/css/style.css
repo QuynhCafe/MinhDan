@@ -249,7 +249,7 @@ a { color: var(--sea); }
   /* dòng nhỏ trang chủ: cỡ chữ tính theo cỡ chữ Quỳnh Cafe để mép phải chữ "n" của Đan
      dừng đúng dưới chữ "ỳ" của Quỳnh: 0,355 x cỡ chữ Quỳnh Cafe. Đo trên trang thật:
      khổ 390 được 17,3px (mép phải 124,1 / chữ ỳ ở 124,0), khổ 1280 được 31,8px (304,9 / 304,6). */
-  font-size: clamp(0.9585rem, 4.44vw, 1.99rem);
+  font-size: clamp(0.9rem, calc(14px + 1.3865vw), 2.2rem);
   margin-bottom: clamp(1.05rem, 3.2vw, 1.55rem);
 }
 
@@ -258,7 +258,7 @@ a { color: var(--sea); }
   font-family: var(--serif);
   font-weight: 400;
   /* đúng bằng cỡ chữ của dòng nhỏ "Thơ Minh Đan" phía trên */
-  font-size: clamp(0.9585rem, 4.44vw, 1.99rem);
+  font-size: clamp(0.9rem, 3.72vw, 1.0625rem);
   letter-spacing: 0.2em;
   color: var(--moss-ink);
   /* kéo Quỳnh Cafe lại gần NƠI; phần hở còn lại là dấu cách trong câu */
