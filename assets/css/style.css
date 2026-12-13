@@ -236,6 +236,26 @@ a { color: var(--sea); }
   color: var(--brown-gold);
 }
 
+/* Trang chủ: Quỳnh Cafe là chữ lớn nhất, Minh Đan xuống dưới, nhỏ hơn */
+.hero__title--qc {
+  font-family: "Playball", "Cormorant Garamond", "Noto Serif", "Times New Roman", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(2.7rem, 12.5vw, 5.6rem);
+  line-height: 1.02;
+  letter-spacing: 0;
+  color: var(--brown-gold);
+}
+
+.hero__sub--md {
+  font-family: var(--serif);
+  font-style: normal;
+  font-weight: 300;
+  font-size: clamp(1.2rem, 4.6vw, 1.75rem);
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  color: var(--moss-ink);
+}
+
 .hero__rule {
   width: 58px;
   height: 1px;
