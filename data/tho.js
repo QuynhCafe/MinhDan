@@ -1235,7 +1235,7 @@ window.DATA_THO = [
   {
     id: "toi-buoc-tro-ve-tu-ben-vien-phuong",
     ten: "Tôi Bước Trở Về Từ Bến Viễn Phương",
-    bai_hat: "",
+    bai_hat: "2qXaYVK4aB0",
     bai_hat_ten: "TÔI BƯỚC TRỞ VỀ TỪ BẾN VIỄN PHƯƠNG",
     ghi_chu: "",
     dong: [
