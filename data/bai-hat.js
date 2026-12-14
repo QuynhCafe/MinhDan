@@ -887,7 +887,6 @@ window.DATA_BAI_HAT = [
     ten: "Tôi Bước Trở Về Từ Bến Viễn Phương",
     ngay: "2026-12-10",
     ly: "long-black",
-    cung_phuc_vu: ["ca-phe-sua-da"],
     album: 0,
     loi: [
       "/ em có còn yêu hoa cúc ngày nào?/",
