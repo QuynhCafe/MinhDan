@@ -82,7 +82,7 @@
   function cardHtml(song, showDrink) {
     var hasLyrics = !!(song.loi && song.loi.length);
     var lyricsLink = hasLyrics
-      ? '<a class="card__lyrics" href="vo-vi.html?v=' + encodeURIComponent(song.id) + '">Lời bài hát</a>'
+      ? '<a class="card__lyrics" href="vo-vi.html?v=' + encodeURIComponent(song.id) + '">Lời Bài Hát</a>'
       : '<a class="card__lyrics" href="vo-vi.html?v=' + encodeURIComponent(song.id) + '">Mở bài</a>';
     var no = song.album && song.so ? '<span class="card__no">' + song.so + "</span>" : "";
     var d = showDrink ? drinkById(song.ly) : null;
@@ -392,7 +392,7 @@
       $("#lyric-index-wrap").hidden = true;
       var singleL = $("#lyric-single");
       singleL.hidden = false;
-      document.title = oneL.ten + " — Lời bài hát";
+      document.title = oneL.ten + " — Lời Bài Hát";
       $("#lyric-title").textContent = oneL.ten;
       var drinkL = drinkById(oneL.ly);
       $("#lyric-note").textContent = drinkL ? drinkLabel(drinkL) : "";
