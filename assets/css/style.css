@@ -3173,8 +3173,8 @@ h1, h2, h3, .section-title__vi, .page-head h1 { text-wrap: balance; }
 @media (max-width: 760px) {
   /* trên điện thoại: ô chọn giọng đứng cùng hàng với hai nút, không đẩy nút xuống */
   .doc-to-voice {
-    order: 2;
-    margin-left: 0.3rem;
+    order: 1;
+    margin-left: auto;
     max-width: 6.4rem;
     height: 34px;
     padding: 0 0.4rem;
