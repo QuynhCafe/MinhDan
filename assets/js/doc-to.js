@@ -143,13 +143,20 @@
     sel.addEventListener("change", function () { luuGiong(sel.value); });
   }
 
-  /* danh sách giọng đọc thường nạp xong sau khi trang mở */
+  /* danh sách giọng đọc thường nạp xong sau khi trang mở, có máy báo trễ:
+     dò lại vài lần cho chắc, không chỉ trông vào một lần báo */
   dungODemGiong();
   if (typeof synth.addEventListener === "function") {
     synth.addEventListener("voiceschanged", dungODemGiong);
   } else {
     synth.onvoiceschanged = dungODemGiong;
   }
+  var soLanDo = 0;
+  var doGiong = setInterval(function () {
+    soLanDo++;
+    dungODemGiong();
+    if ((sel && !sel.hidden) || soLanDo >= 10) clearInterval(doGiong);
+  }, 400);
 
   window.addEventListener("pagehide", function () { synth.cancel(); });
 
