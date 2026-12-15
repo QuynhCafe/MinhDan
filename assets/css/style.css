@@ -3147,3 +3147,12 @@ h1, h2, h3, .section-title__vi, .page-head h1 { text-wrap: balance; }
     letter-spacing: 0.09em;
   }
 }
+
+/* --- tiêu đề mục Mười Ly: một dòng ở khổ điện thoại ---
+   Chuỗi "AM BAR - No More Negroni" dài hơn các tiêu đề mục khác, nên ở máy hẹp
+   hạ cỡ chữ vừa đủ để cả dòng nằm gọn một hàng, không cắt tên. */
+@media (max-width: 480px) {
+  #menu-dem h2 {
+    font-size: clamp(1.42rem, 7.6vw, 1.95rem);
+  }
+}
