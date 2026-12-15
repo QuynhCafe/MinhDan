@@ -3171,9 +3171,11 @@ h1, h2, h3, .section-title__vi, .page-head h1 { text-wrap: balance; }
   font-size: 0.78rem;
 }
 @media (max-width: 760px) {
-  /* trên điện thoại: ô chọn giọng đứng cùng hàng với hai nút, không đẩy nút xuống */
+  /* trên điện thoại: hai nút đứng sát nhau một hàng, ô chọn giọng xuống hàng dưới, canh phải */
+  .doc-to { margin-left: 0.4rem; }
   .doc-to-voice {
-    order: 1;
+    order: 2;
+    flex: 0 0 100%;
     margin-left: auto;
     max-width: 6.4rem;
     height: 34px;
