@@ -85,7 +85,7 @@ window.DATA_MENU = [
     id: "negroni-cigar",
     thu_tu: 7,
     ten_en: "No More Negroni",
-    ten_vn: "Sau 0 giờ · không cồn",
+    ten_vn: "Sau 0 Giờ · Không Cồn",
     album: "Salted Souls",
     playlist: "PLN-Nxlzws638",
     trang_thai: "mo",
