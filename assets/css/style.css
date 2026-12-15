@@ -3126,3 +3126,6 @@ a.back { min-height: 24px; display: inline-flex; align-items: center; }
 }
 .credit-line strong { font-weight: 500; color: var(--brown); }
 .credit-line a { color: var(--moss-ink); }
+
+/* Tiêu đề: chia dòng cân bằng, không để một chữ rơi xuống dòng riêng. Quy tắc áp cho mọi tiêu đề nên đổi chữ trong nội dung cũng không mất. */
+h1, h2, h3, .section-title__vi, .page-head h1 { text-wrap: balance; }
