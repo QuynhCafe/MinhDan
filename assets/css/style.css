@@ -3135,3 +3135,15 @@ h1, h2, h3, .section-title__vi, .page-head h1 { text-wrap: balance; }
 .menu-board__about { font-size: 0.94rem; line-height: 1.62; }
 .shelf__text { font-size: 0.94rem; line-height: 1.78; }
 .room__text { font-size: 0.94rem; line-height: 1.72; }
+
+/* --- tên gian (Arabica Morning / No More Negroni): luôn nằm gọn trên một dòng ---
+   Máy hẹp thì thu chữ lại một chút và bớt giãn chữ, để tên không bị ngắt giữa chừng
+   kể cả khi điện thoại đặt cỡ chữ lớn. */
+.room__en { white-space: nowrap; }
+
+@media (max-width: 480px) {
+  .room__en {
+    font-size: 0.95rem;
+    letter-spacing: 0.09em;
+  }
+}
