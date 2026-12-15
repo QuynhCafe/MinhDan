@@ -3129,3 +3129,9 @@ a.back { min-height: 24px; display: inline-flex; align-items: center; }
 
 /* Tiêu đề: chia dòng cân bằng, không để một chữ rơi xuống dòng riêng. Quy tắc áp cho mọi tiêu đề nên đổi chữ trong nội dung cũng không mất. */
 h1, h2, h3, .section-title__vi, .page-head h1 { text-wrap: balance; }
+
+/* Chữ mô tả (không phải nhãn, không phải dòng ghi công): nâng cỡ để đọc được trên
+   điện thoại. Giữ nhỏ hơn chữ thân bài nên vẫn là chữ phụ. J chốt 15-12-2026. */
+.menu-board__about { font-size: 0.94rem; line-height: 1.62; }
+.shelf__text { font-size: 0.94rem; line-height: 1.78; }
+.room__text { font-size: 0.94rem; line-height: 1.72; }
