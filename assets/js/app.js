@@ -260,7 +260,7 @@
       panelTho.innerHTML = '<div class="lyrics__stanzas">' + stanzas(poem.dong).map(function (b) {
         return "<p>" + b.map(esc).join("<br>") + "</p>";
       }).join("") + "</div>" +
-        '<p class="credit-note">Bản thơ đầy đủ. <a href="tho.html?p=' + encodeURIComponent(poem.id) + '">Mở trang thơ</a></p>';
+        '<p class="credit-note">Bản thơ đầy đủ. <a href="tho.html?p=' + encodeURIComponent(poem.id) + '">Mở Trang Thơ</a></p>';
       note.innerHTML = 'Bạn có đôi dòng <a href="gian-choi/#thu">góp ý hay cảm nhận</a> về bài hát này?';
     } else {
       panelTho.innerHTML = '<p class="empty">Bản thơ của bài này chưa có.</p>';
