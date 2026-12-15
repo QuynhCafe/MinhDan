@@ -1,14 +1,44 @@
 {
-  "cap_nhat": "2026-12-12T01:12:48.311Z",
+  "cap_nhat": "2026-12-15T04:03:57.201Z",
   "kenh": "UCYI6U2c5NcgoDuOSgUqvGwA",
-  "so_video_cong_khai": 65,
+  "so_video_cong_khai": 69,
   "video": [
+    {
+      "id": "kwMMLRrRoiQ",
+      "ten": "Kệ Tháng Năm Đã Làm Ta Xước Xát",
+      "danh_sach_phat": [],
+      "mo_ta_ky_tu": 0,
+      "mo_ta_dong": 0
+    },
+    {
+      "id": "XKogExRt9Q0",
+      "ten": "XIN EM ĐÔI CHÚT DẠI KHỜ #Shorts",
+      "danh_sach_phat": [],
+      "mo_ta_ky_tu": 0,
+      "mo_ta_dong": 0
+    },
+    {
+      "id": "KEXSrzMUDmE",
+      "ten": "CHIỀU CÒN VƯƠNG MÀU ÁI ÂN #Shorts",
+      "danh_sach_phat": [],
+      "mo_ta_ky_tu": 0,
+      "mo_ta_dong": 0
+    },
+    {
+      "id": "nZu8Xik2Hhs",
+      "ten": "CUỐN HẾT LÁ HỒ MƠ",
+      "danh_sach_phat": [
+        "bitter-hour",
+        "negroni-cigar"
+      ],
+      "mo_ta_ky_tu": 0,
+      "mo_ta_dong": 0
+    },
     {
       "id": "2qXaYVK4aB0",
       "ten": "TÔI BƯỚC TRỞ VỀ TỪ BẾN VIỄN PHƯƠNG",
       "danh_sach_phat": [
-        "long-black",
-        "ca-phe-sua-da"
+        "long-black"
       ],
       "mo_ta_ky_tu": 0,
       "mo_ta_dong": 0
@@ -17,8 +47,7 @@
       "id": "8yk4eqg7hCM",
       "ten": "ĐÔI MẮT THƯỞ BAN SƠ",
       "danh_sach_phat": [
-        "bitter-hour",
-        "long-black"
+        "bitter-hour"
       ],
       "mo_ta_ky_tu": 0,
       "mo_ta_dong": 0
@@ -26,7 +55,9 @@
     {
       "id": "XJU8xYHPyrg",
       "ten": "ĐỪNG XA ANH MÙA ĐÔNG",
-      "danh_sach_phat": [],
+      "danh_sach_phat": [
+        "redwine"
+      ],
       "mo_ta_ky_tu": 0,
       "mo_ta_dong": 0
     },
@@ -61,7 +92,7 @@
       "id": "o9f09bn0LFI",
       "ten": "MỘT CHÉN ÁI HỮNG HỜ",
       "danh_sach_phat": [
-        "long-black"
+        "negroni-cigar"
       ],
       "mo_ta_ky_tu": 0,
       "mo_ta_dong": 0
@@ -69,7 +100,9 @@
     {
       "id": "ioSzyiO_2HM",
       "ten": "KHÔNG MỘT NGƯỜI THỨ BA",
-      "danh_sach_phat": [],
+      "danh_sach_phat": [
+        "redwine"
+      ],
       "mo_ta_ky_tu": 0,
       "mo_ta_dong": 0
     },
@@ -86,8 +119,7 @@
       "id": "HIM0Vsq0UY8",
       "ten": "THIÊN THAI CHÌM TRONG MẮT",
       "danh_sach_phat": [
-        "bitter-hour",
-        "negroni-cigar"
+        "long-black"
       ],
       "mo_ta_ky_tu": 0,
       "mo_ta_dong": 0
@@ -96,7 +128,6 @@
       "id": "7RV3GtbSKvg",
       "ten": "KHI GIỌT BUỒN NGƯỜI ĐÀN BÀ RƠI",
       "danh_sach_phat": [
-        "long-black",
         "doppio"
       ],
       "mo_ta_ky_tu": 0,
@@ -115,7 +146,6 @@
       "id": "TGlBp9OdRLc",
       "ten": "EM, VỪA THU BÊN THỀM",
       "danh_sach_phat": [
-        "bitter-hour",
         "negroni-cigar"
       ],
       "mo_ta_ky_tu": 0,
@@ -188,7 +218,6 @@
       "id": "IonfHIdjAzA",
       "ten": "GIỮA VẠN NẺO ĐĂNG TRÌNH",
       "danh_sach_phat": [
-        "bitter-hour",
         "a-cup-of-tea"
       ],
       "mo_ta_ky_tu": 0,
@@ -207,7 +236,6 @@
       "id": "qGfCNt5w6oM",
       "ten": "TÀN CUỘC",
       "danh_sach_phat": [
-        "long-black",
         "doppio"
       ],
       "mo_ta_ky_tu": 0,
@@ -226,8 +254,7 @@
       "id": "_xRT0a_AW_Q",
       "ten": "THÔI TA QUÊN",
       "danh_sach_phat": [
-        "bitter-hour",
-        "doppio"
+        "negroni-cigar"
       ],
       "mo_ta_ky_tu": 0,
       "mo_ta_dong": 0
@@ -236,9 +263,7 @@
       "id": "sNaxvg-FMtM",
       "ten": "BUỒN THẾ KỶ",
       "danh_sach_phat": [
-        "bitter-hour",
-        "long-black",
-        "doppio"
+        "negroni-cigar"
       ],
       "mo_ta_ky_tu": 0,
       "mo_ta_dong": 0
@@ -247,7 +272,7 @@
       "id": "4WCMDNRDBug",
       "ten": "VỤN SÁNG HOA",
       "danh_sach_phat": [
-        "a-cup-of-tea"
+        "bitter-hour"
       ],
       "mo_ta_ky_tu": 0,
       "mo_ta_dong": 0
@@ -256,8 +281,7 @@
       "id": "NtVIoJr3co0",
       "ten": "ĐÊM CHÁY",
       "danh_sach_phat": [
-        "bitter-hour",
-        "doppio"
+        "negroni-cigar"
       ],
       "mo_ta_ky_tu": 0,
       "mo_ta_dong": 0
@@ -266,8 +290,7 @@
       "id": "x11EJ4Im55w",
       "ten": "CÁNH CHIM BAY NGANG TRỜI NHẬT THỰC",
       "danh_sach_phat": [
-        "bitter-hour",
-        "long-black"
+        "negroni-cigar"
       ],
       "mo_ta_ky_tu": 0,
       "mo_ta_dong": 0
@@ -276,9 +299,7 @@
       "id": "ZHrKUL_FmCE",
       "ten": "MAI EM ĐI",
       "danh_sach_phat": [
-        "long-black",
-        "a-cup-of-tea",
-        "doppio"
+        "a-cup-of-tea"
       ],
       "mo_ta_ky_tu": 0,
       "mo_ta_dong": 0
@@ -287,7 +308,6 @@
       "id": "3YsXaBKjkFc",
       "ten": "GIỌT MẮT HOANG ĐƯỜNG",
       "danh_sach_phat": [
-        "long-black",
         "doppio"
       ],
       "mo_ta_ky_tu": 0,
@@ -297,7 +317,6 @@
       "id": "8FQLRca7SzM",
       "ten": "■ CHIỀU CÒN VƯƠNG MÀU ÁI ÂN ■",
       "danh_sach_phat": [
-        "long-black",
         "doppio"
       ],
       "mo_ta_ky_tu": 0,
@@ -307,7 +326,6 @@
       "id": "xaCzyPPhsco",
       "ten": "GIÃ BIỆT",
       "danh_sach_phat": [
-        "long-black",
         "doppio"
       ],
       "mo_ta_ky_tu": 0,
@@ -317,9 +335,7 @@
       "id": "7-JNuRbLsEY",
       "ten": "JANE, ÁM ẢNH ĐÊM!",
       "danh_sach_phat": [
-        "bitter-hour",
-        "negroni-cigar",
-        "doppio"
+        "negroni-cigar"
       ],
       "mo_ta_ky_tu": 0,
       "mo_ta_dong": 0
@@ -337,8 +353,7 @@
       "id": "l-k_Lj6tWcw",
       "ten": "DẬY ĐI EM",
       "danh_sach_phat": [
-        "bitter-hour",
-        "doppio"
+        "bitter-hour"
       ],
       "mo_ta_ky_tu": 0,
       "mo_ta_dong": 0
@@ -347,7 +362,6 @@
       "id": "V_6FyqEeV5U",
       "ten": "SÀI GÒN ĐANG GỐI ĐẦU LÊN TIẾNG SẤM",
       "danh_sach_phat": [
-        "bitter-hour",
         "ca-phe-sua-da"
       ],
       "mo_ta_ky_tu": 0,
@@ -357,9 +371,7 @@
       "id": "ZyUVETwF9yg",
       "ten": "KỆ THÁNG NĂM ĐÃ LÀM TA XƯỚC XÁT",
       "danh_sach_phat": [
-        "long-black",
-        "a-cup-of-tea",
-        "doppio"
+        "a-cup-of-tea"
       ],
       "mo_ta_ky_tu": 0,
       "mo_ta_dong": 0
@@ -368,8 +380,7 @@
       "id": "kxtWpoZ7P5M",
       "ten": "MỘT KHOẢNG KHÔNG ĐẦY GIÓ",
       "danh_sach_phat": [
-        "bitter-hour",
-        "long-black"
+        "bitter-hour"
       ],
       "mo_ta_ky_tu": 0,
       "mo_ta_dong": 0
@@ -378,8 +389,7 @@
       "id": "3Ryqrb2BTkw",
       "ten": "ĐỪNG BẮT ĐẦU TÌNH YÊU NÀY",
       "danh_sach_phat": [
-        "bitter-hour",
-        "doppio"
+        "negroni-cigar"
       ],
       "mo_ta_ky_tu": 0,
       "mo_ta_dong": 0
@@ -388,7 +398,6 @@
       "id": "gyC5JFQFLfQ",
       "ten": "QUỲNH",
       "danh_sach_phat": [
-        "long-black",
         "a-cup-of-tea"
       ],
       "mo_ta_ky_tu": 0,
@@ -398,7 +407,6 @@
       "id": "l9R2CV5TN4o",
       "ten": "YÊU MỘT CÁNH CHIM BAY",
       "danh_sach_phat": [
-        "long-black",
         "doppio"
       ],
       "mo_ta_ky_tu": 0,
@@ -408,7 +416,6 @@
       "id": "Q0_wFdnxZdI",
       "ten": "NÓI VỀ MÀU XANH",
       "danh_sach_phat": [
-        "bitter-hour",
         "a-cup-of-tea"
       ],
       "mo_ta_ky_tu": 0,
@@ -436,7 +443,7 @@
       "id": "6pAxUua53Vs",
       "ten": "Rót, Rót Nữa Đi!",
       "danh_sach_phat": [
-        "long-black"
+        "negroni-cigar"
       ],
       "mo_ta_ky_tu": 0,
       "mo_ta_dong": 0
@@ -454,8 +461,7 @@
       "id": "yUSAAsWRjrE",
       "ten": "THÀNH PHỐ QUEN MÙI XA VẮNG",
       "danh_sach_phat": [
-        "bitter-hour",
-        "negroni-cigar"
+        "long-black"
       ],
       "mo_ta_ky_tu": 0,
       "mo_ta_dong": 0
@@ -464,7 +470,6 @@
       "id": "qMLBGffxXZ0",
       "ten": "HƯƠNG TẾT CÒN VƯƠNG TRÊN MÁI NGÓI",
       "danh_sach_phat": [
-        "negroni-cigar",
         "ca-phe-sua-da"
       ],
       "mo_ta_ky_tu": 0,
@@ -474,7 +479,6 @@
       "id": "ORYPZGyf-4w",
       "ten": "MAI ĐÃ NỞ TRONG ĐÊM 30",
       "danh_sach_phat": [
-        "negroni-cigar",
         "ca-phe-sua-da"
       ],
       "mo_ta_ky_tu": 0,
@@ -484,7 +488,6 @@
       "id": "k_Lv06RTj1c",
       "ten": "SÀI GÒN, THÁNG 12, TÔI VỀ NGHE CƠN GIÓ ĐỔ DÀI - |  DON'T CRY DEAR STRANGERS |",
       "danh_sach_phat": [
-        "negroni-cigar",
         "ca-phe-sua-da"
       ],
       "mo_ta_ky_tu": 0,
@@ -494,7 +497,6 @@
       "id": "7TibtJ-jVfk",
       "ten": "LÁ TỪ BI",
       "danh_sach_phat": [
-        "long-black",
         "a-cup-of-tea"
       ],
       "mo_ta_ky_tu": 0,
@@ -540,7 +542,7 @@
       "id": "paMGmGP4Www",
       "ten": "CÓ PHẢI EM QUÁ MONG MANH?",
       "danh_sach_phat": [
-        "long-black"
+        "bitter-hour"
       ],
       "mo_ta_ky_tu": 0,
       "mo_ta_dong": 0
@@ -567,7 +569,7 @@
       "id": "9LLUbNILH1k",
       "ten": "Đắng!",
       "danh_sach_phat": [
-        "long-black"
+        "negroni-cigar"
       ],
       "mo_ta_ky_tu": 0,
       "mo_ta_dong": 0
@@ -576,7 +578,6 @@
       "id": "yZUicrexp0o",
       "ten": "RU MÙA EM TRÊN ĐỈNH MUỘN SẦU",
       "danh_sach_phat": [
-        "long-black",
         "doppio"
       ],
       "mo_ta_ky_tu": 0,
@@ -586,7 +587,6 @@
       "id": "vrWXDpVI8C8",
       "ten": "RU NHAU QUA VẾT LẦM THAN",
       "danh_sach_phat": [
-        "long-black",
         "doppio"
       ],
       "mo_ta_ky_tu": 0,
@@ -596,7 +596,6 @@
       "id": "Fc10sVdgo0U",
       "ten": "ĐỪNG BẮT ĐỀN ĐÊM TÌM HUYÊN NÁO",
       "danh_sach_phat": [
-        "long-black",
         "doppio"
       ],
       "mo_ta_ky_tu": 0,
