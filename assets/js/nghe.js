@@ -62,6 +62,8 @@
     if (i < TEP.length - 1) { i++; phat(); }
     else {
       i = 0; dangNghe = false;
+      audio.pause();
+      try { audio.currentTime = 0; } catch (e) {}
       audio.removeAttribute("src"); daNap = false;
       ve(); datThoiGian();
     }
