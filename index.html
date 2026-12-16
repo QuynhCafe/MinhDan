@@ -109,7 +109,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/img/favicon-192.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/css/style.css?v=20261215w">
+<link rel="stylesheet" href="assets/css/style.css?v=20261216a">
 </head>
 <body class="home-page">
 <script src="data/cua.js?v=20261215m"></script>
@@ -156,6 +156,15 @@
       <h1 class="hero__title hero__title--qc"><span class="hero__noi">NƠI</span> Quỳnh Cafe</h1>
       <hr class="hero__rule">
       <p class="hero__lede hero__lede--verse">Lẩn khuất sau những ngã rẽ vội vàng của phố thị, có một hiên thơ nhỏ lặng lẽ mở cửa đón những bước chân tìm về. Chậm, rất chậm. Quỳnh Cafe.</p>
+      <div class="nghe" id="nghe-trang">
+        <button class="nghe__play" type="button" id="nghe-play" aria-pressed="false" aria-label="Nghe trang này" title="Nghe trang này · 2:00">
+          <svg class="nghe__ico nghe__ico--play" width="11" height="13" viewBox="0 0 11 13" aria-hidden="true"><path d="M1 1l9 5.5L1 12z" fill="currentColor"/></svg>
+          <svg class="nghe__ico nghe__ico--pause" width="11" height="13" viewBox="0 0 11 13" aria-hidden="true"><rect x="1" y="1" width="3" height="11" fill="currentColor"/><rect x="7" y="1" width="3" height="11" fill="currentColor"/></svg>
+        </button>
+        <span class="nghe__label">Nghe Trang Này</span>
+        <span class="nghe__time" aria-hidden="true"><span id="nghe-now">0:00</span> / <span id="nghe-dur">2:00</span></span>
+        <audio id="nghe-audio" preload="none"></audio>
+      </div>
       <p class="hero__lede">​Bình minh, bên chiếc bàn kê nghiêng ra khoảng sân tĩnh, mắt dõi theo những phiến nắng vỡ đôi đang vùi trên lá, nắng ánh lên nền gạch cũ, nắng soi rõ từng hạt bụi thời gian lơ lửng, bay bay. Tôi yêu mùi giấy cũ quyện đặc trong vị cà phê đắng khi này, chút sương thu trì trệ bám trên mảng tường rêu.... Những con chữ tôi viết lặng lẽ tằm kén từ góc hiên ấy. Thường Duệ Hi bắt gặp, và cô ấy muốn thơ được ngân lên giữa lòng Quỳnh Cafe, mặc cho nếp thời gian và không gian đang vô cùng hay hữu hạn. Để nỗi buồn được vang lên bộc trực, niềm vui được tỉ mỉ thêu thùa.</p>
       <p class="hero__lede">​Tại Gian Đêm AM Bar, nơi cuối quán, Thường Duệ Hi đã chuẩn bị sẵn những ly thức uống không còn thấm đẫm vị men. Ghé lại, chọn một vị vừa lòng, trầm lắng... và say. Hôm nay bạn muốn uống gì?</p>
       <p class="hero__lede">- Minh Đan -</p>
@@ -405,6 +414,7 @@ Xin em… đừng bắt đền mùa thu!<cite> - | Buồn Nhân Loại  | - Minh
   <script src="data/thia-mat.js?v=20261213a" defer></script>
   <script src="assets/js/app.js?v=20261215r" defer></script>
   <script src="assets/js/doc-to.js?v=20261215u" defer></script>
+  <script src="assets/js/nghe.js?v=20261216a" defer></script>
   <script>
   /* trang chủ: chữ phía dưới hiện nhẹ dần khi cuộn tới. Không có script này thì chữ vẫn hiện. */
   (function () {

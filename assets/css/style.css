@@ -3183,3 +3183,52 @@ h1, h2, h3, .section-title__vi, .page-head h1 { text-wrap: balance; }
     font-size: 0.7rem;
   }
 }
+
+/* --- nghe trang: bản đọc thu sẵn ở đầu trang chủ --- */
+.nghe {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 1.2rem 0 0.2rem;
+  padding: 0.42rem 1rem 0.42rem 0.46rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.4);
+  color: var(--brown);
+  font-family: var(--sans);
+}
+.nghe__play {
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--brown);
+  cursor: pointer;
+  transition: color 0.25s ease, border-color 0.25s ease, background 0.25s ease, transform 0.2s ease;
+}
+.nghe__play:hover { color: var(--moss-ink); border-color: var(--moss-ink); }
+.nghe__play:active { transform: scale(0.94); }
+.nghe__play[aria-pressed="true"] { color: #FAE7C9; background: var(--moss-ink); border-color: var(--moss-ink); }
+.nghe__ico--pause { display: none; }
+.nghe__play[aria-pressed="true"] .nghe__ico--play { display: none; }
+.nghe__play[aria-pressed="true"] .nghe__ico--pause { display: block; }
+.nghe__label {
+  font-size: 0.8rem;
+  letter-spacing: 0.07em;
+  color: var(--brown);
+}
+.nghe__time {
+  font-size: 0.74rem;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 480px) {
+  .nghe { gap: 0.5rem; padding-right: 0.8rem; }
+  .nghe__label { font-size: 0.74rem; }
+  .nghe__time { font-size: 0.7rem; }
+}
