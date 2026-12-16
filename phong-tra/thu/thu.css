@@ -92,3 +92,17 @@ body.thu-rieng {
   font-size: 0.8rem;
 }
 .tr-chan a { color: var(--tr-dong); text-decoration: none; }
+
+/* cây thông nhỏ trên cùng, vẽ tay, khiêm tốn */
+.tr-cay {
+  display: block;
+  width: 64px;
+  height: 82px;
+  margin: 0 auto 0.9rem;
+}
+.tr-cay__la { fill: #4a6034; stroke: #6f8a4f; stroke-width: 1.1; stroke-linejoin: round; }
+.tr-cay__sang { fill: #6f8a4f; opacity: 0.55; }
+.tr-cay__than { fill: #8a6b3f; }
+.tr-cay__sao { fill: #d9be84; }
+.tr-cay__la { fill: #4a6034; stroke: #7f9a58; stroke-width: 1; stroke-linejoin: round; }
+.tr-cay__sang { fill: #7f9a58; opacity: 0.5; }
