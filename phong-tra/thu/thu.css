@@ -1,0 +1,94 @@
+/* LÁ THƯ RIÊNG — một lá, mở bằng mã. Cùng bảng màu đêm nhạc. */
+:root {
+  --tr-nen: #4a1120;
+  --tr-nen-dam: #3a0d18;
+  --tr-kem: #efe7d7;
+  --tr-dong: #d9be84;
+}
+body.thu-rieng {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(80% 60% at 50% 20%, #6E1A2B 0%, var(--tr-nen) 45%, var(--tr-nen-dam) 100%);
+  color: var(--tr-kem);
+}
+.tr-main {
+  max-width: 36rem;
+  margin: 0 auto;
+  padding: clamp(28px, 8vw, 72px) clamp(20px, 6vw, 36px) 64px;
+  text-align: center;
+}
+.tr-nhan {
+  margin: 0 0 1.6rem;
+  font-family: var(--sans);
+  font-size: 0.7rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--tr-dong);
+}
+.tr-thu {
+  padding: clamp(22px, 5vw, 40px) clamp(20px, 5vw, 36px);
+  border: 1px solid rgba(217, 190, 132, 0.5);
+  border-radius: 4px;
+  background: rgba(255, 249, 236, 0.06);
+}
+.tr-tu {
+  margin: 0 0 1.2rem;
+  font-family: var(--sans);
+  font-size: 0.74rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--tr-dong);
+}
+.tr-chu {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(1.25rem, 4.4vw, 1.7rem);
+  font-style: italic;
+  line-height: 1.7;
+  color: var(--tr-kem);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.tr-ky {
+  margin: 1.6rem 0 0;
+  font-family: var(--serif);
+  font-size: 1rem;
+  letter-spacing: 0.06em;
+  color: var(--tr-dong);
+}
+.tr-chu-nho {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: #e0cdb9;
+}
+.tr-loi { color: #ffd9c9; }
+.tr-yt { margin: 1.6rem 0 0; }
+.tr-yt a {
+  display: inline-block;
+  min-height: 46px;
+  padding: 0.7rem 1.4rem;
+  border: 1px solid var(--tr-dong);
+  border-radius: 999px;
+  color: var(--tr-kem);
+  font-family: var(--sans);
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+.tr-ghi {
+  margin: 1.1rem 0 0;
+  font-family: var(--sans);
+  font-size: 0.76rem;
+  line-height: 1.6;
+  color: #c8b49c;
+}
+.tr-chan {
+  margin-top: 2.4rem;
+  display: flex;
+  gap: 1.2rem;
+  justify-content: center;
+  font-family: var(--sans);
+  font-size: 0.8rem;
+}
+.tr-chan a { color: var(--tr-dong); text-decoration: none; }
