@@ -1,0 +1,60 @@
+/* TRANG GỬI THIỆP — mở từ mã QR duy nhất trên trang Phòng Trà.
+   Cùng màu giấy, cùng hai hệ chữ với trang Phòng Trà. */
+:root {
+  --gui-nen: #4a1120;
+  --gui-nen-dam: #3a0d18;
+  --gui-kem: #efe7d7;
+  --gui-dong: #d9be84;
+}
+body.gui-page {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(80% 60% at 50% 20%, #6E1A2B 0%, var(--gui-nen) 45%, var(--gui-nen-dam) 100%);
+  color: var(--gui-kem);
+}
+.gui-main {
+  max-width: 30rem;
+  margin: 0 auto;
+  padding: clamp(40px, 14vh, 120px) clamp(20px, 6vw, 32px) 64px;
+  text-align: center;
+}
+.gui-hoi {
+  margin: 0 0 clamp(28px, 6vh, 44px);
+  font-family: var(--serif);
+  font-size: clamp(1.5rem, 6vw, 2.1rem);
+  font-weight: 300;
+  line-height: 1.35;
+  color: var(--gui-kem);
+}
+.gui-nut {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+.gui-nut__o {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 72px;
+  padding: 1rem 1.4rem;
+  border: 1px solid var(--gui-dong);
+  border-radius: 6px;
+  background: var(--gui-kem);
+  color: #3a1119;
+  font-family: var(--sans);
+  font-size: 1.02rem;
+  line-height: 1.35;
+  text-decoration: none;
+}
+.gui-nut__o:active { background: #e3d8c4; }
+.gui-nut__o:focus-visible { outline: 2px solid var(--gui-dong); outline-offset: 3px; }
+.gui-ghi {
+  margin: 1.6rem 0 0;
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  letter-spacing: 0.03em;
+  color: #d8c3aa;
+}
+@media (min-width: 620px) {
+  .gui-nut__o { min-height: 84px; font-size: 1.08rem; }
+}
