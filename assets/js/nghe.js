@@ -1,5 +1,7 @@
-/* NGHE TRANG — bản đọc thu sẵn cho trang chủ.
-   Bốn tệp đọc nối tiếp nhau: bấm một lần là nghe hết trang.
+/* NGHE TRANG — bản đọc thu sẵn ở đầu trang.
+   Danh sách tệp, mốc thời gian và tổng thời lượng đọc từ chính khối .nghe
+   (data-tep, data-moc, data-tong), nên thêm trang khác chỉ cần thêm một khối HTML.
+   Bấm một lần là nghe hết, các tệp nối tiếp nhau.
    Không tải tệp nào cho tới khi bấm; đang nghe thì nhạc nền tạm dừng; rời trang thì dừng.
    Nút loa trên thanh trên (giọng máy) vẫn giữ nguyên làm đường dự phòng. */
 (function () {
@@ -11,15 +13,14 @@
   var audio = document.getElementById("nghe-audio");
   if (!btn || !audio) return;
 
-  var TEP = [
-    "assets/audio/trang-chu-01-mo-dau.mp3",
-    "assets/audio/trang-chu-02-hai-gian.mp3",
-    "assets/audio/trang-chu-03-dinh-vi.mp3",
-    "assets/audio/trang-chu-04-ket.mp3"
-  ];
-  /* mốc bắt đầu từng tệp, tính bằng giây, để hiện thời gian của cả bản đọc */
-  var MOC = [0, 79.76, 93.8, 109.44];
-  var TONG = 120.36;
+  function tach(s) {
+    return (s || "").split(",").map(function (x) { return x.trim(); }).filter(Boolean);
+  }
+  var TEP = tach(box.getAttribute("data-tep"));
+  var MOC = tach(box.getAttribute("data-moc")).map(function (x) { return parseFloat(x) || 0; });
+  var TONG = parseFloat(box.getAttribute("data-tong")) || 0;
+  if (!TEP.length) return;
+  while (MOC.length < TEP.length) MOC.push(0);
 
   var i = 0, dangNghe = false, daNap = false;
   var music = document.getElementById("nhac-audio");
@@ -33,7 +34,7 @@
     var ten = dangNghe ? "Dừng nghe" : "Nghe trang này";
     btn.setAttribute("aria-pressed", dangNghe ? "true" : "false");
     btn.setAttribute("aria-label", ten);
-    btn.setAttribute("title", ten + " · " + fmt(TONG));
+    btn.setAttribute("title", ten + (TONG ? " · " + fmt(TONG) : ""));
   }
   function datThoiGian() {
     /* không còn tệp nào đang gắn thì đồng hồ đứng ở 0, không giữ giờ cũ */
@@ -59,6 +60,10 @@
 
   btn.addEventListener("click", function () { if (dangNghe) dung(); else phat(); });
   audio.addEventListener("timeupdate", datThoiGian);
+  audio.addEventListener("loadedmetadata", function () {
+    if (!TONG) { TONG = MOC[i] + (audio.duration || 0); ve(); }
+    datThoiGian();
+  });
   audio.addEventListener("play", function () { dangNghe = true; ve(); });
   audio.addEventListener("ended", function () {
     if (i < TEP.length - 1) { i++; phat(); }
