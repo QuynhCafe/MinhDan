@@ -3219,3 +3219,6 @@ h1, h2, h3, .section-title__vi, .page-head h1 { text-wrap: balance; }
 .nghe--toi .nghe__play[aria-pressed="true"] { background: #F2E9D6; color: #33251A; border-color: #F2E9D6; }
 .nghe--toi .nghe__label { color: #F2E9D6; }
 .nghe--toi .nghe__time { color: rgba(242, 233, 214, 0.78); }
+
+/* nút nghe trong trang đọc một bài thơ */
+.nghe--bai { margin: 0.55rem 0 1.4rem; }

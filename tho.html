@@ -123,7 +123,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/img/favicon-192.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/css/style.css?v=20261216d">
+<link rel="stylesheet" href="assets/css/style.css?v=20261216e">
 </head>
 <body>
 <a class="skip" href="#main">Tới nội dung</a>
@@ -163,6 +163,15 @@
       <h1 class="section-title__vi">MÙA THƠ</h1>
       <p class="section-title__kind">Gian Sáng</p>
       <p class="section-title__note">Gian này chúng mình giữ lại những dòng thơ nguyên sơ trước khi giai điệu hình thành.</p>
+      <div class="nghe" id="nghe-trang" data-tep="assets/audio/tho-000-gian-sang.mp3" data-moc="0" data-tong="11.8">
+        <button class="nghe__play" type="button" aria-pressed="false" aria-label="Nghe trang này" title="Nghe trang này · 0:12">
+          <svg class="nghe__ico nghe__ico--play" width="11" height="13" viewBox="0 0 11 13" aria-hidden="true"><path d="M1 1l9 5.5L1 12z" fill="currentColor"/></svg>
+          <svg class="nghe__ico nghe__ico--pause" width="11" height="13" viewBox="0 0 11 13" aria-hidden="true"><rect x="1" y="1" width="3" height="11" fill="currentColor"/><rect x="7" y="1" width="3" height="11" fill="currentColor"/></svg>
+        </button>
+        <span class="nghe__label">Nghe Trang Này</span>
+        <span class="nghe__time" aria-hidden="true"><span>0:00</span> / <span>0:12</span></span>
+        <audio preload="none"></audio>
+      </div>
     </header>
   </div>
 </section>
@@ -176,6 +185,15 @@
       <a class="back" href="tho.html"><svg class="arw" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg> Tất cả bài thơ</a>
       <h2 class="poem-title" id="tho-title"></h2>
       <p class="poem-byline">Minh Đan</p>
+      <div class="nghe nghe--bai" id="nghe-bai" hidden>
+        <button class="nghe__play" type="button" aria-pressed="false" aria-label="Nghe bài này" title="Nghe bài này">
+          <svg class="nghe__ico nghe__ico--play" width="11" height="13" viewBox="0 0 11 13" aria-hidden="true"><path d="M1 1l9 5.5L1 12z" fill="currentColor"/></svg>
+          <svg class="nghe__ico nghe__ico--pause" width="11" height="13" viewBox="0 0 11 13" aria-hidden="true"><rect x="1" y="1" width="3" height="11" fill="currentColor"/><rect x="7" y="1" width="3" height="11" fill="currentColor"/></svg>
+        </button>
+        <span class="nghe__label">Nghe Bài Này</span>
+        <span class="nghe__time" aria-hidden="true"><span>0:00</span> / <span>0:00</span></span>
+        <audio preload="none"></audio>
+      </div>
       <p class="poem-note" id="tho-note"></p>
       <div class="lyrics__stanzas poem-body" id="tho-body"></div>
       <p class="song-actions" id="tho-songs" hidden></p>
@@ -239,5 +257,8 @@
   <script src="data/tan-man.js?v=20261213a" defer></script>
   <script src="data/thia-mat.js?v=20261213a" defer></script>
   <script src="assets/js/app.js?v=20261215r" defer></script>
+  <script src="data/tho-audio.js?v=20261216a" defer></script>
+  <script src="assets/js/nghe.js?v=20261216e" defer></script>
+  <script src="assets/js/tho-nghe.js?v=20261216a" defer></script>
 </body>
 </html>
