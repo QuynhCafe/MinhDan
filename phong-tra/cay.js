@@ -205,8 +205,11 @@
       else { khoa.textContent = ""; khoa.hidden = true; }
     }
     if (ten) {
-      if (m.ten) { ten.textContent = m.ten; ten.hidden = false; }
-      else { ten.hidden = true; }
+      if (m.ten) {
+        ten.textContent = m.ten;
+        ten.className = "cay-mo__ten" + (m.ten === "Quỳnh Cafe" ? "" : " cay-mo__ten--nick");
+        ten.hidden = false;
+      } else { ten.hidden = true; }
     }
     hop.hidden = false;
     veLai();
@@ -224,7 +227,11 @@
     if (!hop || !chu) return;
     chu.textContent = "Một lá thư gửi riêng cho một người. Trái châu này chỉ ghi tên người gửi — nội dung chỉ người nhận mở được.";
     if (khoa) { khoa.textContent = ""; khoa.hidden = true; }
-    if (ten) { ten.textContent = m.chu || "MỘT LÁ THƯ RIÊNG"; ten.hidden = false; }
+    if (ten) {
+      ten.textContent = m.chu || "Một lá thư riêng";
+      ten.className = "cay-mo__ten cay-mo__ten--nick";
+      ten.hidden = false;
+    }
     hop.hidden = false;
     veLai();
     if (hop.scrollIntoView) hop.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -351,8 +358,8 @@
     });
   }
 
-  function themCau(chu, id, cuaToi, ten, imLang, khoa, rieng) {
-    chu = cat(chu, CFG.daiToiDa);
+  function themCau(chu, id, cuaToi, ten, imLang, khoa, rieng, dai) {
+    chu = cat(chu, dai || CFG.daiToiDa);
     if (!chu) return false;
     if (id && daCo[id]) return false;
     if (id) daCo[id] = true;
@@ -716,7 +723,7 @@
       var an = kq[1] || [];
       an.forEach(function (id) { dangAn[id] = true; });
       seed.forEach(function (m, i) {
-        themCau(typeof m === "string" ? m : (m && m.chu) || "", "seed-" + i, false, (m && m.ten) || "", true);
+        themCau(typeof m === "string" ? m : (m && m.chu) || "", "seed-" + i, false, (m && m.ten) || "", true, "", !!(m && m.rieng), 400);
       });
       if (document.fonts && document.fonts.ready) {
         document.fonts.ready.then(function () { veLai(); });

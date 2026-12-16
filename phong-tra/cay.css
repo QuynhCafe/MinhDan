@@ -643,3 +643,10 @@ body.che-do-man .cay-goi-y { display: none; }
 /* thư riêng: trái châu có dấu phong bì, bấm vào chỉ báo, không mở nội dung */
 .cay-chau__bia { fill: none; stroke: #efe7d7; stroke-width: 1.1; stroke-linejoin: round; opacity: 0.95; }
 .cay-chau--rieng .cay-chau__cau--trang { fill: #efe7d7; }
+
+/* biệt danh: giữ đúng chữ thường như người gửi viết */
+.cay-mo__ten--nick {
+  text-transform: none;
+  letter-spacing: 0.1em;
+  font-size: 0.8rem;
+}
