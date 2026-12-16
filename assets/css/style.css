@@ -3225,3 +3225,7 @@ h1, h2, h3, .section-title__vi, .page-head h1 { text-wrap: balance; }
 
 /* nút nghe trong trang đọc một bài thơ */
 .nghe--bai { margin: 0.55rem 0 1.4rem; }
+
+/* Liên kết sang trang Cây Thông Câu Chữ trong khối Phòng Trà (Quầy Tương Tác) */
+.pt-cay { color: var(--moss-lit); text-decoration: underline; text-underline-offset: 3px; }
+.event-page main #phong-tra .pt-cay { color: var(--olive-lit, var(--moss-lit)); }

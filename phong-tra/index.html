@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cây Thông Câu Chữ · Phòng Trà 23.12.2026</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261216f">
+<link rel="stylesheet" href="cay.css?v=202612171a">
+</head>
+<body class="cay-page">
+
+<main class="cay-main">
+
+  <header class="cay-head" id="cay-head">
+    <p class="cay-kicker">Phòng Trà · 21:00 ngày 23.12.2026</p>
+    <h1 class="cay-title">Cây Thông Câu Chữ</h1>
+    <p class="cay-lede">Đêm nhạc đầu tiên của Phòng Trà. Bạn viết một câu, câu ấy được treo lên cây thông, và cả phòng cùng đọc.</p>
+    <div class="cay-nhac">
+      <p class="cay-nhac__quote">“Thơ Minh Đan vốn mang sẵn nhịp thở của nhạc; Thường Duệ Hi chỉ khẽ ngân nga theo dòng cảm xúc ấy, để từng giai điệu tự tìm đường cất lên.” <span class="cay-nhac__src">— trang Nhạc, quynhcafe</span></p>
+      <p class="cay-nhac__list">Nhạc trong quán, đúng như các trang trong quán ghi: <em>“Âm hưởng Ambient”</em> (A Cup Of Tea), <em>“Neo-Blues”</em> (Bitter Hour), <em>“Blues không vội vã giãi bày”</em> (Doppio), <em>“chorale cùng orchestra”</em> (A Glass Of Redwine), <em>“Mélodie d’Orient – Giai điệu Phương Đông”</em> (Slow Drip). Đêm 23.12 chọn bài theo bốn chặng: Mùa Đông, Xmas, Tình Khúc, Gia Đình.</p>
+    </div>
+  </header>
+
+  <section class="cay-nhap" id="cay-nhap">
+    <form id="cay-form" autocomplete="off">
+      <label class="cay-nhap__label" for="cay-cau">Một câu của bạn</label>
+      <div class="cay-nhap__row">
+        <input id="cay-cau" name="cau" type="text" maxlength="70" placeholder="Viết một câu thôi…" aria-describedby="cay-goi-y">
+        <button class="cay-nhap__gui" type="submit" id="cay-gui">Treo lên cây</button>
+      </div>
+      <p class="cay-nhap__hint" id="cay-goi-y">Dưới 70 chữ. Câu hiện lên cây trong vài giây, ai đang xem cũng thấy.</p>
+      <p class="cay-nhap__status" id="cay-status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <div class="cay-man-cau" id="cay-man-cau"><span id="cay-man-cau-chu"></span></div>
+
+  <section class="cay-stage" id="cay-stage" aria-label="Cây thông và những câu đã treo">
+    <div class="cay-stage__glow" aria-hidden="true"></div>
+    <svg class="cay-svg" id="cay-svg" viewBox="0 200 1000 860" role="img" aria-labelledby="cay-mo-ta">
+      <title id="cay-mo-ta">Cây thông, mỗi câu của người gửi là một tấm thiệp treo trên cành</title>
+      <g id="cay-canh" aria-hidden="true"></g>
+      <g id="cay-tag"></g>
+    </svg>
+    <p class="cay-dem" id="cay-dem" aria-live="polite"></p>
+  </section>
+
+  <ul class="cay-ds" id="cay-ds" aria-label="Những câu đã treo trên cây"></ul>
+
+  <section class="cay-thiep" id="cay-thiep" hidden>
+    <h2 class="cay-thiep__title">Thiệp của bạn</h2>
+    <p class="cay-thiep__note">Câu của bạn, một câu thơ của Minh Đan, và mã QR về quán. Lưu về máy, không cần in.</p>
+    <img class="cay-thiep__anh" id="cay-thiep-anh" alt="Tấm thiệp có câu bạn vừa viết, một câu thơ của Minh Đan và mã QR về quán Quỳnh Cafe">
+    <p class="cay-thiep__row cay-thiep__row--gui">
+      <a class="cay-thiep__gui" id="cay-thiep-gui" target="_blank" rel="noopener" href="#">Gửi câu lên cây của cả phòng</a>
+    </p>
+    <p class="cay-thiep__row">
+      <a class="cay-thiep__luu" id="cay-thiep-luu" download="thiep-quynh-cafe.png" href="#">Lưu thiệp</a>
+      <span class="cay-thiep__giu">Trên điện thoại: nhấn giữ tấm ảnh rồi chọn “Lưu ảnh”.</span>
+    </p>
+  </section>
+
+  <footer class="cay-foot" id="cay-foot">
+    <a href="../gian-choi/">Về Quầy Tương Tác</a>
+    <a href="?man=1">Chế độ màn hình</a>
+  </footer>
+
+</main>
+
+<div class="cay-man" id="cay-man" hidden aria-hidden="true">
+  <p class="cay-man__ten">Cây Thông Câu Chữ · Phòng Trà 23.12.2026</p>
+  <div class="cay-man__phai">
+    <p class="cay-man__goi">Gửi một câu: quynhcafe.github.io/MinhDan/phong-tra</p>
+    <div class="cay-man__qr" id="cay-man-qr"></div>
+  </div>
+</div>
+
+<script src="../data/trich-dan.js?v=20261213a" defer></script>
+<script src="qr.js?v=20261216a" defer></script>
+<script src="cay.js?v=202612171a" defer></script>
+<script src="thiep.js?v=20261216c" defer></script>
+</body>
+</html>
