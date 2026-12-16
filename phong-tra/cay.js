@@ -4,7 +4,11 @@
 (function () {
   "use strict";
 
-  var MAN = /(\?|&)man=1/.test(location.search);
+  var THAM = location.search;
+  var MAN = /(\?|&)(man=1|thu=1)/.test(THAM);        /* chế độ chiếu, và bản chạy thử dùng chung khung */
+  var THU = /(\?|&)thu=1/.test(THAM);                /* bản chạy thử: tự mở từng trái châu, có giọng đọc */
+  var EN = /(\?|&)en=[12]/.test(THAM);               /* song ngữ: chữ Anh dưới chữ Việt */
+  var EN_DOC = /(\?|&)en=2/.test(THAM);              /* đọc cả bản tiếng Anh */
 
   var CFG = {
     /* câu trả lời đi vào Google Form, trang đọc lại từ Trang tính đi kèm */
@@ -14,10 +18,11 @@
     csv: "https://docs.google.com/spreadsheets/d/1VnNoBgqYBHe6EevYRgrVJyFDmgnruPqzdCjzbwPQIhA/gviz/tq?tqx=out:csv",
     seed: "seed.json",
     an: "an.json",
-    toiDa: MAN ? 12 : 42,
+    toiDa: 48,
     chuTrenCay: "VỀ",   /* chữ lớn trên cây — đổi ở đúng một chỗ này */
     nhip: 10000,
-    daiToiDa: 70
+    daiToiDa: 70,
+    nghiThu: 2400,      /* nghỉ giữa hai câu ở bản chạy thử */
   };
 
   var NS = "http://www.w3.org/2000/svg";
@@ -27,36 +32,35 @@
   var Y_DAY = 950, BUOC_TANG = 90, NUA_DAY = 356, NUA_GIAM = 40;
   var SO_TANG = 8, SO_TANG_TREO = 6;
   var BE_NGANG = 150;          /* bề rộng tối thiểu giữa hai thiệp trên cùng một hàng */
-  var SO_LOP = MAN ? 1 : 2, LE_LOP = [0, 48];
-  var KIEU_THUONG = { rong: 150, co: 11.5, coLop2: 11, cao1: 26, cao2: 40, dong1: 17, dong2a: 16, dong2b: 31 };
-  var KIEU_MAN = { rong: 280, co: 22, coLop2: 22, cao1: 36, cao2: 62, dong1: 25, dong2a: 26, dong2b: 52 };
+  var SO_LOP = 1, LE_LOP = [0];
+  var KIEU_THUONG = { rong: 78, co: 11 };
+  var KIEU_MAN = { rong: 165, co: 21 };
   var KIEU = MAN ? KIEU_MAN : KIEU_THUONG;
 
   var gCanh, gTag, svg, oNhap, nutGui, oTrangThai, oDem, khoiThiep;
   var CHO = [];
 
-  var CHAU = [
-    { L: 0, s: -1, t: 0.80, r: 17, vang: true },
-    { L: 0, s: 1, t: 0.55, r: 12, vang: false },
-    { L: 1, s: 1, t: 0.86, r: 15, vang: false },
-    { L: 1, s: -1, t: 0.44, r: 10, vang: true },
-    { L: 2, s: -1, t: 0.72, r: 14, vang: true },
-    { L: 2, s: 1, t: 0.34, r: 9, vang: false },
-    { L: 3, s: 1, t: 0.80, r: 16, vang: false },
-    { L: 3, s: -1, t: 0.52, r: 11, vang: true },
-    { L: 4, s: -1, t: 0.88, r: 13, vang: true },
-    { L: 4, s: 1, t: 0.60, r: 18, vang: false },
-    { L: 5, s: 1, t: 0.76, r: 12, vang: true },
-    { L: 5, s: -1, t: 0.40, r: 9, vang: false },
-    { L: 6, s: -1, t: 0.70, r: 11, vang: false },
-    { L: 7, s: 1, t: 0.62, r: 10, vang: true }
-  ];
+
 
   var ds = [];
   var daCo = {};
   var dangAn = {};
   var oChoTheoO = {};
   var demGui = 0;
+  var moiIdx = -1;
+
+  /* câu của chính người đang xem, giữ trong máy họ — không tài khoản, không gửi đi đâu */
+  var KHOA = "pt-cau-cua-toi";
+  var cuaToiList = [];
+  try { cuaToiList = JSON.parse(localStorage.getItem(KHOA) || "[]") || []; } catch (e) { cuaToiList = []; }
+  function nhoCauCuaToi(chu) {
+    if (!chu || cuaToiList.indexOf(chu) >= 0) return;
+    cuaToiList.push(chu);
+    try { localStorage.setItem(KHOA, JSON.stringify(cuaToiList.slice(-20))); } catch (e) {}
+    var goiY = document.getElementById("cay-goi-y-toi");
+    if (goiY) goiY.hidden = false;
+  }
+  function laCuaToi(chu) { return cuaToiList.indexOf(chu) >= 0; }
 
   function chuoi(s) { return String(s == null ? "" : s).replace(/\s+/g, " ").trim(); }
 
@@ -74,26 +78,6 @@
       x: m * m * g.x0 + 2 * m * t * g.cx + t * t * g.x1,
       y: m * m * g.y0 + 2 * m * t * g.cy + t * t * g.y1
     };
-  }
-
-  function veChau(x, y, r, trang) {
-    var g = document.createElementNS(NS, "g");
-    g.setAttribute("class", "cay-chau");
-    var day = document.createElementNS(NS, "line");
-    day.setAttribute("x1", x); day.setAttribute("y1", y);
-    day.setAttribute("x2", x); day.setAttribute("y2", y + 5);
-    day.setAttribute("class", "cay-chau__day");
-    g.appendChild(day);
-    var c = document.createElementNS(NS, "circle");
-    c.setAttribute("cx", x); c.setAttribute("cy", y + 5 + r); c.setAttribute("r", r);
-    c.setAttribute("class", trang ? "cay-chau__cau cay-chau__cau--trang" : "cay-chau__cau cay-chau__cau--vang");
-    g.appendChild(c);
-    var hl = document.createElementNS(NS, "circle");
-    hl.setAttribute("cx", x - r * 0.32); hl.setAttribute("cy", y + 5 + r * 0.7);
-    hl.setAttribute("r", r * 0.26);
-    hl.setAttribute("class", "cay-chau__sang");
-    g.appendChild(hl);
-    gCanh.appendChild(g);
   }
 
   function veCay() {
@@ -123,13 +107,6 @@
       nhom.push(cap);
     }
 
-    /* trái châu: vài quả thôi, treo so le, cỡ khác nhau, như có người treo bằng tay */
-    CHAU.forEach(function (q) {
-      var g4 = nhom[q.L][q.s];
-      var d4 = diemCung(q.t, g4);
-      veChau(d4.x, d4.y, q.r, q.vang);
-    });
-
     if (CFG.chuTrenCay) {
       /* chữ lớn trên một tấm bảng riêng: không bao giờ bị thân cây cắt đôi */
       var chuCay = document.createElementNS(NS, "text");
@@ -158,46 +135,45 @@
     gCanh.appendChild(sao);
     manh.forEach(function (el) { gCanh.appendChild(el); });
 
-    /* chỗ treo: mỗi tầng một hàng, chia đều; treo so le giữa các tầng
-       để mười hai câu đầu đã trải khắp cây chứ không dồn ở chân */
-    var theoTang = [];
-    if (MAN) {
-      for (var m = 0; m < SO_TANG_TREO; m++) {
-        theoTang.push([-0.75 * nuaCua(m), 0.75 * nuaCua(m)]);
-      }
-      var choMan = [];
-      for (var mL = 0; mL < theoTang.length; mL++) {
-        theoTang[mL].forEach(function (dx) {
-          choMan.push({ x: TAM_X + dx, y: yCua(mL), nghieng: 0, day: 6 });
-        });
-      }
-      return choMan;
-    }
-    for (var i = 0; i < SO_TANG_TREO; i++) {
-      var nua2 = nuaCua(i);
-      var so = Math.min(5, Math.max(2, Math.floor((1.9 * nua2) / BE_NGANG) + 1));
-      var xs = [];
-      for (var j = 0; j < so; j++) {
-        xs.push(so === 1 ? 0 : -0.95 * nua2 + (1.9 * nua2 * j) / (so - 1));
-      }
-      var thuTu = [];
-      var trai = 0, phai = xs.length - 1;
-      while (trai <= phai) {
-        thuTu.push(xs[trai]);
-        if (phai !== trai) thuTu.push(xs[phai]);
-        trai++; phai--;
-      }
-      theoTang.push(thuTu);
-    }
-
+    /* chỗ treo trái châu: rải khắp các tầng, cỡ khác nhau, so le như treo bằng tay */
     var cho = [];
+    var seed = 20261223;
+    function rnd() {
+      seed = (seed * 1103515245 + 12345) % 2147483648;
+      return seed / 2147483648;
+    }
+    var theo = [];
+    for (var L = 0; L < SO_TANG; L++) {
+      if (L >= 5) continue;   /* chừa chỗ cho tấm bảng chữ VỀ và ngôi sao */
+      var nua = nuaCua(L);
+      var so = Math.max(1, Math.floor(nua / 62));
+      var trai = [], phai = [];
+      for (var k = 0; k < so; k++) {
+        var t = 0.30 + 0.66 * (k + 0.5) / so + (rnd() - 0.5) * 0.08;
+        var r = 7 + Math.round(rnd() * 8);
+        var vang = rnd() < 0.5;
+        var dT = diemCung(t, nhom[L][-1]);
+        var dP = diemCung(t, nhom[L][1]);
+        trai.push({ x: dT.x, y: dT.y, r: r, vang: vang });
+        phai.push({ x: dP.x, y: dP.y, r: 7 + Math.round(rnd() * 8), vang: rnd() < 0.5 });
+      }
+      /* từ ngoài vào trong, trái rồi phải */
+      trai.sort(function (a, b) { return a.x - b.x; });
+      phai.sort(function (a, b) { return b.x - a.x; });
+      var hang = [];
+      for (var m2 = 0; m2 < Math.max(trai.length, phai.length); m2++) {
+        if (trai[m2]) hang.push(trai[m2]);
+        if (phai[m2]) hang.push(phai[m2]);
+      }
+      theo.push(hang);
+    }
     var con = true;
     while (con) {
       con = false;
-      for (var L2 = 0; L2 < theoTang.length; L2++) {
-        if (!theoTang[L2].length) continue;
-        var dx = theoTang[L2].shift();
-        cho.push({ x: TAM_X + dx, y: yCua(L2), nghieng: dx < 0 ? -2.5 : 2.5, day: 6 });
+      for (var L3 = 0; L3 < theo.length; L3++) {
+        if (!theo[L3].length) continue;
+        var q = theo[L3].shift();
+        cho.push(q);
         con = true;
       }
     }
@@ -211,111 +187,106 @@
     return { x: c.x, y: c.y + LE_LOP[lop], nghieng: c.nghieng, lop: lop, day: c.day };
   }
 
-  /* ---------- một tấm thiệp trên cây ---------- */
-  function datChu(chu, rongToiDa, coToiDa, coNhoNhat) {
-    /* trả về {dong:[...], co:số, rong:số} — tối đa hai dòng */
-    var co = coToiDa, dong = [], rong = 0, thu;
-    var tu = chu.split(" ");
-    while (co >= coNhoNhat) {
-      dong = [];
-      var nay = "";
-      for (var i = 0; i < tu.length; i++) {
-        thu = nay ? nay + " " + tu[i] : tu[i];
-        if (doRong(thu, co) > rongToiDa && nay) { dong.push(nay); nay = tu[i]; }
-        else nay = thu;
-      }
-      if (nay) dong.push(nay);
-      rong = 0;
-      dong.forEach(function (d) { rong = Math.max(rong, doRong(d, co)); });
-      if (dong.length <= 2) return { dong: dong, co: co, rong: rong };
-      co -= 0.5;
+  /* ---------- trái châu: mỗi câu là một quả, bấm vào để đọc ---------- */
+  var oDangMo = -1;
+
+  function moCau(i) {
+    var m = ds[i];
+    if (!m) return;
+    oDangMo = i;
+    var hop = document.getElementById("cay-mo");
+    var chu = document.getElementById("cay-mo-chu");
+    var ten = document.getElementById("cay-mo-ten");
+    if (!hop || !chu) return;
+    chu.textContent = m.chu;
+    if (ten) {
+      if (m.ten) { ten.textContent = m.ten; ten.hidden = false; }
+      else { ten.hidden = true; }
     }
-    /* vẫn quá hai dòng: cắt bớt dòng thứ hai */
-    var hai = dong.slice(0, 2);
-    while (hai[1] && doRong(hai[1] + "…", co) > rongToiDa) hai[1] = hai[1].slice(0, -1);
-    hai[1] = (hai[1] || "") + "…";
-    rong = 0;
-    hai.forEach(function (d) { rong = Math.max(rong, doRong(d, co)); });
-    return { dong: hai, co: co, rong: rong };
+    hop.hidden = false;
+    veLai();
+    if (hop.scrollIntoView) hop.scrollIntoView({ behavior: "smooth", block: "center" });
   }
 
-  var oDo = null;
-  function doRong(chu, co) {
-    if (!oDo) {
-      oDo = document.createElementNS(NS, "text");
-      oDo.setAttribute("class", "cay-tag__chu");
-      gTag.appendChild(oDo);
-    }
-    oDo.setAttribute("font-size", co);
-    oDo.textContent = chu;
-    return oDo.getComputedTextLength();
+  function dongCau() {
+    oDangMo = -1;
+    var hop = document.getElementById("cay-mo");
+    if (hop) hop.hidden = true;
+    veLai();
   }
 
-  function veMotTag(cau, viTri, laMoi, cuaToi, ten) {
-    var co = viTri.lop === 0 ? KIEU.co : KIEU.coLop2;
-    var bo = datChu(cau, KIEU.rong, co, MAN ? 18 : 8.5);
-    var rongGiay = Math.max(56, bo.rong + (MAN ? 34 : 20));
-    var caoGiay = bo.dong.length === 1 ? KIEU.cao1 : KIEU.cao2;
-    if (ten) caoGiay += MAN ? 22 : 13;
-
+  function veBong(i, viTri) {
     var g = document.createElementNS(NS, "g");
-    g.setAttribute("class", "cay-tag" + (laMoi ? " cay-tag--moi" : "") + (cuaToi ? " cay-tag--cua-toi" : ""));
-    g.setAttribute("transform", "translate(" + viTri.x.toFixed(1) + " " + viTri.y.toFixed(1) + ") rotate(" + viTri.nghieng + ")");
+    var cuaToi = !!(ds[i] && ds[i].cuaToi);
+    g.setAttribute("class", "cay-chau cay-chau--bam" +
+      (i === oDangMo ? " cay-chau--chon" : "") +
+      (cuaToi ? " cay-chau--cua-toi" : "") +
+      (i === moiIdx ? " cay-chau--moi" : ""));
+    g.setAttribute("tabindex", "0");
+    g.setAttribute("role", "button");
+    g.setAttribute("aria-label", "Đọc câu " + (i + 1));
+    g.setAttribute("transform", "translate(" + viTri.x.toFixed(1) + " " + viTri.y.toFixed(1) + ")");
 
     var day = document.createElementNS(NS, "line");
     day.setAttribute("x1", "0"); day.setAttribute("y1", "0");
-    day.setAttribute("x2", "0"); day.setAttribute("y2", viTri.day);
-    day.setAttribute("class", "cay-tag__day");
+    day.setAttribute("x2", "0"); day.setAttribute("y2", "6");
+    day.setAttribute("class", "cay-chau__day");
     g.appendChild(day);
 
-    var trong = document.createElementNS(NS, "g");
-    trong.setAttribute("transform", "translate(0 " + viTri.day + ")");
-    g.appendChild(trong);
+    var c = document.createElementNS(NS, "circle");
+    c.setAttribute("cx", "0"); c.setAttribute("cy", 6 + viTri.r); c.setAttribute("r", viTri.r);
+    c.setAttribute("class", "cay-chau__cau " + (viTri.vang ? "cay-chau__cau--vang" : "cay-chau__cau--trang"));
+    g.appendChild(c);
 
-    var giay = document.createElementNS(NS, "rect");
-    giay.setAttribute("class", "cay-tag__giay");
-    giay.setAttribute("x", (-rongGiay / 2).toFixed(1));
-    giay.setAttribute("y", "0");
-    giay.setAttribute("width", rongGiay.toFixed(1));
-    giay.setAttribute("height", caoGiay);
-    giay.setAttribute("rx", "3");
-    trong.appendChild(giay);
+    var hl = document.createElementNS(NS, "circle");
+    hl.setAttribute("cx", (-viTri.r * 0.32).toFixed(1)); hl.setAttribute("cy", (6 + viTri.r * 0.7).toFixed(1));
+    hl.setAttribute("r", (viTri.r * 0.26).toFixed(1));
+    hl.setAttribute("class", "cay-chau__sang");
+    g.appendChild(hl);
 
-    bo.dong.forEach(function (dong, i) {
-      var t = document.createElementNS(NS, "text");
-      t.setAttribute("class", "cay-tag__chu");
-      t.setAttribute("text-anchor", "middle");
-      t.setAttribute("x", "0");
-      t.setAttribute("y", bo.dong.length === 1 ? KIEU.dong1 : (i === 0 ? KIEU.dong2a : KIEU.dong2b));
-      t.setAttribute("font-size", bo.co);
-      t.textContent = dong;
-      trong.appendChild(t);
+    if (cuaToi) {
+      /* khoanh tròn: dấu riêng để người gửi tìm lại câu của mình giữa cả cây */
+      var vong = document.createElementNS(NS, "circle");
+      vong.setAttribute("cx", "0"); vong.setAttribute("cy", 6 + viTri.r);
+      vong.setAttribute("r", viTri.r + 5.5);
+      vong.setAttribute("class", "cay-chau__vong");
+      g.appendChild(vong);
+    }
+
+    var vung = document.createElementNS(NS, "circle");
+    vung.setAttribute("cx", "0"); vung.setAttribute("cy", 6 + viTri.r); vung.setAttribute("r", viTri.r + 7);
+    vung.setAttribute("class", "cay-chau__vung");
+    g.appendChild(vung);
+
+    g.addEventListener("click", function () { moCau(i); });
+    g.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") { e.preventDefault(); moCau(i); }
     });
 
-    if (ten) {
-      var tn = document.createElementNS(NS, "text");
-      tn.setAttribute("class", "cay-tag__ten");
-      tn.setAttribute("text-anchor", "middle");
-      tn.setAttribute("x", "0");
-      tn.setAttribute("font-size", MAN ? 14 : 8.4);
-      tn.setAttribute("y", (bo.dong.length === 1 ? KIEU.dong1 : KIEU.dong2b) + (MAN ? 20 : 12));
-      tn.textContent = ten;
-      trong.appendChild(tn);
-    }
-
-    gTag.appendChild(g);
-    return g;
+    gCanh.appendChild(g);
   }
 
-  function datTag(i, cau, laMoi, cuaToi, ten) {
-    var soCho = CHO.length;
-    var chiSo = i % soCho;
-    var lop = Math.floor(i / soCho) % SO_LOP;
-    var hang = oChoTheoO[chiSo] || (oChoTheoO[chiSo] = []);
-    if (i >= CFG.toiDa && hang[lop] && hang[lop].parentNode) {
-      hang[lop].parentNode.removeChild(hang[lop]);
-    }
-    hang[lop] = veMotTag(cau, viTriCho(i), laMoi, cuaToi, ten);
+  /* khoảnh khắc được treo: câu bung ra giữa màn hình một lần rồi thu lại thành trái châu */
+  var henBung = 0;
+  function bungCau(chu) {
+    var hop = document.getElementById("cay-bung");
+    var the = document.getElementById("cay-bung-chu");
+    if (!hop || !the || !chu) return;
+    the.textContent = chu;
+    hop.classList.remove("hien");
+    void hop.offsetWidth;
+    hop.classList.add("hien");
+    clearTimeout(henBung);
+    henBung = setTimeout(function () { hop.classList.remove("hien"); }, 4600);
+  }
+
+  function veLai() {
+    var cu = gCanh.querySelectorAll(".cay-chau--bam");
+    for (var k = 0; k < cu.length; k++) cu[k].parentNode.removeChild(cu[k]);
+    var so = Math.min(ds.length, CHO.length);
+    for (var i = 0; i < so; i++) veBong(i, CHO[i]);
+    veDanhSach();
+    capNhatDem();
   }
 
   function veDanhSach() {
@@ -325,36 +296,34 @@
     ds.forEach(function (m) {
       var li = document.createElement("li");
       li.textContent = m.ten ? (m.chu + " · " + m.ten) : m.chu;
+      if (m.cuaToi) {
+        li.className = "cay-ds__toi";
+        var nhan = document.createElement("span");
+        nhan.className = "cay-ds__nhan";
+        nhan.textContent = "của bạn";
+        li.appendChild(nhan);
+      }
       ul.appendChild(li);
     });
   }
 
-  function veLai() {
-    gTag.innerHTML = "";
-    oDo = null;
-    oChoTheoO = {};
-    ds.forEach(function (m, i) { datTag(i, m.chu, false, !!m.cuaToi, m.ten); });
-    veDanhSach();
-    capNhatDem();
-    if (ds.length) capNhatCauLon();
-  }
-
-  function themCau(chu, id, cuaToi, ten) {
+  function themCau(chu, id, cuaToi, ten, imLang) {
     chu = cat(chu, CFG.daiToiDa);
     if (!chu) return false;
     if (id && daCo[id]) return false;
     if (id) daCo[id] = true;
     var i = ds.length;
-    ds.push({ id: id || ("x" + i), chu: chu, cuaToi: !!cuaToi, ten: ten || "" });
-    datTag(i, chu, true, cuaToi, ten);
-    var ul = document.getElementById("cay-ds");
-    if (ul) {
-      var li = document.createElement("li");
-      li.textContent = chu;
-      ul.appendChild(li);
-    }
-    capNhatDem();
+    var toi = !!cuaToi || laCuaToi(chu);
+    ds.push({ id: id || ("x" + i), chu: chu, cuaToi: toi, ten: ten || "" });
+    moiIdx = i;
+    veLai();
     capNhatCauLon();
+    if (!imLang) {
+      bungCau(chu);
+      if (MAN) hienCauMoi(chu);
+      if (MAN) vongTuDong();
+      setTimeout(function () { if (moiIdx === i) { moiIdx = -1; } }, 1400);
+    }
     return true;
   }
 
@@ -362,25 +331,110 @@
     if (oDem) oDem.textContent = ds.length + " câu đã treo trên cây";
   }
 
-  /* chế độ màn hình: câu vừa treo hiện lớn ở trên để người xem đọc được */
-  var vongCau = 0;
-  function capNhatCauLon() {
-    if (!document.body.classList.contains("che-do-man")) return;
+  /* chế độ màn hình: câu hiện lớn ở trên, tự tính thời gian theo độ dài câu */
+  var vongCau = 0, henVong = 0, dangDieuKhien = false, chiSoDoc = -1, henGoiY = 0;
+
+  /* khoảng 0,35 giây mỗi chữ, tối thiểu 6 giây — không ai phải canh */
+  function thoiGianDoc(chu) {
+    return Math.max(6000, Math.round(String(chu || "").length * 350));
+  }
+
+  function cauDangHien() {
+    var the = document.getElementById("cay-man-cau-chu");
+    return the ? the.textContent : "";
+  }
+
+  function datCauLon(chu) {
     var hop = document.getElementById("cay-man-cau");
     var the = document.getElementById("cay-man-cau-chu");
-    if (!hop || !the || !ds.length) return;
+    if (!the) return;
+    the.textContent = chu;
+    if (hop) { hop.classList.remove("moi"); void hop.offsetWidth; hop.classList.add("moi"); }
+  }
+
+  function capNhatCauLon() {
+    if (!document.body.classList.contains("che-do-man")) return;
+    if (!ds.length) return;
     /* luân phiên trong năm câu mới nhất, để người xem vào giữa chừng vẫn thấy đổi */
     var gan = ds.slice(-5);
     vongCau = (vongCau + 1) % gan.length;
-    the.textContent = gan[gan.length - 1 - vongCau] ? gan[gan.length - 1 - vongCau].chu : gan[0].chu;
-    hop.classList.remove("moi");
-    void hop.offsetWidth;
-    hop.classList.add("moi");
+    var m = gan[gan.length - 1 - vongCau] || gan[0];
+    datCauLon(m.chu);
+  }
+
+  /* tự chạy: hết đúng số giây của câu đang hiện thì sang câu kế */
+  function vongTuDong() {
+    if (!MAN || dangDieuKhien) return;
+    clearTimeout(henVong);
+    henVong = setTimeout(function () {
+      capNhatCauLon();
+      vongTuDong();
+    }, thoiGianDoc(cauDangHien()));
+  }
+
+  function hienCauMoi(chu) {
+    var nhan = document.getElementById("cay-man-cau-nhan");
+    if (!document.getElementById("cay-man-cau-chu")) return;
+    datCauLon(chu);
+    vongCau = 0;
+    if (nhan) {
+      nhan.hidden = false;
+      clearTimeout(hienCauMoi.hen);
+      hienCauMoi.hen = setTimeout(function () { nhan.hidden = true; }, 9000);
+    }
+    if (dangDieuKhien) return;
+    vongTuDong();
+  }
+
+  function goiYChu(chu) {
+    var o = document.getElementById("cay-man-goi-y");
+    if (!o) return;
+    o.textContent = chu;
+    o.hidden = false;
+    clearTimeout(henGoiY);
+    henGoiY = setTimeout(function () { o.hidden = true; }, 4200);
+  }
+
+  /* người dẫn: bấm phím cách hoặc mũi tên để mở trái kế tiếp, câu đứng yên cho tới khi bấm tiếp */
+  function cauKe(d) {
+    if (!ds.length) return;
+    dangDieuKhien = true;
+    clearTimeout(henVong);
+    if (chiSoDoc < 0) chiSoDoc = (d > 0) ? -1 : 0;
+    chiSoDoc = (chiSoDoc + d + ds.length) % ds.length;
+    datCauLon(ds[chiSoDoc].chu);
+    oDangMo = chiSoDoc;
+    veLai();
+    goiYChu("Câu " + (chiSoDoc + 1) + "/" + ds.length + " · phím cách hoặc → : câu kế · ← : câu trước · Esc: tự chạy lại");
   }
 
   function quayVongCau() {
     if (!MAN) return;
-    setInterval(function () { capNhatCauLon(); }, 6000);
+    capNhatCauLon();
+    vongTuDong();
+  }
+
+  function dieuKhien() {
+    if (!MAN || THU) return;
+    document.addEventListener("keydown", function (e) {
+      var k = e.key;
+      if (k === " " || k === "Spacebar" || k === "ArrowRight" || k === "ArrowDown" || k === "PageDown") {
+        e.preventDefault(); cauKe(1);
+      } else if (k === "ArrowLeft" || k === "ArrowUp" || k === "PageUp") {
+        e.preventDefault(); cauKe(-1);
+      } else if (k === "Escape" || k === "a" || k === "A") {
+        e.preventDefault();
+        dangDieuKhien = false;
+        chiSoDoc = -1;
+        goiYChu("Tự chạy lại");
+        vongTuDong();
+      }
+    });
+    document.addEventListener("click", function (e) {
+      var t = e.target;
+      if (t && t.closest && t.closest("a,button,input,select,textarea")) return;
+      cauKe(1);
+    });
   }
 
   /* ---------- lấy câu từ Trang tính ---------- */
@@ -408,6 +462,7 @@
     return dong;
   }
 
+  var daTaiXong = false;
   function hoiSheet() {
     if (document.hidden) return;
     fetch(CFG.csv + "&t=" + Date.now(), { cache: "no-store" })
@@ -422,8 +477,9 @@
           if (!chu) continue;
           var trung = ds.some(function (x) { return x.chu === chu; });
           if (trung) continue;
-          themCau(chu, "s" + i + "-" + chu.slice(0, 10), false, "");
+          themCau(chu, "s" + i + "-" + chu.slice(0, 10), false, "", !daTaiXong);
         }
+        daTaiXong = true;
       })
       .catch(function () { /* nhịp sau thử lại */ });
   }
@@ -462,18 +518,110 @@
       var chu = cat(oNhap.value, CFG.daiToiDa);
       if (!chu) { baoKieu("loi", "Bạn viết một câu đã nhé."); oNhap.focus(); return; }
       oNhap.value = "";
+      nhoCauCuaToi(chu);
       themCau(chu, "g" + (++demGui), true, "");
       hienThiep(chu);
       var gui = document.getElementById("cay-thiep-gui");
       if (gui) gui.href = CFG.formView + "&" + CFG.entry + "=" + encodeURIComponent(chu);
-      baoKieu("ok", "Thiệp của bạn ở ngay dưới. Bấm “Gửi câu lên cây của cả phòng” để câu hiện trên cây mà mọi người đang xem.");
+      baoKieu("ok", "Câu của bạn vừa được treo lên cây. Trái châu có khoanh tròn là câu của bạn, để bạn tìm lại được giữa cả cây. Thiệp của bạn ở ngay dưới.");
       guiCau(chu);
+    });
+  }
+
+  /* ---------- song ngữ: chữ Anh nằm dưới chữ Việt, câu của khách giữ nguyên ---------- */
+  var CHU_EN = [
+    [".cay-kicker", "Phòng Trà · 21:00, 23.12.2026"],
+    [".cay-title", "The Tree of Sentences"],
+    [".cay-lede", "Phòng Trà's first music night. You write a line; it is hung on the tree, and the whole room reads it together."],
+    [".cay-nhap__label", "One line from you"],
+    [".cay-nhap__hint", "Under 70 characters. Your line shows on the tree within seconds, for everyone watching."],
+    [".cay-goi-y", "Tap a bauble to read the line inside."],
+    [".cay-mo__dong", "Close"],
+    [".cay-thiep__title", "Your card"],
+    [".cay-thiep__note", "Your line, a line of Minh Đan's poetry, and a QR code back to the café. Save it to your phone; nothing to print."],
+    [".cay-thiep__gui", "Hang my line on the room's tree"],
+    [".cay-thiep__luu", "Save the card"],
+    [".cay-man__ten", "The Tree of Sentences · Phòng Trà 23.12.2026"],
+    [".cay-man__goi", "Send a line: quynhcafe.github.io/MinhDan/phong-tra"],
+    [".cay-thu-nhan", "Preview run · machine voice"]
+  ];
+  var THUOC_EN = { "cay-cau": "Write one line…", "cay-gui": "Hang it on the tree" };
+  function apDungEN() {
+    if (!EN) return;
+    document.documentElement.lang = "vi";
+    CHU_EN.forEach(function (cap) {
+      var el = document.querySelector(cap[0]);
+      if (el) el.textContent = cap[1];
+    });
+    var o = document.getElementById("cay-cau");
+    if (o) o.placeholder = THUOC_EN["cay-cau"];
+    var b = document.getElementById("cay-gui");
+    if (b) b.textContent = THUOC_EN["cay-gui"];
+    document.querySelectorAll(".cay-goi-y--toi").forEach(function (el) { el.textContent = "The bauble with a ring is yours."; });
+    document.querySelectorAll(".cay-ds__nhan").forEach(function (el) { el.textContent = "yours"; });
+    var f = document.querySelector(".cay-foot a");
+    if (f) f.textContent = "Back to the Interaction Counter";
+    var f2 = document.querySelectorAll(".cay-foot a")[1];
+    if (f2) f2.textContent = "Screen mode";
+  }
+
+  /* ---------- bản chạy thử: cây tự mở từng trái châu, giọng đọc từng câu ---------- */
+  var THU_DS = [], amThanh = null, henThu = 0, dangThu = false;
+
+  function datCauLonHai(chu, en) {
+    datCauLon(chu);
+    var o = document.getElementById("cay-man-cau-en");
+    if (o) { o.textContent = (EN && en) ? en : ""; o.hidden = !(EN && en); }
+  }
+
+  function phatTep(tep, xong) {
+    if (!tep) { henThu = setTimeout(xong, 4200); return; }
+    try {
+      amThanh.src = tep;
+      amThanh.onended = function () { henThu = setTimeout(xong, CFG.nghiThu); };
+      amThanh.onerror = function () { henThu = setTimeout(xong, 4200); };
+      var p = amThanh.play();
+      if (p && p.catch) p.catch(function () { henThu = setTimeout(xong, 4200); });
+    } catch (e) { henThu = setTimeout(xong, 4200); }
+  }
+
+  function buocThu(i) {
+    if (!dangThu || !THU_DS.length) return;
+    var k = i % THU_DS.length;
+    var m = THU_DS[k];
+    oDangMo = k;
+    datCauLonHai(m.chu, m.en);
+    veLai();
+    var tiep = function () { buocThu(i + 1); };
+    phatTep(m.f, function () {
+      if (EN_DOC && m.fen) phatTep(m.fen, tiep); else tiep();
+    });
+  }
+
+  function batDauThu() {
+    dangThu = true;
+    var nhan = document.getElementById("cay-thu-nhan");
+    if (nhan) nhan.hidden = false;
+    if (EN) apDungEN();
+    amThanh = new Audio();
+    amThanh.preload = "auto";
+    taiJson("thu.json").then(function (kq) {
+      THU_DS = kq || [];
+      if (!THU_DS.length) return;
+      ds = [];
+      daCo = {};
+      THU_DS.forEach(function (m, i) {
+        ds.push({ id: "thu-" + i, chu: m.chu, en: m.en || "", cuaToi: false, ten: "Quỳnh Cafe" });
+      });
+      veLai();
+      capNhatDem();
+      buocThu(0);
     });
   }
 
   /* ---------- chế độ màn hình ---------- */
   function cheDoMan() {
-    if (!/(\?|&)man=1/.test(location.search)) return;
+    if (!MAN) return;
     document.body.classList.add("che-do-man");
     var khung = document.getElementById("cay-man");
     if (khung) khung.hidden = false;
@@ -494,11 +642,16 @@
     oTrangThai = document.getElementById("cay-status");
     oDem = document.getElementById("cay-dem");
     khoiThiep = document.getElementById("cay-thiep");
+    var nutDong = document.getElementById("cay-mo-dong");
+    if (nutDong) nutDong.addEventListener("click", dongCau);
     if (!svg || !gCanh || !gTag) return;
 
     CHO = veCay();
     ganSuKien();
     cheDoMan();
+    if (EN) apDungEN();
+    if (THU) { batDauThu(); return; }
+    dieuKhien();
     quayVongCau();
 
     Promise.all([taiJson(CFG.seed), taiJson(CFG.an)]).then(function (kq) {
@@ -512,7 +665,7 @@
         document.fonts.ready.then(function () { veLai(); });
       }
       hoiSheet();
-      setInterval(hoiSheet, CFG.nhip);
+      setInterval(hoiSheet, MAN ? 5000 : CFG.nhip);
     });
   }
 

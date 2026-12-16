@@ -411,3 +411,174 @@ body.che-do-man .cay-man-cau { color: var(--noel-kem); }
   letter-spacing: 0.14em;
 }
 body.che-do-man .cay-chu { opacity: 1; }
+
+/* gợi ý và hộp mở câu khi bấm vào trái châu */
+.cay-goi-y {
+  margin: 0.35rem 0 0;
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  color: #e0cdb9;
+  text-align: center;
+}
+.cay-mo {
+  max-width: 34rem;
+  margin: 1.2rem auto 0;
+  padding: 1.4rem 1.6rem 1.2rem;
+  border: 1px solid rgba(217, 190, 132, 0.55);
+  border-radius: 4px;
+  background: var(--noel-trang);
+  text-align: center;
+}
+.cay-mo__chu {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(1.3rem, 3.4vw, 1.9rem);
+  font-style: italic;
+  line-height: 1.5;
+  color: #3a1119;
+}
+.cay-mo__ten {
+  margin: 0.7rem 0 0;
+  font-family: var(--sans);
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #8a6b5f;
+}
+.cay-mo__dong {
+  margin-top: 1rem;
+  min-height: 40px;
+  padding: 0 1.2rem;
+  border: 1px solid rgba(58, 17, 25, 0.35);
+  border-radius: 999px;
+  background: transparent;
+  color: #3a1119;
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+.cay-chau--bam { cursor: pointer; outline: none; }
+.cay-chau--bam:focus-visible .cay-chau__vung { stroke: #d9be84; stroke-width: 2; }
+.cay-chau--bam:hover .cay-chau__cau { filter: brightness(1.06); }
+.cay-chau__vung { fill: transparent; stroke: transparent; }
+.cay-chau--chon .cay-chau__cau { stroke: #efe7d7; stroke-width: 2.4; }
+
+/* khoảnh khắc được treo: câu bung ra giữa màn hình rồi thu lại thành trái châu */
+.cay-bung {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 0.9rem;
+  padding: 9vw 7vw;
+  text-align: center;
+  background: radial-gradient(70% 60% at 50% 50%, rgba(40, 8, 14, 0.92), rgba(40, 8, 14, 0.78));
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 480ms ease, visibility 480ms;
+}
+.cay-bung.hien { opacity: 1; visibility: visible; }
+.cay-bung__nhan {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 0.76rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--noel-dong-sang);
+}
+.cay-bung__chu {
+  margin: 0;
+  max-width: 24ch;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(1.5rem, 5.2vw, 3.1rem);
+  line-height: 1.35;
+  color: var(--noel-kem);
+}
+.cay-bung.hien .cay-bung__chu { animation: cayBungChu 4200ms ease-out both; }
+.cay-bung.hien .cay-bung__nhan { animation: cayHien 700ms ease-out both; }
+@keyframes cayBungChu {
+  0% { opacity: 0; transform: scale(0.82); }
+  14% { opacity: 1; transform: scale(1); }
+  78% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(0.94); }
+}
+body.che-do-man .cay-bung__chu { font-size: clamp(2rem, 4.4vw, 3.6rem); }
+body.che-do-man .cay-man-cau__nhan {
+  display: block;
+  margin-top: 0.5rem;
+  font-family: var(--sans);
+  font-style: normal;
+  font-size: 0.72rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--noel-dong-sang);
+}
+.cay-man-cau__nhan { display: none; }
+
+/* dấu riêng cho câu của chính người gửi: một vòng khoanh, không dựa vào màu */
+.cay-chau__vong { fill: none; stroke: #efe7d7; stroke-width: 1.6; opacity: 0.95; }
+.cay-chau--moi { animation: cayChauBung 900ms cubic-bezier(0.2, 0.9, 0.2, 1) both; transform-box: fill-box; transform-origin: center; }
+@keyframes cayChauBung {
+  0% { opacity: 0; transform: scale(0.1); }
+  60% { opacity: 1; transform: scale(1.18); }
+  100% { opacity: 1; transform: scale(1); }
+}
+.cay-goi-y--toi { color: #f6e3b8; }
+.cay-ds__toi { color: #f6e3b8; }
+.cay-ds__nhan {
+  margin-left: 0.5em;
+  font-family: var(--sans);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--noel-dong-sang);
+}
+
+/* người dẫn ở chế độ chiếu */
+.cay-man__goi-y {
+  position: fixed;
+  left: 18px;
+  bottom: 16px;
+  margin: 0;
+  padding: 0.5rem 0.8rem;
+  border: 1px solid rgba(217, 190, 132, 0.4);
+  border-radius: 3px;
+  background: rgba(40, 8, 14, 0.82);
+  color: var(--noel-dong-sang);
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  z-index: 55;
+}
+
+/* bản chạy thử và bản song ngữ */
+.cay-thu-nhan {
+  margin: 0 0 0.6rem;
+  display: inline-block;
+  padding: 0.28rem 0.7rem;
+  border: 1px solid rgba(217, 190, 132, 0.5);
+  border-radius: 999px;
+  background: rgba(40, 8, 14, 0.5);
+  color: var(--noel-dong-sang);
+  font-family: var(--sans);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.cay-thu-nhan[hidden] { display: none; }
+.cay-man-cau__en {
+  display: block;
+  margin-top: 0.4rem;
+  font-family: var(--sans);
+  font-style: normal;
+  font-size: 0.58em;
+  letter-spacing: 0.01em;
+  line-height: 1.45;
+  color: #e0cdb9;
+}
+.cay-man-cau__en[hidden] { display: none; }

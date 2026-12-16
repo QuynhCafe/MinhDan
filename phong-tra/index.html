@@ -6,11 +6,13 @@
 <title>Cây Thông Câu Chữ · Phòng Trà 23.12.2026</title>
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="../assets/css/style.css?v=20261216f">
-<link rel="stylesheet" href="cay.css?v=202612171a">
+<link rel="stylesheet" href="cay.css?v=202612171e">
 </head>
 <body class="cay-page">
 
 <main class="cay-main">
+
+  <p class="cay-thu-nhan" id="cay-thu-nhan" hidden>Bản chạy thử · giọng máy</p>
 
   <header class="cay-head" id="cay-head">
     <p class="cay-kicker">Phòng Trà · 21:00 ngày 23.12.2026</p>
@@ -34,7 +36,12 @@
     </form>
   </section>
 
-  <div class="cay-man-cau" id="cay-man-cau"><span id="cay-man-cau-chu"></span></div>
+  <div class="cay-man-cau" id="cay-man-cau"><span id="cay-man-cau-chu"></span><span class="cay-man-cau__en" id="cay-man-cau-en" hidden></span><em class="cay-man-cau__nhan" id="cay-man-cau-nhan" hidden>vừa được treo lên cây</em></div>
+
+  <div class="cay-bung" id="cay-bung" aria-hidden="true">
+    <p class="cay-bung__nhan">vừa được treo lên cây</p>
+    <p class="cay-bung__chu" id="cay-bung-chu"></p>
+  </div>
 
   <section class="cay-stage" id="cay-stage" aria-label="Cây thông và những câu đã treo">
     <div class="cay-stage__glow" aria-hidden="true"></div>
@@ -44,6 +51,14 @@
       <g id="cay-tag"></g>
     </svg>
     <p class="cay-dem" id="cay-dem" aria-live="polite"></p>
+    <p class="cay-goi-y">Bấm vào một trái châu để đọc câu bên trong.</p>
+    <p class="cay-goi-y cay-goi-y--toi" id="cay-goi-y-toi" hidden>Trái châu có khoanh tròn là câu của bạn.</p>
+  </section>
+
+  <section class="cay-mo" id="cay-mo" hidden>
+    <p class="cay-mo__chu" id="cay-mo-chu"></p>
+    <p class="cay-mo__ten" id="cay-mo-ten" hidden>QUỲNH CAFE</p>
+    <button class="cay-mo__dong" id="cay-mo-dong" type="button">Đóng</button>
   </section>
 
   <ul class="cay-ds" id="cay-ds" aria-label="Những câu đã treo trên cây"></ul>
@@ -70,6 +85,7 @@
 
 <div class="cay-man" id="cay-man" hidden aria-hidden="true">
   <p class="cay-man__ten">Cây Thông Câu Chữ · Phòng Trà 23.12.2026</p>
+  <p class="cay-man__goi-y" id="cay-man-goi-y" hidden></p>
   <div class="cay-man__phai">
     <p class="cay-man__goi">Gửi một câu: quynhcafe.github.io/MinhDan/phong-tra</p>
     <div class="cay-man__qr" id="cay-man-qr"></div>
@@ -78,7 +94,7 @@
 
 <script src="../data/trich-dan.js?v=20261213a" defer></script>
 <script src="qr.js?v=20261216a" defer></script>
-<script src="cay.js?v=202612171a" defer></script>
+<script src="cay.js?v=202612171h" defer></script>
 <script src="thiep.js?v=20261216c" defer></script>
 </body>
 </html>
