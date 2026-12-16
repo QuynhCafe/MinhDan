@@ -653,3 +653,45 @@ body.che-do-man .cay-goi-y { display: none; }
   letter-spacing: 0.1em;
   font-size: 0.8rem;
 }
+
+/* hai mã QR gửi thiệp, đặt ngay trong mục nói cách gửi */
+.cay-qr {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.4rem;
+  justify-content: center;
+  margin: 1.2rem 0 0.2rem;
+}
+.cay-qr__o {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  text-decoration: none;
+}
+.cay-qr__anh {
+  display: block;
+  width: 220px;
+  height: 220px;
+  max-width: 100%;
+  border: 0;
+  box-shadow: none;
+  background: #f6f1e7;
+}
+.cay-qr__chu {
+  font-family: var(--sans);
+  font-size: 0.84rem;
+  letter-spacing: 0.04em;
+  color: var(--noel-kem);
+  text-align: center;
+}
+.cay-qr__ghi {
+  margin: 0.3rem 0 0.7rem;
+  text-align: center;
+  font-family: var(--sans);
+  font-size: 0.74rem;
+  color: #e0cdb9;
+}
+@media (max-width: 520px) {
+  .cay-qr { flex-direction: column; align-items: center; gap: 1.2rem; }
+}
