@@ -199,6 +199,11 @@
     var ten = document.getElementById("cay-mo-ten");
     if (!hop || !chu) return;
     chu.textContent = m.chu;
+    var khoa = document.getElementById("cay-mo-khoa");
+    if (khoa) {
+      if (m.tuKhoa) { khoa.textContent = "Từ khóa âm nhạc: " + m.tuKhoa; khoa.hidden = false; }
+      else { khoa.textContent = ""; khoa.hidden = true; }
+    }
     if (ten) {
       if (m.ten) { ten.textContent = m.ten; ten.hidden = false; }
       else { ten.hidden = true; }
@@ -307,14 +312,14 @@
     });
   }
 
-  function themCau(chu, id, cuaToi, ten, imLang) {
+  function themCau(chu, id, cuaToi, ten, imLang, khoa) {
     chu = cat(chu, CFG.daiToiDa);
     if (!chu) return false;
     if (id && daCo[id]) return false;
     if (id) daCo[id] = true;
     var i = ds.length;
     var toi = !!cuaToi || laCuaToi(chu);
-    ds.push({ id: id || ("x" + i), chu: chu, cuaToi: toi, ten: ten || "" });
+    ds.push({ id: id || ("x" + i), chu: chu, cuaToi: toi, ten: ten || "", tuKhoa: khoa || "" });
     moiIdx = i;
     veLai();
     capNhatCauLon();
@@ -472,12 +477,23 @@
       })
       .then(function (van) {
         var dong = docCsv(van);
+        /* hàng đầu là tên cột: có cột "từ khoá" thì lời chúc ở A, từ khoá ở B;
+           chưa có thì giữ như cũ, lời chúc ở B (Trang tính của Biểu mẫu để Thời điểm ở A). */
+        var dau = dong[0] || [];
+        var coKhoa = false;
+        for (var k = 0; k < dau.length; k++) {
+          if (/từ kho[áa]/i.test(dau[k] || "")) { coKhoa = true; break; }
+        }
+        var cotChu = coKhoa ? 0 : 1;
+        var cotKhoa = coKhoa ? 1 : -1;
         for (var i = 1; i < dong.length; i++) {
-          var chu = cat((dong[i] && dong[i][1]) || "", CFG.daiToiDa);
+          var hang = dong[i] || [];
+          var chu = cat(hang[cotChu] || "", CFG.daiToiDa);
           if (!chu) continue;
           var trung = ds.some(function (x) { return x.chu === chu; });
           if (trung) continue;
-          themCau(chu, "s" + i + "-" + chu.slice(0, 10), false, "", !daTaiXong);
+          var khoa = cotKhoa >= 0 ? cat(hang[cotKhoa] || "", 60) : "";
+          themCau(chu, "s" + i + "-" + chu.slice(0, 10), false, "", !daTaiXong, khoa);
         }
         daTaiXong = true;
       })

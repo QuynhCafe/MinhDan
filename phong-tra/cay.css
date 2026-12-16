@@ -620,3 +620,22 @@ body.che-do-man .cay-goi-y { display: none; }
   letter-spacing: 0.02em;
   color: var(--noel-dong-sang) !important;
 }
+
+/* dòng phát sóng dưới lời mời */
+.cay-phat {
+  max-width: 62ch;
+  margin: 0.7rem 0 0;
+  font-family: var(--sans);
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: #e0cdb9;
+}
+.cay-phat a { color: var(--noel-dong-sang); }
+.cay-mo__khoa {
+  margin: 0.8rem 0 0;
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  color: #6E1A2B;
+}
+.cay-mo__khoa[hidden] { display: none; }
