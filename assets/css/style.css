@@ -3189,6 +3189,9 @@ h1, h2, h3, .section-title__vi, .page-head h1 { text-wrap: balance; }
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
+  width: max-content;
+  max-width: 100%;
+  justify-self: start;
   margin: 1.2rem 0 0.2rem;
   padding: 0.42rem 1rem 0.42rem 0.46rem;
   border: 1px solid var(--line-strong);
