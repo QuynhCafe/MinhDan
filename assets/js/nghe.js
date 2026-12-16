@@ -36,7 +36,9 @@
     btn.setAttribute("title", ten + " · " + fmt(TONG));
   }
   function datThoiGian() {
-    if (nowEl) nowEl.textContent = fmt(MOC[i] + (audio.currentTime || 0));
+    /* không còn tệp nào đang gắn thì đồng hồ đứng ở 0, không giữ giờ cũ */
+    var dangCo = audio.getAttribute("src");
+    if (nowEl) nowEl.textContent = fmt(MOC[i] + (dangCo ? (audio.currentTime || 0) : 0));
     if (durEl) durEl.textContent = fmt(TONG);
   }
   function nap(lan) {
