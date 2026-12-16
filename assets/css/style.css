@@ -3220,5 +3220,8 @@ h1, h2, h3, .section-title__vi, .page-head h1 { text-wrap: balance; }
 .nghe--toi .nghe__label { color: #F2E9D6; }
 .nghe--toi .nghe__time { color: rgba(242, 233, 214, 0.78); }
 
+/* khối nghe đang ẩn thì phải ẩn hẳn, kể cả khi đã có display riêng */
+.nghe[hidden] { display: none; }
+
 /* nút nghe trong trang đọc một bài thơ */
 .nghe--bai { margin: 0.55rem 0 1.4rem; }
