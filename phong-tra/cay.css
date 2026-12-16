@@ -402,13 +402,16 @@ body.che-do-man .cay-man-cau { color: var(--noel-kem); }
   font-size: 0.9rem;
   text-decoration: none;
 }
-.cay-bang { fill: #fff9ec; stroke: rgba(169, 133, 63, 0.8); stroke-width: 1.4; }
 .cay-chu {
   font-family: var(--serif);
   font-weight: 400;
-  fill: #6E1A2B;
+  fill: var(--noel-kem);
   opacity: 1;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.1em;
+  paint-order: stroke fill;
+  stroke: rgba(58, 13, 24, 0.55);
+  stroke-width: 4;
+  stroke-linejoin: round;
 }
 body.che-do-man .cay-chu { opacity: 1; }
 

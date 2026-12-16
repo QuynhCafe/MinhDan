@@ -19,7 +19,7 @@
     seed: "seed.json",
     an: "an.json",
     toiDa: 48,
-    chuTrenCay: "VỀ",   /* chữ lớn trên cây — đổi ở đúng một chỗ này */
+    chuTrenCay: "Merry Xmas",   /* chữ lớn trên cây — đổi ở đúng một chỗ này */
     nhip: 10000,
     daiToiDa: 70,
     nghiThu: 2400,      /* nghỉ giữa hai câu ở bản chạy thử */
@@ -108,25 +108,15 @@
     }
 
     if (CFG.chuTrenCay) {
-      /* chữ lớn trên một tấm bảng riêng: không bao giờ bị thân cây cắt đôi */
+      /* chữ đặt thẳng trên nền, không khung: viền tối mảnh để đọc rõ trên nền đỏ */
       var chuCay = document.createElementNS(NS, "text");
       chuCay.setAttribute("class", "cay-chu");
       chuCay.setAttribute("text-anchor", "middle");
       chuCay.setAttribute("x", TAM_X);
-      chuCay.setAttribute("y", 432);
-      chuCay.setAttribute("font-size", 104);
+      chuCay.setAttribute("y", 438);
+      chuCay.setAttribute("font-size", 96);
       chuCay.textContent = CFG.chuTrenCay;
       gCanh.appendChild(chuCay);
-      var rongChu = chuCay.getComputedTextLength ? chuCay.getComputedTextLength() : 300;
-      var rongBang = Math.min(760, Math.max(240, rongChu + 150));
-      var bang = document.createElementNS(NS, "rect");
-      bang.setAttribute("class", "cay-bang");
-      bang.setAttribute("x", TAM_X - rongBang / 2);
-      bang.setAttribute("y", 332);
-      bang.setAttribute("width", rongBang);
-      bang.setAttribute("height", 150);
-      bang.setAttribute("rx", 4);
-      gCanh.insertBefore(bang, chuCay);
     }
 
     var sao = document.createElementNS(NS, "path");
@@ -144,7 +134,7 @@
     }
     var theo = [];
     for (var L = 0; L < SO_TANG; L++) {
-      if (L >= 5) continue;   /* chừa chỗ cho tấm bảng chữ VỀ và ngôi sao */
+      if (L === 6) continue;   /* chừa đúng dải chữ Merry Xmas */
       var nua = nuaCua(L);
       var so = Math.max(1, Math.floor(nua / 62));
       var trai = [], phai = [];
