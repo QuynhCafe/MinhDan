@@ -3235,3 +3235,14 @@ h1, h2, h3, .section-title__vi, .page-head h1 { text-wrap: balance; }
   .nghe__label { font-size: 0.74rem; }
   .nghe__time { font-size: 0.7rem; }
 }
+
+/* bản đọc đặt trên nền tối (Nhạc, Quầy Tương Tác): chữ sáng, viền sáng */
+.nghe--toi {
+  border-color: rgba(246, 240, 227, 0.45);
+  background: rgba(246, 240, 227, 0.12);
+}
+.nghe--toi .nghe__play { border-color: rgba(246, 240, 227, 0.45); color: #F2E9D6; }
+.nghe--toi .nghe__play:hover { color: #FFFFFF; border-color: #FFFFFF; }
+.nghe--toi .nghe__play[aria-pressed="true"] { background: #F2E9D6; color: #33251A; border-color: #F2E9D6; }
+.nghe--toi .nghe__label { color: #F2E9D6; }
+.nghe--toi .nghe__time { color: rgba(242, 233, 214, 0.78); }
