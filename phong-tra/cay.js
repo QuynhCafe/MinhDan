@@ -213,6 +213,23 @@
     if (hop.scrollIntoView) hop.scrollIntoView({ behavior: "smooth", block: "center" });
   }
 
+  function baoRieng(i) {
+    var m = ds[i];
+    if (!m) return;
+    oDangMo = i;
+    var hop = document.getElementById("cay-mo");
+    var chu = document.getElementById("cay-mo-chu");
+    var ten = document.getElementById("cay-mo-ten");
+    var khoa = document.getElementById("cay-mo-khoa");
+    if (!hop || !chu) return;
+    chu.textContent = "Một lá thư gửi riêng cho một người. Trái châu này chỉ ghi tên người gửi — nội dung chỉ người nhận mở được.";
+    if (khoa) { khoa.textContent = ""; khoa.hidden = true; }
+    if (ten) { ten.textContent = m.chu || "MỘT LÁ THƯ RIÊNG"; ten.hidden = false; }
+    hop.hidden = false;
+    veLai();
+    if (hop.scrollIntoView) hop.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
   function dongCau() {
     oDangMo = -1;
     var hop = document.getElementById("cay-mo");
@@ -223,7 +240,8 @@
   function veBong(i, viTri) {
     var g = document.createElementNS(NS, "g");
     var cuaToi = !!(ds[i] && ds[i].cuaToi);
-    g.setAttribute("class", "cay-chau cay-chau--bam" +
+    var rieng = !!(ds[i] && ds[i].rieng);
+    g.setAttribute("class", "cay-chau cay-chau--bam" + (rieng ? " cay-chau--rieng" : "") +
       (i === oDangMo ? " cay-chau--chon" : "") +
       (cuaToi ? " cay-chau--cua-toi" : "") +
       (i === moiIdx ? " cay-chau--moi" : ""));
@@ -263,9 +281,24 @@
     vung.setAttribute("class", "cay-chau__vung");
     g.appendChild(vung);
 
-    g.addEventListener("click", function () { moCau(i); });
+    if (rieng) {
+      /* dấu phong bì: lá thư gửi riêng cho một người */
+      var bia = document.createElementNS(NS, "path");
+      var bx = (viTri.r + 5).toFixed(1), by = (6 + viTri.r - 5).toFixed(1);
+      bia.setAttribute("d", "M " + bx + " " + by + " h 12 v 9 h -12 z M " + bx + " " + by + " l 6 5 l 6 -5");
+      bia.setAttribute("class", "cay-chau__bia");
+      g.appendChild(bia);
+    }
+    g.addEventListener("click", function () {
+      if (rieng) { baoRieng(i); return; }
+      moCau(i);
+    });
     g.addEventListener("keydown", function (e) {
-      if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") { e.preventDefault(); moCau(i); }
+      if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") {
+        e.preventDefault();
+        if (rieng) { baoRieng(i); return; }
+        moCau(i);
+      }
     });
 
     gCanh.appendChild(g);
@@ -301,6 +334,12 @@
     ds.forEach(function (m) {
       var li = document.createElement("li");
       li.textContent = m.ten ? (m.chu + " · " + m.ten) : m.chu;
+      if (m.rieng) {
+        var nhanR = document.createElement("span");
+        nhanR.className = "cay-ds__nhan";
+        nhanR.textContent = "thư riêng";
+        li.appendChild(nhanR);
+      }
       if (m.cuaToi) {
         li.className = "cay-ds__toi";
         var nhan = document.createElement("span");
@@ -312,14 +351,14 @@
     });
   }
 
-  function themCau(chu, id, cuaToi, ten, imLang, khoa) {
+  function themCau(chu, id, cuaToi, ten, imLang, khoa, rieng) {
     chu = cat(chu, CFG.daiToiDa);
     if (!chu) return false;
     if (id && daCo[id]) return false;
     if (id) daCo[id] = true;
     var i = ds.length;
     var toi = !!cuaToi || laCuaToi(chu);
-    ds.push({ id: id || ("x" + i), chu: chu, cuaToi: toi, ten: ten || "", tuKhoa: khoa || "" });
+    ds.push({ id: id || ("x" + i), chu: chu, cuaToi: toi, ten: ten || "", tuKhoa: khoa || "", rieng: !!rieng });
     moiIdx = i;
     veLai();
     capNhatCauLon();
@@ -480,9 +519,10 @@
         /* hàng đầu là tên cột: có cột "từ khoá" thì lời chúc ở A, từ khoá ở B;
            chưa có thì giữ như cũ, lời chúc ở B (Trang tính của Biểu mẫu để Thời điểm ở A). */
         var dau = dong[0] || [];
-        var coKhoa = false;
+        var coKhoa = false, cotRieng = -1;
         for (var k = 0; k < dau.length; k++) {
-          if (/từ kho[áa]/i.test(dau[k] || "")) { coKhoa = true; break; }
+          if (/từ\s*kh[oó]a/i.test(dau[k] || "")) coKhoa = true;
+          if (/^riêng$/i.test((dau[k] || "").trim())) cotRieng = k;
         }
         var cotChu = coKhoa ? 0 : 1;
         var cotKhoa = coKhoa ? 1 : -1;
@@ -493,7 +533,8 @@
           var trung = ds.some(function (x) { return x.chu === chu; });
           if (trung) continue;
           var khoa = cotKhoa >= 0 ? cat(hang[cotKhoa] || "", 60) : "";
-          themCau(chu, "s" + i + "-" + chu.slice(0, 10), false, "", !daTaiXong, khoa);
+          var rieng = cotRieng >= 0 && /riêng/i.test(hang[cotRieng] || "");
+          themCau(chu, "s" + i + "-" + chu.slice(0, 10), false, "", !daTaiXong, khoa, rieng);
         }
         daTaiXong = true;
       })
