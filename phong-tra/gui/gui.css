@@ -13,7 +13,7 @@ body.gui-page {
   color: var(--gui-kem);
 }
 .gui-main {
-  max-width: 30rem;
+  max-width: 46rem;
   margin: 0 auto;
   padding: clamp(40px, 14vh, 120px) clamp(20px, 6vw, 32px) 64px;
   text-align: center;
@@ -30,6 +30,8 @@ body.gui-page {
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
+  max-width: 30rem;
+  margin: 0 auto;
 }
 .gui-nut__o {
   display: flex;
@@ -49,7 +51,8 @@ body.gui-page {
 .gui-nut__o:active { background: #e3d8c4; }
 .gui-nut__o:focus-visible { outline: 2px solid var(--gui-dong); outline-offset: 3px; }
 .gui-ghi {
-  margin: 1.6rem 0 0;
+  max-width: 30rem;
+  margin: 1.6rem auto 0;
   font-family: var(--sans);
   font-size: 0.8rem;
   letter-spacing: 0.03em;
@@ -57,4 +60,5 @@ body.gui-page {
 }
 @media (min-width: 620px) {
   .gui-nut__o { min-height: 84px; font-size: 1.08rem; }
+  .gui-hoi { text-wrap: balance; }
 }
