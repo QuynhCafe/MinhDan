@@ -659,7 +659,7 @@
       var an = kq[1] || [];
       an.forEach(function (id) { dangAn[id] = true; });
       seed.forEach(function (m, i) {
-        themCau(typeof m === "string" ? m : (m && m.chu) || "", "seed-" + i, false, (m && m.ten) || "");
+        themCau(typeof m === "string" ? m : (m && m.chu) || "", "seed-" + i, false, (m && m.ten) || "", true);
       });
       if (document.fonts && document.fonts.ready) {
         document.fonts.ready.then(function () { veLai(); });

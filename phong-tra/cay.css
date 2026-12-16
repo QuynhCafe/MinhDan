@@ -582,3 +582,41 @@ body.che-do-man .cay-man-cau__nhan {
   color: #e0cdb9;
 }
 .cay-man-cau__en[hidden] { display: none; }
+body.che-do-man .cay-goi-y { display: none; }
+
+/* khối lời mời của J, nguyên văn, đặt trước cây */
+.cay-moi {
+  max-width: 62ch;
+  margin: 1.1rem 0 0;
+  padding: 1.1rem 1.2rem;
+  border: 1px solid rgba(217, 190, 132, 0.45);
+  border-radius: 4px;
+  background: rgba(89, 19, 33, 0.5);
+}
+.cay-moi p {
+  margin: 0 0 0.7rem;
+  font-family: var(--sans);
+  font-size: 0.94rem;
+  line-height: 1.72;
+  color: #efe7d7;
+}
+.cay-moi p:last-child { margin-bottom: 0; }
+.cay-moi__muc {
+  font-family: var(--serif) !important;
+  font-size: 1.08rem !important;
+  line-height: 1.5 !important;
+  color: var(--noel-kem) !important;
+  letter-spacing: 0.01em;
+}
+.cay-moi__dem { color: #f2e6d2 !important; }
+.cay-moi__goi {
+  margin-left: 1rem !important;
+  font-family: var(--serif) !important;
+  font-style: italic;
+  color: var(--noel-dong-sang) !important;
+}
+.cay-moi__the {
+  font-size: 0.86rem !important;
+  letter-spacing: 0.02em;
+  color: var(--noel-dong-sang) !important;
+}
