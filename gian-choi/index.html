@@ -48,7 +48,7 @@
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/playwrite-vn.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/style.css?v=20261217a">
-<link rel="stylesheet" href="pt-khung.css?v=20261217a">
+<link rel="stylesheet" href="pt-khung.css?v=20261217b">
 </head>
 <body class="event-page">
 <a class="skip" href="#main">Tới nội dung</a>
@@ -256,7 +256,7 @@
 
 <section class="band" id="phong-tra">
   <div class="wrap">
-    <div class="play pt pt--a" id="pt">
+    <div class="play pt pt--b" id="pt">
       <div class="pt__khung">
         <svg class="pt__den" viewBox="0 0 600 44" aria-hidden="true" focusable="false">
           <path d="M0 8 Q300 34 600 8" fill="none" stroke="rgba(217,190,132,0.5)" stroke-width="1.2"/>
@@ -302,7 +302,7 @@
         </svg>
         </a>
         <h2 class="play__head">Phòng Trà</h2>
-        <p class="play__note">Hẹn gặp bạn vào đêm nhạc đầu tiên của Phòng Trà vào 21:00 ngày 23.12.2026. Dresscode: một cây viết mực đen và giấy</p>
+        <p class="play__note">Hẹn gặp bạn vào đêm nhạc đầu tiên của Phòng Trà vào 21:00 ngày 23.12.2026.</p>
         <p class="play__note pt__di"><a class="pt-cay" href="../phong-tra/">Mời bạn treo lời chúc lên cây thông của đêm nhạc</a></p>
         <div class="pt-video" id="pt-video" hidden></div>
         <span class="pt__san" aria-hidden="true"></span>
@@ -699,13 +699,5 @@
     });
   })();
   </script>
-<script>
-  /* chỉ để xem trước hai phương án: ?khung=a hoặc ?khung=b; không có thì dùng a */
-  (function () {
-    var m = /[?&]khung=([ab])\b/.exec(location.search);
-    var el = document.getElementById("pt");
-    if (el && m) el.className = "play pt pt--" + m[1];
-  })();
-</script>
 </body>
 </html>
