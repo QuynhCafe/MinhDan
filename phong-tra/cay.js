@@ -25,6 +25,12 @@
     nghiThu: 2400,      /* nghỉ giữa hai câu ở bản chạy thử */
   };
 
+  /* Đường link chỉ đúng một trái châu: ?trai=mini */
+  var TRAI_CHI_DINH = (function () {
+    var m = /[?&]trai=([a-z0-9_-]+)/i.exec(location.search);
+    return m ? m[1].toLowerCase() : "";
+  })();
+
   var NS = "http://www.w3.org/2000/svg";
 
   /* ---------- hình học của cây ---------- */
@@ -422,6 +428,36 @@
     return best < 0 ? 0 : best;
   }
 
+  /* Một trái châu được chỉ tới bằng đường link: khoanh vành sáng và cuộn tới cây.
+     Không mở nội dung — trước ngày mở, bấm vào vẫn chỉ báo ngày mở như thường. */
+  var daCuonChiDinh = false;
+  function chiDinhTrai() {
+    if (!TRAI_CHI_DINH || !gCanh) return;
+    var tat = gCanh.querySelectorAll(".cay-chau--bam");
+    var g = null;
+    for (var k = 0; k < tat.length; k++) {
+      var coMini = !!tat[k].querySelector(".cay-chau__cau--mini");
+      if ((TRAI_CHI_DINH === "mini" && coMini) || tat[k].getAttribute("data-trai") === TRAI_CHI_DINH) { g = tat[k]; break; }
+    }
+    if (!g) return;
+    var bong = g.querySelector(".cay-chau__cau");
+    var r = bong ? Number(bong.getAttribute("r")) : 22;
+    if (!g.querySelector(".cay-chau__chi-dinh")) {
+      var vong = document.createElementNS(NS, "circle");
+      vong.setAttribute("cx", "0");
+      vong.setAttribute("cy", (6 + r).toFixed(1));
+      vong.setAttribute("r", (r + 12).toFixed(1));
+      vong.setAttribute("class", "cay-chau__chi-dinh");
+      g.appendChild(vong);
+    }
+    g.setAttribute("aria-label", (g.getAttribute("aria-label") || "") + " — trái châu được chỉ tới");
+    if (!daCuonChiDinh) {
+      daCuonChiDinh = true;
+      var khung = document.getElementById("cay-stage");
+      if (khung && khung.scrollIntoView) khung.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  }
+
   function veLai() {
     var cu = gCanh.querySelectorAll(".cay-chau--bam");
     for (var k = 0; k < cu.length; k++) cu[k].parentNode.removeChild(cu[k]);
@@ -437,6 +473,7 @@
     for (var i = 0; i < so; i++) veBong(i, CHO[cho[i]]);
     veDanhSach();
     capNhatDem();
+    chiDinhTrai();
   }
 
   /* Danh sách đọc cho máy đọc màn hình: mỗi trái châu một dòng, kèm tên người gửi.

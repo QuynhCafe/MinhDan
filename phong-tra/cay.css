@@ -732,3 +732,13 @@ body.che-do-man .cay-goi-y { display: none; }
 @media (max-width: 520px) {
   .cay-qr { flex-direction: column; align-items: center; gap: 1.2rem; }
 }
+
+/* ---------- trái châu được chỉ tới bằng đường link (?trai=mini) ---------- */
+.cay-chau__chi-dinh {
+  fill: none;
+  stroke: #fff9ec;
+  stroke-width: 1.6;
+  opacity: 0.85;
+  stroke-dasharray: 3 5;
+  stroke-linecap: round;
+}
