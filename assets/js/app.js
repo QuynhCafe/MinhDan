@@ -235,7 +235,7 @@
       }
       var homeDrink = drinkById(song.ly);
       if (homeDrink) {
-        ve.push('Ly chính: <a href="' + homeDrink.id + '.html">' + esc(drinkLabel(homeDrink)) + "</a>");
+        ve.push('Ly chính: <a href="' + homeDrink.id + '.html">' + esc(homeDrink.ten_vn || homeDrink.ten_en) + "</a>");
       }
       noteEl.innerHTML = ve.join(" · ");
     }
