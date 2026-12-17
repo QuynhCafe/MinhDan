@@ -334,15 +334,16 @@
     } catch (e) { return ""; }
   }
 
-  /* Trái khoá và trái mật: chữ nằm ở tệp riêng, chỉ tải khi đã tới giờ mở.
-     Lá thư Mini mở theo ngày (00:00); trái khoá và trái mật mở đúng 21:00 ngày 23.12. */
+  /* Trái khoá, trái mật và lá thư Mini: chữ nằm ở tệp riêng, chỉ tải khi đã tới giờ mở.
+     Trái nào có ghi giờ mở (mo_luc) thì mở đúng giờ đó, tính cùng một cách với nhau;
+     trái không ghi giờ thì mở từ 00:00 của ngày ghi trong mo_ngay. */
   function moCacThuDaToiNgay() {
     ds.forEach(function (m, i) {
       if (!m || m.daMo || !m.khoa) return;
       var laKhoa = (m.loai === "khoa" || m.loai === "mat");
       var tep = laKhoa ? m.noiDung : m.thu;
       if (!tep) return;
-      var mo = laKhoa ? daToiLuc(m.khoa, m.moLuc) : daToiNgay(m.khoa);
+      var mo = (laKhoa || m.moLuc) ? daToiLuc(m.khoa, m.moLuc) : daToiNgay(m.khoa);
       if (!mo) return;
       m.daMo = true;
       taiJson(tep).then(function (d) {
