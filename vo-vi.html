@@ -186,6 +186,12 @@
   .song-actions .btn--chinh { grid-column: 1 / -1; width: 100%; min-width: 0; }
   .song-actions .btn--outline { min-width: 0; width: 100%; }
 }
+.song-actions .btn--outline { white-space: nowrap; }
+.nhan-ngan { display: none; }
+@media (max-width: 560px) {
+  .nhan-dai { display: none; }
+  .nhan-ngan { display: inline; }
+}
 </style>
 </head>
 <body>
@@ -237,12 +243,10 @@
     <div class="song-actions">
       <button class="btn btn--moss btn--chinh" type="button" id="nghe-bai-hat">Nghe bài hát</button>
       <button class="btn btn--outline" type="button" id="nghe-loi" aria-pressed="false" hidden>
-        <svg class="nghe-loi__ico nghe-loi__ico--play" width="11" height="13" viewBox="0 0 11 13" aria-hidden="true"><path d="M1 1l9 5.5L1 12z" fill="currentColor"/></svg>
-        <svg class="nghe-loi__ico nghe-loi__ico--pause" width="11" height="13" viewBox="0 0 11 13" aria-hidden="true"><rect x="1" y="1" width="3" height="11" fill="currentColor"/><rect x="7" y="1" width="3" height="11" fill="currentColor"/></svg>
         <span class="nghe-loi__chu">Nghe đọc</span>
         <span class="nghe-loi__gio" hidden>0:00</span>
       </button>
-      <a class="btn btn--outline" id="song-yt" href="https://www.youtube.com/@quynhcafe" target="_blank" rel="noopener">Xem trên YouTube</a>
+      <a class="btn btn--outline" id="song-yt" href="https://www.youtube.com/@quynhcafe" target="_blank" rel="noopener"><span class="nhan-dai">Xem trên YouTube</span><span class="nhan-ngan">Xem YouTube</span></a>
       <audio id="nghe-loi-audio" preload="none"></audio>
     </div>
     <div class="song-video" id="song-video" hidden></div>
@@ -327,6 +331,6 @@
   <script src="data/thia-mat.js?v=20261213a" defer></script>
   <script src="assets/js/app.js?v=20261218e" defer></script>
   <script src="data/loi-audio.js?v=20261219a" defer></script>
-  <script src="assets/js/loi-nghe.js?v=20261219e" defer></script>
+  <script src="assets/js/loi-nghe.js?v=20261219f" defer></script>
 </body>
 </html>
