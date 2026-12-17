@@ -413,19 +413,26 @@
     } else {
       var groups = [];
       MENU.forEach(function (d) {
-        var list = withLoi.filter(function (s) { return s.ly === d.id; });
+        var list = S.filter(function (s) { return s.ly === d.id; });
         if (list.length) groups.push({ d: d, list: list });
       });
-      var loose = withLoi.filter(function (s) { return !drinkById(s.ly); });
+      var loose = S.filter(function (s) { return !drinkById(s.ly); });
       if (loose.length) groups.push({ d: null, list: loose });
       lyricIndex.innerHTML = groups.map(function (g) {
         var head = g.d
           ? '<a href="' + g.d.id + '.html">' + esc(drinkLabel(g.d)) + "</a>"
           : "<span>Chưa xếp ly</span>";
         var rows = g.list.map(function (s) {
-          return '<a class="row-link" href="lyric.html?b=' + encodeURIComponent(s.id) + '">' +
-            '<span class="row-link__title">' + esc(s.ten) + "</span>" +
-            '<span class="row-link__meta">' + (s.album && s.so ? "Lá Từ Bi, bài " + s.so : "") + "</span></a>";
+          var coLoi = !!(s.loi && s.loi.length);
+          return '<article class="lyric-item">' +
+            '<p class="lyric-item__head">' +
+            '<a class="lyric-item__ten" href="vo-vi.html?v=' + encodeURIComponent(s.id) + '">' + esc(s.ten) + "</a>" +
+            (s.album && s.so ? '<span class="lyric-item__meta">Lá Từ Bi, bài ' + s.so + "</span>" : "") +
+            "</p>" +
+            (coLoi
+              ? '<div class="lyrics__stanzas">' + lyricsHtml(s) + "</div>"
+              : '<p class="empty">Lời bài này chưa có.</p>') +
+            "</article>";
         }).join("");
         return '<div class="lyric-group"><p class="lyric-group__head">' + head +
           "<span>" + g.list.length + " bài</span></p>" +
