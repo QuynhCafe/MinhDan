@@ -76,8 +76,15 @@ a{color:var(--moss-deep)}
 .thu .cho{margin:0}
 .ghi{color:var(--muted);font-size:.78rem;margin-top:clamp(24px,4vw,40px)}
 @media (max-width:520px){ .moc{grid-template-columns:1fr;gap:.3rem} }
+
+.chuong{display:grid;gap:clamp(18px,3vw,30px)}
+.chuong article{padding:0 0 clamp(14px,2.4vw,22px);border-bottom:1px dotted rgba(74,52,35,.28)}
+.chuong article:last-child{border-bottom:0;padding-bottom:0}
+.so-chuong{font-family:"Playwrite",cursive;font-size:.95rem;color:var(--brass);margin:0 0 .25rem}
+.chuong h3{font-family:"Cormorant",serif;font-weight:400;font-size:clamp(1.35rem,3.6vw,1.85rem);color:var(--moss-deep);margin:0 0 .45rem}
+.chuong p{margin:0;max-width:62ch;color:var(--body-muted,#5b4632)}
+.thu .di{font-size:.9rem;color:var(--moss);border-bottom:1px solid rgba(74,103,82,.4);text-decoration:none}
 </style>
-</head>
 <body>
 <div class="wrap">
 
@@ -86,24 +93,27 @@ a{color:var(--moss-deep)}
     <h1 class="ten">Minh <em>Đan</em></h1>
     <p class="chu-ky">Quỳnh Cafe</p>
     <p class="mo-dau">Và thế là không phải trăm năm. Nhưng dù là mấy mươi năm đi nữa thì mình cũng rất biết ơn cuộc đời đã là nơi để mình lưu trú suốt những khoảng thời gian qua. Để được là chính mình với rất nhiều phiên bản. Có rất nhiều phiên bản mình rất thích. Có rất nhiều phiên bản mình rất thất vọng. Ngoài kia rất nhiều người chắc rằng cũng như thế, không quá hài lòng với mình, không thích mình. Nhưng cũng có rất là nhiều người thương mình, quý mình. Và bởi vậy nơi này sẽ là một nơi đánh dấu lại những gì mình đã đi qua, những cột mốc đã khiến mình vui, đã khiến mình buồn và những cột mốc đã tạo nên J.</p>
-    <div class="giong" aria-disabled="true">▶ Giọng đọc, chờ J thu đoạn này</div>
   </header>
 
   <section class="muc">
-    <h2>Dòng thời gian</h2>
-    <div class="moc"><div class="nam">chờ J</div><div class="cho"><b>Mốc thứ nhất:</b> năm, nơi chốn, việc đã làm. Mình không tự điền.</div></div>
-    <div class="moc"><div class="nam">chờ J</div><div class="cho"><b>Mốc thứ hai:</b> năm, nơi chốn, việc đã làm.</div></div>
-    <div class="moc"><div class="nam">chờ J</div><div class="cho"><b>Mốc thứ ba:</b> năm, nơi chốn, việc đã làm.</div></div>
+    <h2>Những chương</h2>
+    <div class="chuong">
+      <article><p class="so-chuong">Một</p><h3>Những bài thơ đầu</h3><p>Ba mươi hai bài, viết trước khi có giai điệu nào. Có bài chỉ vài dòng, có bài dài như một buổi chiều. Gian sáng giữ chúng, mỗi bài một trang, có bản đọc.</p></article>
+      <article><p class="so-chuong">Hai</p><h3>Quỳnh Cafe</h3><p>Mười cái ly, mỗi ly một album. Một Tách Trà Đêm, Cà Phê Sữa Đá, Cà Phê Phin, Một Shot Espresso, Cà Phê Đen, 100% Cacao, Sau 0 Giờ Không Cồn, Hai Shot Đậm Đắng, Rượu Chát Không Cồn, Cà Phê Ủ Lạnh. Ngồi ly nào cũng gặp một kiểu đêm khác nhau.</p></article>
+      <article><p class="so-chuong">Ba</p><h3>Giai điệu</h3><p>Sáu mươi bảy bài hát, trong đó có album Lá Từ Bi. Thơ của mình, nhạc của Thường Duệ Hi, và một người bạn đồng hành bằng máy. Bây giờ mỗi bài còn có thêm một bản đọc lời, để nghe được cả khi không mở nhạc.</p></article>
+      <article><p class="so-chuong">Bốn</p><h3>Những đêm nhạc</h3><p>Phòng trà mở hai đêm cuối tháng Chạp, đêm hai mươi ba treo thiệp và gieo từ khóa, đêm hai mươi lăm hát tiếp và đọc thư. Cây thông trên trang không tắt đèn, ai ghé lúc nào cũng có chỗ.</p></article>
+      <article><p class="so-chuong">Năm</p><h3>Những trang mới</h3><p>Gian Chơi để lại một câu, góp một lời. Và trang nhà này, chỗ đứng yên để nhìn lại tất cả những gì đã đi qua.</p></article>
+    </div>
   </section>
 
   <section class="muc">
     <h2>Các phòng</h2>
     <div class="phong">
-      <a class="o" href="../index.html"><p class="ten-o">Quỳnh Cafe</p><p class="en">Coffee house</p><p>Một quán cà phê online, mỗi ly là một album, mỗi gian là một cách ngồi lại.</p><span class="di">Mở cửa</span></a>
-      <a class="o" href="../tho.html"><p class="ten-o">Minh Đan</p><p class="en">Poems</p><p>Ba mươi hai bài thơ, mỗi bài một trang, có bản đọc.</p><span class="di">Vào gian sáng</span></a>
-      <div class="o"><p class="ten-o">Between The Lines</p><p class="en">Between the lines</p><p>Chưa có đường dẫn. Chờ J cho biết đây là đâu.</p><div class="cho">Đang chờ J</div></div>
-      <a class="o" href="../phong-tra/"><p class="ten-o">Đêm nhạc Phòng Trà</p><p class="en">Listening room</p><p>Cây thông lời thương và những đêm nhạc mùa đông.</p><span class="di">Mở phòng trà</span></a>
-      <a class="o" href="../gian-choi/"><p class="ten-o">Gian Chơi</p><p class="en">Playroom</p><p>Chỗ để lại một câu, góp một lời, chơi một chút.</p><span class="di">Ghé chơi</span></a>
+      <a class="o" href="../index.html"><p class="ten-o">Quỳnh Cafe</p><p class="en">Coffee house</p><p>Quán mở cả ngày lẫn đêm. Gian sáng để đọc, gian đêm để nghe, ly nào cũng rót một album.</p><span class="di">Mở cửa</span></a>
+      <a class="o" href="../tho.html"><p class="ten-o">Minh Đan</p><p class="en">Poems</p><p>Ba mươi hai bài thơ, mỗi bài một trang, có bản đọc bằng giọng Huế.</p><span class="di">Vào gian sáng</span></a>
+      <div class="o"><p class="ten-o">Between The Lines</p><p class="en">Between the lines</p><p>Những chữ nằm giữa hai dòng: phần không nói ra, phần chỉ người viết mới biết.</p></div>
+      <a class="o" href="../phong-tra/"><p class="ten-o">Đêm nhạc Phòng Trà</p><p class="en">Listening room</p><p>Cây thông lời thương, hai đêm cuối tháng Chạp, nhạc mùa đông và thư đọc lên.</p><span class="di">Mở phòng trà</span></a>
+      <a class="o" href="../gian-choi/"><p class="ten-o">Gian Chơi</p><p class="en">Playroom</p><p>Chỗ để gửi một câu, góp một lời, hoặc chỉ ngồi xem người khác gửi.</p><span class="di">Ghé chơi</span></a>
       <a class="o" href="https://www.youtube.com/@quynhcafe" target="_blank" rel="noopener"><p class="ten-o">Kênh YouTube</p><p class="en">Channel</p><p>Nơi các bài hát được phát trước, kèm hình ảnh.</p><span class="di">Sang YouTube</span></a>
     </div>
   </section>
@@ -114,14 +124,14 @@ a{color:var(--moss-deep)}
       <div><div class="n">32</div><div class="nhan-so">bài thơ</div></div>
       <div><div class="n">67</div><div class="nhan-so">bài hát</div></div>
       <div><div class="n">61</div><div class="nhan-so">bản đọc lời</div></div>
+      <div><div class="n">10</div><div class="nhan-so">cái ly</div></div>
     </div>
-    <p class="ghi">Số đếm lấy từ chính dữ liệu của trang, không phải số ước lượng. Số đêm nhạc và số năm thì chờ J.</p>
   </section>
 
   <footer class="cuoi">
     <div class="thu">
-      <p>Viết cho J một lá thư</p>
-      <div class="cho">Trang thư chưa dựng, để sau</div>
+      <p>Nếu muốn nói với mình một điều gì, cứ viết.</p>
+      <a class="di" href="../gian-choi/#thu">Để lại một lời</a>
     </div>
     <p class="ghi">Không bình luận, không đếm lượt xem, không quảng cáo. Chỉ có chữ, giọng đọc, và một chỗ để lại lời.</p>
   </footer>
