@@ -98,27 +98,45 @@
     0 26px 60px -34px #000;
 }
 .pt--b .pt__khung .play__head { font-size: clamp(1.6rem, 4.4vw, 2.1rem); margin-bottom: clamp(14px, 3.5vw, 20px); }
+/* một vùng tối ngay sau tấm vé, để tấm vé nằm trong bóng của căn phòng */
+#phong-tra .pt.pt--b .pt__khung::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(62% 46% at 50% 40%, rgba(0, 0, 0, 0.32), rgba(0, 0, 0, 0) 72%);
+}
 
 /* tấm vé giấy: dòng hẹn giờ và dresscode nằm trên vé */
 #phong-tra .pt.pt--b .pt__khung > .play__note:first-of-type {
-  display: inline-block;
-  text-align: left;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
   max-width: 30rem;
-  padding: clamp(14px, 3.4vw, 20px) clamp(18px, 4vw, 26px);
-  border: 1px solid rgba(169, 133, 63, 0.5);
-  border-left: 3px dashed rgba(169, 133, 63, 0.65);
+  margin: 0 auto;
+  padding: clamp(13px, 3.2vw, 19px) clamp(15px, 3.8vw, 22px);
+  text-align: left;
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+  color: #453322;
+  border: 1px solid rgba(140, 110, 54, 0.34);
+  border-left: 3px dashed rgba(124, 96, 44, 0.45);
   border-radius: 4px;
-  color: #3f2c1d;
-  background: linear-gradient(180deg, #f8f2e6, #ece2cd);
-  box-shadow: 0 14px 30px -20px #000;
+  /* giấy nằm trong bóng tối của phòng: cho nền tối hắt qua, không phải tấm giấy trắng dán lên */
+  background: linear-gradient(180deg, rgba(204, 191, 164, 0.86), rgba(170, 156, 130, 0.8));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.06),
+    inset 0 -24px 36px -26px rgba(0, 0, 0, 0.55),
+    0 12px 24px -20px rgba(0, 0, 0, 0.85);
 }
-.pt--b .pt__khung > .play__note:first-of-type::first-line { color: #4a3423; }
 
 /* nhánh cây thông nhỏ, treo ba trái, đặt góc trên bên phải trong khung */
 .pt__canh {
   right: clamp(8px, 2.2vw, 18px);
   top: clamp(6px, 1.6vw, 12px);
-  width: clamp(64px, 15vw, 96px);
+  width: clamp(54px, 12vw, 78px);
   height: auto;
   opacity: 0.95;
   border-radius: 6px;
@@ -158,5 +176,4 @@
     width: 46px;
     opacity: 0.85;
   }
-  #phong-tra .pt.pt--b .pt__khung > .play__note:first-of-type { text-align: center; }
 }
