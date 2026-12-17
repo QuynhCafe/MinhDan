@@ -1,0 +1,149 @@
+/* KHUNG CHO MỤC "PHÒNG TRÀ" Ở TRANG QUẦY TƯƠNG TÁC
+   Một khối chữ, phần nhìn đã chốt:
+   Khung có nhánh cây thông nhỏ và tấm vé giấy đựng dòng hẹn giờ.
+   Chữ và đường link giữ nguyên, không đổi câu nào. */
+
+.pt { max-width: 44rem; }
+
+.pt__khung {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 10px;
+  padding: clamp(30px, 6.6vw, 50px) clamp(20px, 5.5vw, 48px) clamp(46px, 10vw, 66px);
+  text-align: center;
+}
+
+/* lớp trang trí nằm dưới chữ */
+.pt__den, .pt__san { position: absolute; z-index: 1; pointer-events: none; }
+.pt__canh { position: absolute; z-index: 1; display: block; line-height: 0; }
+.pt__khung > .play__head,
+.pt__khung > .play__note,
+.pt__khung > .pt-video { position: relative; z-index: 2; }
+
+/* ghi đè màu ô liu của trang: trong khung tối thì chữ phải là kem cho đủ tương phản */
+#phong-tra .pt .pt__khung .play__head {
+  color: #f2e4c4;
+  letter-spacing: 0.01em;
+  text-wrap: balance;
+}
+#phong-tra .pt .pt__khung .play__note {
+  color: #ecd9b4;
+  max-width: 33rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+#phong-tra .pt .pt__khung .pt-cay {
+  color: #e6cd9a;
+  text-decoration-color: rgba(230, 205, 154, 0.55);
+  text-wrap: balance;
+}
+
+/* dây đèn: một sợi võng, chín bóng, quầng sáng ấm */
+.pt__den {
+  left: 7%;
+  right: 7%;
+  top: clamp(8px, 2vw, 14px);
+  width: 86%;
+  height: auto;
+  filter: drop-shadow(0 0 6px rgba(255, 205, 120, 0.55));
+}
+.pt__den .bong { fill: #ffecc4; }
+
+/* sàn gỗ phía dưới, có vũng sáng hắt lên */
+.pt__san {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: clamp(30px, 8vw, 54px);
+  border-top: 1px solid rgba(217, 190, 132, 0.2);
+  background:
+    radial-gradient(64% 150% at 50% -10%, rgba(255, 206, 138, 0.26), rgba(255, 206, 138, 0) 70%),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.10) 0 1px, rgba(255, 255, 255, 0.012) 1px 44px),
+    linear-gradient(180deg, #40281a, #1b0f09);
+}
+
+/* KHUNG ĐÃ CHỐT: ô cửa có nhánh cây thông nhỏ và tấm vé giấy */
+.pt--b .pt__khung {
+  border: clamp(8px, 2vw, 11px) solid #2e1c13;
+  border-bottom-width: clamp(14px, 3.2vw, 20px);
+  background:
+    radial-gradient(110% 70% at 50% 0%, rgba(255, 220, 160, 0.34), rgba(255, 220, 160, 0) 66%),
+    linear-gradient(180deg, #352016 0%, #4a2e1e 46%, #2c1a11 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(217, 190, 132, 0.34),
+    0 26px 60px -34px #000;
+}
+.pt--b .pt__khung .play__head { font-size: clamp(1.6rem, 4.4vw, 2.1rem); margin-bottom: clamp(14px, 3.5vw, 20px); }
+/* một vùng tối ngay sau tấm vé, để tấm vé nằm trong bóng của căn phòng */
+#phong-tra .pt.pt--b .pt__khung::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(62% 46% at 50% 40%, rgba(0, 0, 0, 0.32), rgba(0, 0, 0, 0) 72%);
+}
+
+/* tấm vé giấy: dòng hẹn giờ và dresscode nằm trên vé */
+#phong-tra .pt.pt--b .pt__khung > .play__note:first-of-type {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 30rem;
+  margin: 0 auto;
+  padding: clamp(13px, 3.2vw, 19px) clamp(15px, 3.8vw, 22px);
+  text-align: left;
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+  color: #453322;
+  border: 1px solid rgba(140, 110, 54, 0.34);
+  border-left: 3px dashed rgba(124, 96, 44, 0.45);
+  border-radius: 4px;
+  /* giấy nằm trong bóng tối của phòng: cho nền tối hắt qua, không phải tấm giấy trắng dán lên */
+  background: linear-gradient(180deg, rgba(204, 191, 164, 0.86), rgba(170, 156, 130, 0.8));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.06),
+    inset 0 -24px 36px -26px rgba(0, 0, 0, 0.55),
+    0 12px 24px -20px rgba(0, 0, 0, 0.85);
+}
+
+/* nhánh cây thông nhỏ, treo ba trái, đặt góc trên bên phải trong khung */
+.pt__canh {
+  right: clamp(8px, 2.2vw, 18px);
+  top: clamp(6px, 1.6vw, 12px);
+  width: clamp(54px, 12vw, 78px);
+  height: auto;
+  opacity: 0.95;
+  border-radius: 6px;
+}
+.pt__canh svg { display: block; width: 100%; height: auto; }
+.pt__canh:focus-visible { outline: 2px solid #e6cd9a; outline-offset: 3px; }
+
+/* dòng link: ở B làm thành một cái vé nhỏ cho dễ bấm trên điện thoại */
+.pt--b .pt__di .pt-cay {
+  display: inline-block;
+  margin-top: clamp(14px, 3.5vw, 20px);
+  padding: 0.62em 1.1em;
+  border: 1px solid rgba(217, 190, 132, 0.55);
+  border-radius: 999px;
+  text-decoration: none;
+  color: var(--gold-cream, #f2e4c4);
+  background: rgba(255, 236, 196, 0.06);
+}
+.pt--b .pt__di .pt-cay:hover,
+.pt--b .pt__di .pt-cay:focus-visible { background: rgba(255, 236, 196, 0.14); }
+
+@media (max-width: 430px) {
+  /* trên điện thoại: nhánh cây nhỏ vẫn giữ, dời xuống góc dưới bên phải cho khỏi đè tiêu đề */
+  #phong-tra .pt .pt__canh {
+    display: block;
+    top: -2px;
+    bottom: auto;
+    left: 6px;
+    right: auto;
+    width: 46px;
+    opacity: 0.85;
+  }
+}
