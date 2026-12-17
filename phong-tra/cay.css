@@ -734,6 +734,8 @@ body.che-do-man .cay-goi-y { display: none; }
 }
 
 /* ---------- trái châu được chỉ tới bằng đường link (?trai=mini) ---------- */
+.cay-canh--chi-dinh .cay-chau--bam { opacity: 0.38; }
+.cay-canh--chi-dinh .cay-chau--bam.cay-chau--dich { opacity: 1; }
 .cay-chau__chi-dinh-quang {
   fill: rgba(255, 249, 236, 0.14);
   stroke: none;

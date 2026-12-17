@@ -457,6 +457,9 @@
       g.appendChild(vong);
     }
     g.setAttribute("aria-label", (g.getAttribute("aria-label") || "") + " — trái châu được chỉ tới");
+    /* làm mờ hết các trái khác để trái này nổi lên, không phải thêm chữ nào */
+    g.classList.add("cay-chau--dich");
+    gCanh.classList.add("cay-canh--chi-dinh");
     if (!daCuonChiDinh) {
       daCuonChiDinh = true;
       var khung = document.getElementById("cay-stage");
