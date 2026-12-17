@@ -1,0 +1,174 @@
+/* KHUNG THIẾT KẾ DÙNG CHUNG
+   Mọi màu và font lấy từ tệp mùa (mua/gianh-sinh.css). Hai phương án A và B
+   chỉ khác nhau ở cách trình bày, cùng đọc bộ biến này. */
+
+/* ---------- nền và nhịp dọc ---------- */
+.cay-page.cay-page { background: var(--mua-nen); color: var(--mua-chu); }
+.cay-page .cay-main {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: clamp(18px, 4vw, 46px) clamp(16px, 4.5vw, 34px) clamp(48px, 8vw, 80px);
+}
+.cay-page .cay-head { max-width: none; }
+
+/* ---------- nhãn mục: chữ nhỏ, giãn chữ, có đường kẻ nối ---------- */
+.cay-page .cay-moi__muc {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: clamp(22px, 4.5vw, 34px) 0 0.7rem;
+  font-family: var(--mua-font-nhan) !important;
+  font-size: 0.7rem !important;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  line-height: 1.5 !important;
+  text-transform: uppercase;
+  color: var(--mua-nhan);
+}
+.cay-page .cay-moi__muc::after {
+  content: "";
+  flex: 1 1 auto;
+  height: 1px;
+  background: var(--mua-vien);
+}
+
+/* ---------- đoạn giới thiệu ---------- */
+.cay-page .cay-moi p {
+  margin: 0.6rem 0 0;
+  max-width: 62ch;
+  font-family: var(--mua-font-chu);
+  font-size: clamp(1.02rem, 2.6vw, 1.12rem);
+  line-height: 1.72;
+  color: var(--mua-chu);
+}
+.cay-page .cay-moi__goi {
+  font-style: italic;
+  color: var(--mua-chu-diu);
+}
+
+/* ---------- hai đêm nhạc: hai tấm vé ---------- */
+.cay-page .cay-moi__dem {
+  margin: 0.8rem 0 0;
+  padding: 0.95rem 1.05rem;
+  max-width: 62ch;
+  border-left: 2px solid var(--mua-dong);
+  border-radius: 0 12px 12px 0;
+  background: rgba(255, 255, 255, 0.04);
+  font-family: var(--mua-font-chu);
+  font-size: clamp(1rem, 2.5vw, 1.06rem);
+  line-height: 1.7;
+  color: var(--mua-chu);
+}
+
+/* ---------- khối QR ---------- */
+.cay-page .cay-qr { display: flex; justify-content: center; margin: clamp(18px, 4vw, 26px) 0 0; }
+.cay-page .cay-qr__o { display: block; text-align: center; text-decoration: none; }
+.cay-page .cay-qr__anh {
+  display: block;
+  width: min(196px, 56vw);
+  height: auto;
+  margin: 0 auto;
+  padding: 10px;
+  border-radius: 14px;
+  background: var(--mua-sang);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.3);
+}
+.cay-page .cay-qr__chu {
+  display: block;
+  margin-top: 0.85rem;
+  font-family: var(--mua-font-nhan);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  line-height: 1.6;
+  text-transform: uppercase;
+  color: var(--mua-nhan);
+}
+.cay-page .cay-qr__ghi {
+  margin: 0.5rem 0 0;
+  text-align: center;
+  font-family: var(--mua-font-nhan);
+  font-size: 0.86rem;
+  letter-spacing: 0.04em;
+  color: var(--mua-chu-diu);
+}
+
+/* ---------- cây thông: khung có quầng sáng ---------- */
+.cay-page .cay-stage {
+  position: relative;
+  margin: clamp(20px, 4.5vw, 38px) 0 0;
+  padding: clamp(10px, 3vw, 26px) clamp(6px, 2.4vw, 22px) clamp(14px, 3vw, 22px);
+  border: 1px solid var(--mua-vien);
+  border-radius: 20px;
+  background:
+    radial-gradient(115% 62% at 50% 14%, var(--mua-quang), transparent 64%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(0, 0, 0, 0.12));
+  overflow: hidden;
+}
+.cay-page .cay-svg { display: block; width: 100%; height: auto; }
+
+/* ---------- đếm và gợi ý dưới cây ---------- */
+.cay-page .cay-dem {
+  margin: 1rem 0 0;
+  text-align: center;
+  font-family: var(--mua-font-nhan);
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--mua-nhan);
+}
+.cay-page .cay-goi-y {
+  margin: 0.5rem 0 0;
+  text-align: center;
+  font-family: var(--mua-font-chu);
+  font-size: 1rem;
+  color: var(--mua-chu-diu);
+}
+
+/* ---------- ô viết một câu ---------- */
+.cay-page .cay-nhap {
+  margin-top: clamp(18px, 4vw, 26px);
+  padding: clamp(14px, 3.5vw, 22px);
+  border: 1px solid var(--mua-vien);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.03);
+}
+.cay-page .cay-nhap__label {
+  font-family: var(--mua-font-nhan);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--mua-nhan);
+}
+.cay-page #cay-cau {
+  background: var(--mua-sang);
+  color: #3a1f14;
+  border: 0;
+  border-radius: 12px;
+  font-family: var(--mua-font-chu);
+  font-size: 1.05rem;
+}
+.cay-page .cay-nhap__gui {
+  border-radius: 999px;
+  background: var(--mua-dong);
+  color: var(--mua-sang);
+  font-family: var(--mua-font-nhan);
+  font-size: 0.82rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border: 0;
+}
+.cay-page .cay-nhap__hint,
+.cay-page .cay-nhap__status { color: var(--mua-chu-diu); }
+
+/* ---------- chân trang ---------- */
+.cay-page .cay-foot {
+  margin-top: clamp(26px, 5vw, 40px);
+  display: flex;
+  gap: 1.4rem;
+  flex-wrap: wrap;
+  font-family: var(--mua-font-nhan);
+  font-size: 0.76rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.cay-page .cay-foot a { color: var(--mua-nhan); }

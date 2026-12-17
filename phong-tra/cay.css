@@ -733,6 +733,49 @@ body.che-do-man .cay-goi-y { display: none; }
   .cay-qr { flex-direction: column; align-items: center; gap: 1.2rem; }
 }
 
+/* ---------- ba loại trái châu: mở / khoá / mật ---------- */
+.cay-chau--khoa .cay-chau__cau { opacity: 0.9; }
+.cay-chau--khoa .cay-chau__sang { opacity: 0.35; }
+.cay-chau__kinh { fill: rgba(255, 249, 236, 0.16); }
+.cay-chau__matnen { fill: rgba(40, 6, 16, 0.66); }
+.cay-chau__hoi {
+  fill: #fff9ec;
+  font-family: var(--serif);
+  font-weight: 400;
+  opacity: 0.92;
+  pointer-events: none;
+}
+.cay-chau__okhoa {
+  fill: none;
+  stroke: #efe7d7;
+  stroke-width: 1.1;
+  stroke-linejoin: round;
+  opacity: 0.9;
+}
+/* câu đầu của trái khoá: hiện nhưng mờ */
+.cay-mo__chu--mo { opacity: 0.5; }
+/* trái mật: chỉ một dấu hỏi */
+.cay-mo__chu--hoi {
+  font-style: normal;
+  font-size: clamp(2.6rem, 9vw, 3.4rem);
+  line-height: 1.1;
+  color: #6b3b46;
+}
+.cay-mo__ngay--hen { font-weight: 600; }
+/* danh sách cho máy đọc màn hình */
+.cay-ds__khoa { opacity: 0.62; font-style: italic; }
+.cay-ds__mat { opacity: 0.62; }
+
+/* sai mã hoặc thiếu mã: báo rõ trong khung */
+.cay-mo__khoa--loi {
+  color: #7a1b1b;
+  font-family: var(--sans);
+  font-size: 0.98rem;
+  line-height: 1.55;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
 /* ---------- trái châu được chỉ tới bằng đường link (?trai=mini) ---------- */
 .cay-canh--chi-dinh .cay-chau--bam { opacity: 0.38; }
 .cay-canh--chi-dinh .cay-chau--bam.cay-chau--dich { opacity: 1; }
@@ -747,14 +790,4 @@ body.che-do-man .cay-goi-y { display: none; }
   opacity: 0.85;
   stroke-dasharray: 3 5;
   stroke-linecap: round;
-}
-
-/* sai mã hoặc thiếu mã: báo rõ trong khung */
-.cay-mo__khoa--loi {
-  color: #7a1b1b;
-  font-family: var(--sans);
-  font-size: 0.98rem;
-  line-height: 1.55;
-  letter-spacing: 0;
-  text-transform: none;
 }

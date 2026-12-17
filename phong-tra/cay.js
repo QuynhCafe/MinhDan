@@ -197,6 +197,7 @@
     var ten = document.getElementById("cay-mo-ten");
     if (!hop || !chu) return;
     chu.textContent = m.chu;
+    chu.className = "cay-mo__chu";
     chu.hidden = false;
     var khoa = document.getElementById("cay-mo-khoa");
     if (khoa) {
@@ -212,7 +213,7 @@
     }
     var ngay = document.getElementById("cay-mo-ngay");
     if (ngay) {
-      if (m.ngay) { ngay.textContent = m.ngay; ngay.hidden = false; }
+      if (m.ngay) { ngay.textContent = m.ngay; ngay.className = "cay-mo__ngay"; ngay.hidden = false; }
       else { ngay.textContent = ""; ngay.hidden = true; }
     }
     /* phần hướng dẫn dưới lá thư — chữ nằm ở trường "huong_dan" trong thu-mini.json,
@@ -228,7 +229,8 @@
     if (hop.scrollIntoView) hop.scrollIntoView({ behavior: "smooth", block: "center" });
   }
 
-  /* Trái châu còn khoá: chỉ hiện tên và ngày mở, không có chữ bên trong. */
+  /* Trái châu còn khoá: hiện vỏ và câu đầu mờ (loại "khoa"), hoặc chỉ dấu hỏi (loại "mat").
+     Bấm vào chỉ báo "Mở trong đêm 23.12" — không hé nội dung. */
   function moKhoa(i) {
     var m = ds[i];
     if (!m) return;
@@ -240,18 +242,31 @@
     var ngay = document.getElementById("cay-mo-ngay");
     var hd = document.getElementById("cay-mo-huong-dan");
     if (!hop || !chu) return;
-    chu.textContent = "";
-    chu.hidden = true;
+    var mat = m.loai === "mat";
+    if (mat) {
+      chu.textContent = "?";
+      chu.className = "cay-mo__chu cay-mo__chu--hoi";
+      chu.hidden = false;
+    } else if (m.xemTruoc) {
+      chu.textContent = m.xemTruoc;
+      chu.className = "cay-mo__chu cay-mo__chu--mo";
+      chu.hidden = false;
+    } else {
+      chu.textContent = "";
+      chu.className = "cay-mo__chu";
+      chu.hidden = true;
+    }
     if (khoa) { khoa.textContent = ""; khoa.hidden = true; }
     if (hd) { hd.textContent = ""; hd.hidden = true; }
     if (ten) {
-      ten.textContent = m.ten || "";
+      ten.textContent = mat ? "" : (m.ten || "");
       ten.className = "cay-mo__ten cay-mo__ten--nick";
-      ten.hidden = !m.ten;
+      ten.hidden = mat || !m.ten;
     }
     if (ngay) {
-      if (m.khoa) { ngay.textContent = "mở ngày " + m.khoa; ngay.hidden = false; }
-      else { ngay.textContent = ""; ngay.hidden = true; }
+      ngay.textContent = "Mở trong đêm 23.12";
+      ngay.className = "cay-mo__ngay cay-mo__ngay--hen";
+      ngay.hidden = false;
     }
     hop.classList.remove("cay-mo--dai");
     hop.hidden = false;
@@ -264,6 +279,16 @@
     var p = String(moc || "").split(".");
     if (p.length !== 3) return false;
     var den = new Date(Number(p[2]), Number(p[1]) - 1, Number(p[0]), 0, 0, 0, 0);
+    return Date.now() >= den.getTime();
+  }
+
+  /* Giờ mở khoá: 21:00 ngày 23.12.2026, tính theo giờ máy người xem. */
+  function daToiLuc(moc, luc) {
+    var p = String(moc || "").split(".");
+    if (p.length !== 3) return false;
+    var g = String(luc || "").split(":");
+    var hh = Number(g[0] || 0), mm = Number(g[1] || 0);
+    var den = new Date(Number(p[2]), Number(p[1]) - 1, Number(p[0]), hh, mm, 0, 0);
     return Date.now() >= den.getTime();
   }
 
@@ -309,19 +334,25 @@
     } catch (e) { return ""; }
   }
 
-  /* Lá thư riêng chỉ tải khi đã tới ngày mở: trước đó chữ không nằm trong trang, cũng không nằm trong seed.json. */
+  /* Trái khoá và trái mật: chữ nằm ở tệp riêng, chỉ tải khi đã tới giờ mở.
+     Lá thư Mini mở theo ngày (00:00); trái khoá và trái mật mở đúng 21:00 ngày 23.12. */
   function moCacThuDaToiNgay() {
     ds.forEach(function (m, i) {
-      if (!m || !m.thu || m.daMo || !daToiNgay(m.khoa)) return;
+      if (!m || m.daMo || !m.khoa) return;
+      var laKhoa = (m.loai === "khoa" || m.loai === "mat");
+      var tep = laKhoa ? m.noiDung : m.thu;
+      if (!tep) return;
+      var mo = laKhoa ? daToiLuc(m.khoa, m.moLuc) : daToiNgay(m.khoa);
+      if (!mo) return;
       m.daMo = true;
-      taiJson(m.thu).then(function (d) {
+      taiJson(tep).then(function (d) {
         if (!d) { m.daMo = false; return; }
         if (d.c) {
           return giaiMaThu(d, layMa()).then(function (thu) {
             m.chu = thu.chu || "";
             m.ngay = thu.ngay || m.ngay || "";
             m.huong_dan = thu.huong_dan || "";
-            m.khoa = ""; m.loiThu = "";
+            m.khoa = ""; m.loai = ""; m.xemTruoc = ""; m.loiThu = "";
             veLai();
             if (oDangMo === i) moCau(i);
           }).catch(function () {
@@ -333,9 +364,10 @@
           });
         }
         m.chu = giaiMa(d.chu_b64) || d.chu || "";
+        if (d.ten) m.ten = d.ten;
         m.ngay = d.ngay || m.ngay || "";
         m.huong_dan = d.huong_dan || "";
-        m.khoa = "";
+        m.khoa = ""; m.loai = ""; m.xemTruoc = "";
         veLai();
         if (oDangMo === i) moCau(i);
       });
@@ -413,13 +445,17 @@
     var g = document.createElementNS(NS, "g");
     var cuaToi = !!(ds[i] && ds[i].cuaToi);
     var rieng = !!(ds[i] && ds[i].rieng);
+    var dangKhoa = !!(ds[i] && ds[i].khoa && !ds[i].daMo && (ds[i].loai === "khoa" || ds[i].loai === "mat"));
+    var laMat = !!(dangKhoa && ds[i].loai === "mat");
     g.setAttribute("class", "cay-chau cay-chau--bam" + (rieng ? " cay-chau--rieng" : "") +
+      (dangKhoa ? " cay-chau--khoa" : "") + (laMat ? " cay-chau--mat" : "") +
       (i === oDangMo ? " cay-chau--chon" : "") +
       (cuaToi ? " cay-chau--cua-toi" : "") +
       (i === moiIdx ? " cay-chau--moi" : ""));
     g.setAttribute("tabindex", "0");
     g.setAttribute("role", "button");
-    g.setAttribute("aria-label", "Đọc câu " + (i + 1));
+    g.setAttribute("aria-label", laMat ? "Trái châu mật, mở trong đêm 23.12"
+      : (dangKhoa ? "Trái châu khoá, mở trong đêm 23.12" : "Đọc câu " + (i + 1)));
     g.setAttribute("transform", "translate(" + viTri.x.toFixed(1) + " " + viTri.y.toFixed(1) + ")");
 
     var day = document.createElementNS(NS, "line");
@@ -446,6 +482,15 @@
     hl.setAttribute("class", "cay-chau__sang");
     g.appendChild(hl);
 
+    if (dangKhoa) {
+      /* lớp kính mờ trên vỏ trái khoá; trái mật thì một đĩa tối để dấu hỏi đọc được */
+      var kinh = document.createElementNS(NS, "circle");
+      kinh.setAttribute("cx", "0"); kinh.setAttribute("cy", 6 + viTri.r);
+      kinh.setAttribute("r", viTri.r);
+      kinh.setAttribute("class", laMat ? "cay-chau__matnen" : "cay-chau__kinh");
+      g.appendChild(kinh);
+    }
+
     if (cuaToi) {
       /* khoanh tròn: dấu riêng để người gửi tìm lại câu của mình giữa cả cây */
       var vong = document.createElementNS(NS, "circle");
@@ -467,6 +512,25 @@
       bia.setAttribute("d", "M " + bx + " " + by + " h 12 v 9 h -12 z M " + bx + " " + by + " l 6 5 l 6 -5");
       bia.setAttribute("class", "cay-chau__bia");
       g.appendChild(bia);
+    }
+
+    if (laMat) {
+      /* trái mật: chỉ một dấu hỏi trên vỏ, không hé chữ nào */
+      var hoi = document.createElementNS(NS, "text");
+      hoi.setAttribute("x", "0");
+      hoi.setAttribute("y", (6 + viTri.r + viTri.r * 0.44).toFixed(1));
+      hoi.setAttribute("text-anchor", "middle");
+      hoi.setAttribute("font-size", (viTri.r * 1.5).toFixed(1));
+      hoi.setAttribute("class", "cay-chau__hoi");
+      hoi.textContent = "?";
+      g.appendChild(hoi);
+    } else if (dangKhoa) {
+      /* trái khoá: dấu ổ khoá nhỏ cạnh vỏ */
+      var oKhoa = document.createElementNS(NS, "path");
+      var kx = Number((viTri.r + 4).toFixed(1)), ky = Number((6 + viTri.r - 6).toFixed(1));
+      oKhoa.setAttribute("d", "M " + kx + " " + ky + " h 10 v 7 h -10 z M " + (kx + 2.5) + " " + ky + " v -1.5 a 2.5 2.5 0 0 1 5 0 v 1.5");
+      oKhoa.setAttribute("class", "cay-chau__okhoa");
+      g.appendChild(oKhoa);
     }
     g.addEventListener("click", function () {
       if (ds[i] && ds[i].loiThu) { moLoi(i); return; }
@@ -512,8 +576,8 @@
     return best < 0 ? 0 : best;
   }
 
-  /* Một trái châu được chỉ tới bằng đường link: khoanh vành sáng và cuộn tới cây.
-     Không mở nội dung — trước ngày mở, bấm vào vẫn chỉ báo ngày mở như thường. */
+  /* Một trái châu được chỉ tới bằng đường link: khoanh vành sáng, làm mờ các trái khác,
+     cuộn tới cây. Không mở nội dung — trước ngày mở, bấm vào vẫn chỉ báo ngày mở. */
   var daCuonChiDinh = false;
   function chiDinhTrai() {
     if (!TRAI_CHI_DINH || !gCanh) return;
@@ -541,7 +605,6 @@
       g.appendChild(vong);
     }
     g.setAttribute("aria-label", (g.getAttribute("aria-label") || "") + " — trái châu được chỉ tới");
-    /* làm mờ hết các trái khác để trái này nổi lên, không phải thêm chữ nào */
     g.classList.add("cay-chau--dich");
     gCanh.classList.add("cay-canh--chi-dinh");
     if (!daCuonChiDinh) {
@@ -582,7 +645,11 @@
       var li = document.createElement("li");
       var laThu = (m.chu || "").length > 220;
       var ten = m.ten || "Ẩn danh";
-      li.textContent = (laThu || !m.chu) ? ten : (m.chu + " · " + ten);
+      var dangKhoa = !!(m.khoa && !m.daMo && (m.loai === "khoa" || m.loai === "mat"));
+      var laMat = !!(dangKhoa && m.loai === "mat");
+      if (laMat) { li.textContent = "?"; li.className = "cay-ds__mat"; }
+      else if (dangKhoa) { li.textContent = m.xemTruoc || ""; li.className = "cay-ds__khoa"; }
+      else li.textContent = (laThu || !m.chu) ? ten : (m.chu + " · " + ten);
       if (m.rieng) {
         var nhanR = document.createElement("span");
         nhanR.className = "cay-ds__nhan";
@@ -592,7 +659,9 @@
       if (m.ngay || m.khoa) {
         var nhanN = document.createElement("span");
         nhanN.className = "cay-ds__nhan";
-        nhanN.textContent = m.khoa ? ("mở ngày " + m.khoa) : m.ngay;
+        nhanN.textContent = (m.loai === "khoa" || m.loai === "mat")
+          ? "mở trong đêm 23.12"
+          : (m.khoa ? ("mở ngày " + m.khoa) : m.ngay);
         li.appendChild(nhanN);
       }
       if (m.cuaToi) {
@@ -989,9 +1058,11 @@
       var an = kq[1] || [];
       an.forEach(function (id) { dangAn[id] = true; });
       seed.forEach(function (m, i) {
-        if (m && typeof m === "object" && m.thu && !m.chu) {
-          /* trái châu khoá: chỉ có tên và ngày mở, chữ nằm ở tệp riêng */
-          ds.push({ id: "seed-" + i, chu: "", cuaToi: false, ten: m.ten || "", tuKhoa: "", rieng: false, noiBat: !!m.noi_bat, ngay: "", khoa: m.mo_ngay || "", thu: m.thu });
+        if (m && typeof m === "object" && (m.thu || m.loai === "khoa" || m.loai === "mat")) {
+          /* trái khoá / trái mật: vỏ và tên ở seed, chữ nằm ở tệp riêng, chỉ tải khi tới giờ mở */
+          ds.push({ id: "seed-" + i, chu: "", cuaToi: false, ten: m.ten || "", tuKhoa: "", rieng: false,
+                    noiBat: !!m.noi_bat, ngay: "", khoa: m.mo_ngay || "", moLuc: m.mo_luc || "",
+                    loai: m.loai || "thu", xemTruoc: m.chu || "", noiDung: m.noi_dung || "", thu: m.thu || "", mau: true });
           return;
         }
         NOI_BAT = !!(m && m.noi_bat);
@@ -1003,6 +1074,7 @@
       });
       veLai();
       moCacThuDaToiNgay();
+      setInterval(moCacThuDaToiNgay, 30000);
       if (document.fonts && document.fonts.ready) {
         document.fonts.ready.then(function () { veLai(); });
       }

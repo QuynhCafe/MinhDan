@@ -1,0 +1,74 @@
+/* PHƯƠNG ÁN A — SÂN KHẤU
+   Chữ lớn, canh trái, nhiều khoảng thở. Cây thông là tấm bục giữa trang. */
+
+/* --- đầu trang --- */
+.cay-page .cay-kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-family: var(--mua-font-nhan);
+  font-size: 0.72rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--mua-nhan);
+}
+.cay-page .cay-kicker::before {
+  content: "";
+  flex: 0 0 auto;
+  width: clamp(28px, 8vw, 66px);
+  height: 1px;
+  background: var(--mua-dong);
+}
+.cay-page .cay-title {
+  margin: 0.55rem 0 0;
+  font-family: var(--mua-font-chu);
+  font-weight: 300;
+  font-size: clamp(2.9rem, 12.5vw, 5.4rem);
+  line-height: 0.94;
+  letter-spacing: -0.015em;
+  color: var(--mua-sang);
+  text-wrap: balance;
+}
+.cay-page .cay-title::after {
+  content: "";
+  display: block;
+  width: clamp(64px, 18vw, 150px);
+  height: 2px;
+  margin: clamp(14px, 3vw, 22px) 0 0;
+  background: linear-gradient(90deg, var(--mua-dong), transparent);
+}
+
+/* --- khối giới thiệu: bỏ khung, thay bằng gạch dọc --- */
+.cay-page .cay-moi {
+  max-width: 64ch;
+  margin-top: clamp(20px, 4.5vw, 32px);
+  padding: 0 0 0 clamp(0px, 2.2vw, 20px);
+  border: 0;
+  border-left: 1px solid var(--mua-vien-dam);
+  border-radius: 0;
+  background: none;
+}
+.cay-page .cay-moi__muc { padding-left: 0; }
+.cay-page .cay-moi__muc::after { display: none; }
+.cay-page .cay-moi__muc::before {
+  content: "";
+  width: 18px;
+  height: 1px;
+  background: var(--mua-dong);
+}
+
+/* --- cây: khung cao, cây to --- */
+.cay-page .cay-stage { border-radius: 22px; }
+.cay-page .cay-svg { max-height: 82vh; }
+
+@media (min-width: 900px) {
+  .cay-page .cay-head { padding-bottom: clamp(10px, 2vw, 18px); }
+  .cay-page .cay-title { letter-spacing: -0.02em; }
+}
+
+/* cây to hơn: thu khung lại cho cây chiếm gần hết bề ngang */
+.cay-page .cay-stage {
+  max-width: 880px;
+  margin-left: auto;
+  margin-right: auto;
+}

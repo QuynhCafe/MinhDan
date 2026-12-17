@@ -1,0 +1,19 @@
+/* BỘ MÙA — TẾT (bản nháp, CHƯA dùng)
+   Sang Tết: copy tệp này thành mua/tet.css đúng tên, rồi trong index.html
+   đổi <link href="mua/gianh-sinh.css"> thành <link href="mua/tet.css">.
+   Chỉ đổi biến, không sửa trang nào khác. Màu dưới đây là gợi ý, chờ J chốt. */
+.cay-page {
+  --mua-nen: #7A1B1B;          /* đỏ son trầm */
+  --mua-nen-sau: #5E1212;
+  --mua-chu: #F6EEDC;          /* kem */
+  --mua-chu-diu: #E4D3B4;
+  --mua-nhan: #E9C86A;         /* vàng mai */
+  --mua-dong: #C79A3E;
+  --mua-sang: #FFF7E6;
+  --mua-quang: rgba(233, 200, 106, 0.18);
+  --mua-vien: rgba(246, 238, 220, 0.22);
+  --mua-vien-dam: rgba(246, 238, 220, 0.40);
+
+  --mua-font-chu: var(--serif);
+  --mua-font-nhan: var(--sans);
+}

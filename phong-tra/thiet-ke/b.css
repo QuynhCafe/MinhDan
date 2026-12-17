@@ -1,0 +1,100 @@
+/* PHƯƠNG ÁN B — TẤM THIỆP
+   Cả trang nằm trong một khung kép mảnh, chữ canh giữa, ngăn bằng đường kẻ.
+   Trang như một tấm thiệp giấy dày. */
+
+/* --- khung kép --- */
+.cay-page .cay-main { position: relative; }
+.cay-page .cay-main::before {
+  content: "";
+  position: absolute;
+  inset: clamp(7px, 2vw, 16px);
+  border: 1px solid var(--mua-vien-dam);
+  border-radius: 3px;
+  pointer-events: none;
+}
+.cay-page .cay-main::after {
+  content: "";
+  position: absolute;
+  inset: clamp(11px, 2.6vw, 21px);
+  border: 1px solid var(--mua-vien);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+/* --- đầu trang canh giữa, có sao và gạch --- */
+.cay-page .cay-head { text-align: center; }
+.cay-page .cay-kicker {
+  justify-content: center;
+  font-family: var(--mua-font-nhan);
+  font-size: 0.66rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--mua-chu-diu);
+}
+.cay-page .cay-title {
+  margin: 0.7rem 0 0;
+  font-family: var(--mua-font-chu);
+  font-weight: 300;
+  font-size: clamp(2.3rem, 9vw, 3.7rem);
+  line-height: 1.06;
+  letter-spacing: 0.01em;
+  color: var(--mua-sang);
+}
+.cay-page .cay-title::before {
+  content: "✦";
+  display: block;
+  margin: 0 0 0.5rem;
+  font-size: 0.5em;
+  line-height: 1;
+  color: var(--mua-dong);
+}
+.cay-page .cay-title::after {
+  content: "";
+  display: block;
+  width: clamp(80px, 26vw, 170px);
+  height: 1px;
+  margin: clamp(12px, 3vw, 18px) auto 0;
+  background: linear-gradient(90deg, transparent, var(--mua-dong), transparent);
+}
+
+/* --- khối giới thiệu: canh giữa khung, chữ canh trái --- */
+.cay-page .cay-moi {
+  max-width: 60ch;
+  margin: clamp(18px, 4vw, 28px) auto 0;
+  padding: clamp(14px, 3.5vw, 26px) clamp(14px, 3.5vw, 28px);
+  border: 1px solid var(--mua-vien);
+  border-radius: 6px;
+  background: rgba(89, 19, 33, 0.35);
+}
+.cay-page .cay-moi__muc { justify-content: center; text-align: center; }
+.cay-page .cay-moi__muc::before {
+  content: "";
+  flex: 1 1 0;
+  height: 1px;
+  background: var(--mua-vien);
+}
+
+/* --- cây: khung son, quầng sáng dịu --- */
+.cay-page .cay-stage {
+  border-radius: 8px;
+  border-color: var(--mua-vien-dam);
+  max-width: 760px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* --- QR như tấm vé --- */
+.cay-page .cay-qr {
+  padding: clamp(14px, 3vw, 20px) clamp(14px, 3vw, 22px) clamp(6px, 1.5vw, 10px);
+  border: 1px dashed var(--mua-vien-dam);
+  border-radius: 10px;
+  max-width: 340px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.cay-page .cay-nhap { max-width: 60ch; margin-left: auto; margin-right: auto; }
+.cay-page .cay-foot { justify-content: center; }
+
+/* chữ trong khối giới thiệu vẫn canh trái cho dễ đọc; chỉ nhãn và tiêu đề canh giữa */
+.cay-page .cay-moi p,
+.cay-page .cay-moi__dem { text-align: left; }
