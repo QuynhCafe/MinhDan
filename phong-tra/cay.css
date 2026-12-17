@@ -525,7 +525,7 @@ body.che-do-man .cay-man-cau__nhan {
 
 /* dấu riêng cho câu của chính người gửi: một vòng khoanh, không dựa vào màu */
 .cay-chau__vong { fill: none; stroke: #efe7d7; stroke-width: 1.6; opacity: 0.95; }
-.cay-chau--moi { animation: cayChauBung 900ms cubic-bezier(0.2, 0.9, 0.2, 1) both; transform-box: fill-box; transform-origin: center; }
+.cay-chau--moi .cay-chau__cau { animation: cayChauBung 900ms cubic-bezier(0.2, 0.9, 0.2, 1) both; transform-box: fill-box; transform-origin: center; }
 @keyframes cayChauBung {
   0% { opacity: 0; transform: scale(0.1); }
   60% { opacity: 1; transform: scale(1.18); }
