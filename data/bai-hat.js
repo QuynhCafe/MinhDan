@@ -570,7 +570,7 @@ window.DATA_BAI_HAT = [
       "Ta đã nghe",
       "Gió mùa xuân về trong mắt người cay cay",
       "Em có nghe gió mùa xuân về",
-      "trong tiếng cười hây hây",
+      "trong tiếng cười hây hây.",
     ],
   },
   {
@@ -1333,7 +1333,7 @@ window.DATA_BAI_HAT = [
       "",
       "Một khoảng không đầy gió",
       "một màu nắng mù khơi",
-      "ôi em",
+      "ôi em.",
     ],
   },
   {
@@ -2677,7 +2677,7 @@ window.DATA_BAI_HAT = [
       "Quên quên đi em những đớn đau quen",
       "trái tim hiền hòa giấc mơ thiêng",
       "đêm xin đêm ru em",
-      "biết hồn nhiên biết hồn nhiên",
+      "biết hồn nhiên biết hồn nhiên.",
     ],
   },
   {
@@ -2732,7 +2732,7 @@ window.DATA_BAI_HAT = [
       "ru em quên mưa gió buồn hoang",
       "ngủ ngủ đi em",
       "",
-      "Dẫu tình phai tàn",
+      "Dẫu tình phai tàn.",
     ],
   },
   {
