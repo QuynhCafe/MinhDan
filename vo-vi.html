@@ -181,6 +181,11 @@
 .song-video iframe { width: 100%; max-width: 640px; aspect-ratio: 16 / 9; border: 0; border-radius: 4px; display: block; }
 .poem-note--baihat { margin-top: 1.2rem; }
 .song-actions .btn--outline { min-width: 176px; }
+@media (max-width: 560px) {
+  .song-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; }
+  .song-actions .btn--chinh { grid-column: 1 / -1; width: 100%; min-width: 0; }
+  .song-actions .btn--outline { min-width: 0; width: 100%; }
+}
 </style>
 </head>
 <body>
@@ -322,6 +327,6 @@
   <script src="data/thia-mat.js?v=20261213a" defer></script>
   <script src="assets/js/app.js?v=20261218e" defer></script>
   <script src="data/loi-audio.js?v=20261219a" defer></script>
-  <script src="assets/js/loi-nghe.js?v=20261219d" defer></script>
+  <script src="assets/js/loi-nghe.js?v=20261219e" defer></script>
 </body>
 </html>
