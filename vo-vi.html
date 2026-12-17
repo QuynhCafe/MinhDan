@@ -156,6 +156,15 @@
 <link rel="icon" type="image/png" sizes="192x192" href="assets/img/favicon-192.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/css/style.css?v=20261217a">
+<style>
+/* Lời bài hát lên ngay dưới nút nghe (J chốt 18.12.2026): ảnh bìa rời khỏi đầu
+   trang và xuống dưới khối lời, để mở bài ra là thấy nút nghe và lời cùng lúc.
+   Chỉ đổi thứ tự trình bày, không đổi chữ. */
+.song-hero { grid-template-columns: minmax(0, 1fr); }
+.song-hero > div { max-width: 720px; }
+.song-cover-band { padding-top: clamp(1.4rem, 4vw, 2.6rem); padding-bottom: clamp(2rem, 6vw, 3.4rem); }
+.song-cover-band .song-cover { max-width: 640px; margin: 0 auto; }
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Tới nội dung</a>
@@ -166,7 +175,6 @@
   </a>
   <nav class="nav" aria-label="Chính">
     <a href="nhac.html" aria-current="page"><span class="nav__long"><span class="bi"><span class="bi__vn">Giai Điệu</span><span class="bi__sep">-</span><span class="bi__en">Music</span></span></span><span class="nav__short"><span class="bi__vn">Giai Điệu</span></span></a>
-    <a href="lyric.html"><span class="nav__long"><span class="bi"><span class="bi__vn">Lời Nhạc</span><span class="bi__sep">-</span><span class="bi__en">Lyrics</span></span></span><span class="nav__short"><span class="bi__vn">Lời Nhạc</span></span></a>
     <a href="tho.html"><span class="nav__long"><span class="bi"><span class="bi__vn">Lời Thơ</span><span class="bi__sep">-</span><span class="bi__en">Poems</span></span></span><span class="nav__short"><span class="bi__vn">Lời Thơ</span></span></a>
     <details class="shelfmenu" id="shelfmenu">
       <summary><span class="nav__long"><span class="bi"><span class="bi__vn">Menu Quán</span></span></span><span class="nav__short"><span class="bi__vn">Menu</span></span><span class="visually-hidden"> — sáu ngăn trên bàn</span></summary>
@@ -197,9 +205,6 @@
   </div>
 </section>
 <section class="song-hero wrap">
-  <div class="song-cover" id="song-cover">
-    <img alt="Ảnh bìa bài hát" width="1280" height="720">
-  </div>
   <div>
     <a class="back" href="nhac.html"><svg class="arw" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg> Mười Ly</a>
     <p class="kicker" style="margin-top:1.4rem">Bài Hát</p>
@@ -231,6 +236,13 @@
   </div>
 </section>
 
+<section class="band song-cover-band">
+  <div class="wrap">
+    <div class="song-cover" id="song-cover">
+      <img alt="Ảnh bìa bài hát" width="1280" height="720">
+    </div>
+  </div>
+</section>
 
 </main>
 
@@ -249,7 +261,6 @@
           <a href="https://www.youtube.com/@quynhcafe" target="_blank" rel="noopener">YouTube</a>
           <a href="gian-choi/">Event - Quầy Tương Tác</a>
           <a href="nhac.html"><span class="bi"><span class="bi__vn">Giai Điệu</span><span class="bi__sep">-</span><span class="bi__en">Music</span></span></a>
-          <a href="lyric.html"><span class="bi"><span class="bi__vn">Lời Nhạc</span><span class="bi__sep">-</span><span class="bi__en">Lyrics</span></span></a>
           <a href="tho.html"><span class="bi"><span class="bi__vn">Lời Thơ</span><span class="bi__sep">-</span><span class="bi__en">Poems</span></span></a>
           <a href="gioi-thieu.html"><span class="bi"><span class="bi__vn">Lời Thì Thầm</span></span></a>
         </div>
