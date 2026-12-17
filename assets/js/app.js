@@ -221,27 +221,23 @@
     }
     var yt = $("#song-yt");
     yt.href = YT + song.id;
-    var noteEl = $("#song-id-note");
-    if (song.album && song.so) {
-      noteEl.textContent = "Album Lá Từ Bi, bài " + song.so;
-    } else {
-      var excerpt = (song.loi || []).filter(function (l) { return l && l.trim(); }).slice(0, 2);
-      if (excerpt.length) {
-        noteEl.classList.add("song-meta--quote");
-        noteEl.innerHTML = excerpt.map(esc).join("<br>");
+    /* Một hàng thông tin duy nhất, chữ thường cùng một cỡ:
+       "Lá Từ Bi, bài 1 · Ly chính: Một Tách Trà Đêm".
+       Bài không thuộc album thì lấy hai dòng lời đầu làm phần đầu của hàng. */
+    var noteEl = $("#song-info");
+    if (noteEl) {
+      var ve = [];
+      if (song.album && song.so) {
+        ve.push("Lá Từ Bi, bài " + song.so);
       } else {
-        noteEl.textContent = "";
+        var excerpt = (song.loi || []).filter(function (l) { return l && l.trim(); }).slice(0, 2);
+        if (excerpt.length) ve.push("“" + excerpt.map(esc).join(" / ") + "”");
       }
-    }
-
-    var drinkLine = $("#song-drink");
-    if (drinkLine) {
       var homeDrink = drinkById(song.ly);
-      var html = "";
       if (homeDrink) {
-        html += 'Ly chính: <a href="' + homeDrink.id + '.html">' + esc(drinkLabel(homeDrink)) + "</a>";
+        ve.push('Ly chính: <a href="' + homeDrink.id + '.html">' + esc(drinkLabel(homeDrink)) + "</a>");
       }
-      drinkLine.innerHTML = html;
+      noteEl.innerHTML = ve.join(" · ");
     }
 
     var poem = poemForSong(song.id);
