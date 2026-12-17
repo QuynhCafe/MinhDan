@@ -190,3 +190,8 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
       bước gửi. Phần chữ và ô nhập đã xoá khỏi trang; các quy tắc dưới chỉ
       để lại khoảng cách gọn cho khối mã QR. */
 .cay-page .cay-qr { margin: clamp(18px, 4vw, 26px) 0 clamp(10px, 2.4vw, 16px); }
+
+/* 7. Chữ không còn dính sát mép phải của khối (J báo chữ như bị cụt ở cuối
+      dòng). Đo được: khối lời mời thụt lề trái 15-20px nhưng lề phải bằng 0,
+      nên chữ chạy tới đúng mép khối. Nay chừa lề phải bằng lề trái. */
+.cay-page .cay-moi { padding-right: clamp(14px, 3.4vw, 20px); }
