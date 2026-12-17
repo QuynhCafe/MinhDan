@@ -361,7 +361,7 @@
       var box = $("#tho-songs");
       if (box) {
         var html = songsOfPoem(one).map(function (s) {
-          return '<a class="btn btn--moss" href="vo-vi.html?v=' + encodeURIComponent(s.id) + '">Nghe bài hát ' + esc(s.ten) + "</a>";
+          return 'Bài hát từ bài thơ này: <a href="vo-vi.html?v=' + encodeURIComponent(s.id) + '">' + esc(s.ten) + "</a>";
         }).join("");
         if (!html && one.bai_hat_ten) {
           html = '<span class="poem-note">Bài hát: ' + esc(one.bai_hat_ten) + " — chưa có trên trang.</span>";

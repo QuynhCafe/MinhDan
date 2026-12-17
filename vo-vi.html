@@ -176,6 +176,10 @@
 .nghe-loi__ico--pause { display: none; }
 #nghe-loi[aria-pressed="true"] .nghe-loi__ico--play { display: none; }
 #nghe-loi[aria-pressed="true"] .nghe-loi__ico--pause { display: inline-block; }
+.btn--chinh { min-height: 52px; padding: 0.88rem 1.65rem; font-size: 0.95rem; }
+.song-video { margin-top: 1rem; }
+.song-video iframe { width: 100%; max-width: 640px; aspect-ratio: 16 / 9; border: 0; border-radius: 4px; display: block; }
+.poem-note--baihat { margin-top: 1.2rem; }
 </style>
 </head>
 <body>
@@ -225,15 +229,17 @@
     <p class="song-meta" id="song-id-note">Album Lá Từ Bi, bài 1</p>
     <p class="song-meta song-meta--drink" id="song-drink"></p>
     <div class="song-actions">
-      <a class="btn btn--moss" id="song-yt" href="https://www.youtube.com/@quynhcafe" target="_blank" rel="noopener">Nghe trên YouTube</a>
-      <button class="btn btn--moss" type="button" id="nghe-loi" aria-pressed="false" hidden>
+      <button class="btn btn--moss btn--chinh" type="button" id="nghe-bai-hat">Nghe bài hát</button>
+      <a class="btn btn--outline" id="song-yt" href="https://www.youtube.com/@quynhcafe" target="_blank" rel="noopener">Xem trên YouTube</a>
+      <button class="btn btn--outline" type="button" id="nghe-loi" aria-pressed="false" hidden>
         <svg class="nghe-loi__ico nghe-loi__ico--play" width="11" height="13" viewBox="0 0 11 13" aria-hidden="true"><path d="M1 1l9 5.5L1 12z" fill="currentColor"/></svg>
         <svg class="nghe-loi__ico nghe-loi__ico--pause" width="11" height="13" viewBox="0 0 11 13" aria-hidden="true"><rect x="1" y="1" width="3" height="11" fill="currentColor"/><rect x="7" y="1" width="3" height="11" fill="currentColor"/></svg>
-        <span class="nghe-loi__chu">Nghe bản đọc lời</span>
+        <span class="nghe-loi__chu">Nghe đọc</span>
         <span class="nghe-loi__gio" hidden>0:00</span>
       </button>
       <audio id="nghe-loi-audio" preload="none"></audio>
     </div>
+    <div class="song-video" id="song-video" hidden></div>
   </div>
 </section>
 
@@ -315,6 +321,6 @@
   <script src="data/thia-mat.js?v=20261213a" defer></script>
   <script src="assets/js/app.js?v=20261218e" defer></script>
   <script src="data/loi-audio.js?v=20261219a" defer></script>
-  <script src="assets/js/loi-nghe.js?v=20261219a" defer></script>
+  <script src="assets/js/loi-nghe.js?v=20261219b" defer></script>
 </body>
 </html>
