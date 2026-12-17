@@ -1072,7 +1072,7 @@ window.DATA_THO = [
       "Những khúc tình à ơi,",
       "Những khúc tình à ơi...",
       "",
-      "/ 23. 12. 2022 Cùng Trịnh Khúc /",
+      "/ 23. 12. 2022 cùng Trịnh Khúc /",
     ],
   },
   {
