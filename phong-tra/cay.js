@@ -44,6 +44,7 @@
 
   var ds = [];
   var NOI_BAT = false;
+  var NGAY = "";
   var daCo = {};
   var dangAn = {};
   var oChoTheoO = {};
@@ -202,6 +203,11 @@
         ten.hidden = false;
       } else { ten.hidden = true; }
     }
+    var ngay = document.getElementById("cay-mo-ngay");
+    if (ngay) {
+      if (m.ngay) { ngay.textContent = m.ngay; ngay.hidden = false; }
+      else { ngay.textContent = ""; ngay.hidden = true; }
+    }
     hop.classList.toggle("cay-mo--dai", (m.chu || "").length > 220);
     hop.hidden = false;
     veLai();
@@ -219,6 +225,8 @@
     if (!hop || !chu) return;
     chu.textContent = "Một lá thư gửi riêng cho một người. Trái châu này chỉ ghi tên người gửi — nội dung chỉ người nhận mở được.";
     if (khoa) { khoa.textContent = ""; khoa.hidden = true; }
+    var ngayR = document.getElementById("cay-mo-ngay");
+    if (ngayR) { ngayR.textContent = ""; ngayR.hidden = true; }
     if (ten) {
       ten.textContent = m.chu || "Một lá thư riêng";
       ten.className = "cay-mo__ten cay-mo__ten--nick";
@@ -367,6 +375,12 @@
         nhanR.textContent = "thư riêng";
         li.appendChild(nhanR);
       }
+      if (m.ngay) {
+        var nhanN = document.createElement("span");
+        nhanN.className = "cay-ds__nhan";
+        nhanN.textContent = m.ngay;
+        li.appendChild(nhanN);
+      }
       if (m.cuaToi) {
         li.className = "cay-ds__toi";
         var nhan = document.createElement("span");
@@ -385,7 +399,7 @@
     if (id) daCo[id] = true;
     var i = ds.length;
     var toi = !!cuaToi || laCuaToi(chu);
-    ds.push({ id: id || ("x" + i), chu: chu, cuaToi: toi, ten: ten || "", tuKhoa: khoa || "", rieng: !!rieng, noiBat: NOI_BAT });
+    ds.push({ id: id || ("x" + i), chu: chu, cuaToi: toi, ten: ten || "", tuKhoa: khoa || "", rieng: !!rieng, noiBat: NOI_BAT, ngay: NGAY });
     moiIdx = i;
     veLai();
     capNhatCauLon();
@@ -762,8 +776,10 @@
       an.forEach(function (id) { dangAn[id] = true; });
       seed.forEach(function (m, i) {
         NOI_BAT = !!(m && m.noi_bat);
+        NGAY = (m && m.ngay) || "";
         themCau(typeof m === "string" ? m : (m && m.chu) || "", "seed-" + i, false, (m && m.ten) || "", true, "", !!(m && m.rieng), (m && m.dai) || 400);
         NOI_BAT = false;
+        NGAY = "";
       });
       if (document.fonts && document.fonts.ready) {
         document.fonts.ready.then(function () { veLai(); });

@@ -471,6 +471,14 @@ body.che-do-man .cay-chu { opacity: 1; }
   text-transform: uppercase;
   color: #8a6b5f;
 }
+.cay-mo__ngay {
+  margin: 0.35rem 0 0;
+  font-family: var(--sans);
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  color: #8a6b5f;
+  opacity: 0.85;
+}
 .cay-mo__dong {
   margin-top: 1rem;
   min-height: 40px;
