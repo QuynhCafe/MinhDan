@@ -115,3 +115,60 @@
   .phong__day { top: 10px; }
   .cay-page .cay-main { padding-top: 78px; }
 }
+
+/* ---------- sửa trình bày trên điện thoại, J báo ngày 18.12.2026 ----------
+   Bốn lỗi: tiêu đề dính và chồng lên nhãn phía trên; khối nổi của chế độ chiếu
+   đè lên tiêu đề; trong khối lời mời có nhiều đường kẻ chồng nhau; thụt lề và
+   giãn dòng không đều. Chỉ sửa trình bày, không đổi chữ. */
+
+/* 1. Nhãn trên và tiêu đề: đủ khoảng thở, không chồng chữ */
+.cay-page .cay-kicker {
+  margin: 0 0 1rem;
+  line-height: 1.65;
+  align-items: flex-start;
+}
+.cay-page .cay-kicker::before { margin-top: 0.72em; }
+.cay-page .cay-title {
+  margin: 0;
+  line-height: 1.08;
+  padding-bottom: 0.06em;
+}
+.cay-page .cay-title::after { margin-top: clamp(12px, 2.6vw, 18px); }
+
+/* 2. Trong khối lời mời: mỗi nhãn mục một dòng chữ, bỏ hết đường kẻ phụ.
+      Cả khối chỉ còn một đường kẻ dọc bên trái. */
+.cay-page .cay-moi__muc { display: block; }
+.cay-page .cay-moi__muc::before,
+.cay-page .cay-moi__muc::after { content: none !important; display: none !important; }
+
+/* 3. Thụt lề và giãn dòng đều nhau: chữ trong khối cùng một mốc trái */
+.cay-page .cay-moi { padding-left: clamp(14px, 3.4vw, 20px); }
+.cay-page .cay-moi p { margin: 0 0 0.9rem; line-height: 1.72; }
+.cay-page .cay-moi p:last-child { margin-bottom: 0; }
+.cay-page .cay-moi__muc { margin: clamp(20px, 4vw, 30px) 0 0.6rem; }
+.cay-page .cay-moi__muc:first-child { margin-top: 0; }
+.cay-page .cay-moi__dem {
+  margin: 0.9rem 0 0;
+  padding: 0.9rem 1rem;
+  overflow-wrap: break-word;
+}
+.cay-page .cay-moi,
+.cay-page .cay-moi p { overflow-wrap: break-word; }
+
+/* 4. Khối nổi của chế độ chiếu: không hiện ngoài chế độ chiếu,
+      và khi hiện thì nằm dưới đáy, có nền, không đè lên tiêu đề */
+body:not(.che-do-man) .cay-man { display: none !important; }
+body.che-do-man .cay-man {
+  top: auto;
+  bottom: 14px;
+  right: 12px;
+  padding: 10px 12px;
+  background: rgba(28, 4, 11, 0.74);
+  border: 1px solid rgba(217, 190, 132, 0.35);
+  border-radius: 10px;
+}
+
+@media (max-width: 520px) {
+  .cay-page .cay-kicker { letter-spacing: 0.18em; font-size: 0.66rem; }
+  .cay-page .cay-title { font-size: clamp(2.5rem, 12vw, 3.4rem); }
+}
