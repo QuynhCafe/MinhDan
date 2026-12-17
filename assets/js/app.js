@@ -237,7 +237,7 @@
       if (homeDrink) {
         ve.push('Ly chính: <a href="' + homeDrink.id + '.html">' + esc(homeDrink.ten_vn || homeDrink.ten_en) + "</a>");
       }
-      noteEl.innerHTML = ve.join(" · ");
+      noteEl.innerHTML = ve.join("\u00a0·\u00a0");
     }
 
     var poem = poemForSong(song.id);

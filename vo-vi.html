@@ -199,6 +199,9 @@
   /* hàng gộp chỉ được xuống dòng ở dấu chấm giữa, mỗi vế một dòng */
   .song-info { max-width: 100%; }
 }
+/* Khối ĐỌC thẳng trục trái với khối tên bài: bỏ bề rộng riêng 780px,
+   dùng chung khung với phần đầu trang, chữ trong khối tự giới hạn 40ch. */
+.band--lyrics .wrap { max-width: var(--wrap); }
 </style>
 </head>
 <body>
@@ -244,7 +247,7 @@
     <a class="back" href="nhac.html"><svg class="arw" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg> Mười Ly</a>
     <p class="kicker">Bài Hát</p>
     <h1 class="song-title" id="song-title">Vô Vi</h1>
-    <p class="song-byline">Thơ Minh Đan · Nhạc Thường Duệ Hi</p>
+    <p class="song-byline">Thơ Minh Đan&#160;·&#160;Nhạc Thường Duệ Hi</p>
     <p class="song-info" id="song-info"></p>
     <div class="song-actions">
       <button class="btn btn--moss btn--chinh" type="button" id="nghe-bai-hat">Nghe bài hát</button>
@@ -335,7 +338,7 @@
   <script src="data/tan-van.js?v=20261213a" defer></script>
   <script src="data/tan-man.js?v=20261213a" defer></script>
   <script src="data/thia-mat.js?v=20261213a" defer></script>
-  <script src="assets/js/app.js?v=20261219h" defer></script>
+  <script src="assets/js/app.js?v=20261219i" defer></script>
   <script src="data/loi-audio.js?v=20261219a" defer></script>
   <script src="assets/js/loi-nghe.js?v=20261219f" defer></script>
 </body>
