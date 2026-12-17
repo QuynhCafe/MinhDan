@@ -43,6 +43,7 @@
 
 
   var ds = [];
+  var NOI_BAT = false;
   var daCo = {};
   var dangAn = {};
   var oChoTheoO = {};
@@ -133,6 +134,7 @@
       return seed / 2147483648;
     }
     var theo = [];
+    var mauDem = 0;
     for (var L = 0; L < SO_TANG; L++) {
       if (L === 6) continue;   /* chừa đúng dải chữ Merry Xmas */
       var nua = nuaCua(L);
@@ -141,11 +143,10 @@
       for (var k = 0; k < so; k++) {
         var t = 0.30 + 0.66 * (k + 0.5) / so + (rnd() - 0.5) * 0.08;
         var r = 7 + Math.round(rnd() * 8);
-        var vang = rnd() < 0.5;
         var dT = diemCung(t, nhom[L][-1]);
         var dP = diemCung(t, nhom[L][1]);
-        trai.push({ x: dT.x, y: dT.y, r: r, vang: vang });
-        phai.push({ x: dP.x, y: dP.y, r: 7 + Math.round(rnd() * 8), vang: rnd() < 0.5 });
+        trai.push({ x: dT.x, y: dT.y, r: r, mau: (mauDem++) % 5 });
+        phai.push({ x: dP.x, y: dP.y, r: 7 + Math.round(rnd() * 8), mau: (mauDem++) % 5 });
       }
       /* từ ngoài vào trong, trái rồi phải */
       trai.sort(function (a, b) { return a.x - b.x; });
@@ -201,6 +202,7 @@
         ten.hidden = false;
       } else { ten.hidden = true; }
     }
+    hop.classList.toggle("cay-mo--dai", (m.chu || "").length > 220);
     hop.hidden = false;
     veLai();
     if (hop.scrollIntoView) hop.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -222,6 +224,7 @@
       ten.className = "cay-mo__ten cay-mo__ten--nick";
       ten.hidden = false;
     }
+    hop.classList.toggle("cay-mo--dai", (m.chu || "").length > 220);
     hop.hidden = false;
     veLai();
     if (hop.scrollIntoView) hop.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -255,7 +258,14 @@
 
     var c = document.createElementNS(NS, "circle");
     c.setAttribute("cx", "0"); c.setAttribute("cy", 6 + viTri.r); c.setAttribute("r", viTri.r);
-    c.setAttribute("class", "cay-chau__cau " + (viTri.vang ? "cay-chau__cau--vang" : "cay-chau__cau--trang"));
+    var mau = (viTri.mau == null ? 0 : viTri.mau) % 5;
+    var noiBat = !!(ds[i] && ds[i].noiBat);
+    c.setAttribute("class", "cay-chau__cau" + (noiBat ? " cay-chau__cau--mini" : " cay-chau__cau--m" + mau));
+    if (noiBat) {
+      /* trái châu nhiều màu: tô bằng năm khoanh màu, đặt thẳng lên hình để không bị lớp CSS đè */
+      c.style.fill = "url(#chauMini)";
+      c.setAttribute("r", viTri.r + 4);
+    }
     g.appendChild(c);
 
     var hl = document.createElementNS(NS, "circle");
@@ -315,11 +325,30 @@
     henBung = setTimeout(function () { hop.classList.remove("hien"); }, 4600);
   }
 
+  /* chỗ đứng riêng cho trái châu cần dễ thấy: gần ngọn cây, sát trục giữa */
+  function choNoiBat() {
+    var best = -1, bestY = 1e9;
+    for (var k = 0; k < CHO.length; k++) {
+      if (Math.abs(CHO[k].x - TAM_X) > 210) continue;
+      if (CHO[k].y < 470) continue;          /* chừa dải chữ Merry Xmas ở trên */
+      if (CHO[k].y < bestY) { bestY = CHO[k].y; best = k; }
+    }
+    return best < 0 ? 0 : best;
+  }
+
   function veLai() {
     var cu = gCanh.querySelectorAll(".cay-chau--bam");
     for (var k = 0; k < cu.length; k++) cu[k].parentNode.removeChild(cu[k]);
     var so = Math.min(ds.length, CHO.length);
-    for (var i = 0; i < so; i++) veBong(i, CHO[i]);
+    var cho = [];
+    for (var q = 0; q < so; q++) cho.push(q);
+    for (var nb = 0; nb < so; nb++) {
+      if (!(ds[nb] && ds[nb].noiBat)) continue;
+      var dich = choNoiBat();
+      if (dich < so && dich !== nb) { var tg = cho[nb]; cho[nb] = cho[dich]; cho[dich] = tg; }
+      break;
+    }
+    for (var i = 0; i < so; i++) veBong(i, CHO[cho[i]]);
     veDanhSach();
     capNhatDem();
   }
@@ -330,7 +359,8 @@
     ul.innerHTML = "";
     ds.forEach(function (m) {
       var li = document.createElement("li");
-      li.textContent = m.ten ? (m.chu + " · " + m.ten) : m.chu;
+      var laThu = (m.chu || "").length > 220;
+      li.textContent = laThu ? (m.ten || "") : (m.ten ? (m.chu + " · " + m.ten) : m.chu);
       if (m.rieng) {
         var nhanR = document.createElement("span");
         nhanR.className = "cay-ds__nhan";
@@ -355,7 +385,7 @@
     if (id) daCo[id] = true;
     var i = ds.length;
     var toi = !!cuaToi || laCuaToi(chu);
-    ds.push({ id: id || ("x" + i), chu: chu, cuaToi: toi, ten: ten || "", tuKhoa: khoa || "", rieng: !!rieng });
+    ds.push({ id: id || ("x" + i), chu: chu, cuaToi: toi, ten: ten || "", tuKhoa: khoa || "", rieng: !!rieng, noiBat: NOI_BAT });
     moiIdx = i;
     veLai();
     capNhatCauLon();
@@ -687,6 +717,23 @@
     else window.addEventListener("load", ve);
   }
 
+  function themGradientMini() {
+    if (!svg || svg.querySelector("#chauMini")) return;
+    var defs = document.createElementNS(NS, "defs");
+    var lg = document.createElementNS(NS, "linearGradient");
+    lg.setAttribute("id", "chauMini");
+    lg.setAttribute("x1", "0"); lg.setAttribute("y1", "0");
+    lg.setAttribute("x2", "1"); lg.setAttribute("y2", "1");
+    [["0%", "#fff9ec"], ["20%", "#fff9ec"], ["20%", "#d9be84"], ["40%", "#d9be84"], ["40%", "#c07a5e"], ["60%", "#c07a5e"], ["60%", "#8fa07a"], ["80%", "#8fa07a"], ["80%", "#93a6b5"], ["100%", "#93a6b5"]].forEach(function (p) {
+      var st = document.createElementNS(NS, "stop");
+      st.setAttribute("offset", p[0]);
+      st.setAttribute("stop-color", p[1]);
+      lg.appendChild(st);
+    });
+    defs.appendChild(lg);
+    svg.insertBefore(defs, svg.firstChild);
+  }
+
   function batDau() {
     svg = document.getElementById("cay-svg");
     gCanh = document.getElementById("cay-canh");
@@ -700,6 +747,7 @@
     if (nutDong) nutDong.addEventListener("click", dongCau);
     if (!svg || !gCanh || !gTag) return;
 
+    themGradientMini();
     CHO = veCay();
     ganSuKien();
     cheDoMan();
@@ -713,7 +761,9 @@
       var an = kq[1] || [];
       an.forEach(function (id) { dangAn[id] = true; });
       seed.forEach(function (m, i) {
-        themCau(typeof m === "string" ? m : (m && m.chu) || "", "seed-" + i, false, (m && m.ten) || "", true, "", !!(m && m.rieng), 400);
+        NOI_BAT = !!(m && m.noi_bat);
+        themCau(typeof m === "string" ? m : (m && m.chu) || "", "seed-" + i, false, (m && m.ten) || "", true, "", !!(m && m.rieng), (m && m.dai) || 400);
+        NOI_BAT = false;
       });
       if (document.fonts && document.fonts.ready) {
         document.fonts.ready.then(function () { veLai(); });

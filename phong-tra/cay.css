@@ -386,6 +386,14 @@ body.che-do-man .cay-man-cau { color: var(--noel-kem); }
 .cay-chau__day { stroke: rgba(217, 190, 132, 0.7); stroke-width: 0.8; }
 .cay-chau__cau--trang { fill: #fff9ec; stroke: rgba(110, 26, 43, 0.35); stroke-width: 0.8; }
 .cay-chau__cau--vang { fill: #d9be84; stroke: #a9853f; stroke-width: 0.8; }
+/* năm màu trầm cho trái châu, cùng tông giấy của trang */
+.cay-chau__cau--m0 { fill: #fff9ec; stroke: rgba(110, 26, 43, 0.35); stroke-width: 0.8; }
+.cay-chau__cau--m1 { fill: #d9be84; stroke: #a9853f; stroke-width: 0.8; }
+.cay-chau__cau--m2 { fill: #c07a5e; stroke: #8f4f38; stroke-width: 0.8; }
+.cay-chau__cau--m3 { fill: #8fa07a; stroke: #5f6f4e; stroke-width: 0.8; }
+.cay-chau__cau--m4 { fill: #93a6b5; stroke: #61798c; stroke-width: 0.8; }
+/* trái châu nhiều màu nhất cây: chuyển sắc năm màu, viền kem cho nổi */
+.cay-chau__cau--mini { stroke: #efe7d7; stroke-width: 1.4; }
 .cay-chau__sang { fill: #ffffff; opacity: 0.75; }
 
 .cay-thiep__row--gui { margin: 0.2rem 0 0.9rem; }
@@ -440,6 +448,20 @@ body.che-do-man .cay-chu { opacity: 1; }
   font-style: italic;
   line-height: 1.5;
   color: #3a1119;
+}
+/* lá thư dài: chữ nhỏ hơn, canh trái, giữ xuống dòng, cuộn trong khung */
+.cay-mo--dai .cay-mo__chu {
+  font-size: clamp(0.95rem, 1.6vw, 1.05rem);
+  font-style: normal;
+  line-height: 1.75;
+  text-align: left;
+  white-space: pre-line;
+  max-height: 58vh;
+  overflow-y: auto;
+  padding-right: 0.4rem;
+}
+.cay-mo--dai .cay-mo__ten {
+  margin-top: 1rem;
 }
 .cay-mo__ten {
   margin: 0.7rem 0 0;
