@@ -172,3 +172,21 @@ body.che-do-man .cay-man {
   .cay-page .cay-kicker { letter-spacing: 0.18em; font-size: 0.66rem; }
   .cay-page .cay-title { font-size: clamp(2.5rem, 12vw, 3.4rem); }
 }
+
+/* 5. Không để chữ bị cắt ở cuối dòng trên điện thoại (J báo 18.12.2026):
+      đo được không có phần tử nào tràn ngang, nên thêm ba lớp chặn:
+      không cho điện thoại tự phóng chữ, không cho khối rộng quá khung,
+      và cho phép ngắt từ dài (địa chỉ web) thay vì tràn ra ngoài. */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+.cay-page .cay-main,
+.cay-page .cay-moi,
+.cay-page .cay-moi p,
+.cay-page .cay-qr,
+.cay-page .cay-qr__o,
+.cay-page .cay-qr__chu { max-width: 100%; box-sizing: border-box; }
+.cay-page .cay-moi p { overflow-wrap: anywhere; }
+
+/* 6. Bỏ hẳn khối "Điền nội dung muốn gửi" và ô nhập câu: giữ mã QR và các
+      bước gửi. Phần chữ và ô nhập đã xoá khỏi trang; các quy tắc dưới chỉ
+      để lại khoảng cách gọn cho khối mã QR. */
+.cay-page .cay-qr { margin: clamp(18px, 4vw, 26px) 0 clamp(10px, 2.4vw, 16px); }
