@@ -267,6 +267,39 @@
     return Date.now() >= den.getTime();
   }
 
+  function b64Bytes(s) {
+    try {
+      var raw = atob(String(s || "").replace(/-/g, "+").replace(/_/g, "/"));
+      var out = new Uint8Array(raw.length);
+      for (var k = 0; k < raw.length; k++) out[k] = raw.charCodeAt(k);
+      return out;
+    } catch (e) { return new Uint8Array(0); }
+  }
+
+  /* mã mở thư nằm trong đường link: ?ma=... */
+  function layMa() {
+    var m = /[?&]ma=([^&]+)/.exec(location.search);
+    return m ? decodeURIComponent(m[1].replace(/\+/g, " ")) : "";
+  }
+
+  /* Lá thư Mini: tệp trên máy chủ chỉ là chuỗi đã mã hoá (AES-GCM, khoá sinh từ mã bằng PBKDF2).
+     Không có mã thì không đọc được, kể cả khi mở thẳng đường dẫn tệp. */
+  function giaiMaThu(hop, ma) {
+    if (!window.crypto || !window.crypto.subtle) return Promise.reject(new Error("khong-ho-tro"));
+    if (!ma) return Promise.reject(new Error("thieu-ma"));
+    var enc = new TextEncoder();
+    return crypto.subtle.importKey("raw", enc.encode(ma), "PBKDF2", false, ["deriveKey"])
+      .then(function (goc) {
+        return crypto.subtle.deriveKey(
+          { name: "PBKDF2", salt: b64Bytes(hop.s), iterations: hop.n || 200000, hash: "SHA-256" },
+          goc, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+      })
+      .then(function (k) {
+        return crypto.subtle.decrypt({ name: "AES-GCM", iv: b64Bytes(hop.i) }, k, b64Bytes(hop.c));
+      })
+      .then(function (ro) { return JSON.parse(new TextDecoder().decode(ro)); });
+  }
+
   function giaiMa(b64) {
     try {
       var s = atob(b64 || "");
@@ -283,6 +316,22 @@
       m.daMo = true;
       taiJson(m.thu).then(function (d) {
         if (!d) { m.daMo = false; return; }
+        if (d.c) {
+          return giaiMaThu(d, layMa()).then(function (thu) {
+            m.chu = thu.chu || "";
+            m.ngay = thu.ngay || m.ngay || "";
+            m.huong_dan = thu.huong_dan || "";
+            m.khoa = ""; m.loiThu = "";
+            veLai();
+            if (oDangMo === i) moCau(i);
+          }).catch(function () {
+            m.loiThu = layMa()
+              ? "Sai mã, không mở được lá thư này. Mở lại đúng đường link quán đã gửi cho bạn."
+              : "Thiếu mã trong đường link. Mở lại đúng đường link quán đã gửi cho bạn.";
+            veLai();
+            if (oDangMo === i) moLoi(i);
+          });
+        }
         m.chu = giaiMa(d.chu_b64) || d.chu || "";
         m.ngay = d.ngay || m.ngay || "";
         m.huong_dan = d.huong_dan || "";
@@ -315,6 +364,39 @@
       ten.hidden = false;
     }
     hop.classList.toggle("cay-mo--dai", (m.chu || "").length > 220);
+    hop.hidden = false;
+    veLai();
+    if (hop.scrollIntoView) hop.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
+  /* Sai mã hoặc thiếu mã: báo rõ, không để trang trắng. */
+  function moLoi(i) {
+    var m = ds[i];
+    if (!m) return;
+    oDangMo = i;
+    var hop = document.getElementById("cay-mo");
+    var chu = document.getElementById("cay-mo-chu");
+    var ten = document.getElementById("cay-mo-ten");
+    var khoa = document.getElementById("cay-mo-khoa");
+    var ngay = document.getElementById("cay-mo-ngay");
+    var hd = document.getElementById("cay-mo-huong-dan");
+    if (!hop || !chu) return;
+    chu.textContent = "";
+    chu.className = "cay-mo__chu";
+    chu.hidden = true;
+    if (hd) { hd.textContent = ""; hd.hidden = true; }
+    if (khoa) {
+      khoa.textContent = m.loiThu || "";
+      khoa.className = "cay-mo__khoa cay-mo__khoa--loi";
+      khoa.hidden = !m.loiThu;
+    }
+    if (ten) {
+      ten.textContent = m.ten || "";
+      ten.className = "cay-mo__ten cay-mo__ten--nick";
+      ten.hidden = !m.ten;
+    }
+    if (ngay) { ngay.textContent = ""; ngay.hidden = true; }
+    hop.classList.remove("cay-mo--dai");
     hop.hidden = false;
     veLai();
     if (hop.scrollIntoView) hop.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -387,6 +469,7 @@
       g.appendChild(bia);
     }
     g.addEventListener("click", function () {
+      if (ds[i] && ds[i].loiThu) { moLoi(i); return; }
       if (ds[i] && ds[i].khoa && !ds[i].daMo) { moKhoa(i); return; }
       if (rieng) { baoRieng(i); return; }
       moCau(i);
@@ -394,6 +477,7 @@
     g.addEventListener("keydown", function (e) {
       if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") {
         e.preventDefault();
+        if (ds[i] && ds[i].loiThu) { moLoi(i); return; }
         if (ds[i] && ds[i].khoa && !ds[i].daMo) { moKhoa(i); return; }
         if (rieng) { baoRieng(i); return; }
         moCau(i);
