@@ -651,12 +651,16 @@
       var dich = (m.mau && ulMau) ? ulMau : ul;
       var li = document.createElement("li");
       var laThu = (m.chu || "").length > 220;
-      var ten = m.ten || "Ẩn danh";
+      var coTen = !!(m.ten || "").trim();
+      var ten = coTen ? m.ten : "Ẩn danh";
       var dangKhoa = !!(m.khoa && !m.daMo && (m.loai === "khoa" || m.loai === "mat"));
       var laMat = !!(dangKhoa && m.loai === "mat");
       if (laMat) { li.textContent = "?"; li.className = "cay-ds__mat"; }
       else if (dangKhoa) { li.textContent = m.xemTruoc || ""; li.className = "cay-ds__khoa"; }
-      else li.textContent = (laThu || !m.chu) ? ten : (m.chu + " · " + ten);
+      else if (laThu || !m.chu) li.textContent = ten;
+      /* không có tên người gửi mà câu đã là "Ẩn danh" thì chỉ đọc một lần, không lặp lại */
+      else if (!coTen && m.chu.indexOf("Ẩn danh") !== -1) li.textContent = m.chu;
+      else li.textContent = m.chu + " · " + ten;
       if (m.rieng) {
         var nhanR = document.createElement("span");
         nhanR.className = "cay-ds__nhan";
