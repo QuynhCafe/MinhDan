@@ -2537,7 +2537,7 @@ window.DATA_BAI_HAT = [
       "ân cần một mùa thu vô biên",
       "Đôi lòng tay ta chạm lấy",
       "",
-      "Ngắn ngủi tia mắc tình nhìn nhau buồn rấc thật",
+      "Ngắn ngủi tia mắc tình nhìn nhau buồn rất thật",
       "Lời sầu chất ngất ôi em",
       "",
       "Trống vắng áng hoàng hôn ngã bóng xuống ngàn lau",
@@ -2712,7 +2712,7 @@ window.DATA_BAI_HAT = [
       "",
       "Ngủ ngủ đi em",
       "Đôi mi nghiêng như dòng sông đêm",
-      "Đây vai tôi vừa cơn đau thhiêng",
+      "Đây vai tôi vừa cơn đau thiêng",
       "",
       "Ngủ ngủ đi em",
       "Gối mộng hoang em về nương náu",
@@ -3026,7 +3026,7 @@ window.DATA_BAI_HAT = [
   },
   {
     id: "7RV3GtbSKvg",
-    ten: "Khi Giọt Buồn Ngừoi Đàn Bà Rơi",
+    ten: "Khi Giọt Buồn Người Đàn Bà Rơi",
     ngay: "2026-12-09",
     loi: [
       "Vâng anh",
