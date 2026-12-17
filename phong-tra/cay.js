@@ -191,6 +191,7 @@
     var ten = document.getElementById("cay-mo-ten");
     if (!hop || !chu) return;
     chu.textContent = m.chu;
+    chu.hidden = false;
     var khoa = document.getElementById("cay-mo-khoa");
     if (khoa) {
       if (m.tuKhoa) { khoa.textContent = "Từ khóa âm nhạc: " + m.tuKhoa; khoa.hidden = false; }
@@ -208,10 +209,82 @@
       if (m.ngay) { ngay.textContent = m.ngay; ngay.hidden = false; }
       else { ngay.textContent = ""; ngay.hidden = true; }
     }
+    /* phần hướng dẫn dưới lá thư — chữ nằm ở trường "huong_dan" trong thu-mini.json,
+       hiện chỉ để trống; khi J viết xong thì điền vào đó, không cần sửa mã. */
+    var hd = document.getElementById("cay-mo-huong-dan");
+    if (hd) {
+      if (m.huong_dan) { hd.textContent = m.huong_dan; hd.hidden = false; }
+      else { hd.textContent = ""; hd.hidden = true; }
+    }
     hop.classList.toggle("cay-mo--dai", (m.chu || "").length > 220);
     hop.hidden = false;
     veLai();
     if (hop.scrollIntoView) hop.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
+  /* Trái châu còn khoá: chỉ hiện tên và ngày mở, không có chữ bên trong. */
+  function moKhoa(i) {
+    var m = ds[i];
+    if (!m) return;
+    oDangMo = i;
+    var hop = document.getElementById("cay-mo");
+    var chu = document.getElementById("cay-mo-chu");
+    var ten = document.getElementById("cay-mo-ten");
+    var khoa = document.getElementById("cay-mo-khoa");
+    var ngay = document.getElementById("cay-mo-ngay");
+    var hd = document.getElementById("cay-mo-huong-dan");
+    if (!hop || !chu) return;
+    chu.textContent = "";
+    chu.hidden = true;
+    if (khoa) { khoa.textContent = ""; khoa.hidden = true; }
+    if (hd) { hd.textContent = ""; hd.hidden = true; }
+    if (ten) {
+      ten.textContent = m.ten || "";
+      ten.className = "cay-mo__ten cay-mo__ten--nick";
+      ten.hidden = !m.ten;
+    }
+    if (ngay) {
+      if (m.khoa) { ngay.textContent = "mở ngày " + m.khoa; ngay.hidden = false; }
+      else { ngay.textContent = ""; ngay.hidden = true; }
+    }
+    hop.classList.remove("cay-mo--dai");
+    hop.hidden = false;
+    veLai();
+    if (hop.scrollIntoView) hop.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
+  /* Ngày mở khoá ghi dạng 23.12.2026, tính từ 00:00 giờ máy người xem. */
+  function daToiNgay(moc) {
+    var p = String(moc || "").split(".");
+    if (p.length !== 3) return false;
+    var den = new Date(Number(p[2]), Number(p[1]) - 1, Number(p[0]), 0, 0, 0, 0);
+    return Date.now() >= den.getTime();
+  }
+
+  function giaiMa(b64) {
+    try {
+      var s = atob(b64 || "");
+      var bytes = new Uint8Array(s.length);
+      for (var k = 0; k < s.length; k++) bytes[k] = s.charCodeAt(k);
+      return new TextDecoder("utf-8").decode(bytes);
+    } catch (e) { return ""; }
+  }
+
+  /* Lá thư riêng chỉ tải khi đã tới ngày mở: trước đó chữ không nằm trong trang, cũng không nằm trong seed.json. */
+  function moCacThuDaToiNgay() {
+    ds.forEach(function (m, i) {
+      if (!m || !m.thu || m.daMo || !daToiNgay(m.khoa)) return;
+      m.daMo = true;
+      taiJson(m.thu).then(function (d) {
+        if (!d) { m.daMo = false; return; }
+        m.chu = giaiMa(d.chu_b64) || d.chu || "";
+        m.ngay = d.ngay || m.ngay || "";
+        m.huong_dan = d.huong_dan || "";
+        m.khoa = "";
+        veLai();
+        if (oDangMo === i) moCau(i);
+      });
+    });
   }
 
   function baoRieng(i) {
@@ -224,6 +297,9 @@
     var khoa = document.getElementById("cay-mo-khoa");
     if (!hop || !chu) return;
     chu.textContent = "Một lá thư gửi riêng cho một người. Trái châu này chỉ ghi tên người gửi — nội dung chỉ người nhận mở được.";
+    chu.hidden = false;
+    var hdR = document.getElementById("cay-mo-huong-dan");
+    if (hdR) { hdR.textContent = ""; hdR.hidden = true; }
     if (khoa) { khoa.textContent = ""; khoa.hidden = true; }
     var ngayR = document.getElementById("cay-mo-ngay");
     if (ngayR) { ngayR.textContent = ""; ngayR.hidden = true; }
@@ -305,12 +381,14 @@
       g.appendChild(bia);
     }
     g.addEventListener("click", function () {
+      if (ds[i] && ds[i].khoa && !ds[i].daMo) { moKhoa(i); return; }
       if (rieng) { baoRieng(i); return; }
       moCau(i);
     });
     g.addEventListener("keydown", function (e) {
       if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") {
         e.preventDefault();
+        if (ds[i] && ds[i].khoa && !ds[i].daMo) { moKhoa(i); return; }
         if (rieng) { baoRieng(i); return; }
         moCau(i);
       }
@@ -368,17 +446,17 @@
     ds.forEach(function (m) {
       var li = document.createElement("li");
       var laThu = (m.chu || "").length > 220;
-      li.textContent = laThu ? (m.ten || "") : (m.ten ? (m.chu + " · " + m.ten) : m.chu);
+      li.textContent = (laThu || !m.chu) ? (m.ten || "") : (m.ten ? (m.chu + " · " + m.ten) : m.chu);
       if (m.rieng) {
         var nhanR = document.createElement("span");
         nhanR.className = "cay-ds__nhan";
         nhanR.textContent = "thư riêng";
         li.appendChild(nhanR);
       }
-      if (m.ngay) {
+      if (m.ngay || m.khoa) {
         var nhanN = document.createElement("span");
         nhanN.className = "cay-ds__nhan";
-        nhanN.textContent = m.ngay;
+        nhanN.textContent = m.khoa ? ("mở ngày " + m.khoa) : m.ngay;
         li.appendChild(nhanN);
       }
       if (m.cuaToi) {
@@ -775,12 +853,19 @@
       var an = kq[1] || [];
       an.forEach(function (id) { dangAn[id] = true; });
       seed.forEach(function (m, i) {
+        if (m && typeof m === "object" && m.thu && !m.chu) {
+          /* trái châu khoá: chỉ có tên và ngày mở, chữ nằm ở tệp riêng */
+          ds.push({ id: "seed-" + i, chu: "", cuaToi: false, ten: m.ten || "", tuKhoa: "", rieng: false, noiBat: !!m.noi_bat, ngay: "", khoa: m.mo_ngay || "", thu: m.thu });
+          return;
+        }
         NOI_BAT = !!(m && m.noi_bat);
         NGAY = (m && m.ngay) || "";
         themCau(typeof m === "string" ? m : (m && m.chu) || "", "seed-" + i, false, (m && m.ten) || "", true, "", !!(m && m.rieng), (m && m.dai) || 400);
         NOI_BAT = false;
         NGAY = "";
       });
+      veLai();
+      moCacThuDaToiNgay();
       if (document.fonts && document.fonts.ready) {
         document.fonts.ready.then(function () { veLai(); });
       }
