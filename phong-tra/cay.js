@@ -282,6 +282,12 @@
     return Date.now() >= den.getTime();
   }
 
+  /* Ngày để ghi trong danh sách: bỏ năm, chỉ giữ ngày.tháng (23.12.2026 -> 23.12). */
+  function ngayKhongNam(moc) {
+    var p = String(moc || "").split(".");
+    return p.length === 3 ? (p[0] + "." + p[1]) : String(moc || "");
+  }
+
   /* Giờ mở khoá: 21:00 ngày 23.12.2026, tính theo giờ máy người xem. */
   function daToiLuc(moc, luc) {
     var p = String(moc || "").split(".");
@@ -662,7 +668,8 @@
         nhanN.className = "cay-ds__nhan";
         nhanN.textContent = (m.loai === "khoa" || m.loai === "mat")
           ? "mở trong đêm 23.12"
-          : (m.khoa ? ("mở ngày " + m.khoa) : m.ngay);
+          : (m.moLuc ? ("mở " + m.moLuc + " ngày " + ngayKhongNam(m.khoa))
+            : (m.khoa ? ("mở ngày " + m.khoa) : m.ngay));
         li.appendChild(nhanN);
       }
       if (m.cuaToi) {
