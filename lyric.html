@@ -149,6 +149,13 @@
   .lyric-item__meta { text-align: left; }
 }
 </style>
+<style>
+/* Lời bài hát: dòng trong cùng khổ sát nhau (1,58 lần cỡ chữ), giữa hai khổ cách 1,3 lần.
+   Ngắt dòng cân đối để không dòng nào rơi lại một hai chữ ở cuối. */
+.lyrics__stanzas { font-size: clamp(1rem, 2.7vw, 1.3rem); line-height: 1.58; text-wrap: pretty; }
+.lyrics__stanzas p { margin: 0 0 1.3em; }
+.lyrics__stanzas p:last-child { margin-bottom: 0; }
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Tới nội dung</a>

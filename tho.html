@@ -124,6 +124,15 @@
 <link rel="icon" type="image/png" sizes="192x192" href="assets/img/favicon-192.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/css/style.css?v=20261217a">
+<style>
+/* Dòng thơ: trong cùng một khổ các dòng sát nhau, giữa hai khổ mới cách rộng.
+   Cỡ chữ chọn để dòng dài nhất trong dữ liệu thơ (58 ký tự) vừa một hàng ở khổ 390.
+   Không cắt chữ: dòng nào quá dài thì trình duyệt ngắt cân đối, không để rơi một hai chữ. */
+#tho-body { font-size: clamp(0.84rem, 3.45vw, 1.02rem); }
+#tho-body .poem-line { white-space: normal; text-wrap: pretty; line-height: 1.55; }
+#tho-body p { margin: 0 0 1.3em; }
+#tho-body p:last-child { margin-bottom: 0; }
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Tới nội dung</a>
