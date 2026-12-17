@@ -1,18 +1,25 @@
 {
-  "cap_nhat": "2026-12-16T01:25:40.837Z",
+  "cap_nhat": "2026-12-17T01:28:59.023Z",
   "kenh": "UCYI6U2c5NcgoDuOSgUqvGwA",
-  "so_video_cong_khai": 70,
+  "so_video_cong_khai": 71,
   "video": [
     {
-      "id": "d_40jIoLLZM",
+      "id": "n9C4K9Cu4xU",
+      "ten": "Một Khoảng Không Đầy Gió",
+      "danh_sach_phat": [],
+      "mo_ta_ky_tu": 0,
+      "mo_ta_dong": 0
+    },
+    {
+      "id": "SAXkh9K0yko",
       "ten": "Nơi Em Bồng Bềnh Một Trái Tim Hoang Vu",
       "danh_sach_phat": [],
       "mo_ta_ky_tu": 0,
       "mo_ta_dong": 0
     },
     {
-      "id": "kwMMLRrRoiQ",
-      "ten": "Kệ Tháng Năm Đã Làm Ta Xước Xát",
+      "id": "JkmBdxCpoTc",
+      "ten": "Kệ Tháng Năm Từng Làm Ta Xước Xát",
       "danh_sach_phat": [],
       "mo_ta_ky_tu": 0,
       "mo_ta_dong": 0
