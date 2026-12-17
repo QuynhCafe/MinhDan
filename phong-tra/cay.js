@@ -443,6 +443,12 @@
     var bong = g.querySelector(".cay-chau__cau");
     var r = bong ? Number(bong.getAttribute("r")) : 22;
     if (!g.querySelector(".cay-chau__chi-dinh")) {
+      var quang = document.createElementNS(NS, "circle");
+      quang.setAttribute("cx", "0");
+      quang.setAttribute("cy", (6 + r).toFixed(1));
+      quang.setAttribute("r", (r + 20).toFixed(1));
+      quang.setAttribute("class", "cay-chau__chi-dinh-quang");
+      g.appendChild(quang);
       var vong = document.createElementNS(NS, "circle");
       vong.setAttribute("cx", "0");
       vong.setAttribute("cy", (6 + r).toFixed(1));
