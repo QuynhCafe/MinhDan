@@ -184,7 +184,19 @@ body.che-do-man .cay-man-cau.moi { animation: cayHien 900ms ease-out both; }
 }
 
 /* ---------- danh sách câu (chỉ trên điện thoại: cây lúc ấy chỉ còn là hình) ---------- */
-.cay-ds { display: none; }
+/* Danh sách trái châu: chỉ dành cho máy đọc màn hình, không hiện trên màn hình. */
+.cay-ds-hop {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+.cay-ds { display: block; margin: 0; padding: 0; list-style: none; }
+.cay-ds__dau { margin: 0; font-size: 1rem; }
 
 /* ---------- thiệp ---------- */
 .cay-thiep {
@@ -291,22 +303,6 @@ body.che-do-man .cay-dem { font-size: 0.86rem; letter-spacing: 0.14em; }
   .cay-nhap__row { flex-direction: column; }
   #cay-cau { flex: 0 0 auto; width: 100%; min-height: 46px; border-radius: 12px; }
   .cay-nhap__gui { width: 100%; }
-  .cay-ds {
-    display: block;
-    margin: 1.2rem 0 0;
-    padding: 0;
-    list-style: none;
-    border-top: 1px solid var(--line);
-  }
-  .cay-ds li {
-    margin: 0;
-    padding: 0.7rem 0;
-    border-bottom: 1px solid var(--line);
-    font-family: var(--serif);
-    font-size: 1.02rem;
-    line-height: 1.6;
-    color: var(--body-verse);
-  }
   .cay-man { padding: 10px 14px; }
   .cay-man__qr { width: 64px; height: 64px; }
   .cay-man__goi { font-size: 0.7rem; }

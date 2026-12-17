@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="../assets/css/style.css?v=20261217a">
-<link rel="stylesheet" href="cay.css?v=20261217f">
+<link rel="stylesheet" href="cay.css?v=20261217g">
 </head>
 <body class="cay-page">
 
@@ -33,18 +33,17 @@
       <p class="cay-moi__muc">🎄 QUỲNH CAFE — MÙA GIÁNG SINH CỦA NHỮNG LỜI CHÚC &amp; GIA ĐÌNH 🎄</p>
       <p>Một quán cafe online, như cách mà tin yêu không mặc cả hình hài.</p>
       <p>Giáng sinh này, Quỳnh Cafe mở một Cây thông online, nơi mỗi tấm thiệp bạn treo lên là một lời gửi gắm dành cho gia đình, người thương, hoặc một cái ôm dịu dàng gửi lại cho chính mình sau một năm nhiều chuyển động.</p>
-      <p class="cay-moi__muc">✨ CÁCH THAM GIA TREO THIỆP &amp; GIEO TỪ KHÓA (MỞ 24/24 TỪ 23.12 ĐẾN HẾT 25.12 QUA COMMENTS):</p>
+      <p class="cay-moi__muc">Trò chuyện cùng nhau.</p>
       <p>Chỉ cần để lại bình luận dưới bài đăng với hai điều nhỏ:</p>
       <p>1. Lời chúc lên thiệp: Có thể là lời chưa kịp nói với ba mẹ, anh chị em, bạn bè, hay một lời nhắn nhủ cho mái ấm, tình yêu của bạn.</p>
       <p>2. Từ khóa âm nhạc (Quỳnh không phát tên/nội dung bài hát đã có bản quyền): Chỉ cần một hình ảnh, một cảm giác hay một lát cắt kỷ niệm.</p>
-      <p>Ví dụ: bếp lửa năm ấy bên Mẹ, chuyến xe muộn con về, tiếng cười ngày cũ em khúc khích trên vai tôi, ngọn đèn vàng đường quen hôm đó, giọt cà phê khuya, mùa đông ơn hạnh, bình yên nhé tình xa...</p>
       <div class="cay-qr">
         <a class="cay-qr__o" href="gui/" target="_blank" rel="noopener">
           <img class="cay-qr__anh" src="qr-gui.png?v=202612171" alt="Mã QR mở trang gửi lời chúc hoặc thư riêng" width="220" height="220" loading="lazy">
           <span class="cay-qr__chu">Quét để gửi một lời chúc hoặc một lá thư riêng</span>
         </a>
       </div>
-      <p class="cay-qr__ghi">Không cần tài khoản, mở ra là điền</p>
+      <p class="cay-qr__ghi">Điền nội dung bạn muốn gửi</p>
       <p class="cay-moi__muc">🎶 HAI ĐÊM HẸN NHAU TẠI QUỲNH CAFE:</p>
       <p class="cay-moi__dem">Đêm 23.12.2026 (~60 phút) — Đêm treo thiệp &amp; Gieo từ khóa: Cùng mở cửa Cây thông, đọc những tấm thiệp đầu tiên, trò chuyện nhẹ nhàng và lắng nghe những khoảng nhạc thư giãn của trang.</p>
       <p class="cay-moi__dem">Đêm 25.12.2026 (~90 phút) — Đêm nhạc Xmas &amp; Gia đình: Đan xen các tình khúc mùa đông/gia đình, đọc thêm các tấm thiệp đã treo đến ngày 25, và cất lên những bản nhạc lấy cảm hứng trực tiếp từ chính bộ từ khóa của các bạn.</p>
@@ -99,7 +98,12 @@
     <button class="cay-mo__dong" id="cay-mo-dong" type="button">Đóng</button>
   </section>
 
-  <ul class="cay-ds" id="cay-ds" aria-label="Những câu đã treo trên cây"></ul>
+  <div class="cay-ds-hop">
+    <h2 class="cay-ds__dau">Những lời chúc đã treo trên cây</h2>
+    <ul class="cay-ds" id="cay-ds" aria-label="Những lời chúc đã treo trên cây"></ul>
+    <h2 class="cay-ds__dau" id="cay-ds-mau-dau">Câu mẫu của quán</h2>
+    <ul class="cay-ds" id="cay-ds-mau" aria-label="Câu mẫu của quán, không phải lời chúc của người gửi"></ul>
+  </div>
 
   <section class="cay-thiep" id="cay-thiep" hidden>
     <h2 class="cay-thiep__title">Thiệp của bạn</h2>
@@ -132,7 +136,7 @@
 
 <script src="../data/trich-dan.js?v=20261213a" defer></script>
 <script src="qr.js?v=20261216a" defer></script>
-<script src="cay.js?v=20261217e" defer></script>
+<script src="cay.js?v=20261217g" defer></script>
 <script src="thiep.js?v=20261216c" defer></script>
 </body>
 </html>

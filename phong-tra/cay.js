@@ -439,14 +439,20 @@
     capNhatDem();
   }
 
+  /* Danh sách đọc cho máy đọc màn hình: mỗi trái châu một dòng, kèm tên người gửi.
+     Câu mẫu của quán nằm ở danh sách riêng, có nhãn, không trộn với lời chúc thật. */
   function veDanhSach() {
     var ul = document.getElementById("cay-ds");
+    var ulMau = document.getElementById("cay-ds-mau");
     if (!ul) return;
     ul.innerHTML = "";
+    if (ulMau) ulMau.innerHTML = "";
     ds.forEach(function (m) {
+      var dich = (m.mau && ulMau) ? ulMau : ul;
       var li = document.createElement("li");
       var laThu = (m.chu || "").length > 220;
-      li.textContent = (laThu || !m.chu) ? (m.ten || "") : (m.ten ? (m.chu + " · " + m.ten) : m.chu);
+      var ten = m.ten || "Ẩn danh";
+      li.textContent = (laThu || !m.chu) ? ten : (m.chu + " · " + ten);
       if (m.rieng) {
         var nhanR = document.createElement("span");
         nhanR.className = "cay-ds__nhan";
@@ -466,7 +472,7 @@
         nhan.textContent = "của bạn";
         li.appendChild(nhan);
       }
-      ul.appendChild(li);
+      dich.appendChild(li);
     });
   }
 
@@ -861,6 +867,7 @@
         NOI_BAT = !!(m && m.noi_bat);
         NGAY = (m && m.ngay) || "";
         themCau(typeof m === "string" ? m : (m && m.chu) || "", "seed-" + i, false, (m && m.ten) || "", true, "", !!(m && m.rieng), (m && m.dai) || 400);
+        if (ds.length) ds[ds.length - 1].mau = true;   /* câu mẫu của quán, không phải lời chúc thật */
         NOI_BAT = false;
         NGAY = "";
       });
