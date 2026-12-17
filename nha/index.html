@@ -3,137 +3,115 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nhà · Minh Đan</title>
-<meta name="description" content="Trang nhà của Minh Đan: một tấm bản đồ, vài căn phòng, và một chỗ để lại lời.">
+<title>Minh Đan</title>
+<meta name="description" content="Minh Đan: thơ, lời nhạc, và những nơi đã đi qua.">
 <meta name="robots" content="noindex">
-<link rel="preload" href="../assets/fonts/cormorant-400-normal-viet.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../assets/fonts/playwrite-vn.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/literata-300-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/literata-300-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/literata-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/literata-400-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face { font-family: "Cormorant"; src: url("../assets/fonts/cormorant-400-normal-viet.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Cormorant"; src: url("../assets/fonts/cormorant-300-normal-viet.woff2") format("woff2"); font-weight: 300; font-display: swap; }
-@font-face { font-family: "Be Vietnam"; src: url("../assets/fonts/bevietnam-400-normal-viet.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Be Vietnam"; src: url("../assets/fonts/bevietnam-500-normal-viet.woff2") format("woff2"); font-weight: 500; font-display: swap; }
-@font-face { font-family: "Playwrite"; src: url("../assets/fonts/playwrite-vn.woff2") format("woff2"); font-display: swap; }
-
-:root{
-  --paper:#efe7d7; --paper-soft:#f6f0e3; --paper-deep:#e5d9c2;
-  --moss:#4a6752; --moss-deep:#3f5a46; --brown:#4a3423; --ink:#33251a;
-  --muted:#7a6650; --brass:#a9853f; --brass-light:#d9be84; --line:rgba(74,52,35,.18);
-}
+@font-face{font-family:"Literata";font-style:normal;font-weight:300;font-display:swap;src:url("../assets/fonts/literata-300-vietnamese.woff2") format("woff2");unicode-range:U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB}
+@font-face{font-family:"Literata";font-style:normal;font-weight:300;font-display:swap;src:url("../assets/fonts/literata-300-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:"Literata";font-style:normal;font-weight:300;font-display:swap;src:url("../assets/fonts/literata-300-latin.woff2") format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"Literata";font-style:normal;font-weight:400;font-display:swap;src:url("../assets/fonts/literata-400-vietnamese.woff2") format("woff2");unicode-range:U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB}
+@font-face{font-family:"Literata";font-style:normal;font-weight:400;font-display:swap;src:url("../assets/fonts/literata-400-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:"Literata";font-style:normal;font-weight:400;font-display:swap;src:url("../assets/fonts/literata-400-latin.woff2") format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"Literata";font-style:normal;font-weight:500;font-display:swap;src:url("../assets/fonts/literata-500-vietnamese.woff2") format("woff2");unicode-range:U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB}
+@font-face{font-family:"Literata";font-style:normal;font-weight:500;font-display:swap;src:url("../assets/fonts/literata-500-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:"Literata";font-style:normal;font-weight:500;font-display:swap;src:url("../assets/fonts/literata-500-latin.woff2") format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"Literata";font-style:normal;font-weight:600;font-display:swap;src:url("../assets/fonts/literata-600-vietnamese.woff2") format("woff2");unicode-range:U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB}
+@font-face{font-family:"Literata";font-style:normal;font-weight:600;font-display:swap;src:url("../assets/fonts/literata-600-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:"Literata";font-style:normal;font-weight:600;font-display:swap;src:url("../assets/fonts/literata-600-latin.woff2") format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+:root{ --ink:#000; --grey:#6d6d6d; --hair:#dedede; }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{
-  margin:0; color:var(--body-ink,#2c1f14); font-family:"Be Vietnam",system-ui,sans-serif;
-  background:
-    radial-gradient(120% 90% at 12% 0%, #f7f1e4 0%, rgba(247,241,228,0) 55%),
-    radial-gradient(90% 70% at 100% 8%, rgba(169,133,63,.10) 0%, rgba(169,133,63,0) 60%),
-    var(--paper);
-  line-height:1.7;
+  margin:0; background:#fff; color:var(--ink);
+  font-family:"Literata",Georgia,"Times New Roman",serif;
+  font-weight:400; line-height:1.6;
+  -webkit-font-smoothing:antialiased;
 }
-.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(20px,5vw,56px)}
-a{color:var(--moss-deep)}
+.wrap{max-width:1180px; margin:0 auto; padding:0 clamp(20px,5vw,64px)}
+a{color:inherit; text-decoration:none}
 
 /* đầu trang */
-.dau{padding:clamp(38px,7vw,86px) 0 clamp(26px,4vw,44px);border-bottom:1px solid var(--line)}
-.nhan{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin:0 0 clamp(18px,3vw,28px)}
-.ten{font-family:"Cormorant",serif;font-weight:300;font-size:clamp(3.1rem,11vw,6.4rem);line-height:.95;margin:0;color:var(--moss-deep);letter-spacing:-.01em}
-.ten em{font-style:italic;color:var(--brown)}
-.chu-ky{font-family:"Playwrite",cursive;font-size:clamp(1.05rem,3.2vw,1.5rem);color:var(--brass);margin:.5rem 0 0;transform:rotate(-1.6deg);display:inline-block}
-.mo-dau{font-family:"Cormorant",serif;font-weight:400;font-size:clamp(1.22rem,3.1vw,1.62rem);line-height:1.72;color:var(--brown);max-width:46ch;margin:clamp(20px,3vw,30px) 0 0}
-.giong{display:inline-flex;align-items:center;gap:.6rem;margin-top:clamp(20px,3vw,28px);padding:.6rem 0;color:var(--muted);font-size:.86rem;background:none;border:0}
+.dau{padding:clamp(44px,8vw,104px) 0 clamp(30px,5vw,58px)}
+.nhan{font-size:.72rem; letter-spacing:.26em; text-transform:uppercase; color:var(--grey); margin:0 0 clamp(26px,4vw,44px); font-weight:500}
+.ten{font-size:clamp(3.4rem,12.6vw,9.6rem); font-weight:300; line-height:.88; letter-spacing:-.035em; margin:0; color:#000}
+.ten span{display:block}
+@media (min-width:760px){ .ten span{display:inline} }
 
-/* khung cho (khong dung nua) */
-.cho{border:1px dashed rgba(122,102,80,.55);background:rgba(255,255,255,.4);border-radius:10px;padding:.85rem 1rem;color:var(--muted);font-size:.86rem}
-.cho b{color:var(--brown);font-weight:500}
+/* thân: đoạn mở đầu + khung chân dung */
+.than{display:grid; gap:clamp(28px,4vw,56px); padding-bottom:clamp(34px,5vw,64px); align-items:start}
+@media (min-width:860px){ .than{grid-template-columns:minmax(0,1fr) minmax(220px,32%)} }
+.mo-dau{font-size:clamp(1.02rem,1.35vw,1.16rem); line-height:1.78; margin:0; max-width:60ch; color:#000}
+.chan-dung{order:-1}
+@media (min-width:860px){ .chan-dung{order:0} }
+.chan-dung .khung{aspect-ratio:3/4; background:#f1f1f1; display:flex; align-items:flex-end; padding:12px}
+.chan-dung .khung span{font-size:.66rem; letter-spacing:.22em; text-transform:uppercase; color:#9a9a9a}
 
-/* dòng thời gian */
-.muc{padding:clamp(34px,6vw,64px) 0;border-bottom:1px solid var(--line)}
-.muc h2{font-family:"Cormorant",serif;font-weight:400;font-size:clamp(1.5rem,4vw,2.1rem);color:var(--moss-deep);margin:0 0 clamp(16px,3vw,24px)}
-.moc{display:grid;grid-template-columns:8.5rem 1fr;gap:clamp(14px,3vw,28px);padding:1rem 0;border-top:1px dotted rgba(74,52,35,.28)}
-.moc:first-of-type{border-top:0}
-.moc .nam{font-family:"Cormorant",serif;font-size:1.1rem;color:var(--brass);letter-spacing:.06em}
-.moc p{margin:0}
+/* mục lục tác phẩm */
+.muc{padding:clamp(30px,4.5vw,56px) 0 0; border-top:1px solid var(--hair)}
+.muc h2{font-size:.82rem; font-weight:600; letter-spacing:.1em; margin:0 0 clamp(12px,2vw,20px); color:#000}
+.ds{margin:0; padding:0; list-style:none}
+.ds li{border-bottom:1px solid var(--hair)}
+.ds li:first-child{border-top:1px solid var(--hair)}
+.ds a, .ds .dong{display:flex; align-items:baseline; justify-content:space-between; gap:clamp(12px,3vw,32px); padding:clamp(13px,1.8vw,19px) 0; font-size:clamp(1.02rem,1.5vw,1.24rem); font-weight:400}
+.ds .ten-muc{font-weight:400}
+.ds .meta{font-size:.82rem; color:var(--grey); text-align:right; white-space:nowrap; font-weight:400}
+.ds a:hover .ten-muc{text-decoration:underline; text-underline-offset:.22em; text-decoration-thickness:1px}
+.ds .dong{color:var(--grey)}
 
-/* phòng */
-.phong{display:grid;gap:clamp(14px,2.4vw,22px);grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
-.o{display:block;text-decoration:none;color:inherit;padding:clamp(18px,3vw,26px);border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.2));transition:transform .25s ease,border-color .25s ease}
-.o:hover{transform:translateY(-3px);border-color:rgba(74,103,82,.55)}
-.o .ten-o{font-family:"Cormorant",serif;font-size:1.32rem;color:var(--brown);margin:0}
-.o .en{font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:.2rem 0 .6rem}
-.o p{margin:0;font-size:.94rem;color:var(--body-muted,#5b4632)}
-.o .di{display:inline-block;margin-top:.7rem;font-size:.8rem;color:var(--moss);border-bottom:1px solid rgba(74,103,82,.4)}
-
-/* số thật */
-.so{display:flex;flex-wrap:wrap;gap:clamp(18px,4vw,46px);margin-top:clamp(10px,2vw,18px)}
-.so div{min-width:7rem}
-.so .n{font-family:"Cormorant",serif;font-size:clamp(2rem,6vw,2.8rem);color:var(--moss-deep);line-height:1}
-.so .nhan-so{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:.3rem}
+/* tranh vẽ */
+.cho{color:var(--grey)}
+.cho h2{color:#000}
 
 /* cuối */
-.cuoi{padding:clamp(36px,6vw,68px) 0 clamp(48px,8vw,90px)}
-.thu{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;border-top:1px solid var(--line);padding-top:clamp(20px,3vw,28px)}
-.thu p{margin:0;font-family:"Cormorant",serif;font-size:clamp(1.15rem,3vw,1.5rem);color:var(--brown)}
-.thu .cho{margin:0}
-.ghi{color:var(--muted);font-size:.78rem;margin-top:clamp(24px,4vw,40px)}
-@media (max-width:520px){ .moc{grid-template-columns:1fr;gap:.3rem} }
-
-.chuong{display:grid;gap:clamp(18px,3vw,30px)}
-.chuong article{padding:0 0 clamp(14px,2.4vw,22px);border-bottom:1px dotted rgba(74,52,35,.28)}
-.chuong article:last-child{border-bottom:0;padding-bottom:0}
-.so-chuong{font-family:"Playwrite",cursive;font-size:.95rem;color:var(--brass);margin:0 0 .25rem}
-.chuong h3{font-family:"Cormorant",serif;font-weight:400;font-size:clamp(1.35rem,3.6vw,1.85rem);color:var(--moss-deep);margin:0 0 .45rem}
-.chuong p{margin:0;max-width:62ch;color:var(--body-muted,#5b4632)}
-.thu .di{font-size:.9rem;color:var(--moss);border-bottom:1px solid rgba(74,103,82,.4);text-decoration:none}
+.cuoi{padding:clamp(40px,6vw,84px) 0 clamp(52px,8vw,110px)}
+.cuoi p{margin:0; font-size:.86rem; color:var(--grey); max-width:52ch; line-height:1.7}
+.cuoi p + p{margin-top:.7rem}
+.cuoi a{color:#000; text-decoration:underline; text-underline-offset:.2em; text-decoration-thickness:1px}
 </style>
+</head>
 <body>
 <div class="wrap">
 
   <header class="dau">
-    <p class="nhan">Nhà · Home</p>
-    <h1 class="ten">Minh <em>Đan</em></h1>
-    <p class="chu-ky">Quỳnh Cafe</p>
-    <p class="mo-dau">Và thế là không phải trăm năm. Nhưng dù là mấy mươi năm đi nữa thì mình cũng rất biết ơn cuộc đời đã là nơi để mình lưu trú suốt những khoảng thời gian qua. Để được là chính mình với rất nhiều phiên bản. Có rất nhiều phiên bản mình rất thích. Có rất nhiều phiên bản mình rất thất vọng. Ngoài kia rất nhiều người chắc rằng cũng như thế, không quá hài lòng với mình, không thích mình. Nhưng cũng có rất là nhiều người thương mình, quý mình. Và bởi vậy nơi này sẽ là một nơi đánh dấu lại những gì mình đã đi qua, những cột mốc đã khiến mình vui, đã khiến mình buồn và những cột mốc đã tạo nên J.</p>
+    <p class="nhan">Nhà</p>
+    <h1 class="ten"><span>Minh</span> <span>Đan</span></h1>
   </header>
 
-  <section class="muc">
-    <h2>Những chương</h2>
-    <div class="chuong">
-      <article><p class="so-chuong">Một</p><h3>Những bài thơ đầu</h3><p>Ba mươi hai bài, viết trước khi có giai điệu nào. Có bài chỉ vài dòng, có bài dài như một buổi chiều. Gian sáng giữ chúng, mỗi bài một trang, có bản đọc.</p></article>
-      <article><p class="so-chuong">Hai</p><h3>Quỳnh Cafe</h3><p>Mười cái ly, mỗi ly một album. Một Tách Trà Đêm, Cà Phê Sữa Đá, Cà Phê Phin, Một Shot Espresso, Cà Phê Đen, 100% Cacao, Sau 0 Giờ Không Cồn, Hai Shot Đậm Đắng, Rượu Chát Không Cồn, Cà Phê Ủ Lạnh. Ngồi ly nào cũng gặp một kiểu đêm khác nhau.</p></article>
-      <article><p class="so-chuong">Ba</p><h3>Giai điệu</h3><p>Sáu mươi bảy bài hát, trong đó có album Lá Từ Bi. Thơ của mình, nhạc của Thường Duệ Hi, và một người bạn đồng hành bằng máy. Bây giờ mỗi bài còn có thêm một bản đọc lời, để nghe được cả khi không mở nhạc.</p></article>
-      <article><p class="so-chuong">Bốn</p><h3>Những đêm nhạc</h3><p>Phòng trà mở hai đêm cuối tháng Chạp, đêm hai mươi ba treo thiệp và gieo từ khóa, đêm hai mươi lăm hát tiếp và đọc thư. Cây thông trên trang không tắt đèn, ai ghé lúc nào cũng có chỗ.</p></article>
-      <article><p class="so-chuong">Năm</p><h3>Những trang mới</h3><p>Gian Chơi để lại một câu, góp một lời. Và trang nhà này, chỗ đứng yên để nhìn lại tất cả những gì đã đi qua.</p></article>
-    </div>
-  </section>
+  <div class="than">
+    <p class="mo-dau">Và thế là không phải trăm năm. Nhưng dù là mấy mươi năm đi nữa thì mình cũng rất biết ơn cuộc đời đã là nơi để mình lưu trú suốt những khoảng thời gian qua. Để được là chính mình với rất nhiều phiên bản. Có rất nhiều phiên bản mình rất thích. Có rất nhiều phiên bản mình rất thất vọng. Ngoài kia rất nhiều người chắc rằng cũng như thế, không quá hài lòng với mình, không thích mình. Nhưng cũng có rất là nhiều người thương mình, quý mình. Và bởi vậy nơi này sẽ là một nơi đánh dấu lại những gì mình đã đi qua, những cột mốc đã khiến mình vui, đã khiến mình buồn và những cột mốc đã tạo nên J.</p>
+    <figure class="chan-dung" style="margin:0">
+      <div class="khung"><span>chân dung</span></div>
+    </figure>
+  </div>
 
   <section class="muc">
-    <h2>Các phòng</h2>
-    <div class="phong">
-      <a class="o" href="../index.html"><p class="ten-o">Quỳnh Cafe</p><p class="en">Coffee house</p><p>Quán mở cả ngày lẫn đêm. Gian sáng để đọc, gian đêm để nghe, ly nào cũng rót một album.</p><span class="di">Mở cửa</span></a>
-      <a class="o" href="../tho.html"><p class="ten-o">Minh Đan</p><p class="en">Poems</p><p>Ba mươi hai bài thơ, mỗi bài một trang, có bản đọc bằng giọng Huế.</p><span class="di">Vào gian sáng</span></a>
-      <div class="o"><p class="ten-o">Between The Lines</p><p class="en">Between the lines</p><p>Những chữ nằm giữa hai dòng: phần không nói ra, phần chỉ người viết mới biết.</p></div>
-      <a class="o" href="../phong-tra/"><p class="ten-o">Đêm nhạc Phòng Trà</p><p class="en">Listening room</p><p>Cây thông lời thương, hai đêm cuối tháng Chạp, nhạc mùa đông và thư đọc lên.</p><span class="di">Mở phòng trà</span></a>
-      <a class="o" href="../gian-choi/"><p class="ten-o">Gian Chơi</p><p class="en">Playroom</p><p>Chỗ để gửi một câu, góp một lời, hoặc chỉ ngồi xem người khác gửi.</p><span class="di">Ghé chơi</span></a>
-      <a class="o" href="https://www.youtube.com/@quynhcafe" target="_blank" rel="noopener"><p class="ten-o">Kênh YouTube</p><p class="en">Channel</p><p>Nơi các bài hát được phát trước, kèm hình ảnh.</p><span class="di">Sang YouTube</span></a>
-    </div>
+    <h2>Tác phẩm</h2>
+    <ul class="ds">
+      <li><a href="../tho.html"><span class="ten-muc">Thơ</span><span class="meta">32 bài</span></a></li>
+      <li><a href="../index.html"><span class="ten-muc">Bài hát</span><span class="meta">67 bài · 61 bản đọc lời</span></a></li>
+      <li><a href="../index.html"><span class="ten-muc">Quỳnh Cafe</span><span class="meta">10 cái ly</span></a></li>
+      <li><a href="../phong-tra/"><span class="ten-muc">Đêm nhạc Phòng Trà</span><span class="meta">phòng nghe</span></a></li>
+      <li><a href="../gian-choi/"><span class="ten-muc">Gian Chơi</span><span class="meta">để lại một lời</span></a></li>
+      <li><a href="https://www.youtube.com/@quynhcafe" target="_blank" rel="noopener"><span class="ten-muc">Kênh YouTube</span><span class="meta">youtube.com</span></a></li>
+      <li><span class="dong"><span class="ten-muc">Between The Lines</span><span class="meta">chưa có liên kết</span></span></li>
+    </ul>
   </section>
 
-  <section class="muc">
-    <h2>Những gì đã làm</h2>
-    <div class="so">
-      <div><div class="n">32</div><div class="nhan-so">bài thơ</div></div>
-      <div><div class="n">67</div><div class="nhan-so">bài hát</div></div>
-      <div><div class="n">61</div><div class="nhan-so">bản đọc lời</div></div>
-      <div><div class="n">10</div><div class="nhan-so">cái ly</div></div>
-    </div>
+  <section class="muc cho">
+    <h2>Tranh vẽ</h2>
+    <ul class="ds">
+      <li><span class="dong"><span class="ten-muc">chờ lời J</span><span class="meta"></span></span></li>
+    </ul>
   </section>
 
   <footer class="cuoi">
-    <div class="thu">
-      <p>Nếu muốn nói với mình một điều gì, cứ viết.</p>
-      <a class="di" href="../gian-choi/#thu">Để lại một lời</a>
-    </div>
-    <p class="ghi">Không bình luận, không đếm lượt xem, không quảng cáo. Chỉ có chữ, giọng đọc, và một chỗ để lại lời.</p>
+    <p>Nếu muốn nói với mình một điều gì, cứ <a href="../gian-choi/#thu">để lại một lời</a>.</p>
+    <p>Không quảng cáo, không đếm lượt xem, không bình luận.</p>
   </footer>
 
 </div>
