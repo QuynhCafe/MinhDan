@@ -55,7 +55,7 @@ window.DATA_MENU = [
     ten_vn: "Một Shot Espresso",
     album: "Guitar – Những Ngón Gầy",
     playlist: "PLNhzLjS5ojQU",
-    trang_thai: "mo",
+    trang_thai: "sap-mo",
     mo_ta: "Guitar - mộc mạc và chân thành, như cà phê trong một shot cô đặc, rất ít, đậm và da diết như đêm.",
     gioi_thieu_album: "Trả âm nhạc về với bản ngã nguyên sơ nhất. Mộc mạc, chân thật và nhói buốt, album này là tri kỷ thinh lặng, ngồi lại cùng ta trong những đêm dài độc thoại, nghe giọt buồn rơi miên man giữa vũng lầy năm tháng. Đắng và đậm vừa đủ để thương ngày.",
   },
