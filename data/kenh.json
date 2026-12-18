@@ -1,8 +1,15 @@
 {
-  "cap_nhat": "2026-12-17T01:28:59.023Z",
+  "cap_nhat": "2026-12-18T01:28:30.276Z",
   "kenh": "UCYI6U2c5NcgoDuOSgUqvGwA",
-  "so_video_cong_khai": 71,
+  "so_video_cong_khai": 72,
   "video": [
+    {
+      "id": "7QW2mUukVyA",
+      "ten": "Đoá Tường Vi Nghe Gió Thở",
+      "danh_sach_phat": [],
+      "mo_ta_ky_tu": 0,
+      "mo_ta_dong": 0
+    },
     {
       "id": "n9C4K9Cu4xU",
       "ten": "Một Khoảng Không Đầy Gió",
