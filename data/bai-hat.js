@@ -695,7 +695,8 @@ window.DATA_BAI_HAT = [
     ten: "Quỳnh, Em Nói Gì Đi!",
     ngay: "2026-10-23",
     loi: [
-      "Đêm rơi trên vách giao mùa, Tôi ngồi nghe thinh lặng",
+      "Đêm rơi trên vách giao mùa",
+      "Tôi ngồi nghe thinh lặng",
       "Chữ nghĩa chênh vênh",
       "Em nói gì đi!",
       "Trăng gió tàn phai, thành phố lên đèn",
