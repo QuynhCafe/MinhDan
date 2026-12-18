@@ -3154,6 +3154,14 @@ a.back { min-height: 24px; display: inline-flex; align-items: center; }
 /* Tiêu đề: chia dòng cân bằng, không để một chữ rơi xuống dòng riêng. Quy tắc áp cho mọi tiêu đề nên đổi chữ trong nội dung cũng không mất. */
 h1, h2, h3, .section-title__vi, .page-head h1 { text-wrap: balance; }
 
+/* Tên bài và dòng ghi công: không để một chữ rơi xuống dòng riêng, và không cắt
+   giữa tên riêng. J báo lỗi 18-12-2026 ở thẻ bài số 11 album Lá Từ Bi. */
+.card__title, .card__byline, .song-byline, .poem-byline, .lyric-item__title, .play-card__title { text-wrap: balance; }
+.credit { white-space: nowrap; }
+
+/* Thân bài và lời: tránh để câu kết thúc bằng một chữ rơi xuống dòng riêng. */
+p, li, .poem-body, .poem-line { text-wrap: pretty; }
+
 /* Chữ mô tả (không phải nhãn, không phải dòng ghi công): nâng cỡ để đọc được trên
    điện thoại. Giữ nhỏ hơn chữ thân bài nên vẫn là chữ phụ. J chốt 15-12-2026. */
 .menu-board__about { font-size: 0.94rem; line-height: 1.62; }
