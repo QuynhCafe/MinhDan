@@ -3158,6 +3158,7 @@ h1, h2, h3, .section-title__vi, .page-head h1 { text-wrap: balance; }
    giữa tên riêng. J báo lỗi 18-12-2026 ở thẻ bài số 11 album Lá Từ Bi. */
 .card__title, .card__byline, .song-byline, .poem-byline, .lyric-item__title, .play-card__title { text-wrap: balance; }
 .credit { white-space: nowrap; }
+.card__byline .credit { display: block; }
 
 /* Thân bài và lời: tránh để câu kết thúc bằng một chữ rơi xuống dòng riêng. */
 p, li, .poem-body, .poem-line { text-wrap: pretty; }

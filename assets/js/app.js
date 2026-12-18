@@ -94,7 +94,7 @@
       '<a class="card__frame" href="' + url + '" target="_blank" rel="noopener" data-title="' + esc(song.ten) + '" data-drink="' + esc(song.ly || "") + '" aria-label="Nghe ' + esc(song.ten) + ' trên YouTube">' + no +
       '<img src="' + coverOf(song.id) + '" alt="Ảnh bìa bài ' + esc(song.ten) + '" loading="lazy" width="640" height="360"></a>' +
       '<a class="card__title" href="' + url + '" target="_blank" rel="noopener">' + esc(song.ten) + "</a>" +
-      '<span class="card__byline"><span class="credit">Thơ: Minh Đan</span> · <span class="credit">Nhạc: Thường Duệ Hi và AI</span></span>' +
+      '<span class="card__byline"><span class="credit">Thơ: Minh Đan</span><span class="credit">Nhạc: Thường Duệ Hi và AI</span></span>' +
       '<span class="card__meta">' + drinkLine + lyricsLink + "</span>" +
       "</div>";
   }
