@@ -292,31 +292,6 @@
   function moCau(i) {
     var m = ds[i];
     if (!m) return;
-    /* lời chúc riêng tư: mở ra chỉ thấy tên người gửi, không thấy chữ */
-    if (m.riengTu) {
-      oDangMo = i;
-      var hopK = document.getElementById("cay-mo");
-      var chuK = document.getElementById("cay-mo-chu");
-      var tenK = document.getElementById("cay-mo-ten");
-      if (!hopK) return;
-      if (chuK) { chuK.textContent = ""; chuK.hidden = true; }
-      var khoaK = document.getElementById("cay-mo-khoa");
-      if (khoaK) { khoaK.textContent = ""; khoaK.hidden = true; }
-      var hdK = document.getElementById("cay-mo-huong-dan");
-      if (hdK) { hdK.textContent = ""; hdK.hidden = true; }
-      if (tenK) {
-        tenK.textContent = (m.ten || "").trim() || "Ẩn danh";
-        tenK.className = "cay-mo__ten" + ((m.ten || "").trim() === "Quỳnh Cafe" ? "" : " cay-mo__ten--nick");
-        tenK.hidden = false;
-      }
-      var ngayK = document.getElementById("cay-mo-ngay");
-      if (ngayK) { ngayK.textContent = ""; ngayK.hidden = true; }
-      hopK.classList.remove("cay-mo--dai");
-      hopK.hidden = false;
-      veLai();
-      if (hopK.scrollIntoView) hopK.scrollIntoView({ behavior: "smooth", block: "center" });
-      return;
-    }
     oDangMo = i;
     var hop = document.getElementById("cay-mo");
     var chu = document.getElementById("cay-mo-chu");
