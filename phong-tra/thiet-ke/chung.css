@@ -141,7 +141,7 @@
 }
 .cay-page #cay-cau {
   background: var(--mua-sang);
-  color: #3a1f14;
+  color: #270707;
   border: 0;
   border-radius: 12px;
   font-family: var(--mua-font-chu);
@@ -150,7 +150,7 @@
 .cay-page .cay-nhap__gui {
   border-radius: 999px;
   background: var(--mua-dong);
-  color: var(--mua-sang);
+  color: #270707;
   font-family: var(--mua-font-nhan);
   font-size: 0.82rem;
   letter-spacing: 0.12em;
