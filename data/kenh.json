@@ -1,8 +1,15 @@
 {
-  "cap_nhat": "2026-12-18T01:28:30.276Z",
+  "cap_nhat": "2026-12-19T01:28:22.142Z",
   "kenh": "UCYI6U2c5NcgoDuOSgUqvGwA",
-  "so_video_cong_khai": 72,
+  "so_video_cong_khai": 73,
   "video": [
+    {
+      "id": "kbW4oNC_338",
+      "ten": "Giã Biệt",
+      "danh_sach_phat": [],
+      "mo_ta_ky_tu": 0,
+      "mo_ta_dong": 0
+    },
     {
       "id": "7QW2mUukVyA",
       "ten": "Đoá Tường Vi Nghe Gió Thở",
