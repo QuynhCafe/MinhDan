@@ -133,6 +133,32 @@
     gCanh.appendChild(sao);
     manh.forEach(function (el) { gCanh.appendChild(el); });
 
+    /* khối lá: mỗi tầng một mảng xanh thẫm, cành dưới rộng hơn cành trên,
+       mép dưới so le như lá kim; vẽ sau cành để cành chỉ hở ra ở đầu mút,
+       rồi đưa chữ Merry Xmas và ngôi sao lên trên cùng */
+    var MAU_LA = ["#1d3427", "#223b2c"];
+    for (var LA = 0; LA < SO_TANG; LA++) {
+      var yLa = yCua(LA), nuaLa = nuaCua(LA) + 22;
+      var dinhLa = (LA === SO_TANG - 1) ? 296 : yLa - 96;
+      var dayLa = yLa + 34;
+      var giuaLa = dinhLa + (dayLa - dinhLa) * 0.45;
+      var diemLa = [[TAM_X, dinhLa], [TAM_X + nuaLa * 0.55, giuaLa], [TAM_X + nuaLa, dayLa]];
+      for (var rang = 1; rang <= 6; rang++) {
+        var xRang = TAM_X + nuaLa - (2 * nuaLa) * (rang / 6);
+        diemLa.push([xRang, dayLa + (rang % 2 ? -9 : 13)]);
+      }
+      diemLa.push([TAM_X - nuaLa, dayLa], [TAM_X - nuaLa * 0.55, giuaLa]);
+      var mangLa = document.createElementNS(NS, "path");
+      mangLa.setAttribute("d", "M " + diemLa.map(function (p) { return p[0].toFixed(1) + " " + p[1].toFixed(1); }).join(" L ") + " Z");
+      mangLa.setAttribute("class", "cay-la");
+      mangLa.setAttribute("fill", MAU_LA[LA % 2]);
+      mangLa.setAttribute("stroke", "rgba(8,16,11,0.45)");
+      mangLa.setAttribute("stroke-width", "1");
+      gCanh.appendChild(mangLa);
+    }
+    if (typeof chuCay !== "undefined" && chuCay) gCanh.appendChild(chuCay);
+    if (typeof sao !== "undefined" && sao) gCanh.appendChild(sao);
+
     /* chỗ treo trái châu: rải khắp các tầng, cỡ khác nhau, so le như treo bằng tay */
     var cho = [];
     var seed = 20261223;
@@ -656,11 +682,31 @@
       var dangKhoa = !!(m.khoa && !m.daMo && (m.loai === "khoa" || m.loai === "mat"));
       var laMat = !!(dangKhoa && m.loai === "mat");
       if (laMat) { li.textContent = "?"; li.className = "cay-ds__mat"; }
-      else if (dangKhoa) { li.textContent = m.xemTruoc || ""; li.className = "cay-ds__khoa"; }
-      else if (laThu || !m.chu) li.textContent = ten;
-      /* không có tên người gửi mà câu đã là "Ẩn danh" thì chỉ đọc một lần, không lặp lại */
-      else if (!coTen && m.chu.indexOf("Ẩn danh") !== -1) li.textContent = m.chu;
-      else li.textContent = m.chu + " · " + ten;
+      else if (dangKhoa) {
+        li.textContent = m.xemTruoc || "";
+        li.className = "cay-ds__khoa";
+        if (coTen) {
+          var oTenK = document.createElement("span");
+          oTenK.className = "cay-ds__ten";
+          oTenK.textContent = ten;
+          li.appendChild(oTenK);
+        }
+      }
+      /* luôn giữ câu chữ: câu dài thì cắt bớt rồi thêm dấu ba chấm, tên người xuống dòng dưới */
+      else if (!(m.chu || "").trim()) li.textContent = ten;
+      else {
+        var cauDay = m.chu.trim();
+        var oChu = document.createElement("span");
+        oChu.className = "cay-ds__chu";
+        oChu.textContent = cauDay.length > 160 ? cauDay.slice(0, 160).replace(/\s+\S*$/, "") + "…" : cauDay;
+        li.appendChild(oChu);
+        if (coTen) {
+          var oTen = document.createElement("span");
+          oTen.className = "cay-ds__ten";
+          oTen.textContent = ten;
+          li.appendChild(oTen);
+        }
+      }
       if (m.rieng) {
         var nhanR = document.createElement("span");
         nhanR.className = "cay-ds__nhan";
