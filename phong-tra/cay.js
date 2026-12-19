@@ -156,6 +156,78 @@
       mangLa.setAttribute("stroke-width", "1");
       gCanh.appendChild(mangLa);
     }
+    /* đồ trang trí giữa tán: trái thông nhỏ màu nâu trầm và vài trái châu nhỏ phía trong.
+       Đây là đồ trang trí, không phải chỗ bấm: câu của người gửi vẫn nằm nguyên trên 15 trái châu cũ.
+       Vẽ trên lá, dưới chữ Merry Xmas và ngôi sao; bỏ tầng 6 vì tầng đó chạy ngang dải chữ. */
+    var MAU_THONG = ["#9c7350", "#8a6244", "#a87e58"];
+    var MAU_CHAU_NHO = ["#d9be84", "#c07a5e", "#8fa07a", "#93a6b5"];
+    var TANG_TRANG_TRI = [2, 3, 4, 5, 7];
+    var demThong = 0;
+    var demChauNho = 0;
+
+    /* trái thông: đầu nhọn phía trên, thân bầu thuôn, ba vạch vảy chéo; treo hơi rủ xuống dưới cành */
+    function themTraiThong(x, y, rong, dai, xoay, mau) {
+      var g2 = document.createElementNS(NS, "g");
+      g2.setAttribute("class", "cay-thong-trai");
+      g2.setAttribute("transform", "rotate(" + xoay + " " + x + " " + y + ")");
+      var thanTrai = document.createElementNS(NS, "path");
+      thanTrai.setAttribute("d",
+        "M " + x.toFixed(1) + " " + (y - dai).toFixed(1) +
+        " C " + (x + rong * 0.85).toFixed(1) + " " + (y - dai * 0.42).toFixed(1) +
+        " " + (x + rong).toFixed(1) + " " + (y + dai * 0.45).toFixed(1) +
+        " " + x.toFixed(1) + " " + (y + dai).toFixed(1) +
+        " C " + (x - rong).toFixed(1) + " " + (y + dai * 0.45).toFixed(1) +
+        " " + (x - rong * 0.85).toFixed(1) + " " + (y - dai * 0.42).toFixed(1) +
+        " " + x.toFixed(1) + " " + (y - dai).toFixed(1) + " Z");
+      thanTrai.setAttribute("fill", mau);
+      thanTrai.setAttribute("stroke", "rgba(239, 231, 215, 0.42)");
+      thanTrai.setAttribute("stroke-width", "0.7");
+      thanTrai.setAttribute("stroke-linejoin", "round");
+      g2.appendChild(thanTrai);
+      /* ba vạch vảy, hơi cong, càng xuống càng hẹp */
+      [-0.34, 0.06, 0.46].forEach(function (ty, iV) {
+        var yV = y + dai * ty;
+        var nuaV = rong * (0.78 - iV * 0.16);
+        var vach = document.createElementNS(NS, "path");
+        vach.setAttribute("d", "M " + (x - nuaV).toFixed(1) + " " + (yV + nuaV * 0.30).toFixed(1) +
+          " Q " + x.toFixed(1) + " " + (yV - nuaV * 0.22).toFixed(1) +
+          " " + (x + nuaV).toFixed(1) + " " + (yV + nuaV * 0.30).toFixed(1));
+        vach.setAttribute("fill", "none");
+        vach.setAttribute("stroke", "rgba(44, 28, 18, 0.50)");
+        vach.setAttribute("stroke-width", "0.6");
+        vach.setAttribute("stroke-linecap", "round");
+        g2.appendChild(vach);
+      });
+      gCanh.appendChild(g2);
+    }
+
+    TANG_TRANG_TRI.forEach(function (LT, iTang) {
+      /* ba trái thông mỗi tầng, dồn vào nửa trong của tán, so le trái phải, rủ nhẹ dưới cành */
+      var capT = nhom[LT];
+      var lat = (iTang % 2 === 0) ? 1 : -1;      /* đảo bên cho so le giữa các tầng */
+      [[lat, 0.22, 10], [-lat, 0.34, 15], [lat, 0.14, 32]].forEach(function (muc, iMuc) {
+        var d = diemCung(muc[1], capT[muc[0]]);
+        var lech = ((iTang + iMuc) % 3) * 4;
+        themTraiThong(d.x, d.y + muc[2] + lech, 3.6 + ((iTang + iMuc) % 3) * 0.35,
+          5.4 + ((iTang + iMuc) % 2) * 0.8, muc[0] * (10 + (iMuc % 2) * 9),
+          MAU_THONG[demThong++ % MAU_THONG.length]);
+      });
+      /* thêm một trái châu nhỏ ở phía trong, sát thân hơn lớp châu cũ */
+      var ben = (iTang % 2 === 0) ? -1 : 1;
+      [0.18, 0.28].forEach(function (t2, iT) {
+        if (iT === 1 && iTang % 3 === 2) return;
+        var d2 = diemCung(t2, nhom[LT][ben]);
+        var tron = document.createElementNS(NS, "circle");
+        tron.setAttribute("cx", d2.x);
+        tron.setAttribute("cy", d2.y + 5);
+        tron.setAttribute("r", 4.8 + (iT * 0.7));
+        tron.setAttribute("fill", MAU_CHAU_NHO[demChauNho++ % MAU_CHAU_NHO.length]);
+        tron.setAttribute("opacity", "0.92");
+        tron.setAttribute("class", "cay-chau-nho-trang-tri");
+        gCanh.appendChild(tron);
+      });
+    });
+
     if (typeof chuCay !== "undefined" && chuCay) gCanh.appendChild(chuCay);
     if (typeof sao !== "undefined" && sao) gCanh.appendChild(sao);
 
