@@ -39,7 +39,7 @@
   margin: 0.6rem 0 0;
   max-width: 62ch;
   font-family: var(--mua-font-chu);
-  font-size: clamp(1.06rem, 2.6vw, 1.17rem);
+  font-size: 1.17rem;
   line-height: 1.72;
   color: var(--mua-chu);
 }
@@ -57,7 +57,7 @@
   border-radius: 0 12px 12px 0;
   background: rgba(255, 255, 255, 0.04);
   font-family: var(--mua-font-chu);
-  font-size: clamp(1.06rem, 2.5vw, 1.17rem);
+  font-size: 1.17rem;
   line-height: 1.7;
   color: var(--mua-chu);
 }
