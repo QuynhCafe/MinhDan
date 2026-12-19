@@ -3,13 +3,13 @@
 :root {
   --gui-nen: #4a1120;
   --gui-nen-dam: #3a0d18;
-  --gui-kem: #efe7d7;
-  --gui-dong: #d9be84;
+  --gui-kem: #f1ebeb;
+  --gui-dong: #d6c0b1;
 }
 body.gui-page {
   margin: 0;
   min-height: 100vh;
-  background: radial-gradient(80% 60% at 50% 20%, #6E1A2B 0%, var(--gui-nen) 45%, var(--gui-nen-dam) 100%);
+  background: radial-gradient(80% 60% at 50% 20%, #660810 0%, var(--gui-nen) 45%, var(--gui-nen-dam) 100%);
   color: var(--gui-kem);
 }
 .gui-main {
@@ -42,7 +42,7 @@ body.gui-page {
   border: 1px solid var(--gui-dong);
   border-radius: 6px;
   background: var(--gui-kem);
-  color: #3a1119;
+  color: #270707;
   font-family: var(--sans);
   font-size: 1.02rem;
   line-height: 1.35;

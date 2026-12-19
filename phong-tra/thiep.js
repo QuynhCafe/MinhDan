@@ -4,7 +4,7 @@
   "use strict";
 
   var RONG = 1200, CAO = 1600;
-  var GIAY = "#6E1A2B", MUC = "#d9be84", DAU = "#efe7d7", THO = "#f0e2cd", DONG = "#a9853f", KEM = "#efe7d7";
+  var GIAY = "#660810", MUC = "#d6c0b1", DAU = "#f1ebeb", THO = "#f1ebeb", DONG = "#d6c0b1", KEM = "#f1ebeb";
 
   function chuoi(s) { return String(s == null ? "" : s).replace(/\s+/g, " ").trim(); }
 
@@ -60,7 +60,7 @@
     var o = canh / (n + vien * 2);
     ctx.fillStyle = KEM;
     ctx.fillRect(x, y, canh, canh);
-    ctx.fillStyle = "#3a1119";
+    ctx.fillStyle = "#270707";
     for (var r = 0; r < n; r++) {
       for (var c = 0; c < n; c++) {
         if (q.isDark(r, c)) {

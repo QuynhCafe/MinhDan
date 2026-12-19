@@ -64,7 +64,7 @@
   padding: clamp(14px, 3.5vw, 26px) clamp(14px, 3.5vw, 28px);
   border: 1px solid var(--mua-vien);
   border-radius: 6px;
-  background: rgba(89, 19, 33, 0.35);
+  background: rgba(39, 7, 7, 0.35);
 }
 .cay-page .cay-moi__muc { justify-content: center; text-align: center; }
 .cay-page .cay-moi__muc::before {

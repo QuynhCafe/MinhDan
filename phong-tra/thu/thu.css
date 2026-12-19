@@ -2,13 +2,13 @@
 :root {
   --tr-nen: #4a1120;
   --tr-nen-dam: #3a0d18;
-  --tr-kem: #efe7d7;
-  --tr-dong: #d9be84;
+  --tr-kem: #f1ebeb;
+  --tr-dong: #d6c0b1;
 }
 body.thu-rieng {
   margin: 0;
   min-height: 100vh;
-  background: radial-gradient(80% 60% at 50% 20%, #6E1A2B 0%, var(--tr-nen) 45%, var(--tr-nen-dam) 100%);
+  background: radial-gradient(80% 60% at 50% 20%, #660810 0%, var(--tr-nen) 45%, var(--tr-nen-dam) 100%);
   color: var(--tr-kem);
 }
 .tr-main {
@@ -27,7 +27,7 @@ body.thu-rieng {
 }
 .tr-thu {
   padding: clamp(22px, 5vw, 40px) clamp(20px, 5vw, 36px);
-  border: 1px solid rgba(217, 190, 132, 0.5);
+  border: 1px solid rgba(214, 192, 177, 0.5);
   border-radius: 4px;
   background: rgba(255, 249, 236, 0.06);
 }
@@ -61,7 +61,7 @@ body.thu-rieng {
   font-family: var(--sans);
   font-size: 0.95rem;
   line-height: 1.7;
-  color: #e0cdb9;
+  color: #d6c0b1;
 }
 .tr-loi { color: #ffd9c9; }
 .tr-yt { margin: 1.6rem 0 0; }
@@ -103,6 +103,6 @@ body.thu-rieng {
 .tr-cay__la { fill: #4a6034; stroke: #6f8a4f; stroke-width: 1.1; stroke-linejoin: round; }
 .tr-cay__sang { fill: #6f8a4f; opacity: 0.55; }
 .tr-cay__than { fill: #8a6b3f; }
-.tr-cay__sao { fill: #d9be84; }
+.tr-cay__sao { fill: #d6c0b1; }
 .tr-cay__la { fill: #4a6034; stroke: #7f9a58; stroke-width: 1; stroke-linejoin: round; }
 .tr-cay__sang { fill: #7f9a58; opacity: 0.5; }

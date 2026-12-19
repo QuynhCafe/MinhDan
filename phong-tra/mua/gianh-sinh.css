@@ -4,16 +4,16 @@
    Không đụng vào nội dung, không đụng vào từng trang. */
 .cay-page {
   /* nền và chữ */
-  --mua-nen: #6E1A2B;          /* nền mận */
-  --mua-nen-sau: #591321;      /* nền đậm hơn: chân trang, viền khung */
-  --mua-chu: #efe7d7;          /* chữ chính, màu kem */
-  --mua-chu-diu: #d9c9b0;      /* chữ phụ */
-  --mua-nhan: #d9be84;         /* nhãn nhỏ, đường kẻ, chữ nhấn */
-  --mua-dong: #a9853f;         /* vàng đồng đậm: gạch đầu dòng, viền */
-  --mua-sang: #fff9ec;         /* mảng sáng: thẻ QR, thiệp */
-  --mua-quang: rgba(217, 190, 132, 0.16);   /* quầng sáng quanh cây */
-  --mua-vien: rgba(239, 231, 215, 0.20);    /* đường kẻ mảnh */
-  --mua-vien-dam: rgba(239, 231, 215, 0.38);
+  --mua-nen: #660810;          /* nền mận */
+  --mua-nen-sau: #270707;      /* nền đậm hơn: chân trang, viền khung */
+  --mua-chu: #f1ebeb;          /* chữ chính, màu kem */
+  --mua-chu-diu: #d6c0b1;      /* chữ phụ */
+  --mua-nhan: #d6c0b1;         /* nhãn nhỏ, đường kẻ, chữ nhấn */
+  --mua-dong: #d6c0b1;         /* vàng đồng đậm: gạch đầu dòng, viền */
+  --mua-sang: #f1ebeb;         /* mảng sáng: thẻ QR, thiệp */
+  --mua-quang: rgba(214, 192, 177, 0.16);   /* quầng sáng quanh cây */
+  --mua-vien: rgba(241, 235, 235, 0.20);    /* đường kẻ mảnh */
+  --mua-vien-dam: rgba(241, 235, 235, 0.38);
 
   /* chữ: dùng đúng hai bộ font đang có, không thêm font mới */
   --mua-font-chu: var(--serif);
