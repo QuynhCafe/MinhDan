@@ -15,6 +15,8 @@
     formAction: "https://docs.google.com/forms/d/e/1FAIpQLSedi60YCjP3i-XPHIt2UlEeD-CIINYmNXGKFLauL816ONzncQ/formResponse",
     formView: "https://docs.google.com/forms/d/e/1FAIpQLSedi60YCjP3i-XPHIt2UlEeD-CIINYmNXGKFLauL816ONzncQ/viewform?usp=pp_url",
     entry: "entry.1100585412",
+    entryTen: "entry.55159106",
+    entryAn: "entry.1571874704",
     csv: "https://docs.google.com/spreadsheets/d/1VnNoBgqYBHe6EevYRgrVJyFDmgnruPqzdCjzbwPQIhA/gviz/tq?tqx=out:csv",
     seed: "seed.json",
     an: "an.json",
@@ -43,7 +45,8 @@
   var KIEU_MAN = { rong: 165, co: 21 };
   var KIEU = MAN ? KIEU_MAN : KIEU_THUONG;
 
-  var gCanh, gTag, svg, oNhap, nutGui, oTrangThai, oDem, khoiThiep;
+  var gCanh, gTag, svg, oNhap, oTenNhap, oAnDanh, nutGui, oTrangThai, oDem, khoiThiep;
+  var dangGui = false, dangCho = null, henCho = 0;
   var CHO = [];
 
 
@@ -289,6 +292,7 @@
   function moCau(i) {
     var m = ds[i];
     if (!m) return;
+    if (m.riengTu) return;   /* lời chúc riêng tư: không bao giờ mở nội dung */
     oDangMo = i;
     var hop = document.getElementById("cay-mo");
     var chu = document.getElementById("cay-mo-chu");
@@ -552,7 +556,8 @@
     var rieng = !!(ds[i] && ds[i].rieng);
     var dangKhoa = !!(ds[i] && ds[i].khoa && !ds[i].daMo && (ds[i].loai === "khoa" || ds[i].loai === "mat"));
     var laMat = !!(dangKhoa && ds[i].loai === "mat");
-    g.setAttribute("class", "cay-chau cay-chau--bam" + (rieng ? " cay-chau--rieng" : "") +
+    var kin = !!(ds[i] && ds[i].riengTu);
+    g.setAttribute("class", "cay-chau cay-chau--bam" + (rieng ? " cay-chau--rieng" : "") + (kin ? " cay-chau--kin" : "") +
       (dangKhoa ? " cay-chau--khoa" : "") + (laMat ? " cay-chau--mat" : "") +
       (i === oDangMo ? " cay-chau--chon" : "") +
       (cuaToi ? " cay-chau--cua-toi" : "") +
@@ -560,7 +565,8 @@
     g.setAttribute("tabindex", "0");
     g.setAttribute("role", "button");
     g.setAttribute("aria-label", laMat ? "Trái châu mật, mở trong đêm 23.12"
-      : (dangKhoa ? "Trái châu khoá, mở trong đêm 23.12" : "Đọc câu " + (i + 1)));
+      : (dangKhoa ? "Trái châu khoá, mở trong đêm 23.12"
+        : (kin ? "Trái châu của " + ((ds[i].ten || "").trim() || "Ẩn danh") : "Đọc câu " + (i + 1))));
     g.setAttribute("transform", "translate(" + viTri.x.toFixed(1) + " " + viTri.y.toFixed(1) + ")");
 
     var day = document.createElementNS(NS, "line");
@@ -638,6 +644,7 @@
       g.appendChild(oKhoa);
     }
     g.addEventListener("click", function () {
+      if (kin) return;
       if (ds[i] && ds[i].loiThu) { moLoi(i); return; }
       if (ds[i] && ds[i].khoa && !ds[i].daMo) { moKhoa(i); return; }
       if (rieng) { baoRieng(i); return; }
@@ -646,6 +653,7 @@
     g.addEventListener("keydown", function (e) {
       if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") {
         e.preventDefault();
+        if (kin) return;
         if (ds[i] && ds[i].loiThu) { moLoi(i); return; }
         if (ds[i] && ds[i].khoa && !ds[i].daMo) { moKhoa(i); return; }
         if (rieng) { baoRieng(i); return; }
@@ -748,7 +756,6 @@
     ds.forEach(function (m) {
       var dich = (m.mau && ulMau) ? ulMau : ul;
       var li = document.createElement("li");
-      var laThu = (m.chu || "").length > 220;
       var coTen = !!(m.ten || "").trim();
       var ten = coTen ? m.ten : "Ẩn danh";
       var dangKhoa = !!(m.khoa && !m.daMo && (m.loai === "khoa" || m.loai === "mat"));
@@ -764,7 +771,9 @@
           li.appendChild(oTenK);
         }
       }
-      /* luôn giữ câu chữ: câu dài thì cắt bớt rồi thêm dấu ba chấm, tên người xuống dòng dưới */
+      /* lời chúc riêng tư: chỉ hiện tên, không in nội dung ở bất cứ đâu */
+      else if (m.riengTu) li.textContent = ten;
+      /* còn lại giữ câu chữ: câu dài thì cắt bớt rồi thêm dấu ba chấm, tên người xuống dòng dưới */
       else if (!(m.chu || "").trim()) li.textContent = ten;
       else {
         var cauDay = m.chu.trim();
@@ -805,20 +814,24 @@
     });
   }
 
-  function themCau(chu, id, cuaToi, ten, imLang, khoa, rieng, dai) {
+  function themCau(chu, id, cuaToi, ten, imLang, khoa, rieng, dai, riengTu) {
     chu = cat(chu, dai || CFG.daiToiDa);
     if (!chu) return false;
     if (id && daCo[id]) return false;
     if (id) daCo[id] = true;
     var i = ds.length;
     var toi = !!cuaToi || laCuaToi(chu);
-    ds.push({ id: id || ("x" + i), chu: chu, cuaToi: toi, ten: ten || "", tuKhoa: khoa || "", rieng: !!rieng, noiBat: NOI_BAT, ngay: NGAY });
+    ds.push({ id: id || ("x" + i), chu: chu, cuaToi: toi, ten: ten || "", tuKhoa: khoa || "", rieng: !!rieng,
+              noiBat: NOI_BAT, ngay: NGAY, riengTu: !!riengTu });
     moiIdx = i;
     veLai();
     capNhatCauLon();
     if (!imLang) {
-      bungCau(chu);
-      if (MAN) hienCauMoi(chu);
+      /* lời chúc riêng tư: không bung chữ ra giữa màn hình, chỉ trái châu hiện tên */
+      if (!riengTu) {
+        bungCau(chu);
+        if (MAN) hienCauMoi(chu);
+      }
       if (MAN) vongTuDong();
       setTimeout(function () { if (moiIdx === i) { moiIdx = -1; } }, 1400);
     }
@@ -850,13 +863,21 @@
     if (hop) { hop.classList.remove("moi"); void hop.offsetWidth; hop.classList.add("moi"); }
   }
 
+  /* danh sách câu được phép hiện chữ: bỏ hết lời chúc riêng tư */
+  function cauCongKhai() {
+    var ra = [];
+    for (var i = 0; i < ds.length; i++) if (!ds[i].riengTu) ra.push(i);
+    return ra;
+  }
+
   function capNhatCauLon() {
     if (!document.body.classList.contains("che-do-man")) return;
-    if (!ds.length) return;
+    var dsCK = cauCongKhai();
+    if (!dsCK.length) return;
     /* luân phiên trong năm câu mới nhất, để người xem vào giữa chừng vẫn thấy đổi */
-    var gan = ds.slice(-5);
+    var gan = dsCK.slice(-5);
     vongCau = (vongCau + 1) % gan.length;
-    var m = gan[gan.length - 1 - vongCau] || gan[0];
+    var m = ds[gan[gan.length - 1 - vongCau]] || ds[gan[0]];
     datCauLon(m.chu);
   }
 
@@ -895,15 +916,17 @@
 
   /* người dẫn: bấm phím cách hoặc mũi tên để mở trái kế tiếp, câu đứng yên cho tới khi bấm tiếp */
   function cauKe(d) {
-    if (!ds.length) return;
+    var dsCK = cauCongKhai();
+    if (!dsCK.length) return;
     dangDieuKhien = true;
     clearTimeout(henVong);
     if (chiSoDoc < 0) chiSoDoc = (d > 0) ? -1 : 0;
-    chiSoDoc = (chiSoDoc + d + ds.length) % ds.length;
-    datCauLon(ds[chiSoDoc].chu);
-    oDangMo = chiSoDoc;
+    chiSoDoc = (chiSoDoc + d + dsCK.length) % dsCK.length;
+    var that = dsCK[chiSoDoc];
+    datCauLon(ds[that].chu);
+    oDangMo = that;
     veLai();
-    goiYChu("Câu " + (chiSoDoc + 1) + "/" + ds.length + " · phím cách hoặc → : câu kế · ← : câu trước · Esc: tự chạy lại");
+    goiYChu("Câu " + (chiSoDoc + 1) + "/" + dsCK.length + " · phím cách hoặc → : câu kế · ← : câu trước · Esc: tự chạy lại");
   }
 
   function quayVongCau() {
@@ -980,17 +1003,32 @@
         }
         var cotChu = coKhoa ? 0 : 1;
         var cotKhoa = coKhoa ? 1 : -1;
+        /* Biểu mẫu có thêm cột "Tên nick của bạn" và cột "Ẩn danh" — dò theo tên cột */
+        var cotTen = -1, cotAn = -1;
+        for (var k2 = 0; k2 < dau.length; k2++) {
+          var tenCot = chuoi(dau[k2] || "");
+          if (cotTen < 0 && /nick/i.test(tenCot)) cotTen = k2;
+          if (cotAn < 0 && /ẩn\s*danh/i.test(tenCot)) cotAn = k2;
+        }
+        var thayCuaToi = false;
         for (var i = 1; i < dong.length; i++) {
           var hang = dong[i] || [];
           var chu = cat(hang[cotChu] || "", CFG.daiToiDa);
           if (!chu) continue;
+          if (dangCho && chuoi(chu) === dangCho.chu) thayCuaToi = true;
           var trung = ds.some(function (x) { return x.chu === chu; });
           if (trung) continue;
           var khoa = cotKhoa >= 0 ? cat(hang[cotKhoa] || "", 60) : "";
           var rieng = cotRieng >= 0 && /riêng/i.test(hang[cotRieng] || "");
-          themCau(chu, "s" + i + "-" + chu.slice(0, 10), false, "", !daTaiXong, khoa, rieng);
+          /* tên hiện trên cây: cột C; trống, hoặc cột D có chữ Ẩn danh, thì hiện "Ẩn danh" */
+          var tenThat = cotTen >= 0 ? chuoi(hang[cotTen] || "") : "";
+          var daAn = cotAn >= 0 && /ẩn\s*danh/i.test(chuoi(hang[cotAn] || ""));
+          var tenHien = (daAn || !tenThat) ? "Ẩn danh" : tenThat;
+          /* lời chúc trong Trang tính là riêng tư: chỉ tên hiện ra, chữ không hiện ở đâu */
+          themCau(chu, "s" + i + "-" + chu.slice(0, 10), false, tenHien, !daTaiXong, khoa, rieng, CFG.daiToiDa, true);
         }
         daTaiXong = true;
+        if (dangCho && thayCuaToi) xacNhanLoiChuc();
       })
       .catch(function () { /* nhịp sau thử lại */ });
   }
@@ -1002,12 +1040,65 @@
     oTrangThai.className = "cay-nhap__status" + (loai ? " " + loai : "");
   }
 
-  /* Gửi thẳng vào formResponse đã thử và bị từ chối (400), nên đi đường
-     chính thức: mở biểu mẫu đã điền sẵn câu của họ ở tab mới, chỉ còn bấm Gửi. */
-  function guiCau(chu) {
+  function baoKieuNut(loai, chuTruoc, nhanNut, url) {
+    if (!oTrangThai) return;
+    oTrangThai.textContent = "";
+    oTrangThai.className = "cay-nhap__status" + (loai ? " " + loai : "");
+    oTrangThai.appendChild(document.createTextNode(chuTruoc + " "));
+    var a = document.createElement("a");
+    a.href = url;
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.textContent = nhanNut;
+    oTrangThai.appendChild(a);
+  }
+
+  /* Gửi thẳng vào formResponse bằng fetch, không mở trang Google nữa.
+     mode no-cors nên không đọc được phản hồi: gửi xong phải đọc lại Trang tính mới biết đã lên cây. */
+  function guiCau(chu, ten, an) {
+    var than = new URLSearchParams();
+    than.append(CFG.entry, chu);
+    than.append(CFG.entryTen, ten || "");
+    if (an) than.append(CFG.entryAn, "Ẩn danh");
+    return fetch(CFG.formAction, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+      body: than
+    }).then(function () { return true; }).catch(function () { return false; });
+  }
+
+  /* biểu mẫu đã điền sẵn, để dành khi ba mươi giây trôi qua mà cây chưa thấy câu */
+  function urlBieuMau(chu, ten, an) {
     var url = CFG.formView + "&" + CFG.entry + "=" + encodeURIComponent(chu);
-    var cua = window.open(url, "_blank");
-    return Promise.resolve(!!cua);
+    if (ten) url += "&" + CFG.entryTen + "=" + encodeURIComponent(ten);
+    if (an) url += "&" + CFG.entryAn + "=" + encodeURIComponent("Ẩn danh");
+    return url;
+  }
+
+  function xongGui() {
+    dangGui = false;
+    if (nutGui) nutGui.disabled = false;
+  }
+
+  function xacNhanLoiChuc() {
+    if (!dangCho) return;
+    dangCho = null;
+    clearTimeout(henCho);
+    xongGui();
+    baoKieu("ok", "Đã treo lên cây");
+  }
+
+  function choTrongBaMuoiGiay(chu, ten, an) {
+    dangCho = { chu: chu, ten: ten, an: an };
+    clearTimeout(henCho);
+    henCho = setTimeout(function () {
+      if (!dangCho) return;
+      var c = dangCho;
+      dangCho = null;
+      xongGui();
+      baoKieuNut("loi", "Chưa thấy lên cây,", "bấm vào đây để gửi qua biểu mẫu", urlBieuMau(c.chu, c.ten, c.an));
+    }, 30000);
   }
 
   function hienThiep(chu) {
@@ -1026,16 +1117,44 @@
     if (!form) return;
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      var chu = cat(oNhap.value, CFG.daiToiDa);
-      if (!chu) { baoKieu("loi", "Bạn viết một câu đã nhé."); oNhap.focus(); return; }
-      oNhap.value = "";
-      nhoCauCuaToi(chu);
-      themCau(chu, "g" + (++demGui), true, "");
-      hienThiep(chu);
+      if (dangGui) return;
+      var tho = chuoi(oNhap ? oNhap.value : "");
+      /* ô câu trống thì không gửi */
+      if (!tho) { baoKieu("loi", "Bạn viết một câu đã nhé."); if (oNhap) oNhap.focus(); return; }
+      /* dài quá thì cắt, rồi báo cho người viết biết là đã cắt */
+      var biCat = false;
+      if (tho.length > CFG.daiToiDa) { tho = cat(tho, CFG.daiToiDa); biCat = true; }
+      var ten = chuoi(oTenNhap ? oTenNhap.value : "");
+      var an = !!(oAnDanh && oAnDanh.checked);
+      /* cột C trống mà không đánh dấu Ẩn danh thì vẫn hiện "Ẩn danh", không bịa tên */
+      var tenHien = (an || !ten) ? "Ẩn danh" : ten;
+
+      dangGui = true;
+      if (nutGui) nutGui.disabled = true;
+      if (oNhap) oNhap.value = "";
+      if (oTenNhap) oTenNhap.value = "";
+      if (oAnDanh) oAnDanh.checked = false;
+
+      nhoCauCuaToi(tho);
+      /* treo ngay trên cây của chính người gửi: chỉ hiện tên, không hiện chữ */
+      themCau(tho, "g" + (++demGui), true, tenHien, false, "", false, CFG.daiToiDa, true);
+      hienThiep(tho);
       var gui = document.getElementById("cay-thiep-gui");
-      if (gui) gui.href = CFG.formView + "&" + CFG.entry + "=" + encodeURIComponent(chu);
-      baoKieu("ok", "Câu của bạn vừa được treo lên cây. Trái châu có khoanh tròn là câu của bạn, để bạn tìm lại được giữa cả cây. Thiệp của bạn ở ngay dưới.");
-      guiCau(chu);
+      if (gui) gui.href = urlBieuMau(tho, ten, an);
+
+      baoKieu("", biCat
+        ? "Câu dài quá " + CFG.daiToiDa + " chữ nên mình cắt bớt. Đang treo lên cây…"
+        : "Đang treo lên cây…");
+      choTrongBaMuoiGiay(tho, ten, an);
+      guiCau(tho, ten, an).then(function (duoc) {
+        if (duoc) return;
+        /* mạng hỏng: khỏi chờ ba mươi giây, đưa đường biểu mẫu ngay */
+        if (!dangCho) return;
+        dangCho = null;
+        clearTimeout(henCho);
+        xongGui();
+        baoKieuNut("loi", "Chưa thấy lên cây,", "bấm vào đây để gửi qua biểu mẫu", urlBieuMau(tho, ten, an));
+      });
     });
   }
 
@@ -1166,6 +1285,8 @@
     gCanh = document.getElementById("cay-canh");
     gTag = document.getElementById("cay-tag");
     oNhap = document.getElementById("cay-cau");
+    oTenNhap = document.getElementById("cay-ten");
+    oAnDanh = document.getElementById("cay-an");
     nutGui = document.getElementById("cay-gui");
     oTrangThai = document.getElementById("cay-status");
     oDem = document.getElementById("cay-dem");

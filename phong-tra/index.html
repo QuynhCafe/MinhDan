@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="../assets/css/style.min.css?v=20261224b">
-<link rel="stylesheet" href="cay.css?v=20261219a">
+<link rel="stylesheet" href="cay.css?v=20261219c">
 <link rel="stylesheet" href="mua/gianh-sinh.css?v=1">
 <link rel="stylesheet" href="thiet-ke/chung.css?v=1">
 <link rel="stylesheet" href="thiet-ke/a.css?v=1">
@@ -96,6 +96,26 @@
     <p class="cay-goi-y cay-goi-y--toi" id="cay-goi-y-toi" hidden>Trái châu có khoanh tròn là câu của bạn.</p>
   </section>
 
+  <section class="cay-nhap" id="cay-nhap">
+    <form id="cay-form" autocomplete="off">
+      <label class="cay-nhap__label" for="cay-cau">Một câu của bạn</label>
+      <div class="cay-nhap__row">
+        <input id="cay-cau" name="cau" type="text" maxlength="70" placeholder="Viết một câu thôi…" aria-describedby="cay-goi-y">
+      </div>
+      <label class="cay-nhap__label cay-nhap__label--phu" for="cay-ten">Tên nick của bạn</label>
+      <div class="cay-nhap__row">
+        <input id="cay-ten" name="ten" type="text" maxlength="40" placeholder="Không bắt buộc">
+      </div>
+      <div class="cay-nhap__row cay-nhap__row--an">
+        <input id="cay-an" name="an" type="checkbox">
+        <label for="cay-an">Ẩn danh</label>
+        <button class="cay-nhap__gui" type="submit" id="cay-gui">Treo lên cây</button>
+      </div>
+      <p class="cay-nhap__hint" id="cay-goi-y">Dưới 70 chữ.</p>
+      <p class="cay-nhap__status" id="cay-status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
   <section class="cay-mo" id="cay-mo" hidden>
     <p class="cay-mo__chu" id="cay-mo-chu"></p>
     <p class="cay-mo__khoa" id="cay-mo-khoa" hidden></p>
@@ -143,7 +163,7 @@
 
 <script src="../data/trich-dan.js?v=20261213a" defer></script>
 <script src="qr.js?v=20261216a" defer></script>
-<script src="cay.js?v=20261219b" defer></script>
+<script src="cay.js?v=20261219c" defer></script>
 <script src="thiep.js?v=20261216c" defer></script>
 </body>
 </html>

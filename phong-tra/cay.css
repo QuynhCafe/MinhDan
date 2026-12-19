@@ -804,3 +804,24 @@ body.che-do-man .cay-goi-y { display: none; }
   color: var(--muted);
   opacity: 0.9;
 }
+
+/* ô tên nick và ô ẩn danh: gửi thẳng trong trang, không mở trang Google nữa */
+.cay-nhap__label--phu { margin-top: 0.75rem; }
+#cay-ten {
+  flex: 1 1 14rem;
+  min-height: 44px;
+  padding: 0 0.9rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: #fffdf7;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 1rem;
+}
+#cay-ten:focus-visible { outline: 2px solid var(--moss-ink); outline-offset: 2px; }
+.cay-nhap__row--an { align-items: center; gap: 0.5rem; margin-top: 0.85rem; }
+.cay-nhap__row--an label { font-family: var(--sans); font-size: 0.86rem; color: var(--ink); }
+.cay-nhap__row--an input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--moss-ink); }
+.cay-nhap__row--an .cay-nhap__gui { margin-left: auto; }
+.cay-nhap__status a { color: var(--moss-ink); text-decoration: underline; }
+.cay-chau--kin { cursor: default; }
