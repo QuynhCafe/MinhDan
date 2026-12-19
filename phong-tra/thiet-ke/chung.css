@@ -53,9 +53,11 @@
   margin: 0.8rem 0 0;
   padding: 0.95rem 1.05rem;
   max-width: 62ch;
-  border-left: 2px solid var(--mua-dong);
+  border-left: 2px solid #d6c0b1;
   border-radius: 0 12px 12px 0;
-  background: rgba(255, 255, 255, 0.04);
+  /* hong phan mo: lop hong nhat phu len nen do, du dam de doc ra hong chu
+     khong con la mot o do xin */
+  background: rgba(241, 214, 216, 0.34);
   font-family: var(--mua-font-chu);
   font-size: 1.17rem;
   line-height: 1.7;
