@@ -836,7 +836,7 @@
   }
 
   function capNhatDem() {
-    if (oDem) oDem.textContent = ds.length + " câu đã treo trên cây";
+    if (oDem) oDem.textContent = "Cây đã có " + ds.length + " câu";
   }
 
   /* chế độ màn hình: câu hiện lớn ở trên, tự tính thời gian theo độ dài câu */
@@ -1083,7 +1083,7 @@
     dangCho = null;
     clearTimeout(henCho);
     xongGui();
-    baoKieu("ok", "Đã treo lên cây");
+    baoKieu("ok", "Mình đã treo câu của bạn lên cây rồi.");
   }
 
   function choTrongBaMuoiGiay(chu, ten, an) {
@@ -1094,7 +1094,7 @@
       var c = dangCho;
       dangCho = null;
       xongGui();
-      baoKieuNut("loi", "Chưa thấy lên cây,", "bấm vào đây để gửi qua biểu mẫu", urlBieuMau(c.chu, c.ten, c.an));
+      baoKieuNut("loi", "Mình chưa thấy câu của bạn lên cây.", "Bạn bấm vào đây để gửi qua biểu mẫu nhé.", urlBieuMau(c.chu, c.ten, c.an));
     }, 30000);
   }
 
@@ -1140,8 +1140,8 @@
       if (gui) gui.href = urlBieuMau(tho, ten, an);
 
       baoKieu("", biCat
-        ? "Câu dài quá " + CFG.daiToiDa + " chữ nên mình cắt bớt. Đang treo lên cây…"
-        : "Đang treo lên cây…");
+        ? "Câu của bạn dài quá " + CFG.daiToiDa + " chữ nên mình cắt bớt nhé. Mình đang treo câu của bạn lên cây…"
+        : "Mình đang treo câu của bạn lên cây…");
       choTrongBaMuoiGiay(tho, ten, an);
       guiCau(tho, ten, an).then(function (duoc) {
         if (duoc) return;
@@ -1150,7 +1150,7 @@
         dangCho = null;
         clearTimeout(henCho);
         xongGui();
-        baoKieuNut("loi", "Chưa thấy lên cây,", "bấm vào đây để gửi qua biểu mẫu", urlBieuMau(tho, ten, an));
+        baoKieuNut("loi", "Mình chưa thấy câu của bạn lên cây.", "Bạn bấm vào đây để gửi qua biểu mẫu nhé.", urlBieuMau(tho, ten, an));
       });
     });
   }
