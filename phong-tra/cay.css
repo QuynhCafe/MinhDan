@@ -831,7 +831,6 @@ body.che-do-man .cay-goi-y { display: none; }
 .cay-nhap__row--an input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--noel-dong-sang); }
 .cay-nhap__row--an .cay-nhap__gui { margin-left: auto; }
 .cay-nhap__status a { color: var(--noel-dong-sang); text-decoration: underline; }
-.cay-chau--kin { cursor: default; }
 
 @media (max-width: 700px) {
   #cay-ten { border-radius: 12px; }
