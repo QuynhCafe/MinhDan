@@ -144,6 +144,51 @@
 .section-title__note { color: var(--brown-soft); font-size: 0.8rem; }
 .poem-byline { color: var(--brown-soft); }
 .nghe__label { color: var(--brown-soft); }
+
+/* ---------- Phan dinh nhom noi dung (J chot 20-12-2026, lam kho dien thoai truoc) ---------- */
+
+/* Dong gioi thieu: nho, nghieng, mo hon, nga nau */
+.section-title__note { font-style: italic; color: var(--verse-ink); }
+
+/* Nhom 1 - khoi mo dau (nhan, ten trang, dong gioi thieu): ke manh duoi cung */
+.page-head .section-title { padding-bottom: 1.6rem; border-bottom: 1px solid var(--line); }
+
+/* Nhom 2 - bai tho: than bai tach khoi ten bai va nut nghe; ghi chu bai hat tach rieng */
+#tho-body { margin-top: 1.9rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+#tho-songs { margin-top: 1.6rem; padding-top: 1.2rem; border-top: 1px solid var(--line); }
+
+/* Nhom 3 - dong moi sang Quay Tuong Tac */
+.credit-note { margin-top: 2.2rem; padding-top: 1.3rem; border-top: 1px solid var(--line); }
+/* dau cham cuoi cau khong con roi rieng mot dong: link trong dong nay de dang chu
+   chu khong phai khoi inline-block nhu rule chung */
+.credit-note a { display: inline; }
+
+/* Chan trang: moi nhom mot duong ke manh, chu sang va thoang hon cho de doc.
+   Chi dung lai cac mau da co cua chan trang: kem #E8DFC6, reu sang #C3CD92. */
+.footer p { color: #E8DFC6; font-size: 0.9rem; }
+.credits--footer li { color: #E8DFC6; }
+.footer a { color: #C3CD92; border-bottom-color: rgba(195, 205, 146, 0.45); }
+.footer__links a { color: #C3CD92; font-size: 0.78rem; }
+.footer .bi__vn { color: #C3CD92; }
+.footer .bi__en, .footer .bi__sep { color: #C3CD92; }
+.footer__shelves { margin-top: 1.5rem; padding-top: 1.4rem; border-top: 1px solid rgba(239, 231, 215, 0.18); }
+.footer__shelves .vi { color: #E8DFC6; }
+.footer__shelves .en { color: #C3CD92; }
+/* hai cot chi xep chong o kho hep; o kho rong chung nam canh nhau nen khong ke */
+@media (max-width: 699px) {
+  .footer__grid > div + div { padding-top: 1.6rem; border-top: 1px solid rgba(239, 231, 215, 0.18); }
+}
+.footer .hashtags {
+  margin-top: 1.8rem; padding-top: 1.4rem;
+  border-top: 1px solid rgba(239, 231, 215, 0.18);
+  font-size: 0.8rem; line-height: 2.1; color: #C3CD92;
+}
+.colophon {
+  margin-top: 1.6rem; padding-top: 1.4rem;
+  border-top: 1px solid rgba(239, 231, 215, 0.26);
+  font-size: 0.8rem; color: #E8DFC6; gap: 1rem;
+}
+.colophon__thanks { color: #E8DFC6; margin-bottom: 0; }
 </style>
 <script src="assets/js/co-chu.js?v=20261220a"></script>
 </head>
