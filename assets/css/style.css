@@ -3069,7 +3069,7 @@ a.back { min-height: 24px; display: inline-flex; align-items: center; }
   white-space: nowrap;
 }
 .hi-title__steps { display: block; }
-.hi-title__step { margin-left: min(5.78em, 58%); }
+.hi-title__step { margin-left: 5.78em; }
 .signature-mark--hi-paper {
   /* chữ ký là mặt nạ: nét lấy màu chữ xung quanh (nền sáng -> nét tối, nền tối -> nét sáng) */
   position: absolute;
@@ -3091,7 +3091,7 @@ a.back { min-height: 24px; display: inline-flex; align-items: center; }
 
 /* Máy tính: kéo khối tên lại gần chữ ký, chừa thêm chỗ trước cột chữ */
 @media (min-width: 900px) {
-  .hi-title__step { margin-left: min(5.13em, 58%); }
+  .hi-title__step { margin-left: 5.13em; }
 }
 
 /* Trang Một Chiếc Ghế Trống: khối luật và form gửi bài */
@@ -3118,7 +3118,7 @@ a.back { min-height: 24px; display: inline-flex; align-items: center; }
 
 /* Màn hình rất hẹp: bớt lại để khối tên không sát mép cột chữ */
 @media (max-width: 340px) {
-  .hi-title__step { margin-left: min(5.27em, 58%); }
+  .hi-title__step { margin-left: 5.27em; }
 }
 
 /* Gallery: câu dặn dùng tranh, một bậc nhỏ hơn câu dẫn */
@@ -3270,18 +3270,15 @@ p, li, .poem-body, .poem-line { text-wrap: pretty; }
 
 /* ============ cỡ chữ: nút chỉnh cho người đọc lớn tuổi ============ */
 /* chữ đã to lên thì cho dòng ghi công dưới tên bài xuống dòng, đừng tràn ra ngoài khung */
-html[data-co-chu] .credit { white-space: normal; }
+html[data-co-chu] .song-byline .credit { white-space: normal; }
 /* chữ to lên thì câu thơ dài được xuống dòng, thay vì bị thu nhỏ lại cho vừa một dòng */
 html[data-co-chu] #tho-body .poem-line { white-space: normal; }
 
 /* Ba mức, nhân theo cỡ chữ người đọc đã đặt trong trình duyệt (dùng % chứ không
    dùng px) nên ai đã chỉnh trình duyệt to sẵn thì vẫn to thêm được.
    Đặt trên thẻ <html> để mọi cỡ chữ viết bằng rem trong tệp này đều theo. */
-/* J chốt 20-12-2026: cỡ mặc định của trang nâng lên 115% (mức "Vừa" giờ bằng
-   mức "Lớn" cũ), hai mức trên dời lên theo: 130% và 145%. */
-html { font-size: 115%; }
-html[data-co-chu="lon"] { font-size: 130%; }
-html[data-co-chu="rat-lon"] { font-size: 145%; }
+html[data-co-chu="lon"] { font-size: 115%; }
+html[data-co-chu="rat-lon"] { font-size: 130%; }
 
 .co-chu { position: relative; flex: 0 0 auto; }
 .co-chu__btn {
