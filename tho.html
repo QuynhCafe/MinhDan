@@ -123,15 +123,25 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/img/favicon-192.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/css/style.min.css?v=20261220a">
+<link rel="stylesheet" href="assets/css/style.min.css?v=20261220c">
 <style>
 /* Dòng thơ: trong cùng một khổ các dòng sát nhau, giữa hai khổ mới cách rộng.
    Cỡ chữ chọn để dòng dài nhất trong dữ liệu thơ (58 ký tự) vừa một hàng ở khổ 390.
    Không cắt chữ: dòng nào quá dài thì trình duyệt ngắt cân đối, không để rơi một hai chữ. */
-#tho-body { font-size: clamp(0.84rem, 3.45vw, 1.02rem); }
+/* J chot 20-12-2026: chi than bai tho to hon mot bac (1,15 lan), phan khung quanh
+   bai giu co cu. Ba gia tri duoi day = ba gia tri cu nhan 1,15. */
+#tho-body { font-size: clamp(0.966rem, 3.9675vw, 1.173rem); }
 #tho-body .poem-line { white-space: normal; text-wrap: pretty; line-height: 1.55; }
 #tho-body p { margin: 0 0 1.3em; }
 #tho-body p:last-child { margin-bottom: 0; }
+/* Khung quanh bai tho: nhat hon de mat don vao bai. Chi doi mau, khong doi co.
+   Mau lay tu bang mau san co cua trang: --moss #4a6752, --brown-soft #6b5038.
+   Tuong phan tren nen giay #efe7d7: 5,09:1 va 6,04:1. */
+.page-head .section-title__vi { color: var(--moss); }
+.section-title__kind { color: var(--brown-soft); }
+.section-title__note { color: var(--brown-soft); }
+.poem-byline { color: var(--brown-soft); }
+.nghe__label { color: var(--brown-soft); }
 </style>
 <script src="assets/js/co-chu.js?v=20261220a"></script>
 </head>
