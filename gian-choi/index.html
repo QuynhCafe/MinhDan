@@ -47,8 +47,9 @@
 <link rel="icon" type="image/png" sizes="192x192" href="../assets/img/favicon-192.png">
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/playwrite-vn.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/style.min.css?v=20261224b">
+<link rel="stylesheet" href="../assets/css/style.min.css?v=20261220a">
 <link rel="stylesheet" href="pt-khung.css?v=20261217h">
+<script src="../assets/js/co-chu.js?v=20261220a"></script>
 </head>
 <body class="event-page">
 <a class="skip" href="#main">Tới nội dung</a>
@@ -76,6 +77,21 @@
     <a href="index.html" aria-current="page"><span class="nav__long"><span class="bi"><span class="bi__vn">Quầy Tương Tác</span></span></span><span class="nav__short"><span class="bi__vn">Quầy Tương Tác</span></span></a>
     <a class="nav__yt" href="https://www.youtube.com/@quynhcafe" target="_blank" rel="noopener">YouTube</a>
   </nav>
+  <div class="co-chu" id="co-chu">
+    <button class="co-chu__btn" type="button" id="co-chu-btn" aria-expanded="false" aria-controls="co-chu-panel" aria-label="Chỉnh cỡ chữ">
+      <span class="co-chu__aa" aria-hidden="true">Aa</span>
+      <span class="co-chu__nhan">Cỡ chữ</span>
+    </button>
+    <div class="co-chu__panel" id="co-chu-panel">
+      <p class="co-chu__title">Cỡ chữ</p>
+      <div class="co-chu__muc" role="group" aria-label="Chọn cỡ chữ">
+        <button type="button" data-co-chu-set="vua" aria-pressed="true">Vừa</button>
+        <button type="button" data-co-chu-set="lon" aria-pressed="false">Lớn</button>
+        <button type="button" data-co-chu-set="rat-lon" aria-pressed="false">Rất lớn</button>
+      </div>
+      <p class="co-chu__ghi">Chữ to lên ở mọi trang, lần sau mở vẫn giữ nguyên.</p>
+    </div>
+  </div>
 </header>
 <main id="main">
 <section class="page-head">

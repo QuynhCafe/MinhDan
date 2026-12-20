@@ -123,7 +123,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/img/favicon-192.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/css/style.min.css?v=20261224b">
+<link rel="stylesheet" href="assets/css/style.min.css?v=20261220a">
 <style>
 /* Dòng thơ: trong cùng một khổ các dòng sát nhau, giữa hai khổ mới cách rộng.
    Cỡ chữ chọn để dòng dài nhất trong dữ liệu thơ (58 ký tự) vừa một hàng ở khổ 390.
@@ -133,6 +133,7 @@
 #tho-body p { margin: 0 0 1.3em; }
 #tho-body p:last-child { margin-bottom: 0; }
 </style>
+<script src="assets/js/co-chu.js?v=20261220a"></script>
 </head>
 <body>
 <a class="skip" href="#main">Tới nội dung</a>
@@ -160,6 +161,21 @@
     <a href="gian-choi/"><span class="nav__long"><span class="bi"><span class="bi__vn">Quầy Tương Tác</span></span></span><span class="nav__short"><span class="bi__vn">Quầy Tương Tác</span></span></a>
     <a class="nav__yt" href="https://www.youtube.com/@quynhcafe" target="_blank" rel="noopener">YouTube</a>
   </nav>
+  <div class="co-chu" id="co-chu">
+    <button class="co-chu__btn" type="button" id="co-chu-btn" aria-expanded="false" aria-controls="co-chu-panel" aria-label="Chỉnh cỡ chữ">
+      <span class="co-chu__aa" aria-hidden="true">Aa</span>
+      <span class="co-chu__nhan">Cỡ chữ</span>
+    </button>
+    <div class="co-chu__panel" id="co-chu-panel">
+      <p class="co-chu__title">Cỡ chữ</p>
+      <div class="co-chu__muc" role="group" aria-label="Chọn cỡ chữ">
+        <button type="button" data-co-chu-set="vua" aria-pressed="true">Vừa</button>
+        <button type="button" data-co-chu-set="lon" aria-pressed="false">Lớn</button>
+        <button type="button" data-co-chu-set="rat-lon" aria-pressed="false">Rất lớn</button>
+      </div>
+      <p class="co-chu__ghi">Chữ to lên ở mọi trang, lần sau mở vẫn giữ nguyên.</p>
+    </div>
+  </div>
   <button class="nhac-btn" type="button" id="nhac" aria-pressed="false" aria-label="Bật nhạc nền" title="Bật nhạc nền">
     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 17.4V6.1l10-2v11.3" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="6.4" cy="17.4" r="2.6" stroke="currentColor" stroke-width="1.4"/><circle cx="16.4" cy="15.4" r="2.6" stroke="currentColor" stroke-width="1.4"/></svg>
   </button>
