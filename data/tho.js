@@ -12,7 +12,7 @@
 window.DATA_THO = [
   {
     id: "anh-co-muon-noi-dieu-gi-voi-em-them",
-    ten: "Anh Có Muốn Nói Điều Gì Với Em Thêm?",
+    ten: "Anh có muốn nói điều gì với em thêm?",
     bai_hat: "3Ryqrb2BTkw",
     bai_hat_ten: "ĐỪNG BẮT ĐẦU TÌNH YÊU NÀY",
     ghi_chu: "",
@@ -47,7 +47,7 @@ window.DATA_THO = [
   },
   {
     id: "anh-co-muon-ve-em",
-    ten: "Anh Có Muốn Vẽ Em?",
+    ten: "Anh có muốn vẽ em?",
     bai_hat: "x11EJ4Im55w",
     bai_hat_ten: "CÁNH CHIM BAY NGANG TRỜI NHẬT THỰC",
     ghi_chu: "",
@@ -119,7 +119,7 @@ window.DATA_THO = [
   },
   {
     id: "buon-the-ky",
-    ten: "Buồn Thế Kỷ",
+    ten: "Buồn thế kỷ",
     bai_hat: "sNaxvg-FMtM",
     bai_hat_ten: "BUỒN THẾ KỶ",
     ghi_chu: "",
@@ -196,7 +196,7 @@ window.DATA_THO = [
   },
   {
     id: "day-di-em",
-    ten: "Dậy Đi Em",
+    ten: "Dậy đi em",
     bai_hat: "l-k_Lj6tWcw",
     bai_hat_ten: "DẬY ĐI EM",
     ghi_chu: "",
@@ -251,7 +251,7 @@ window.DATA_THO = [
   },
   {
     id: "diem-tinh-mot-con-dau",
-    ten: "Diễm Tình Một Cơn Đau",
+    ten: "Diễm tình một cơn đau",
     bai_hat: "",
     bai_hat_ten: "CUỐN HẾT LÁ HỒ MƠ",
     ghi_chu: "",
@@ -330,7 +330,7 @@ window.DATA_THO = [
   },
   {
     id: "dem-chay",
-    ten: "ĐÊM CHÁY",
+    ten: "Đêm cháy",
     bai_hat: "NtVIoJr3co0",
     bai_hat_ten: "ĐÊM CHÁY",
     ghi_chu: "",
@@ -377,7 +377,7 @@ window.DATA_THO = [
   },
   {
     id: "dem-hong-hac",
-    ten: "Đêm Hồng Hạc",
+    ten: "Đêm hồng hạc",
     bai_hat: "5QfccHwT4RA",
     bai_hat_ten: "MÙA CỎ ƯỚT",
     ghi_chu: "",
@@ -427,7 +427,7 @@ window.DATA_THO = [
   },
   {
     id: "dem-va-khoi",
-    ten: "Đêm Và Khói",
+    ten: "Đêm và khói",
     bai_hat: "6pAxUua53Vs",
     bai_hat_ten: "Rót, Rót Nữa Đi",
     ghi_chu: "",
@@ -451,7 +451,7 @@ window.DATA_THO = [
   },
   {
     id: "doa-menh-mang",
-    ten: "Đoá Mênh Mang",
+    ten: "Đoá mênh mang",
     bai_hat: "z1VlLAAKOgI",
     bai_hat_ten: "ĐOÁ MÊNH MAN",
     ghi_chu: "",
@@ -491,7 +491,7 @@ window.DATA_THO = [
   },
   {
     id: "dung-xa-anh-mua-dong",
-    ten: "Đừng Xa Anh Mùa Đông",
+    ten: "Đừng xa anh mùa đông",
     bai_hat: "XJU8xYHPyrg",
     bai_hat_ten: "ĐỪNG XA ANH MÙA ĐÔNG",
     ghi_chu: "",
@@ -525,7 +525,7 @@ window.DATA_THO = [
   },
   {
     id: "duoc-anh-yeu-mot-khac",
-    ten: "Được Anh Yêu Một Khắc",
+    ten: "Được anh yêu một khắc",
     bai_hat: "BjOq_m4GbCQ",
     bai_hat_ten: "ĐƯỢC ANH YÊU MỘT KHẮC",
     ghi_chu: "",
@@ -568,7 +568,7 @@ window.DATA_THO = [
   },
   {
     id: "gia-biet",
-    ten: "Giã Biệt",
+    ten: "Giã biệt",
     bai_hat: "xaCzyPPhsco",
     bai_hat_ten: "GIÃ BIỆT",
     ghi_chu: "",
@@ -604,7 +604,7 @@ window.DATA_THO = [
   },
   {
     id: "hoang-vu-mot-mua-thu",
-    ten: "Hoang Vu Một Mùa Thu",
+    ten: "Hoang vu một mùa thu",
     bai_hat: "GgbWBESpVyw",
     bai_hat_ten: "THU TRÚT LÁ MIỆT MÀI",
     ghi_chu: "",
@@ -648,7 +648,7 @@ window.DATA_THO = [
   },
   {
     id: "ke-thang-nam",
-    ten: "Kệ Tháng Năm Từng Làm Ta Xước Xát",
+    ten: "Kệ tháng năm từng làm ta xước xát",
     bai_hat: "ZyUVETwF9yg",
     bai_hat_ten: "KỆ THÁNG NĂM ĐÃ LÀM TA XƯỚC XÁT",
     ghi_chu: "",
@@ -695,7 +695,7 @@ window.DATA_THO = [
   },
   {
     id: "la-tren-canh-ngu-mo",
-    ten: "Lá Trên Cành Ngủ Mơ",
+    ten: "Lá trên cành ngủ mơ",
     bai_hat: "HELNa6xXZac",
     bai_hat_ten: "LÁ TRÊN CÀNH NGỦ MƠ",
     ghi_chu: "",
@@ -727,7 +727,7 @@ window.DATA_THO = [
   },
   {
     id: "mua-xuan-da-hoa-hong-bong-dem-roi",
-    ten: "Mùa Xuân Đã Hoá Hồng Bóng Đêm Rồi",
+    ten: "Mùa xuân đã hoá hồng bóng đêm rồi",
     bai_hat: "qt5CYhv4Cw4",
     bai_hat_khac: ["FYHCOm0YLkA"],
     bai_hat_ten: "MÙA XUÂN ĐÃ HOÁ HỒNG BÓNG ĐÊM RỒI",
@@ -775,7 +775,7 @@ window.DATA_THO = [
   },
   {
     id: "nhung-ke-mo-doi-qua-mat-kho",
-    ten: "Những Kẻ Mơ Đời Qua Mắt Khổ",
+    ten: "Những kẻ mơ đời qua mắt khổ",
     bai_hat: "I3wn-G1Ks7w",
     bai_hat_ten: "NHỮNG KẺ MƠ ĐỜI QUA MẮT KHỔ",
     ghi_chu: "",
@@ -813,7 +813,7 @@ window.DATA_THO = [
   },
   {
     id: "noi-da-dam",
-    ten: "Nỗi Dã Dầm",
+    ten: "Nỗi dã dầm",
     bai_hat: "V_6FyqEeV5U",
     bai_hat_ten: "SÀI GÒN ĐANG GỐI ĐẦU LÊN TIẾNG SẤM",
     ghi_chu: "",
@@ -841,7 +841,7 @@ window.DATA_THO = [
   },
   {
     id: "noi-ve-mau-xanh",
-    ten: "Nói Về Màu Xanh",
+    ten: "Nói về màu xanh",
     bai_hat: "Q0_wFdnxZdI",
     bai_hat_ten: "NÓI VỀ MÀU XANH",
     ghi_chu: "",
@@ -887,7 +887,7 @@ window.DATA_THO = [
   },
   {
     id: "pho-ha",
-    ten: "Phố Hạ",
+    ten: "Phố hạ",
     bai_hat: "ICIn8MR72ZU",
     bai_hat_ten: "EM VIẾT ĐI, VÀI DÒNG RU NẮNG HẠ",
     ghi_chu: "",
@@ -910,7 +910,7 @@ window.DATA_THO = [
   },
   {
     id: "ru-mua-em-tren-dinh-muon-sau",
-    ten: "Ru Mùa Em Trên Đỉnh Muộn Sầu",
+    ten: "Ru mùa em trên đỉnh muộn sầu",
     bai_hat: "yZUicrexp0o",
     bai_hat_ten: "RU MÙA EM TRÊN ĐỈNH MUỘN SẦU",
     ghi_chu: "",
@@ -967,7 +967,7 @@ window.DATA_THO = [
   },
   {
     id: "ru-nhau-qua-vet-lam-than",
-    ten: "Ru Nhau Qua Vết Lầm Than",
+    ten: "Ru nhau qua vết lầm than",
     bai_hat: "vrWXDpVI8C8",
     bai_hat_ten: "RU NHAU QUA VẾT LẦM THAN",
     ghi_chu: "",
@@ -1021,7 +1021,7 @@ window.DATA_THO = [
   },
   {
     id: "sai-gon-thang-12",
-    ten: "Sài Gòn Tháng 12.",
+    ten: "Sài Gòn tháng 12.",
     bai_hat: "k_Lv06RTj1c",
     bai_hat_ten: "SÀI GÒN, THÁNG 12, TÔI VỀ NGHE CƠN GIÓ ĐỔ DÀI - | DON'T CRY DEAR STRANGERS |",
     ghi_chu: "",
@@ -1101,7 +1101,7 @@ window.DATA_THO = [
   },
   {
     id: "thien-thai-chim-trong-mat",
-    ten: "Thiên Thai Chìm Trong Mắt",
+    ten: "Thiên Thai chìm trong mắt",
     bai_hat: "HIM0Vsq0UY8",
     bai_hat_ten: "THIÊN THAI CHÌM TRONG MẮT",
     ghi_chu: "",
@@ -1192,7 +1192,7 @@ window.DATA_THO = [
   },
   {
     id: "ti-tach-mua",
-    ten: "Tí Tách Mưa",
+    ten: "Tí tách mưa",
     bai_hat: "rGz_AYFTyto",
     bai_hat_ten: "TÍ TÁCH MƯA CHIỀU",
     ghi_chu: "",
@@ -1223,7 +1223,7 @@ window.DATA_THO = [
   },
   {
     id: "toi-buoc-tro-ve-tu-ben-vien-phuong",
-    ten: "Tôi Bước Trở Về Từ Bến Viễn Phương",
+    ten: "Tôi bước trở về từ bến viễn phương",
     bai_hat: "2qXaYVK4aB0",
     bai_hat_ten: "TÔI BƯỚC TRỞ VỀ TỪ BẾN VIỄN PHƯƠNG",
     ghi_chu: "",
@@ -1268,7 +1268,7 @@ window.DATA_THO = [
   },
   {
     id: "trai-tim-hoang-vu",
-    ten: "Trái Tim Hoang Vu",
+    ten: "Trái tim hoang vu",
     bai_hat: "tyXVHHrpG9o",
     bai_hat_ten: "NƠI EM BỒNG BỀNH MỘT TRÁI TIM HOANG VU",
     ghi_chu: "",
@@ -1307,7 +1307,7 @@ window.DATA_THO = [
   },
   {
     id: "vun-sang-hoa",
-    ten: "Vụn Sáng Hoa",
+    ten: "Vụn sáng hoa",
     bai_hat: "4WCMDNRDBug",
     bai_hat_ten: "VỤN SÁNG HOA",
     ghi_chu: "",
@@ -1349,7 +1349,7 @@ window.DATA_THO = [
   },
   {
     id: "yeu-mot-canh-chim-bay",
-    ten: "Yêu Một Cánh Chim Bay",
+    ten: "Yêu một cánh chim bay",
     bai_hat: "l9R2CV5TN4o",
     bai_hat_ten: "YÊU MỘT CÁNH CHIM BAY",
     ghi_chu: "",
