@@ -865,18 +865,10 @@
 
   function capNhatDem() {
     if (!oDem) return;
-    var that = 0, mau = 0;
-    for (var i = 0; i < ds.length; i++) { if (ds[i].mau) mau++; else that++; }
-    if (!that) {
-      /* chưa có lời thật nào: đừng để số 0 đứng trước, trông như trang lỗi */
-      oDem.textContent = mau ? (mau + " câu mẫu của quán") : "";
-      oDem.hidden = !mau;
-      return;
-    }
-    oDem.hidden = false;
-    oDem.textContent = mau
-      ? ("Cây đã có " + that + " lời thật · " + mau + " câu mẫu của quán")
-      : ("Cây đã có " + that + " lời thật");
+    /* một dòng duy nhất: tổng số lời đang treo trên cây, gồm cả câu mẫu của quán lẫn lời khách */
+    var tong = ds.length;
+    oDem.hidden = !tong;
+    oDem.textContent = tong ? (tong + " đã được treo lên Cây Thông Lời Thương") : "";
   }
 
   /* chế độ màn hình: câu hiện lớn ở trên, tự tính thời gian theo độ dài câu */
