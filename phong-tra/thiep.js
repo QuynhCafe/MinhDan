@@ -125,19 +125,10 @@
         ctx.lineTo(RONG / 2 + 60, 800);
         ctx.stroke();
 
-        /* một câu thơ */
-        var t = cauTho(chu);
-        if (t) {
-          ctx.fillStyle = THO;
-          ctx.font = 'italic 400 40px "Cormorant Garamond", Georgia, serif';
-          var dongTho = ngatDong(ctx, t.dong, 820);
-          for (var j = 0; j < dongTho.length; j++) {
-            ctx.fillText(dongTho[j], RONG / 2, 872 + j * 54);
-          }
-          ctx.fillStyle = MUC;
-          ctx.font = '400 24px "Be Vietnam Pro", system-ui, sans-serif';
-          ctx.fillText("— Minh Đan, " + t.nguon, RONG / 2, 970);
-        }
+        /* lời chúc Giáng sinh của quán, thay cho câu thơ */
+        ctx.fillStyle = THO;
+        ctx.font = 'italic 400 46px "Cormorant Garamond", Georgia, serif';
+        ctx.fillText("Chúc mừng Giáng sinh", RONG / 2, 902);
 
         /* mã QR */
         var canhQR = 300;

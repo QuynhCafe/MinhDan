@@ -1205,7 +1205,7 @@
     [".cay-goi-y", "Tap a bauble to read the line inside."],
     [".cay-mo__dong", "Close"],
     [".cay-thiep__title", "Your card"],
-    [".cay-thiep__note", "Your line, a line of Minh Đan's poetry, and a QR code back to the café. Save it to your phone; nothing to print."],
+    [".cay-thiep__note", "Your line, the café's Christmas wish, and a QR code back to the café. Save it to your phone; nothing to print."],
     [".cay-thiep__luu", "Save the card"],
     [".cay-man__ten", "The Tree of Sentences · Phòng Trà 23.12.2026"],
     [".cay-man__goi", "Send a line: quynhcafe.github.io/MinhDan/phong-tra"],
