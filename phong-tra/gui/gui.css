@@ -50,6 +50,17 @@ body.gui-page {
 }
 .gui-nut__o:active { background: #e3d8c4; }
 .gui-nut__o:focus-visible { outline: 2px solid var(--gui-dong); outline-offset: 3px; }
+.gui-qua {
+  max-width: 30rem;
+  margin: 1.2rem auto 0;
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  line-height: 1.55;
+  letter-spacing: 0.02em;
+  color: #e6d3bb;
+  text-align: left;
+}
+
 .gui-ghi {
   max-width: 30rem;
   margin: 1.6rem auto 0;
