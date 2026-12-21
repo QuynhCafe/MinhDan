@@ -84,6 +84,19 @@
   var en = false;
   try { en = localStorage.getItem(KHOA) === "en"; } catch (e) {}
 
+  var audioHuongDan = document.querySelector(".cay-nghe__audio");
+  var nguonVi = audioHuongDan ? audioHuongDan.getAttribute("src") : null;
+  var NGUON_EN = "huong-dan-cay-thong-en.mp3";
+
+  function doiNguonAudio(dungEn) {
+    if (!audioHuongDan || !nguonVi) return;
+    var can = dungEn ? NGUON_EN : nguonVi;
+    if (audioHuongDan.getAttribute("src") === can) return;
+    try { audioHuongDan.pause(); } catch (e) {}
+    audioHuongDan.setAttribute("src", can);
+    try { audioHuongDan.load(); } catch (e) {}
+  }
+
   var goc = new WeakMap();
   var quanSat = null;
   var tieuDeGoc = document.title;
@@ -121,6 +134,7 @@
   function batDauDich() {
     dichTatCa(document.body);
     document.documentElement.lang = "en";
+    doiNguonAudio(true);
     if (tieuDeGoc && TU_DIEN[tieuDeGoc]) document.title = TU_DIEN[tieuDeGoc];
     if (quanSat) return;
     quanSat = new MutationObserver(function () { dichTatCa(document.body); });
@@ -138,6 +152,7 @@
       els[i].removeAttribute("data-goc-ph");
     }
     document.documentElement.lang = "vi";
+    doiNguonAudio(false);
     if (tieuDeGoc) document.title = tieuDeGoc;
   }
 
