@@ -135,6 +135,9 @@
   try { theoLink = (new URLSearchParams(location.search)).get("lang") || ""; } catch (e) {}
   if (theoLink === "en") en = true;
   else if (theoLink === "vi") en = false;
+  if (theoLink === "en" || theoLink === "vi") {
+    try { localStorage.setItem(KHOA, en ? "en" : "vi"); } catch (e) {}
+  }
 
   var THUOC_TINH = ["placeholder", "alt", "aria-label", "title"];
   var goc = new WeakMap();
