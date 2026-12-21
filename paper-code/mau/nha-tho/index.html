@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nguyễn Bích Hà · Ở lại một mình</title>
+<meta name="description" content="Tập thơ Ở lại một mình của Nguyễn Bích Hà. Ba bài đọc được ngay trên trang, tự làm thiệp từ một câu thơ, và cách đặt tập thơ.">
+<meta property="og:type" content="book">
+<meta property="og:title" content="Nguyễn Bích Hà · Ở lại một mình">
+<meta property="og:description" content="Tập thơ tự in, hai trăm cuốn. Ba bài đọc được, và một câu thơ làm thành thiệp.">
+<meta property="og:locale" content="vi_VN">
+<meta name="theme-color" content="#FBF7EE">
+<style>
+  /* ============================================================
+     ĐỔI DA Ở MỘT CHỖ: màu, họ chữ, cỡ chữ và khoảng cách đều nằm
+     trong :root. Sửa :root là cả trang đổi theo.
+     ============================================================ */
+  @font-face{font-family:'EB Garamond';font-style:normal;font-weight:400;font-display:swap;src:url('../../fonts/ebgaramond-vietnamese.woff2') format('woff2');unicode-range:U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;}
+  @font-face{font-family:'EB Garamond';font-style:normal;font-weight:400;font-display:swap;src:url('../../fonts/ebgaramond-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+  @font-face{font-family:'EB Garamond';font-style:italic;font-weight:400;font-display:swap;src:url('../../fonts/ebgaramond-italic-vietnamese.woff2') format('woff2');unicode-range:U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;}
+  @font-face{font-family:'EB Garamond';font-style:italic;font-weight:400;font-display:swap;src:url('../../fonts/ebgaramond-italic-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+  @font-face{font-family:'Archivo';font-style:normal;font-weight:400;font-display:swap;src:url('../../fonts/archivo-vietnamese.woff2') format('woff2');unicode-range:U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;}
+  @font-face{font-family:'Archivo';font-style:normal;font-weight:400;font-display:swap;src:url('../../fonts/archivo-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+
+  :root{
+    /* màu: giấy, mực, một màu son duy nhất */
+    --giay:#FBF7EE; --giay-2:#F4EDDD; --giay-3:#EDE4D0;
+    --muc:#1A1714;
+    --muc-78:rgba(26,23,20,.78); --muc-62:rgba(26,23,20,.62); --muc-46:rgba(26,23,20,.46);
+    --son:#8C3A2B; --son-mo:rgba(140,58,43,.30);
+    --ke:rgba(26,23,20,.15); --ke-2:rgba(26,23,20,.30);
+    /* chữ */
+    --f-than:'EB Garamond',Georgia,'Times New Roman',serif;
+    --f-nhan:'Archivo','Helvetica Neue',Arial,sans-serif;
+    --co-than:19px; --cao-than:1.78;
+    --co-nhan:11px;
+    --co-tho:clamp(1.16rem,2.3vw,1.44rem);
+    --co-h2:clamp(1.62rem,3.4vw,2.42rem);
+    --co-h1:clamp(1.9rem,4.6vw,3.3rem);
+    /* lưới 8px */
+    --s1:8px; --s2:16px; --s3:24px; --s4:32px; --s5:48px; --s6:64px; --s7:96px; --s8:128px;
+    --boc:1120px; --khe:clamp(22px,5vw,56px);
+    --vien:1px solid var(--ke);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;background:var(--giay);color:var(--muc);scroll-behavior:smooth}
+  body{margin:0;background:var(--giay);color:var(--muc);font-family:var(--f-than);font-size:var(--co-than);line-height:var(--cao-than);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit}
+  img{display:block;max-width:100%;height:auto}
+  button{font:inherit;color:inherit}
+  .wrap{width:100%;max-width:var(--boc);margin:0 auto;padding-left:var(--khe);padding-right:var(--khe)}
+  .nhan{font-family:var(--f-nhan);font-size:var(--co-nhan);letter-spacing:.28em;text-transform:uppercase;color:var(--muc-46);margin:0 0 var(--s3)}
+  :focus-visible{outline:2px solid var(--son);outline-offset:3px}
+
+  /* thanh trên */
+  .top{position:sticky;top:0;z-index:20;background:rgba(251,247,238,.93);backdrop-filter:blur(8px);border-bottom:var(--vien)}
+  .top__in{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--s1) var(--s4);padding-top:14px;padding-bottom:13px}
+  .top__ten{font-family:var(--f-nhan);font-size:12px;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;color:var(--muc)}
+  .top__ten span{color:var(--muc-46);letter-spacing:.14em}
+  .top nav{display:flex;gap:clamp(14px,2.6vw,30px);flex-wrap:wrap}
+  .top nav a{font-family:var(--f-nhan);font-size:11px;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;color:var(--muc-62);padding-bottom:2px;border-bottom:1px solid transparent}
+  .top nav a:hover{border-bottom-color:var(--son);color:var(--son)}
+
+  /* 1. mở */
+  .mo{padding:clamp(64px,13vh,132px) 0 clamp(48px,9vh,88px)}
+  .mo .nhan{margin-bottom:clamp(28px,5vh,44px)}
+  .mo h1{font-weight:400;font-size:var(--co-h1);line-height:1.42;letter-spacing:-.004em;margin:0;text-wrap:balance}
+  .mo h1 em{font-style:italic;color:var(--son)}
+  .mo .duoi{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--s1) var(--s3);margin:clamp(32px,5vh,52px) 0 0;padding-top:var(--s3);border-top:var(--vien);font-family:var(--f-nhan);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muc-46)}
+  .mo .duoi b{font-weight:400;color:var(--muc-78)}
+
+  /* 2. dải số */
+  .so-lieu{border-top:var(--vien);border-bottom:var(--vien);background:var(--giay-2)}
+  .so-lieu dl{display:grid;grid-template-columns:repeat(4,1fr);margin:0;padding:clamp(24px,4vh,36px) 0}
+  .so-lieu dl > div{padding:0 clamp(10px,2vw,24px);border-left:var(--vien)}
+  .so-lieu dl > div:first-child{border-left:0;padding-left:0}
+  .so-lieu dt{font-family:var(--f-nhan);font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--muc-46);margin-bottom:6px}
+  .so-lieu dd{margin:0;font-size:clamp(1.5rem,3.4vw,2.1rem);line-height:1.1;font-variant-numeric:lining-nums}
+
+  /* 3. bài thơ + thiệp */
+  .doc{padding:clamp(56px,10vh,104px) 0}
+  .doc__luoi{display:grid;grid-template-columns:1fr;gap:clamp(40px,7vw,72px)}
+  .bai{padding:0 0 clamp(40px,7vh,64px);margin:0 0 clamp(40px,7vh,64px);border-bottom:var(--vien)}
+  .bai:last-of-type{border-bottom:0;margin-bottom:0;padding-bottom:0}
+  .bai__so{font-family:var(--f-nhan);font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--son);margin:0 0 var(--s2)}
+  .bai__ten{font-weight:400;font-style:italic;font-size:clamp(1.05rem,2vw,1.2rem);color:var(--muc-62);margin:0 0 var(--s3)}
+  .tho{margin:0;font-size:var(--co-tho);line-height:2.02}
+  .dong{display:inline;background:none;border:0;padding:1px 2px;margin:0 -2px;font-family:inherit;font-size:inherit;line-height:inherit;color:inherit;text-align:left;cursor:pointer;border-radius:2px;transition:background .2s ease,color .2s ease}
+  .dong:hover{background:rgba(140,58,43,.09);color:var(--son)}
+  .dong[aria-pressed="true"]{background:rgba(140,58,43,.13);color:var(--son)}
+  .chi-dan{font-family:var(--f-nhan);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muc-46);margin:var(--s4) 0 0}
+
+  /* thiệp */
+  .thiep{background:var(--giay-2);border:var(--vien);padding:clamp(20px,3vw,28px);align-self:start}
+  .thiep .nhan{margin-bottom:var(--s2)}
+  .thiep h2{font-weight:400;font-size:1.16rem;line-height:1.5;margin:0 0 var(--s2)}
+  .thiep .huong{font-size:.98rem;line-height:1.66;color:var(--muc-62);margin:0 0 var(--s3)}
+  .thiep canvas{display:block;width:100%;height:auto;border:var(--vien);background:var(--giay)}
+  .cau-chon{font-style:italic;font-size:1.02rem;line-height:1.62;color:var(--muc-78);margin:var(--s3) 0;padding-left:var(--s2);border-left:2px solid var(--son-mo);min-height:1.6em}
+  .nut-son{display:inline-block;width:100%;border:1px solid var(--son);background:var(--son);color:#FBF7EE;font-family:var(--f-nhan);font-size:11px;letter-spacing:.2em;text-transform:uppercase;padding:15px 20px 14px;cursor:pointer;transition:background .25s ease,color .25s ease}
+  .nut-son:hover,.nut-son:focus-visible{background:transparent;color:var(--son)}
+  .nut-son:disabled{background:transparent;color:var(--muc-46);border-color:var(--ke-2);cursor:default}
+  .thiep .ghi{font-family:var(--f-nhan);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muc-46);margin:var(--s2) 0 0;line-height:1.9}
+
+  /* 4. mục lục */
+  .muc-luc{padding:clamp(56px,10vh,104px) 0;border-top:var(--vien);background:var(--giay-2)}
+  .muc-luc h2{font-weight:400;font-size:var(--co-h2);line-height:1.3;margin:0 0 var(--s4)}
+  .ds-muc{list-style:none;margin:0;padding:0;columns:2;column-gap:clamp(28px,5vw,64px)}
+  .ds-muc li{break-inside:avoid;display:grid;grid-template-columns:28px 1fr auto;align-items:baseline;gap:var(--s1);padding:7px 0;border-bottom:1px dotted var(--ke-2);font-size:1rem}
+  .ds-muc .so-muc{font-family:var(--f-nhan);font-size:10px;letter-spacing:.1em;color:var(--muc-46)}
+  .ds-muc .trang{font-family:var(--f-nhan);font-size:10px;letter-spacing:.1em;color:var(--muc-46)}
+  .ds-muc a{text-decoration:none;border-bottom:1px solid var(--son-mo);color:var(--son)}
+  .ds-muc a:hover{border-bottom-color:var(--son)}
+  .ds-muc .mo-doc{font-family:var(--f-nhan);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--son);margin-left:6px}
+
+  /* 5. tập thơ */
+  .tap{padding:clamp(56px,10vh,104px) 0}
+  .tap__luoi{display:grid;grid-template-columns:1fr;gap:clamp(28px,5vw,56px);align-items:start}
+  .anh-khung{margin:0}
+  .anh-khung img{width:100%;border:var(--vien)}
+  .anh-khung figcaption{font-family:var(--f-nhan);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muc-46);margin-top:var(--s2);line-height:1.9}
+  .tap h2{font-weight:400;font-size:var(--co-h2);line-height:1.3;margin:0 0 var(--s3)}
+  .tap p{color:var(--muc-78);margin:0 0 var(--s3)}
+  .tap p:last-child{margin-bottom:0}
+  .tap b{font-weight:400;color:var(--muc);border-bottom:1px solid var(--son-mo)}
+  .di-dau{list-style:none;margin:var(--s4) 0 0;padding:var(--s3) 0 0;border-top:var(--vien)}
+  .di-dau li{display:grid;grid-template-columns:1fr auto;gap:var(--s2);padding:8px 0;font-size:1rem;color:var(--muc-78);border-bottom:1px dotted var(--ke)}
+  .di-dau li:last-child{border-bottom:0}
+  .di-dau .sl{font-family:var(--f-nhan);font-size:11px;letter-spacing:.1em;color:var(--muc)}
+
+  /* 6. tác giả */
+  .tac-gia{padding:clamp(56px,10vh,104px) 0;border-top:var(--vien);background:var(--giay-2)}
+  .tac-gia__luoi{display:grid;grid-template-columns:1fr;gap:clamp(28px,5vw,56px);align-items:start}
+  .tac-gia h2{font-weight:400;font-size:var(--co-h2);line-height:1.3;margin:0 0 var(--s3)}
+  .tac-gia p{color:var(--muc-78);margin:0 0 1.05em}
+  .tac-gia p:last-child{margin-bottom:0}
+  .tac-gia .chu-ky{font-style:italic;color:var(--son);margin-top:var(--s3)}
+
+  /* 7. đã in */
+  .da-in{padding:clamp(48px,8vh,88px) 0;border-top:var(--vien)}
+  .da-in h2{font-weight:400;font-size:var(--co-h2);line-height:1.3;margin:0 0 var(--s4)}
+  .da-in ol{list-style:none;margin:0;padding:0;max-width:760px}
+  .da-in li{display:grid;grid-template-columns:auto 1fr;gap:var(--s3);align-items:baseline;padding:var(--s2) 0;border-bottom:var(--vien)}
+  .da-in li:first-child{border-top:var(--vien)}
+  .da-in .nam{font-family:var(--f-nhan);font-size:11px;letter-spacing:.16em;color:var(--muc-46);min-width:44px}
+  .da-in .noi{font-size:1.06rem}
+  .da-in .noi span{display:block;font-size:.94rem;color:var(--muc-62);margin-top:2px}
+
+  /* 8. đặt */
+  .dat{padding:clamp(56px,10vh,104px) 0 clamp(64px,11vh,120px);border-top:var(--vien);background:var(--giay-3)}
+  .dat__luoi{display:grid;grid-template-columns:1fr;gap:clamp(32px,5vw,64px);align-items:start}
+  .dat h2{font-weight:400;font-size:var(--co-h2);line-height:1.3;margin:0 0 var(--s3)}
+  .dat .gia{font-size:1.12rem;line-height:1.75;color:var(--muc-78);margin:0 0 var(--s3)}
+  .dat .gia b{font-weight:400;color:var(--muc);border-bottom:1px solid var(--son-mo)}
+  .dat .ghi-nho{font-size:.96rem;line-height:1.7;color:var(--muc-62);margin:0}
+  .form{background:var(--giay);border:var(--vien);padding:clamp(20px,3vw,30px)}
+  .truong{margin:0 0 var(--s3)}
+  .truong label{display:block;font-family:var(--f-nhan);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muc-46);margin-bottom:7px}
+  .truong input,.truong textarea{width:100%;border:0;border-bottom:1px solid var(--ke-2);background:transparent;font-family:var(--f-than);font-size:1.02rem;color:var(--muc);padding:6px 0 8px;border-radius:0}
+  .truong input:focus,.truong textarea:focus{outline:0;border-bottom-color:var(--son)}
+  .truong textarea{resize:vertical;min-height:64px}
+  .hai-cot{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3)}
+  .xac-nhan{margin:var(--s3) 0 0;padding:var(--s3);background:rgba(140,58,43,.07);border-left:2px solid var(--son);font-size:.99rem;line-height:1.7;color:var(--muc-78);display:none}
+  .xac-nhan.hien-ra{display:block}
+  .xac-nhan b{font-weight:400;color:var(--muc)}
+
+  footer{border-top:var(--vien);padding:clamp(36px,6vh,56px) 0 clamp(40px,7vh,64px);background:var(--giay)}
+  .foot{display:grid;grid-template-columns:1fr;gap:var(--s4)}
+  .foot p{margin:0;font-size:.98rem;line-height:1.9;color:var(--muc-62)}
+  .foot a{text-decoration:none;border-bottom:1px solid var(--ke-2);padding-bottom:1px}
+  .foot a:hover{border-bottom-color:var(--son);color:var(--son)}
+  .foot .ten{font-style:italic;font-size:1.24rem;color:var(--muc);margin-bottom:6px}
+  .mau{display:block;margin-top:var(--s5);padding-top:var(--s3);border-top:var(--vien);font-family:var(--f-nhan);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muc-46)}
+
+  /* chữ hiện dần */
+  .js .hien{opacity:0;transform:translateY(12px);transition:opacity 1.1s cubic-bezier(.24,.66,.2,1),transform 1.1s cubic-bezier(.24,.66,.2,1)}
+  .js .hien.vao{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    .js .hien{opacity:1;transform:none;transition:none}
+    html{scroll-behavior:auto}
+  }
+
+  @media (max-width:759px){
+    .so-lieu dl{grid-template-columns:1fr 1fr;gap:var(--s3) 0}
+    .so-lieu dl > div:nth-child(3){border-left:0;padding-left:0}
+    .ds-muc{columns:1}
+    .hai-cot{grid-template-columns:1fr}
+  }
+  @media (min-width:760px){
+    .tap__luoi{grid-template-columns:0.92fr 1fr}
+    .tac-gia__luoi{grid-template-columns:0.82fr 1fr}
+    .dat__luoi{grid-template-columns:1fr 0.86fr}
+    .foot{grid-template-columns:1.3fr 1fr 1fr}
+  }
+  @media (min-width:1000px){
+    .doc__luoi{grid-template-columns:minmax(0,1fr) 384px;gap:clamp(48px,5vw,72px)}
+    .thiep{position:sticky;top:calc(56px + var(--s3))}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top__in">
+    <a class="top__ten" href="#mo">Nguyễn Bích Hà <span>· Ở lại một mình</span></a>
+    <nav aria-label="Mục">
+      <a href="#doc">Đọc</a>
+      <a href="#muc-luc">Mục lục</a>
+      <a href="#tap">Tập thơ</a>
+      <a href="#dat">Đặt sách</a>
+    </nav>
+  </div>
+</header>
+
+<!-- 1 -->
+<section class="mo hien" id="mo">
+  <div class="wrap">
+    <p class="nhan">Tập thơ · 2026 · Sài Gòn</p>
+    <h1>Có những buổi chiều không ai gọi,<br>và tôi để yên <em>như thế</em>.</h1>
+    <p class="duoi">
+      <span><b>Nguyễn Bích Hà</b></span>
+      <span>32 bài</span>
+      <span>tự in 200 cuốn</span>
+      <span>có đánh số</span>
+    </p>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="so-lieu hien" aria-label="Tập thơ qua con số">
+  <div class="wrap">
+    <dl>
+      <div><dt>Bài</dt><dd>32</dd></div>
+      <div><dt>Trang</dt><dd>64</dd></div>
+      <div><dt>Cuốn in</dt><dd>200</dd></div>
+      <div><dt>Năm viết</dt><dd>7</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="doc hien" id="doc">
+  <div class="wrap doc__luoi">
+    <div>
+      <p class="nhan">Ba bài trong tập</p>
+
+      <article class="bai" id="bai-1">
+        <p class="bai__so">I · tr. 9</p>
+        <h2 class="bai__ten">Người hàng xóm</h2>
+        <p class="tho">
+          <button type="button" class="dong">Ông cụ bên kia tưới cây mỗi sáng</button><br>
+          <button type="button" class="dong">tưới cả chậu đã lâu không mọc</button><br>
+          <button type="button" class="dong">ông bảo tôi: nó còn sống ở dưới</button><br>
+          <button type="button" class="dong">tôi không cãi</button><br>
+          <button type="button" class="dong">về nhà tưới chậu của mình</button><br>
+          <button type="button" class="dong">cũng đã lâu không mọc</button><br>
+          <button type="button" class="dong">và thấy nhẹ đi một chút</button>
+        </p>
+      </article>
+
+      <article class="bai" id="bai-2">
+        <p class="bai__so">II · tr. 17</p>
+        <h2 class="bai__ten">Chợ sớm</h2>
+        <p class="tho">
+          <button type="button" class="dong">Người bán rau không nhớ tên tôi</button><br>
+          <button type="button" class="dong">nhưng nhớ tôi không ăn hành</button><br>
+          <button type="button" class="dong">mỗi sáng vẫn gói riêng một nhúm</button><br>
+          <button type="button" class="dong">không tính tiền</button><br>
+          <button type="button" class="dong">có những thứ người ta giữ hộ mình</button><br>
+          <button type="button" class="dong">mà mình không biết gọi là gì</button>
+        </p>
+      </article>
+
+      <article class="bai" id="bai-3">
+        <p class="bai__so">III · tr. 26</p>
+        <h2 class="bai__ten">Mùa khô</h2>
+        <p class="tho">
+          <button type="button" class="dong">Tháng Ba, gió thổi từ biển vào</button><br>
+          <button type="button" class="dong">mang theo muối, để lại trên cửa</button><br>
+          <button type="button" class="dong">tôi lau mãi vẫn còn một lớp mỏng</button><br>
+          <button type="button" class="dong">như một cách nhắc rằng mình đang ở đây</button><br>
+          <button type="button" class="dong">đêm xuống, thành phố tắt dần từng ô cửa</button><br>
+          <button type="button" class="dong">tôi để đèn lâu hơn mọi khi</button><br>
+          <button type="button" class="dong">không chờ ai</button><br>
+          <button type="button" class="dong">chỉ là chưa muốn ngủ</button>
+        </p>
+      </article>
+
+      <p class="chi-dan">Bấm vào một câu bất kỳ để làm thiệp</p>
+    </div>
+
+    <!-- thiệp -->
+    <aside class="thiep" id="thiep" aria-label="Làm thiệp từ một câu thơ">
+      <p class="nhan">Thiệp</p>
+      <h2>Một câu thơ, thành tấm thiệp.</h2>
+      <p class="huong">Chọn một câu ở bên trái. Câu đó được đặt lên thiệp 1080×1350, tải về được, đăng Facebook hay Zalo đều vừa.</p>
+      <canvas id="cv" width="1080" height="1350" role="img" aria-label="Thiệp xem trước"></canvas>
+      <p class="cau-chon" id="cauChon">Chưa chọn câu nào.</p>
+      <button class="nut-son" id="tai" type="button" disabled>Tải thiệp</button>
+      <p class="ghi">Ảnh PNG 1080×1350 · làm ngay trong máy, không gửi đi đâu</p>
+    </aside>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="muc-luc hien" id="muc-luc">
+  <div class="wrap">
+    <p class="nhan">Mục lục</p>
+    <h2>Ba mươi hai bài, xếp theo thứ tự in.</h2>
+    <ol class="ds-muc">
+      <li><span class="so-muc">01</span><a href="#bai-1">Người hàng xóm<span class="mo-doc">đọc</span></a><span class="trang">9</span></li>
+      <li><span class="so-muc">02</span><a href="#bai-2">Chợ sớm<span class="mo-doc">đọc</span></a><span class="trang">17</span></li>
+      <li><span class="so-muc">03</span><a href="#bai-3">Mùa khô<span class="mo-doc">đọc</span></a><span class="trang">26</span></li>
+      <li><span class="so-muc">04</span><span>Bàn thờ cũ</span><span class="trang">30</span></li>
+      <li><span class="so-muc">05</span><span>Chị bán vé số</span><span class="trang">32</span></li>
+      <li><span class="so-muc">06</span><span>Cái ghế ngoài hiên</span><span class="trang">34</span></li>
+      <li><span class="so-muc">07</span><span>Đêm không trăng</span><span class="trang">36</span></li>
+      <li><span class="so-muc">08</span><span>Gửi con gái</span><span class="trang">38</span></li>
+      <li><span class="so-muc">09</span><span>Một mình ở lại</span><span class="trang">40</span></li>
+      <li><span class="so-muc">10</span><span>Hàng cây trước cổng trường</span><span class="trang">42</span></li>
+      <li><span class="so-muc">11</span><span>Bữa cơm một người</span><span class="trang">44</span></li>
+      <li><span class="so-muc">12</span><span>Tháng Chạp</span><span class="trang">46</span></li>
+      <li><span class="so-muc">13</span><span>Người đi qua đời tôi</span><span class="trang">48</span></li>
+      <li><span class="so-muc">14</span><span>Hoa sứ rụng</span><span class="trang">50</span></li>
+      <li><span class="so-muc">15</span><span>Căn phòng tầng ba</span><span class="trang">52</span></li>
+      <li><span class="so-muc">16</span><span>Điện thoại lúc mười giờ</span><span class="trang">54</span></li>
+      <li><span class="so-muc">17</span><span>Mẹ chồng</span><span class="trang">56</span></li>
+      <li><span class="so-muc">18</span><span>Chuyến xe cuối</span><span class="trang">58</span></li>
+      <li><span class="so-muc">19</span><span>Mùa mưa tới sớm</span><span class="trang">60</span></li>
+      <li><span class="so-muc">20</span><span>Đứa học trò cũ</span><span class="trang">62</span></li>
+      <li><span class="so-muc">21</span><span>Bức thư không gửi</span><span class="trang">64</span></li>
+      <li><span class="so-muc">22</span><span>Chiều ở lại</span><span class="trang">66</span></li>
+      <li><span class="so-muc">23</span><span>Con mèo hàng xóm</span><span class="trang">68</span></li>
+      <li><span class="so-muc">24</span><span>Vườn sau nhà</span><span class="trang">70</span></li>
+      <li><span class="so-muc">25</span><span>Ngày giỗ</span><span class="trang">72</span></li>
+      <li><span class="so-muc">26</span><span>Câu hỏi của con</span><span class="trang">74</span></li>
+      <li><span class="so-muc">27</span><span>Bến xe miền Tây</span><span class="trang">76</span></li>
+      <li><span class="so-muc">28</span><span>Đồng hồ treo tường</span><span class="trang">78</span></li>
+      <li><span class="so-muc">29</span><span>Người bạn dạy cùng trường</span><span class="trang">80</span></li>
+      <li><span class="so-muc">30</span><span>Bàn tay mẹ</span><span class="trang">82</span></li>
+      <li><span class="so-muc">31</span><span>Sáng chủ nhật</span><span class="trang">84</span></li>
+      <li><span class="so-muc">32</span><span>Ở lại một mình</span><span class="trang">86</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="tap hien" id="tap">
+  <div class="wrap tap__luoi">
+    <figure class="anh-khung">
+      <img src="../../anh/nha-tho/tap-tho.jpg" alt="Cuốn sách mở trên mặt bàn gỗ tối, ánh sáng chiều" width="1400" height="1000" loading="lazy">
+      <figcaption>Ảnh: Aaron Burden · Unsplash</figcaption>
+    </figure>
+    <div>
+      <p class="nhan">Tập thơ</p>
+      <h2>Sáu mươi bốn trang, in hai trăm cuốn.</h2>
+      <p>Tập gồm <b>32 bài</b>, viết trong bảy năm, phần lớn là chuyện nhỏ trong một con hẻm ở quận 4: người hàng xóm tưới cây, chị bán rau ở chợ sớm, mùa khô thổi muối vào cửa.</p>
+      <p>Mình tự in <b>200 cuốn</b>, mỗi cuốn đánh số từ 001 tới 200, tự gói và tự đem ra bưu điện. Giấy trắng ngà 90gsm, bìa mềm, khổ 13×19cm, gáy chỉ.</p>
+      <p>Ba bài đầu đọc được ngay trên trang này. Hai mươi chín bài còn lại phải mở sách, vì mình muốn bạn đọc trên giấy.</p>
+      <ul class="di-dau">
+        <li><span>Gửi bưu điện cho người đặt</span><span class="sl">72 cuốn</span></li>
+        <li><span>Bán ở ba buổi đọc ở Sài Gòn</span><span class="sl">40 cuốn</span></li>
+        <li><span>Tặng học sinh cũ của mình</span><span class="sl">30 cuốn</span></li>
+        <li><span>Còn trong thùng ở nhà</span><span class="sl">58 cuốn</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="tac-gia hien" id="tac-gia">
+  <div class="wrap tac-gia__luoi">
+    <figure class="anh-khung">
+      <img src="../../anh/nha-tho/thu-vien.jpg" alt="Kệ sách cũ cao, thang gỗ dựa vào kệ" width="1000" height="1250" loading="lazy">
+      <figcaption>Ảnh: Rey Seven · Unsplash</figcaption>
+    </figure>
+    <div>
+      <p class="nhan">Về tác giả</p>
+      <h2>Mình dạy văn, và viết vào buổi tối.</h2>
+      <p>Mình tên Nguyễn Bích Hà, sinh năm 1979, dạy văn ở một trường cấp hai trong thành phố. Ngày thì nói nhiều, tối về chỉ muốn ngồi yên, nên thơ ra đời vào khoảng chín giờ tới mười một giờ.</p>
+      <p>Mình không viết trên máy. Mỗi bài viết tay vào một cuốn vở, sai thì gạch, không xoá, nên bản thảo nào cũng có vết. Khi đủ ba mươi bài mới đánh máy một lần.</p>
+      <p>Tập này tự in, tự gói, tự đem ra bưu điện, nên nếu trong đó có chỗ nào sai thì cũng là mình sai.</p>
+      <p class="chu-ky">Bạn đọc thấy mình trong đó thì đã đủ, không thấy cũng không sao.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="da-in hien" id="da-in">
+  <div class="wrap">
+    <p class="nhan">Đã in ở đâu</p>
+    <h2>Chín bài đã lên báo, trước khi thành sách.</h2>
+    <ol>
+      <li><span class="nam">2021</span><span class="noi">Tạp chí Chữ Nghĩa<span>ba bài: Người hàng xóm, Chợ sớm, Mùa khô</span></span></li>
+      <li><span class="nam">2022</span><span class="noi">Tuyển Thơ Mười Người<span>một bài: Bàn thờ cũ</span></span></li>
+      <li><span class="nam">2024</span><span class="noi">Báo Sáng Chủ Nhật<span>một bài: Bến xe miền Tây</span></span></li>
+      <li><span class="nam">2025</span><span class="noi">Trang thơ của trường<span>bốn bài, in trong tập nội bộ 20 năm</span></span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="dat hien" id="dat">
+  <div class="wrap dat__luoi">
+    <div>
+      <p class="nhan">Đặt sách</p>
+      <h2>Một cuốn 180.000 đ, mình gói và gửi trong ba ngày.</h2>
+      <p class="gia">Giá <b>180.000 đ</b> một cuốn. Gửi bưu điện toàn quốc <b>25.000 đ</b>, từ ba cuốn trở lên mình chịu tiền gửi. Chuyển khoản sau khi nhận sách cũng được.</p>
+      <p class="ghi-nho">Điền tên và địa chỉ, mình trả lời trong ngày để xác nhận. Không cần tạo tài khoản, không lưu thẻ.</p>
+    </div>
+    <form class="form" id="formDat" novalidate>
+      <div class="truong">
+        <label for="f-ten">Tên người nhận</label>
+        <input id="f-ten" name="ten" type="text" autocomplete="name" required placeholder="Nguyễn Thu Hà">
+      </div>
+      <div class="truong">
+        <label for="f-lien-he">Email hoặc số điện thoại</label>
+        <input id="f-lien-he" name="lienhe" type="text" autocomplete="email" required placeholder="ban@email.com">
+      </div>
+      <div class="hai-cot">
+        <div class="truong">
+          <label for="f-so">Số cuốn</label>
+          <input id="f-so" name="so" type="number" min="1" max="20" value="1" required>
+        </div>
+        <div class="truong">
+          <label for="f-tinh">Tỉnh / thành</label>
+          <input id="f-tinh" name="tinh" type="text" autocomplete="address-level1" placeholder="TP.HCM">
+        </div>
+      </div>
+      <div class="truong">
+        <label for="f-dia-chi">Địa chỉ nhận</label>
+        <textarea id="f-dia-chi" name="diachi" rows="2" autocomplete="street-address" placeholder="Số nhà, đường, phường, quận"></textarea>
+      </div>
+      <button class="nut-son" type="submit">Gửi đơn đặt</button>
+      <p class="xac-nhan" id="xacNhan" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <p class="ten">Nguyễn Bích Hà</p>
+        <p>Người viết thơ, dạy văn ở Sài Gòn.<br><a href="mailto:bichha@nguoiviet.vn">bichha@nguoiviet.vn</a> · 0908 000 431</p>
+      </div>
+      <div>
+        <p><a href="#doc">Ba bài đọc được</a><br><a href="#muc-luc">Mục lục 32 bài</a><br><a href="#dat">Đặt tập thơ</a></p>
+      </div>
+      <div>
+        <p>Tập thơ tự in, 200 cuốn có đánh số. Không bán trên sàn, chỉ bán ở đây và ở ba buổi đọc.</p>
+      </div>
+    </div>
+    <p style="margin-top:var(--s5);font-size:.94rem;color:var(--muc-62)">© 2026 Nguyễn Bích Hà. Bài trong trang này là của tác giả.</p>
+    <span class="mau">Trang mẫu do Paper &amp; Code làm. Nội dung là ví dụ.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var d=document.documentElement;
+  d.classList.add('js');
+
+  /* chữ hiện dần */
+  var items=document.querySelectorAll('.hien');
+  if(!('IntersectionObserver' in window)){
+    for(var i=0;i<items.length;i++) items[i].classList.add('vao');
+  } else {
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('vao'); io.unobserve(e.target); } });
+    },{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+    for(var j=0;j<items.length;j++) io.observe(items[j]);
+  }
+
+  /* ---------- làm thiệp ---------- */
+  var cv=document.getElementById('cv'), ctx=cv.getContext('2d');
+  var nutTai=document.getElementById('tai'), oCau=document.getElementById('cauChon');
+  var W=1080, H=1350;
+  var cauDangChon='';
+  var GIAP='#FBF7EE', MUC='#1A1714', SON='#8C3A2B';
+  var KHUNG=52, RONG=880;
+
+  function doiMau(a){ return 'rgba(26,23,20,'+a+')'; }
+
+  function bocDong(text, maxW){
+    var tu=text.split(' '), dong=[], cur='';
+    for(var i=0;i<tu.length;i++){
+      var thu=cur? cur+' '+tu[i] : tu[i];
+      if(ctx.measureText(thu).width>maxW && cur){ dong.push(cur); cur=tu[i]; }
+      else cur=thu;
+    }
+    if(cur) dong.push(cur);
+    return dong;
+  }
+
+  /* chọn cỡ chữ lớn nhất mà dòng cuối không còn một chữ lẻ */
+  function chiaDong(text){
+    var co=[68,62,56,50,46,42];
+    for(var i=0;i<co.length;i++){
+      ctx.font='italic 400 '+co[i]+'px "EB Garamond", Georgia, serif';
+      var d=bocDong(text,RONG);
+      var le=d[d.length-1].split(' ').length;
+      if(d.length===1 || le>=2 || i===co.length-1) return {co:co[i], dong:d};
+    }
+  }
+
+  function ve(){
+    ctx.clearRect(0,0,W,H);
+    ctx.fillStyle=GIAP; ctx.fillRect(0,0,W,H);
+
+    ctx.strokeStyle=doiMau(.22); ctx.lineWidth=2;
+    ctx.strokeRect(KHUNG,KHUNG,W-KHUNG*2,H-KHUNG*2);
+
+    /* con dấu son */
+    ctx.save();
+    ctx.translate(W-KHUNG-96,H-KHUNG-96);
+    ctx.rotate(-.06);
+    ctx.strokeStyle=SON; ctx.lineWidth=3;
+    ctx.strokeRect(0,0,72,72);
+    ctx.fillStyle=SON;
+    ctx.font='400 30px Archivo, sans-serif';
+    ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.fillText('BH',36,38);
+    ctx.restore();
+
+    /* câu thơ */
+    ctx.fillStyle=MUC;
+    ctx.textAlign='center'; ctx.textBaseline='middle';
+    var ch=chiaDong(cauDangChon||'Một câu thơ, thành tấm thiệp.');
+    ctx.font='italic 400 '+ch.co+'px "EB Garamond", Georgia, serif';
+    var dong=ch.dong;
+    var lh=ch.co*1.46;
+    var y0=H*0.43-(dong.length-1)*lh/2;
+    for(var k=0;k<dong.length;k++) ctx.fillText(dong[k], W/2, y0+k*lh);
+
+    var yG=y0+(dong.length-1)*lh+lh*0.95;
+    ctx.strokeStyle=SON; ctx.lineWidth=3;
+    ctx.beginPath(); ctx.moveTo(W/2-30,yG); ctx.lineTo(W/2+30,yG); ctx.stroke();
+
+    ctx.fillStyle=doiMau(.88);
+    ctx.font='400 23px Archivo, sans-serif';
+    if('letterSpacing' in ctx) ctx.letterSpacing='7px';
+    ctx.fillText('NGUYỄN BÍCH HÀ', W/2, yG+58);
+    if('letterSpacing' in ctx) ctx.letterSpacing='0px';
+    ctx.fillStyle=doiMau(.62);
+    ctx.font='italic 400 27px "EB Garamond", Georgia, serif';
+    ctx.fillText('Ở lại một mình · 2026', W/2, yG+102);
+  }
+
+  function chon(el){
+    var ds=document.querySelectorAll('.dong');
+    for(var i=0;i<ds.length;i++) ds[i].setAttribute('aria-pressed','false');
+    el.setAttribute('aria-pressed','true');
+    cauDangChon=el.textContent.trim();
+    oCau.textContent='“'+cauDangChon+'”';
+    nutTai.disabled=false;
+    ve();
+    if(window.innerWidth<1000){
+      document.getElementById('thiep').scrollIntoView({behavior:'smooth',block:'center'});
+    }
+  }
+
+  var dongs=document.querySelectorAll('.dong');
+  for(var n=0;n<dongs.length;n++){
+    dongs[n].addEventListener('click',function(){ chon(this); });
+  }
+
+  nutTai.addEventListener('click',function(){
+    var a=document.createElement('a');
+    a.href=cv.toDataURL('image/png');
+    a.download='thiep-nguyen-bich-ha.png';
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ a.remove(); },1500);
+  });
+
+  if(document.fonts && document.fonts.ready){
+    document.fonts.ready.then(function(){ ve(); });
+  } else { ve(); }
+
+  /* ---------- đặt sách ---------- */
+  var form=document.getElementById('formDat'), xn=document.getElementById('xacNhan');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var ten=document.getElementById('f-ten').value.trim();
+    var lh=document.getElementById('f-lien-he').value.trim();
+    var so=parseInt(document.getElementById('f-so').value,10)||1;
+    var tinh=document.getElementById('f-tinh').value.trim();
+    if(!ten||!lh){ xn.className='xac-nhan hien-ra'; xn.textContent='Còn thiếu tên hoặc cách liên lạc. Điền giúp mình hai chỗ đó.'; return; }
+    var ship = so>=3 ? 0 : 25000;
+    var tong = so*180000+ship;
+    var dinh = tong.toLocaleString('vi-VN');
+    xn.className='xac-nhan hien-ra';
+    xn.innerHTML='Đã nhận đơn của <b>'+ten.replace(/[<>&]/g,'')+'</b>: <b>'+so+' cuốn</b>'+
+      (tinh? ' về '+tinh.replace(/[<>&]/g,'') : '')+'. Tổng <b>'+dinh+' đ</b>'+
+      (ship? ' (gồm 25.000 đ tiền gửi)' : ' (mình chịu tiền gửi)')+
+      '. Mình sẽ liên lạc trong ngày để xác nhận địa chỉ và số tài khoản.';
+  });
+})();
+</script>
+</body>
+</html>
