@@ -226,17 +226,33 @@
   var audio = document.getElementById("cay-giai-dieu-audio");
   if (!audio) return;
   audio.volume = 0.18;
-  var daChay = false;
-  function thu() {
-    if (daChay || !audio.paused) return;
+  var daCoTieng = false;
+
+  function phat() {
     var p = audio.play();
-    if (p && p.then) {
-      p.then(function () { daChay = true; }).catch(function () {});
-    } else { daChay = true; }
+    if (p && p.catch) { p.catch(function () {}); }
+    return p;
   }
-  thu();
-  ["pointerdown", "touchstart", "keydown", "scroll", "click"].forEach(function (ev) {
-    window.addEventListener(ev, function () { if (!daChay) thu(); }, { passive: true });
+
+  function batTieng() {
+    if (daCoTieng) return;
+    audio.muted = false;
+    daCoTieng = true;
+    if (audio.paused) { phat(); }
+  }
+
+  var p = phat();
+  if (p && p.then) {
+    p.then(function () { daCoTieng = true; }).catch(function () {
+      audio.muted = true;
+      phat();
+    });
+  } else {
+    daCoTieng = true;
+  }
+
+  ["pointerdown", "touchstart", "touchend", "keydown", "click", "scroll"].forEach(function (ev) {
+    window.addEventListener(ev, batTieng, { passive: true });
   });
 })();
 </script>
