@@ -9,99 +9,147 @@
 <meta property="og:title" content="Paper &amp; Code">
 <meta property="og:description" content="Trang đẹp để người ta tin. Công năng đúng để người ta mua.">
 <meta property="og:locale" content="vi_VN">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&amp;family=Be+Vietnam+Pro:wght@300;400;500&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 <style>
   :root{
-    --giay:#f7f3ea;
-    --giay-2:#efe8db;
-    --muc:#1f1b17;
-    --muc-nhat:#5d554c;
-    --dong:#d9cfbe;
-    --nhan:#7c3f2c;
-    --serif:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,'Times New Roman',serif;
-    --sans:system-ui,-apple-system,'Be Vietnam Pro','Segoe UI',sans-serif;
+    --giay:#F5F2EA;
+    --giay-2:#EDE8DC;
+    --muc:#1C1B19;
+    --muc-nhat:#6B655C;
+    --dong:#D8D1C2;
+    --nhan:#A2603F;
+    --serif:'Lora',Georgia,'Times New Roman',serif;
+    --sans:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',sans-serif;
+    --mono:'IBM Plex Mono','Be Vietnam Pro',ui-monospace,'Courier New',monospace;
   }
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
   body{
     margin:0;background:var(--giay);color:var(--muc);
-    font-family:var(--sans);font-size:17px;line-height:1.65;
+    font-family:var(--sans);font-size:17px;line-height:1.72;font-weight:400;
     -webkit-font-smoothing:antialiased;
   }
+  body::before{
+    content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:.045;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+    background-size:220px 220px;
+  }
   a{color:inherit}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  .wrap{width:100%;max-width:1140px;margin:0 auto;padding-left:clamp(20px,5vw,64px);padding-right:clamp(20px,5vw,64px)}
+
   header.top{border-bottom:1px solid var(--dong)}
-  .top__in{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:22px 0}
-  .mark{font-family:var(--serif);font-size:1.35rem;letter-spacing:.01em;margin:0;font-weight:600}
+  .top__in{display:flex;align-items:baseline;justify-content:space-between;gap:20px;padding-top:26px;padding-bottom:26px}
+  .mark{font-family:var(--serif);font-size:1.3rem;font-weight:500;letter-spacing:.01em;margin:0;line-height:1}
   .mark span{color:var(--nhan)}
-  nav.menu{display:flex;gap:18px;font-size:.85rem;letter-spacing:.04em;text-transform:uppercase}
-  nav.menu a{text-decoration:none;color:var(--muc-nhat)}
-  nav.menu a:hover{color:var(--muc)}
-  @media (max-width:640px){ nav.menu{display:none} }
+  nav.menu{display:flex;gap:26px;font-family:var(--mono);font-size:11px;letter-spacing:.15em;text-transform:uppercase}
+  nav.menu a{text-decoration:none;color:var(--muc-nhat);padding-bottom:3px;border-bottom:1px solid transparent}
+  nav.menu a:hover{color:var(--muc);border-bottom-color:var(--nhan)}
+  @media (max-width:680px){ nav.menu{display:none} }
 
-  .hero{padding:74px 0 56px}
-  .hero h1{
-    font-family:var(--serif);font-weight:600;
-    font-size:clamp(2.1rem,6.4vw,3.6rem);line-height:1.12;margin:0 0 22px;letter-spacing:-.01em;
-  }
-  .hero p{max-width:36rem;color:var(--muc-nhat);font-size:1.06rem;margin:0 0 14px}
-  .hero .sao{margin:0;color:var(--muc);font-size:1.06rem}
+  section{padding-top:clamp(44px,4.8vw,60px);padding-bottom:clamp(44px,4.8vw,60px);border-top:1px solid var(--dong)}
+  section.hero{border-top:0;padding-top:clamp(56px,7vw,104px);padding-bottom:clamp(48px,5.4vw,72px)}
+
+  h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.01em}
+  h1{font-size:clamp(2rem,4.4vw,3.1rem);line-height:1.16;margin:0 0 30px;max-width:56rem}
+  h2{font-size:clamp(1.55rem,3.4vw,2.3rem);line-height:1.22;margin:0 0 16px;max-width:26ch}
+  h3{font-size:1.08rem;line-height:1.4;margin:0 0 6px;font-weight:500}
+  p{margin:0 0 14px}
+  .dan{color:var(--muc-nhat);max-width:32rem;font-size:1rem;margin:0 0 8px}
+
+  .hero p{max-width:33rem;color:var(--muc-nhat);font-size:1.06rem}
+  .hero p.sao{color:var(--muc)}
   .nut{
-    display:inline-block;margin-top:26px;padding:13px 24px;border-radius:999px;
-    background:var(--muc);color:var(--giay);text-decoration:none;
-    font-size:.86rem;letter-spacing:.1em;text-transform:uppercase;
+    display:inline-flex;align-items:baseline;gap:12px;margin-top:34px;
+    font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+    text-decoration:none;color:var(--muc);border-bottom:1px solid var(--muc);padding-bottom:7px;
   }
-  .nut--vien{background:transparent;color:var(--muc);border:1px solid var(--muc)}
+  .nut::after{content:"\2192";color:var(--nhan);font-size:14px;line-height:1}
+  .nut:hover{color:var(--nhan);border-bottom-color:var(--nhan)}
 
-  section{padding:54px 0;border-top:1px solid var(--dong)}
-  h2{
-    font-family:var(--serif);font-weight:600;font-size:clamp(1.5rem,4vw,2.1rem);
-    margin:0 0 8px;letter-spacing:-.01em;
+  /* Chúng tôi làm gì: cột trần, ngăn bằng đường kẻ dọc */
+  .luoi4{display:grid;gap:0;margin-top:44px}
+  .luoi4 > div{padding:0 0 0 26px;border-left:1px solid var(--dong)}
+  .luoi4 > div:first-child{padding-left:0;border-left:0}
+  .luoi4 h3{font-size:1.05rem}
+  .luoi4 p{margin:0;color:var(--muc-nhat);font-size:.94rem;line-height:1.62}
+  @media (min-width:880px){ .luoi4{grid-template-columns:repeat(4,1fr)} }
+  @media (max-width:879px){
+    .luoi4 > div{padding:20px 0 0;border-left:0;border-top:1px solid var(--dong)}
+    .luoi4 > div:first-child{border-top:0;padding-top:0}
   }
-  .dan{color:var(--muc-nhat);margin:0 0 32px;max-width:34rem}
 
-  .luoi{display:grid;gap:20px}
-  @media (min-width:720px){ .luoi--2{grid-template-columns:1fr 1fr} .luoi--4{grid-template-columns:repeat(4,1fr)} }
-  .the{background:var(--giay-2);border:1px solid var(--dong);border-radius:14px;padding:22px}
-  .the h3{font-family:var(--serif);font-size:1.12rem;margin:0 0 8px;font-weight:600}
-  .the p{margin:0;color:var(--muc-nhat);font-size:.95rem}
+  /* Đã làm: ảnh dán so le */
+  .viec{display:grid;gap:0 24px;margin-top:46px}
+  .viec a{text-decoration:none;display:block;color:inherit}
+  .viec img{display:block;width:100%;height:auto;border:1px solid var(--dong);background:#fff}
+  .viec .ten{
+    display:block;margin:16px 0 7px;font-family:var(--mono);font-size:11.5px;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--muc);
+  }
+  .viec p{margin:0;color:var(--muc-nhat);font-size:.93rem;line-height:1.62;max-width:36ch}
+  .viec a:hover img{border-color:var(--nhan)}
+  .viec a:hover .ten{color:var(--nhan)}
+  @media (min-width:880px){
+    .viec{grid-template-columns:repeat(12,1fr)}
+    .viec a:nth-child(1){grid-column:1 / 6;grid-row:1}
+    .viec a:nth-child(2){grid-column:7 / 12;grid-row:1;margin-top:86px}
+    .viec a:nth-child(3){grid-column:4 / 10;grid-row:2;margin-top:64px}
+  }
+  @media (max-width:879px){
+    .viec a{margin-top:40px}
+    .viec a:first-child{margin-top:0}
+  }
 
-  .viec{display:grid;gap:26px}
-  @media (min-width:760px){ .viec{grid-template-columns:repeat(3,1fr)} }
-  .viec a{text-decoration:none;display:block}
-  .viec img{width:100%;height:auto;display:block;border:1px solid var(--dong);border-radius:10px;background:#fff}
-  .viec h3{font-family:var(--serif);font-size:1.1rem;margin:14px 0 4px}
-  .viec p{margin:0;color:var(--muc-nhat);font-size:.92rem}
+  /* Giá: cột trần, ngăn bằng đường kẻ dọc */
+  .gia{display:grid;gap:0;margin-top:46px}
+  .goi{padding:0 0 0 26px;border-left:1px solid var(--dong)}
+  .goi:first-child{padding-left:0;border-left:0}
+  .goi h3{font-size:1.04rem;margin:0 0 12px}
+  .goi--chinh h3::after{content:"";display:block;width:20px;height:1px;background:var(--nhan);margin-top:9px}
+  .goi .so{font-family:var(--mono);font-size:1.28rem;line-height:1.2;margin:0 0 6px;letter-spacing:-.01em}
+  .goi .so small{font-size:.7rem;color:var(--muc-nhat);letter-spacing:0}
+  .goi .mo{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muc-nhat);margin:0 0 18px}
+  .goi ul{list-style:none;margin:0;padding:0;font-size:.9rem;line-height:1.6;color:var(--muc-nhat)}
+  .goi li{position:relative;padding-left:15px;margin:0 0 9px}
+  .goi li::before{content:"";position:absolute;left:0;top:.72em;width:7px;height:1px;background:var(--dong)}
+  @media (min-width:900px){ .gia{grid-template-columns:repeat(4,1fr)} }
+  @media (max-width:899px){
+    .goi{padding:24px 0 0;border-left:0;border-top:1px solid var(--dong)}
+    .goi:first-child{border-top:0;padding-top:0}
+  }
+  .ghichu{margin-top:44px;padding-top:26px;border-top:1px solid var(--dong);max-width:62ch}
+  .ghichu p{margin:0 0 9px;font-size:.9rem;line-height:1.65;color:var(--muc-nhat)}
 
-  .gia{display:grid;gap:20px}
-  @media (min-width:860px){ .gia{grid-template-columns:repeat(4,1fr)} }
-  .goi{border:1px solid var(--dong);border-radius:14px;padding:22px;background:#fff}
-  .goi--chinh{background:var(--giay-2)}
-  .goi h3{font-family:var(--serif);font-size:1.1rem;margin:0 0 4px}
-  .goi .so{font-family:var(--serif);font-size:1.55rem;margin:0 0 2px}
-  .goi .so small{font-size:.7rem;color:var(--muc-nhat);font-family:var(--sans)}
-  .goi .mo{margin:0 0 14px;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muc-nhat)}
-  .goi ul{margin:0;padding-left:18px;font-size:.92rem;color:var(--muc-nhat)}
-  .goi li{margin:0 0 6px}
-  .ghichu{margin-top:26px;font-size:.9rem;color:var(--muc-nhat)}
-  .ghichu p{margin:0 0 6px}
-
-  ol.buoc{list-style:none;margin:0;padding:0;counter-reset:b}
-  ol.buoc li{counter-increment:b;position:relative;padding:0 0 22px 46px;border-left:1px solid var(--dong);margin-left:14px}
-  ol.buoc li:last-child{border-left-color:transparent;padding-bottom:0}
+  /* Quy trình: 01 02 03 04 bằng mono */
+  ol.buoc{list-style:none;margin:44px 0 0;padding:0;counter-reset:b}
+  ol.buoc li{counter-increment:b;display:grid;grid-template-columns:58px 1fr;gap:0 22px;padding:26px 0;border-top:1px solid var(--dong)}
+  ol.buoc li:last-child{border-bottom:1px solid var(--dong)}
   ol.buoc li::before{
-    content:counter(b);position:absolute;left:-15px;top:0;width:30px;height:30px;border-radius:50%;
-    background:var(--giay);border:1px solid var(--muc);display:flex;align-items:center;justify-content:center;
-    font-size:.82rem;font-family:var(--sans);
+    content:counter(b,decimal-leading-zero);grid-column:1;grid-row:1;
+    font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--nhan);padding-top:5px;
   }
-  ol.buoc h3{font-family:var(--serif);font-size:1.05rem;margin:0 0 4px}
-  ol.buoc p{margin:0;color:var(--muc-nhat);font-size:.95rem}
+  ol.buoc h3{grid-column:2;grid-row:1}
+  ol.buoc p{grid-column:2;grid-row:2;margin:0;color:var(--muc-nhat);font-size:.95rem;line-height:1.65;max-width:52ch}
+  @media (max-width:600px){ ol.buoc li{grid-template-columns:30px 1fr;gap:0 14px} }
 
-  .lienhe{display:grid;gap:28px}
-  @media (min-width:760px){ .lienhe{grid-template-columns:1fr 1fr} }
-  .lienhe .to{font-family:var(--serif);font-size:1.4rem;margin:0 0 10px}
-  .lienhe a{color:var(--nhan);text-decoration:none;border-bottom:1px solid currentColor}
-  footer{border-top:1px solid var(--dong);padding:26px 0 40px;color:var(--muc-nhat);font-size:.86rem}
-  footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  /* Liên hệ */
+  .lienhe{display:grid;gap:0;margin-top:40px}
+  .lienhe .to{font-family:var(--serif);font-size:1.24rem;font-weight:500;margin:0 0 14px}
+  .lienhe p{color:var(--muc-nhat);font-size:.97rem;max-width:34ch}
+  .lienhe a{color:var(--nhan);text-decoration:none;border-bottom:1px solid rgba(162,96,63,.45);padding-bottom:1px}
+  .lienhe a:hover{border-bottom-color:var(--nhan)}
+  @media (min-width:780px){
+    .lienhe{grid-template-columns:1fr 1fr}
+    .lienhe > div:last-child{border-left:1px solid var(--dong);padding-left:44px}
+  }
+  @media (max-width:779px){
+    .lienhe > div:last-child{border-top:1px solid var(--dong);margin-top:32px;padding-top:32px}
+  }
+
+  footer{border-top:1px solid var(--dong);padding:30px 0 44px}
+  footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muc-nhat)}
 </style>
 </head>
 <body>
@@ -130,20 +178,20 @@
   <section class="wrap">
     <h2>Chúng tôi làm gì</h2>
     <p class="dan">Bốn loại việc, làm từ một bộ khung đã dựng kỹ, nên nhanh mà vẫn riêng.</p>
-    <div class="luoi luoi--4">
-      <div class="the">
+    <div class="luoi4">
+      <div>
         <h3>Hồ sơ nghề</h3>
         <p>Cho người viết, người vẽ, nhiếp ảnh, nhạc sĩ. Khoe tác phẩm, kể câu chuyện, nhận lời nhắn.</p>
       </div>
-      <div class="the">
+      <div>
         <h3>Bán hàng</h3>
         <p>Danh mục, giỏ, thanh toán, quản lý đơn, email xác nhận. Khách đặt được mà mình không phải trả lời từng tin.</p>
       </div>
-      <div class="the">
+      <div>
         <h3>Đặt lịch &amp; đặt may</h3>
         <p>Form theo nhu cầu: chọn giờ, chọn kiểu, gửi số đo, cọc trước. Có xác nhận tự động.</p>
       </div>
-      <div class="the">
+      <div>
         <h3>Hệ thống doanh nghiệp</h3>
         <p>Nhiều chi nhánh, quản lý hàng, tài khoản nhân viên, báo cáo, nối với máy bán hàng.</p>
       </div>
@@ -156,17 +204,17 @@
     <div class="viec">
       <a href="https://quynhcafe.github.io/MinhDan/" target="_blank" rel="noopener">
         <img src="anh/quynh-cafe.jpg" alt="Trang chủ Quỳnh Cafe" width="640" height="420" loading="lazy">
-        <h3>Quỳnh Cafe</h3>
+        <span class="ten">Quỳnh Cafe</span>
         <p>Quán cà phê online: thơ, nhạc, đêm nhạc, và một cây thông nhận lời chúc của khách.</p>
       </a>
       <a href="https://quynhcafe.github.io/between-the-lines/" target="_blank" rel="noopener">
         <img src="anh/between-the-lines.jpg" alt="Trang Between The Lines" width="640" height="420" loading="lazy">
-        <h3>Between The Lines</h3>
+        <span class="ten">Between The Lines</span>
         <p>Trang thơ và nhạc phổ thơ: đọc, nghe, và đi theo từng tập thơ.</p>
       </a>
       <a href="https://quynhcafe.github.io/MinhDan/phong-tra/" target="_blank" rel="noopener">
         <img src="anh/cay-thong.jpg" alt="Trang Cây Thông Lời Thương" width="640" height="420" loading="lazy">
-        <h3>Cây Thông Lời Thương</h3>
+        <span class="ten">Cây Thông Lời Thương</span>
         <p>Trang sự kiện Giáng sinh: khách gửi lời chúc, lời hiện lên cây trong vài giây.</p>
       </a>
     </div>
