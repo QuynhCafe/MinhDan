@@ -55,12 +55,6 @@
   <header class="cay-head" id="cay-head">
     <p class="cay-kicker">Phòng Trà · 21:00 ngày 23.12.2026 và đêm 25.12.2026</p>
     <h1 class="cay-title">Cây Thông Lời Thương</h1>
-    <div class="cay-giai-dieu__o">
-      <button class="cay-giai-dieu" type="button" id="cay-giai-dieu" aria-pressed="false" aria-label="Bật giai điệu Giáng sinh">
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.4a5.6 5.6 0 0 0-5.6 5.6v3.2l-1.5 3a1 1 0 0 0 .9 1.45h12.4a1 1 0 0 0 .9-1.45l-1.5-3V9A5.6 5.6 0 0 0 12 3.4Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M10.2 19.1a1.9 1.9 0 0 0 3.6 0" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
-        <span>(Bấm vào đây để nghe giai điệu Giáng sinh.)</span>
-      </button>
-    </div>
     <div class="cay-moi" id="cay-moi">
       <p class="cay-moi__muc">QUỲNH CAFE · GIAN ĐÊM &amp; PHÒNG TRÀ</p>
       <p class="cay-moi__muc">CÂY THÔNG LỜI THƯƠNG</p>
@@ -81,7 +75,7 @@
       <p class="cay-moi__muc">CÁCH GỬI LỜI THƯƠNG TRÊN CÂY THÔNG</p>
       <div class="cay-nghe">
         <p class="cay-nghe__nhan">Bấm vào đây để nghe bản đọc.</p>
-        <audio class="cay-nghe__audio" controls preload="none" src="huong-dan-cay-thong-nam.mp3">Trình duyệt của bạn không phát được đoạn thu này. Phần hướng dẫn bằng chữ ở ngay bên dưới.</audio>
+        <audio class="cay-nghe__audio" controls preload="none" src="huong-dan-cay-thong-nam.mp3?v=20261221b">Trình duyệt của bạn không phát được đoạn thu này. Phần hướng dẫn bằng chữ ở ngay bên dưới.</audio>
       </div>
       <p>1. Quét mã QR ở trên, hoặc mở <a class="cay-dc" href="https://quynhcafe.github.io/MinhDan/phong-tra/gui/">quynhcafe.github.io/MinhDan/phong-tra/gui</a>, rồi chọn một trong hai:</p>
       <p>Treo một câu lên cây: lời chúc ngắn dưới 70 ký tự, hiện lên cây thông để chúng ta cùng chia sẻ, dành cho ba mẹ, người thương, bạn bè, hoặc một cái ôm dịu dàng gửi lại cho chính mình sau một năm nhiều chuyển động. Thư dài hoặc lời gửi sau 19:00 ngày 25.12 sẽ được treo lên cây và mình đọc tiếp trong những đêm sau.</p>
@@ -188,53 +182,24 @@
 <script src="qr.js?v=20261216a" defer></script>
 <script src="cay.js?v=20261221i" defer></script>
 <script src="thiep.js?v=20261221i" defer></script>
-<style>
-/* Nút nhạc nền riêng của trang cây thông: bấm thì phát Silent Night */
-.cay-giai-dieu__o { margin: 18px 0 0; }
-.cay-giai-dieu {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  max-width: 100%;
-  padding: 10px 16px;
-  border-radius: 999px;
-  border: 1px solid rgba(230, 211, 187, 0.55);
-  background: rgba(58, 10, 18, 0.55);
-  color: #e6d3bb;
-  font-family: var(--sans, system-ui, sans-serif);
-  font-size: 0.86rem;
-  line-height: 1.35;
-  text-align: left;
-  cursor: pointer;
-  transition: background 0.2s, color 0.2s, border-color 0.2s;
-}
-.cay-giai-dieu svg { width: 17px; height: 17px; display: block; flex: 0 0 auto; }
-.cay-giai-dieu[aria-pressed="true"] {
-  background: #e6d3bb;
-  color: #3a0a12;
-  border-color: #e6d3bb;
-}
-</style>
-<audio id="cay-giai-dieu-audio" src="silent-night.mp3" preload="none" loop></audio>
+<audio id="cay-giai-dieu-audio" src="silent-night.mp3" preload="auto" loop></audio>
 <script>
 (function () {
-  var nut = document.getElementById("cay-giai-dieu");
   var audio = document.getElementById("cay-giai-dieu-audio");
-  if (!nut || !audio) return;
-  audio.volume = 0.3;
-  function ve() {
-    var on = !audio.paused;
-    nut.setAttribute("aria-pressed", on ? "true" : "false");
-    nut.setAttribute("aria-label", on ? "Tắt giai điệu Giáng sinh" : "Bật giai điệu Giáng sinh");
+  if (!audio) return;
+  audio.volume = 0.18;
+  var daChay = false;
+  function thu() {
+    if (daChay || !audio.paused) return;
+    var p = audio.play();
+    if (p && p.then) {
+      p.then(function () { daChay = true; }).catch(function () {});
+    } else { daChay = true; }
   }
-  nut.addEventListener("click", function () {
-    if (audio.paused) { var p = audio.play(); if (p && p.catch) p.catch(function () {}); }
-    else { audio.pause(); }
-    ve();
+  thu();
+  ["pointerdown", "touchstart", "keydown", "scroll", "click"].forEach(function (ev) {
+    window.addEventListener(ev, function () { if (!daChay) thu(); }, { passive: true });
   });
-  audio.addEventListener("play", ve);
-  audio.addEventListener("pause", ve);
-  ve();
 })();
 </script>
 </body>
