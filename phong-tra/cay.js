@@ -17,6 +17,7 @@
     entry: "entry.1100585412",
     entryTen: "entry.55159106",
     entryAn: "entry.1571874704",
+    entryKhoa: "entry.1905594865",
     csv: "https://docs.google.com/spreadsheets/d/1VnNoBgqYBHe6EevYRgrVJyFDmgnruPqzdCjzbwPQIhA/gviz/tq?tqx=out:csv",
     seed: "seed.json",
     an: "an.json",
@@ -45,7 +46,7 @@
   var KIEU_MAN = { rong: 165, co: 21 };
   var KIEU = MAN ? KIEU_MAN : KIEU_THUONG;
 
-  var gCanh, gTag, svg, oNhap, oTenNhap, oAnDanh, nutGui, oTrangThai, oDem, khoiThiep;
+  var gCanh, gTag, svg, oNhap, oTenNhap, oKhoaNhap, oAnDanh, nutGui, oTrangThai, oDem, khoiThiep;
   var dangGui = false, dangCho = null, henCho = 0;
   var CHO = [];
 
@@ -1002,16 +1003,18 @@
       })
       .then(function (van) {
         var dong = docCsv(van);
-        /* hàng đầu là tên cột: có cột "từ khoá" thì lời chúc ở A, từ khoá ở B;
-           chưa có thì giữ như cũ, lời chúc ở B (Trang tính của Biểu mẫu để Thời điểm ở A). */
+        /* hàng đầu là tên cột: dò theo tên cột, không theo vị trí, để thêm cột mới
+           (ví dụ cột "Từ khóa cho sáng tác") không làm lệch cột lời chúc. */
         var dau = dong[0] || [];
-        var coKhoa = false, cotRieng = -1;
+        var cotChu = -1, cotKhoa = -1, cotRieng = -1;
         for (var k = 0; k < dau.length; k++) {
-          if (/từ\s*kh[oó]a/i.test(dau[k] || "")) coKhoa = true;
-          if (/^riêng$/i.test((dau[k] || "").trim())) cotRieng = k;
+          var tenDau = chuoi(dau[k] || "");
+          if (cotChu < 0 && /tin\s*nhắn|muốn\s*gửi|lời\s*chúc/i.test(tenDau)) cotChu = k;
+          if (cotKhoa < 0 && /từ\s*kh[oó]a/i.test(tenDau)) cotKhoa = k;
+          if (/^riêng$/i.test(tenDau.trim())) cotRieng = k;
         }
-        var cotChu = coKhoa ? 0 : 1;
-        var cotKhoa = coKhoa ? 1 : -1;
+        /* không thấy tên cột quen: lùi về cách cũ, lời chúc ở B (Thời điểm ở A) */
+        if (cotChu < 0) cotChu = 1;
         /* Biểu mẫu có thêm cột "Tên nick của bạn" và cột "Ẩn danh" — dò theo tên cột */
         var cotTen = -1, cotAn = -1;
         for (var k2 = 0; k2 < dau.length; k2++) {
@@ -1064,11 +1067,12 @@
 
   /* Gửi thẳng vào formResponse bằng fetch, không mở trang Google nữa.
      mode no-cors nên không đọc được phản hồi: gửi xong phải đọc lại Trang tính mới biết đã lên cây. */
-  function guiCau(chu, ten, an) {
+  function guiCau(chu, ten, an, khoa) {
     var than = new URLSearchParams();
     than.append(CFG.entry, chu);
     than.append(CFG.entryTen, ten || "");
     if (an) than.append(CFG.entryAn, "Ẩn danh");
+    if (khoa) than.append(CFG.entryKhoa, khoa);
     return fetch(CFG.formAction, {
       method: "POST",
       mode: "no-cors",
@@ -1078,10 +1082,11 @@
   }
 
   /* biểu mẫu đã điền sẵn, để dành khi ba mươi giây trôi qua mà cây chưa thấy câu */
-  function urlBieuMau(chu, ten, an) {
+  function urlBieuMau(chu, ten, an, khoa) {
     var url = CFG.formView + "&" + CFG.entry + "=" + encodeURIComponent(chu);
     if (ten) url += "&" + CFG.entryTen + "=" + encodeURIComponent(ten);
     if (an) url += "&" + CFG.entryAn + "=" + encodeURIComponent("Ẩn danh");
+    if (khoa) url += "&" + CFG.entryKhoa + "=" + encodeURIComponent(khoa);
     return url;
   }
 
@@ -1098,15 +1103,15 @@
     baoKieu("ok", "Mình đã treo câu của bạn lên cây rồi.");
   }
 
-  function choTrongBaMuoiGiay(chu, ten, an) {
-    dangCho = { chu: chu, ten: ten, an: an };
+  function choTrongBaMuoiGiay(chu, ten, an, khoa) {
+    dangCho = { chu: chu, ten: ten, an: an, khoa: khoa };
     clearTimeout(henCho);
     henCho = setTimeout(function () {
       if (!dangCho) return;
       var c = dangCho;
       dangCho = null;
       xongGui();
-      baoKieuNut("loi", "Mình chưa thấy câu của bạn lên cây.", "Bạn bấm vào đây để gửi qua biểu mẫu nhé.", urlBieuMau(c.chu, c.ten, c.an));
+      baoKieuNut("loi", "Mình chưa thấy câu của bạn lên cây.", "Bạn bấm vào đây để gửi qua biểu mẫu nhé.", urlBieuMau(c.chu, c.ten, c.an, c.khoa));
     }, 30000);
   }
 
@@ -1134,6 +1139,8 @@
       var biCat = false;
       if (tho.length > CFG.daiToiDa) { tho = cat(tho, CFG.daiToiDa); biCat = true; }
       var ten = chuoi(oTenNhap ? oTenNhap.value : "");
+      var khoa = chuoi(oKhoaNhap ? oKhoaNhap.value : "");
+      if (khoa.length > 60) khoa = khoa.slice(0, 60);
       var an = !!(oAnDanh && oAnDanh.checked);
       /* cột C trống mà không đánh dấu Ẩn danh thì vẫn hiện "Ẩn danh", không bịa tên */
       var tenHien = (an || !ten) ? "Ẩn danh" : ten;
@@ -1142,6 +1149,7 @@
       if (nutGui) nutGui.disabled = true;
       if (oNhap) oNhap.value = "";
       if (oTenNhap) oTenNhap.value = "";
+      if (oKhoaNhap) oKhoaNhap.value = "";
       if (oAnDanh) oAnDanh.checked = false;
 
       nhoCauCuaToi(tho);
@@ -1149,20 +1157,20 @@
       themCau(tho, "g" + (++demGui), true, tenHien, false, "", false, CFG.daiToiDa, true);
       hienThiep(tho);
       var gui = document.getElementById("cay-thiep-gui");
-      if (gui) gui.href = urlBieuMau(tho, ten, an);
+      if (gui) gui.href = urlBieuMau(tho, ten, an, khoa);
 
       baoKieu("", biCat
         ? "Câu của bạn dài quá " + CFG.daiToiDa + " ký tự nên mình cắt bớt nhé. Mình đang treo câu của bạn lên cây…"
         : "Mình đang treo câu của bạn lên cây…");
-      choTrongBaMuoiGiay(tho, ten, an);
-      guiCau(tho, ten, an).then(function (duoc) {
+      choTrongBaMuoiGiay(tho, ten, an, khoa);
+      guiCau(tho, ten, an, khoa).then(function (duoc) {
         if (duoc) return;
         /* mạng hỏng: khỏi chờ ba mươi giây, đưa đường biểu mẫu ngay */
         if (!dangCho) return;
         dangCho = null;
         clearTimeout(henCho);
         xongGui();
-        baoKieuNut("loi", "Mình chưa thấy câu của bạn lên cây.", "Bạn bấm vào đây để gửi qua biểu mẫu nhé.", urlBieuMau(tho, ten, an));
+        baoKieuNut("loi", "Mình chưa thấy câu của bạn lên cây.", "Bạn bấm vào đây để gửi qua biểu mẫu nhé.", urlBieuMau(tho, ten, an, khoa));
       });
     });
   }
@@ -1295,6 +1303,7 @@
     gTag = document.getElementById("cay-tag");
     oNhap = document.getElementById("cay-cau");
     oTenNhap = document.getElementById("cay-ten");
+    oKhoaNhap = document.getElementById("cay-khoa");
     oAnDanh = document.getElementById("cay-an");
     nutGui = document.getElementById("cay-gui");
     oTrangThai = document.getElementById("cay-status");
