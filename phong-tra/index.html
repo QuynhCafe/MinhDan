@@ -245,30 +245,33 @@
   audio.volume = 0.18;
   var daCoTieng = false;
 
-  function phat() {
+  /* Lần đầu: thử phát có tiếng; nếu máy chặn thì phát câm để nhạc chạy sẵn. */
+  function khoiDong() {
+    audio.muted = false;
     var p = audio.play();
-    if (p && p.catch) { p.catch(function () {}); }
-    return p;
+    if (!p || !p.then) { daCoTieng = true; return; }
+    p.then(function () { daCoTieng = true; }).catch(function () {
+      audio.muted = true;
+      var q = audio.play();
+      if (q && q.catch) q.catch(function () {});
+    });
   }
 
+  /* Mỗi thao tác thật của người xem: mở tiếng. Thất bại thì lần sau thử lại. */
   function batTieng() {
     if (daCoTieng) return;
     audio.muted = false;
-    daCoTieng = true;
-    if (audio.paused) { phat(); }
-  }
-
-  var p = phat();
-  if (p && p.then) {
-    p.then(function () { daCoTieng = true; }).catch(function () {
+    var p = audio.play();
+    if (!p || !p.then) { daCoTieng = true; return; }
+    p.then(function () { if (!audio.muted) daCoTieng = true; }).catch(function () {
       audio.muted = true;
-      phat();
+      var q = audio.play();
+      if (q && q.catch) q.catch(function () {});
     });
-  } else {
-    daCoTieng = true;
   }
 
-  ["pointerdown", "touchstart", "touchend", "keydown", "click", "scroll"].forEach(function (ev) {
+  khoiDong();
+  ["pointerdown", "touchstart", "touchend", "pointerup", "click", "keydown"].forEach(function (ev) {
     window.addEventListener(ev, batTieng, { passive: true });
   });
 })();
