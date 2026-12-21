@@ -63,7 +63,7 @@
       <p class="cay-moi__muc">CÁCH GỬI LỜI THƯƠNG TRÊN CÂY THÔNG</p>
       <p>1. Bạn quét mã QR ở trên, hoặc mở <a class="cay-dc" href="https://quynhcafe.github.io/MinhDan/phong-tra/gui/">quynhcafe.github.io/MinhDan/phong-tra/gui</a>, rồi chọn một trong hai:</p>
       <p>Treo một câu lên cây: lời chúc ngắn dưới 70 ký tự, hiện lên cây thông để chúng ta cùng chia sẻ, dành cho ba mẹ, người thương, bạn bè, hoặc một cái ôm dịu dàng gửi lại cho chính mình sau một năm nhiều chuyển động. Thư dài hoặc lời gửi sau 19:00 ngày 25.12 sẽ được treo lên cây và mình đọc tiếp trong những đêm sau.</p>
-      <p>Gửi một lá thư riêng: nhắn riêng cho quán. Bạn không bắt buộc phải biết email người nhận; nếu muốn quán gửi hộ đến tay người ấy thì để lại email ở cuối biểu mẫu, không để cũng được. Tên nick bạn ghi là tên của bạn, hiện dưới lời chúc; nếu muốn giấu tên, bạn ghi Ẩn danh.</p>
+      <p>Gửi một lá thư riêng: bạn chọn để quán đọc lá thư trong đêm nhạc, hoặc để quán gửi riêng đến người nhận. Bạn không bắt buộc phải biết email người nhận; muốn quán gửi hộ thì bạn để lại email, không có email cũng không sao, quán vẫn giữ lá thư của bạn.</p>
       <p>2. Từ khóa âm nhạc: không cần tên bài hát có sẵn, chỉ cần một hình ảnh, một cảm giác hay một lát cắt kỷ niệm. Bạn để lại từ khóa ở ô cuối biểu mẫu, không bắt buộc. Quỳnh sẽ chọn và phát sóng dần từ đêm 25 tới Tết Tây, và kéo dài qua Tết nếu nhiều lời gửi.</p>
       <p>Gợi ý mở đầu nếu bạn chưa biết viết gì:</p>
       <p class="cay-moi__goi">"Một điều mình biết ơn gia đình năm nay..." · "Một lời chúc mình muốn gửi đi đêm nay..."</p>
@@ -98,24 +98,24 @@
 
   <section class="cay-nhap" id="cay-nhap">
     <form id="cay-form" autocomplete="off">
-      <label class="cay-nhap__label" for="cay-cau">Bạn viết một câu</label>
+      <label class="cay-nhap__label" for="cay-cau">Bạn viết lời chúc ở đây nhé.</label>
       <div class="cay-nhap__row">
         <input id="cay-cau" name="cau" type="text" maxlength="70" placeholder="Bạn viết một câu thôi nhé…" aria-describedby="cay-goi-y">
       </div>
-      <label class="cay-nhap__label cay-nhap__label--phu" for="cay-ten">Bạn ghi tên nick</label>
+      <label class="cay-nhap__label cay-nhap__label--phu" for="cay-ten">Bạn có muốn để lại tên mình không?</label>
       <div class="cay-nhap__row">
         <input id="cay-ten" name="ten" type="text" maxlength="40" placeholder="Bạn không cần ghi cũng được">
       </div>
-      <label class="cay-nhap__label cay-nhap__label--phu" for="cay-khoa">Từ khóa cho sáng tác (nếu bạn muốn để lại)</label>
+      <label class="cay-nhap__label cay-nhap__label--phu" for="cay-khoa">Nếu bạn muốn, bạn để lại vài từ khóa cho bài hát sắp tới.</label>
       <div class="cay-nhap__row">
         <input id="cay-khoa" name="khoa" type="text" maxlength="60" placeholder="Một hình ảnh, một cảm giác, một lát cắt kỷ niệm…">
       </div>
       <div class="cay-nhap__row cay-nhap__row--an">
         <input id="cay-an" name="an" type="checkbox">
-        <label for="cay-an">Ẩn danh</label>
+        <label for="cay-an">Mình muốn giấu tên.</label>
         <button class="cay-nhap__gui" type="submit" id="cay-gui">Treo lên cây</button>
       </div>
-      <p class="cay-nhap__hint" id="cay-goi-y">Bạn viết dưới 70 ký tự nhé.</p>
+      <p class="cay-nhap__hint" id="cay-goi-y">Lời chúc dưới 70 ký tự, để quán treo vừa trên trái châu.</p>
       <p class="cay-nhap__status" id="cay-status" role="status" aria-live="polite"></p>
     </form>
   </section>
@@ -167,7 +167,7 @@
 
 <script src="../data/trich-dan.js?v=20261213a" defer></script>
 <script src="qr.js?v=20261216a" defer></script>
-<script src="cay.js?v=20261221c" defer></script>
+<script src="cay.js?v=20261221d" defer></script>
 <script src="thiep.js?v=20261219g" defer></script>
 </body>
 </html>

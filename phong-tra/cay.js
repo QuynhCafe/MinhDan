@@ -16,7 +16,7 @@
     formView: "https://docs.google.com/forms/d/e/1FAIpQLSedi60YCjP3i-XPHIt2UlEeD-CIINYmNXGKFLauL816ONzncQ/viewform?usp=pp_url",
     entry: "entry.1100585412",
     entryTen: "entry.55159106",
-    entryAn: "entry.1571874704",
+    entryChon: "entry.794345894",   /* Bạn có muốn để tên mình không? */
     entryKhoa: "entry.1905594865",
     csv: "https://docs.google.com/spreadsheets/d/1VnNoBgqYBHe6EevYRgrVJyFDmgnruPqzdCjzbwPQIhA/gviz/tq?tqx=out:csv",
     seed: "seed.json",
@@ -1016,11 +1016,12 @@
         /* không thấy tên cột quen: lùi về cách cũ, lời chúc ở B (Thời điểm ở A) */
         if (cotChu < 0) cotChu = 1;
         /* Biểu mẫu có thêm cột "Tên nick của bạn" và cột "Ẩn danh" — dò theo tên cột */
-        var cotTen = -1, cotAn = -1;
+        var cotTen = -1, cotAn = -1, cotChon = -1;
         for (var k2 = 0; k2 < dau.length; k2++) {
           var tenCot = chuoi(dau[k2] || "");
           if (cotTen < 0 && /nick/i.test(tenCot)) cotTen = k2;
           if (cotAn < 0 && /ẩn\s*danh/i.test(tenCot)) cotAn = k2;
+          if (cotChon < 0 && /để\s*tên/i.test(tenCot)) cotChon = k2;
         }
         var thayCuaToi = false;
         for (var i = 1; i < dong.length; i++) {
@@ -1034,7 +1035,9 @@
           var rieng = cotRieng >= 0 && /riêng/i.test(hang[cotRieng] || "");
           /* tên hiện trên cây: cột C; trống, hoặc cột D có chữ Ẩn danh, thì hiện "Ẩn danh" */
           var tenThat = cotTen >= 0 ? chuoi(hang[cotTen] || "") : "";
-          var daAn = cotAn >= 0 && /ẩn\s*danh/i.test(chuoi(hang[cotAn] || ""));
+          var chonTen = cotChon >= 0 ? chuoi(hang[cotChon] || "") : "";
+          var daAn = (cotAn >= 0 && /ẩn\s*danh|giấu\s*tên/i.test(chuoi(hang[cotAn] || "")))
+            || /giấu\s*tên/i.test(chonTen);
           var tenHien = (daAn || !tenThat) ? "Ẩn danh" : tenThat;
           /* lời chúc trong Trang tính là riêng tư: chỉ tên hiện ra, chữ không hiện ở đâu */
           themCau(chu, "s" + i + "-" + chu.slice(0, 10), false, tenHien, !daTaiXong, khoa, rieng, CFG.daiToiDa, true);
@@ -1071,7 +1074,7 @@
     var than = new URLSearchParams();
     than.append(CFG.entry, chu);
     than.append(CFG.entryTen, ten || "");
-    if (an) than.append(CFG.entryAn, "Ẩn danh");
+    than.append(CFG.entryChon, an ? "Mình muốn giấu tên." : "Mình muốn để lại tên nick.");
     if (khoa) than.append(CFG.entryKhoa, khoa);
     return fetch(CFG.formAction, {
       method: "POST",
@@ -1085,7 +1088,7 @@
   function urlBieuMau(chu, ten, an, khoa) {
     var url = CFG.formView + "&" + CFG.entry + "=" + encodeURIComponent(chu);
     if (ten) url += "&" + CFG.entryTen + "=" + encodeURIComponent(ten);
-    if (an) url += "&" + CFG.entryAn + "=" + encodeURIComponent("Ẩn danh");
+    url += "&" + CFG.entryChon + "=" + encodeURIComponent(an ? "Mình muốn giấu tên." : "Mình muốn để lại tên nick.");
     if (khoa) url += "&" + CFG.entryKhoa + "=" + encodeURIComponent(khoa);
     return url;
   }
@@ -1100,7 +1103,7 @@
     dangCho = null;
     clearTimeout(henCho);
     xongGui();
-    baoKieu("ok", "Mình đã treo câu của bạn lên cây rồi.");
+    baoKieu("ok", "Quán nhận được lời của bạn rồi. Vài giây nữa lời của bạn sẽ hiện trên cây, ở trái châu có khoanh tròn cho bạn dễ tìm.");
   }
 
   function choTrongBaMuoiGiay(chu, ten, an, khoa) {
