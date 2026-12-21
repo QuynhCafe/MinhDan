@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper &amp; Code · Trang web cho người làm nghề và doanh nghiệp nhỏ</title>
+<meta name="description" content="Paper & Code làm trang web cho người làm nghề và doanh nghiệp nhỏ: hồ sơ nghề, bán hàng, đặt lịch, đặt may, và hệ thống cho công ty, siêu thị.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Paper &amp; Code">
+<meta property="og:description" content="Trang đẹp để người ta tin. Công năng đúng để người ta mua.">
+<meta property="og:locale" content="vi_VN">
+<style>
+  :root{
+    --giay:#f7f3ea;
+    --giay-2:#efe8db;
+    --muc:#1f1b17;
+    --muc-nhat:#5d554c;
+    --dong:#d9cfbe;
+    --nhan:#7c3f2c;
+    --serif:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,'Times New Roman',serif;
+    --sans:system-ui,-apple-system,'Be Vietnam Pro','Segoe UI',sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--giay);color:var(--muc);
+    font-family:var(--sans);font-size:17px;line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  header.top{border-bottom:1px solid var(--dong)}
+  .top__in{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:22px 0}
+  .mark{font-family:var(--serif);font-size:1.35rem;letter-spacing:.01em;margin:0;font-weight:600}
+  .mark span{color:var(--nhan)}
+  nav.menu{display:flex;gap:18px;font-size:.85rem;letter-spacing:.04em;text-transform:uppercase}
+  nav.menu a{text-decoration:none;color:var(--muc-nhat)}
+  nav.menu a:hover{color:var(--muc)}
+  @media (max-width:640px){ nav.menu{display:none} }
+
+  .hero{padding:74px 0 56px}
+  .hero h1{
+    font-family:var(--serif);font-weight:600;
+    font-size:clamp(2.1rem,6.4vw,3.6rem);line-height:1.12;margin:0 0 22px;letter-spacing:-.01em;
+  }
+  .hero p{max-width:36rem;color:var(--muc-nhat);font-size:1.06rem;margin:0 0 14px}
+  .hero .sao{margin:0;color:var(--muc);font-size:1.06rem}
+  .nut{
+    display:inline-block;margin-top:26px;padding:13px 24px;border-radius:999px;
+    background:var(--muc);color:var(--giay);text-decoration:none;
+    font-size:.86rem;letter-spacing:.1em;text-transform:uppercase;
+  }
+  .nut--vien{background:transparent;color:var(--muc);border:1px solid var(--muc)}
+
+  section{padding:54px 0;border-top:1px solid var(--dong)}
+  h2{
+    font-family:var(--serif);font-weight:600;font-size:clamp(1.5rem,4vw,2.1rem);
+    margin:0 0 8px;letter-spacing:-.01em;
+  }
+  .dan{color:var(--muc-nhat);margin:0 0 32px;max-width:34rem}
+
+  .luoi{display:grid;gap:20px}
+  @media (min-width:720px){ .luoi--2{grid-template-columns:1fr 1fr} .luoi--4{grid-template-columns:repeat(4,1fr)} }
+  .the{background:var(--giay-2);border:1px solid var(--dong);border-radius:14px;padding:22px}
+  .the h3{font-family:var(--serif);font-size:1.12rem;margin:0 0 8px;font-weight:600}
+  .the p{margin:0;color:var(--muc-nhat);font-size:.95rem}
+
+  .viec{display:grid;gap:26px}
+  @media (min-width:760px){ .viec{grid-template-columns:repeat(3,1fr)} }
+  .viec a{text-decoration:none;display:block}
+  .viec img{width:100%;height:auto;display:block;border:1px solid var(--dong);border-radius:10px;background:#fff}
+  .viec h3{font-family:var(--serif);font-size:1.1rem;margin:14px 0 4px}
+  .viec p{margin:0;color:var(--muc-nhat);font-size:.92rem}
+
+  .gia{display:grid;gap:20px}
+  @media (min-width:860px){ .gia{grid-template-columns:repeat(4,1fr)} }
+  .goi{border:1px solid var(--dong);border-radius:14px;padding:22px;background:#fff}
+  .goi--chinh{background:var(--giay-2)}
+  .goi h3{font-family:var(--serif);font-size:1.1rem;margin:0 0 4px}
+  .goi .so{font-family:var(--serif);font-size:1.55rem;margin:0 0 2px}
+  .goi .so small{font-size:.7rem;color:var(--muc-nhat);font-family:var(--sans)}
+  .goi .mo{margin:0 0 14px;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muc-nhat)}
+  .goi ul{margin:0;padding-left:18px;font-size:.92rem;color:var(--muc-nhat)}
+  .goi li{margin:0 0 6px}
+  .ghichu{margin-top:26px;font-size:.9rem;color:var(--muc-nhat)}
+  .ghichu p{margin:0 0 6px}
+
+  ol.buoc{list-style:none;margin:0;padding:0;counter-reset:b}
+  ol.buoc li{counter-increment:b;position:relative;padding:0 0 22px 46px;border-left:1px solid var(--dong);margin-left:14px}
+  ol.buoc li:last-child{border-left-color:transparent;padding-bottom:0}
+  ol.buoc li::before{
+    content:counter(b);position:absolute;left:-15px;top:0;width:30px;height:30px;border-radius:50%;
+    background:var(--giay);border:1px solid var(--muc);display:flex;align-items:center;justify-content:center;
+    font-size:.82rem;font-family:var(--sans);
+  }
+  ol.buoc h3{font-family:var(--serif);font-size:1.05rem;margin:0 0 4px}
+  ol.buoc p{margin:0;color:var(--muc-nhat);font-size:.95rem}
+
+  .lienhe{display:grid;gap:28px}
+  @media (min-width:760px){ .lienhe{grid-template-columns:1fr 1fr} }
+  .lienhe .to{font-family:var(--serif);font-size:1.4rem;margin:0 0 10px}
+  .lienhe a{color:var(--nhan);text-decoration:none;border-bottom:1px solid currentColor}
+  footer{border-top:1px solid var(--dong);padding:26px 0 40px;color:var(--muc-nhat);font-size:.86rem}
+  footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top__in">
+    <p class="mark">Paper <span>&amp;</span> Code</p>
+    <nav class="menu">
+      <a href="#viec">Đã làm</a>
+      <a href="#gia">Giá</a>
+      <a href="#quy-trinh">Quy trình</a>
+      <a href="#lien-he">Liên hệ</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero wrap" style="border-top:0">
+    <h1>Trang web cho người làm nghề,<br>và cho cửa hàng nhỏ muốn lớn dần.</h1>
+    <p>Paper &amp; Code làm trang web cho người viết, người vẽ, người hát, người may, và những doanh nghiệp nhỏ cần một chỗ đứng đàng hoàng trên mạng.</p>
+    <p class="sao">Trang đẹp để người ta tin. Công năng đúng để người ta mua.</p>
+    <a class="nut" href="#lien-he">Nói chuyện với chúng tôi</a>
+  </section>
+
+  <section class="wrap">
+    <h2>Chúng tôi làm gì</h2>
+    <p class="dan">Bốn loại việc, làm từ một bộ khung đã dựng kỹ, nên nhanh mà vẫn riêng.</p>
+    <div class="luoi luoi--4">
+      <div class="the">
+        <h3>Hồ sơ nghề</h3>
+        <p>Cho người viết, người vẽ, nhiếp ảnh, nhạc sĩ. Khoe tác phẩm, kể câu chuyện, nhận lời nhắn.</p>
+      </div>
+      <div class="the">
+        <h3>Bán hàng</h3>
+        <p>Danh mục, giỏ, thanh toán, quản lý đơn, email xác nhận. Khách đặt được mà mình không phải trả lời từng tin.</p>
+      </div>
+      <div class="the">
+        <h3>Đặt lịch &amp; đặt may</h3>
+        <p>Form theo nhu cầu: chọn giờ, chọn kiểu, gửi số đo, cọc trước. Có xác nhận tự động.</p>
+      </div>
+      <div class="the">
+        <h3>Hệ thống doanh nghiệp</h3>
+        <p>Nhiều chi nhánh, quản lý hàng, tài khoản nhân viên, báo cáo, nối với máy bán hàng.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="viec">
+    <h2>Đã làm</h2>
+    <p class="dan">Ba trang thật, đang chạy, bấm vào là mở được.</p>
+    <div class="viec">
+      <a href="https://quynhcafe.github.io/MinhDan/" target="_blank" rel="noopener">
+        <img src="anh/quynh-cafe.jpg" alt="Trang chủ Quỳnh Cafe" width="640" height="420" loading="lazy">
+        <h3>Quỳnh Cafe</h3>
+        <p>Quán cà phê online: thơ, nhạc, đêm nhạc, và một cây thông nhận lời chúc của khách.</p>
+      </a>
+      <a href="https://quynhcafe.github.io/between-the-lines/" target="_blank" rel="noopener">
+        <img src="anh/between-the-lines.jpg" alt="Trang Between The Lines" width="640" height="420" loading="lazy">
+        <h3>Between The Lines</h3>
+        <p>Trang thơ và nhạc phổ thơ: đọc, nghe, và đi theo từng tập thơ.</p>
+      </a>
+      <a href="https://quynhcafe.github.io/MinhDan/phong-tra/" target="_blank" rel="noopener">
+        <img src="anh/cay-thong.jpg" alt="Trang Cây Thông Lời Thương" width="640" height="420" loading="lazy">
+        <h3>Cây Thông Lời Thương</h3>
+        <p>Trang sự kiện Giáng sinh: khách gửi lời chúc, lời hiện lên cây trong vài giây.</p>
+      </a>
+    </div>
+  </section>
+
+  <section class="wrap" id="gia">
+    <h2>Giá</h2>
+    <p class="dan">Bán theo gói, không bán theo giờ. Giá dưới đây là giá làm trang, chưa gồm phí giữ trang hằng năm.</p>
+    <div class="gia">
+      <div class="goi">
+        <h3>Một Trang</h3>
+        <p class="so">7.000.000<small> đ</small></p>
+        <p class="mo">5 đến 7 ngày</p>
+        <ul>
+          <li>Một trang dài hoặc 3 đến 4 trang</li>
+          <li>Giới thiệu, sản phẩm, liên hệ, bản đồ, giờ mở cửa</li>
+          <li>Chạy mượt trên điện thoại</li>
+          <li>Gắn Google Analytics và Search Console</li>
+          <li>Một buổi chỉ cách tự sửa chữ</li>
+        </ul>
+      </div>
+      <div class="goi goi--chinh">
+        <h3>Cửa Hàng</h3>
+        <p class="so">15.000.000<small> đ</small></p>
+        <p class="mo">10 đến 14 ngày</p>
+        <ul>
+          <li>Mọi thứ của gói Một Trang</li>
+          <li>Danh mục, giỏ, thanh toán, quản lý đơn</li>
+          <li>Hoặc đặt lịch, đặt may theo số đo, có cọc</li>
+          <li>Mỗi món có trang riêng cho Google</li>
+          <li>Email xác nhận tự động</li>
+        </ul>
+      </div>
+      <div class="goi">
+        <h3>Hệ Thống</h3>
+        <p class="so">25.000.000<small> đ</small></p>
+        <p class="mo">3 đến 4 tuần</p>
+        <ul>
+          <li>Mọi thứ của gói Cửa Hàng</li>
+          <li>Nhiều trang, mục tin tức, hai ngôn ngữ</li>
+          <li>Mã giảm giá, tối ưu tốc độ và đường link</li>
+          <li>Trang đích riêng cho từng chiến dịch quảng cáo</li>
+          <li>Nối Google Business, Facebook Pixel, đo chuyển đổi</li>
+        </ul>
+      </div>
+      <div class="goi">
+        <h3>Doanh Nghiệp</h3>
+        <p class="so">Báo giá riêng</p>
+        <p class="mo">Theo quy mô</p>
+        <ul>
+          <li>Siêu thị, chuỗi cửa hàng, công ty nhiều chi nhánh</li>
+          <li>Quản lý hàng, tài khoản nhân viên, phân quyền</li>
+          <li>Báo cáo bán hàng, nối máy bán hàng</li>
+          <li>Chạy song song với hệ thống đang dùng</li>
+          <li>Bàn giao tài liệu và hướng dẫn nhân viên</li>
+        </ul>
+      </div>
+    </div>
+    <div class="ghichu">
+      <p>Phí giữ trang hằng năm, tính riêng: 1 triệu cho gói Một Trang, 2 triệu cho gói Cửa Hàng, 3 triệu cho gói Hệ Thống. Gồm tên miền, chỗ chứa trang, theo dõi, và hai lần sửa nhỏ trong năm.</p>
+      <p>Cọc 50 phần trăm trước khi bắt đầu. Việc phát sinh ngoài phạm vi đã ghi trong báo giá thì tính theo giờ, 300.000 đồng một giờ.</p>
+      <p>Trang cho tổ chức thiện nguyện: 3.000.000 đồng, làm trong 3 đến 5 ngày.</p>
+    </div>
+  </section>
+
+  <section class="wrap" id="quy-trinh">
+    <h2>Quy trình</h2>
+    <p class="dan">Bốn bước, J biết mình đang ở đâu suốt quá trình.</p>
+    <ol class="buoc">
+      <li>
+        <h3>Nói chuyện 30 phút</h3>
+        <p>J kể đang bán gì, cho ai, và điều gì đang làm J mất thời gian nhất. Không cần biết gì về kỹ thuật.</p>
+      </li>
+      <li>
+        <h3>Báo giá và cọc</h3>
+        <p>Trong 2 ngày, J nhận một bản báo giá ghi rõ làm gì, không làm gì, thời gian, và tổng tiền. Cọc 50 phần trăm để bắt đầu.</p>
+      </li>
+      <li>
+        <h3>Bản đầu trong 3 đến 5 ngày</h3>
+        <p>J xem bản đầu tiên trên điện thoại và trên máy tính. Sửa hai vòng, mỗi vòng gom một lần cho gọn.</p>
+      </li>
+      <li>
+        <h3>Bàn giao và hướng dẫn</h3>
+        <p>Trang lên tên miền riêng. J được chỉ cách tự sửa chữ, tự đăng ảnh. Sau đó có phí giữ trang hằng năm.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="wrap" id="lien-he">
+    <h2>Liên hệ</h2>
+    <div class="lienhe">
+      <div>
+        <p class="to">Viết cho Paper &amp; Code</p>
+        <p>Cho chúng tôi biết J đang làm nghề gì và cần gì. Chúng tôi trả lời trong vòng một ngày.</p>
+        <p>
+          Zalo: <a href="tel:+84900000000">0900 000 000</a><br>
+          Email: <a href="mailto:hello@paperandcode.vn">hello@paperandcode.vn</a>
+        </p>
+      </div>
+      <div>
+        <p class="to">Ba điều nên nói trước</p>
+        <p>J bán gì. Khách của J là ai. Và J muốn khách làm gì khi vào trang: gọi điện, đặt hàng, hay để lại lời nhắn.</p>
+        <p>Có ba câu đó là đủ để chúng tôi nói được J cần gói nào và mất bao lâu.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap in">
+    <span>Paper &amp; Code · Jammy Nguyễn</span>
+    <span>Trang web cho người làm nghề và doanh nghiệp nhỏ</span>
+  </div>
+</footer>
+
+</body>
+</html>
