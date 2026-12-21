@@ -51,6 +51,7 @@
   img{display:block;max-width:100%;height:auto}
   button{font:inherit;color:inherit}
   .wrap{width:100%;max-width:var(--boc);margin:0 auto;padding-left:var(--khe);padding-right:var(--khe)}
+  .vidu{font-family:var(--f-nhan);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muc-55);margin:var(--s5) 0 0}
   .nhan{font-family:var(--f-nhan);font-size:var(--co-nhan);letter-spacing:.34em;text-transform:uppercase;color:var(--muc-55);margin:0}
   h2,h3{font-family:var(--f-hien);font-weight:400;letter-spacing:-.01em}
   :focus-visible{outline:1px solid var(--dat);outline-offset:4px}
@@ -129,13 +130,14 @@
   .buoi{padding:clamp(48px,8vh,88px) 0;border-top:var(--vien);text-align:center}
   .buoi h2{font-size:var(--co-h2);margin:var(--s3) 0 var(--s2)}
   .buoi .huong{color:var(--muc-55);margin:0 auto var(--s5);max-width:44ch}
-  .vong{position:relative;width:min(420px,100%);aspect-ratio:1;margin:0 auto}
+  .vong{position:relative;width:min(560px,100%);aspect-ratio:1;margin:0 auto}
   .vong__svg{position:absolute;inset:0;width:100%;height:100%}
-  .vong__giua{position:absolute;inset:22%;display:grid;place-content:center;text-align:center;padding:0 6%}
-  .vong__giua h3{font-size:1.02rem;margin:0 0 8px;letter-spacing:0}
-  .vong__giua p{font-size:.92rem;line-height:1.6;color:var(--muc-55);margin:0}
-  .vong__nut{position:absolute;background:none;border:0;padding:4px;font-family:var(--f-nhan);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--muc-55);cursor:pointer;transition:color .2s ease}
+  .vong__giua{position:absolute;inset:33%;display:grid;place-content:center;text-align:center;padding:0}
+  .vong__giua h3{font-size:clamp(.92rem,2vw,1.04rem);margin:0 0 6px;letter-spacing:0}
+  .vong__giua p{font-size:clamp(.8rem,1.8vw,.9rem);line-height:1.55;color:var(--muc-55);margin:0}
+  .vong__nut{position:absolute;transform:translate(-50%,-50%);min-height:44px;min-width:44px;max-width:112px;display:grid;place-content:center;background:none;border:0;padding:10px 4px;font-family:var(--f-nhan);font-size:11px;line-height:1.35;letter-spacing:.12em;text-transform:uppercase;color:var(--muc-72);cursor:pointer;transition:color .2s ease}
   .vong__nut:hover,.vong__nut[aria-pressed="true"]{color:var(--dat)}
+  .vong__nut[aria-pressed="true"]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
 
   /* 6. đã hát */
   .da-hat{padding:clamp(44px,7vh,80px) 0;border-top:var(--vien);text-align:center}
@@ -314,26 +316,25 @@
     <p class="huong">Bấm vào một mục quanh vòng tròn để xem mình lo tới đâu.</p>
 
     <div class="vong" id="vong">
-      <svg class="vong__svg" viewBox="0 0 420 420" aria-hidden="true">
-        <circle cx="210" cy="210" r="150" fill="none" stroke="rgba(44,36,28,.22)" stroke-width="1"/>
-        <circle cx="210" cy="210" r="118" fill="none" stroke="rgba(44,36,28,.12)" stroke-width="1"/>
+      <svg class="vong__svg" viewBox="0 0 520 520" aria-hidden="true">
+        <circle cx="260" cy="260" r="190" fill="none" stroke="rgba(44,36,28,.24)" stroke-width="1"/>
+        <circle cx="260" cy="260" r="150" fill="none" stroke="rgba(44,36,28,.13)" stroke-width="1"/>
         <g stroke="rgba(44,36,28,.16)" stroke-width="1">
-          <line x1="210" y1="210" x2="210" y2="60"/>
-          <line x1="210" y1="210" x2="340" y2="285"/>
-          <line x1="210" y1="210" x2="80" y2="285"/>
+          <line x1="260" y1="260" x2="260" y2="70"/>
+          <line x1="260" y1="260" x2="424" y2="355"/>
+          <line x1="260" y1="260" x2="96" y2="355"/>
         </g>
-        <circle cx="210" cy="210" r="4" fill="rgba(138,90,59,.7)"/>
       </svg>
       <div class="vong__giua">
         <h3 id="vgTen">Âm thanh</h3>
         <p id="vgNoi">Mình mang micro, mixer và loa cho buổi dưới 80 người. Chỗ đông hơn thì thuê thêm, báo trước.</p>
       </div>
-      <button class="vong__nut" type="button" data-i="0" aria-pressed="true" style="left:50%;top:2%;transform:translateX(-50%)">Âm thanh</button>
-      <button class="vong__nut" type="button" data-i="1" aria-pressed="false" style="right:2%;top:22%">Ánh sáng</button>
-      <button class="vong__nut" type="button" data-i="2" aria-pressed="false" style="right:6%;bottom:14%">Nhạc công</button>
-      <button class="vong__nut" type="button" data-i="3" aria-pressed="false" style="left:50%;bottom:1%;transform:translateX(-50%)">Thời lượng</button>
-      <button class="vong__nut" type="button" data-i="4" aria-pressed="false" style="left:6%;bottom:14%">Di chuyển</button>
-      <button class="vong__nut" type="button" data-i="5" aria-pressed="false" style="left:2%;top:22%">Báo giá</button>
+      <button class="vong__nut" type="button" data-i="0" aria-pressed="true" style="left:50%;top:8.1%">Âm thanh</button>
+      <button class="vong__nut" type="button" data-i="1" aria-pressed="false" style="left:86.3%;top:29%">Ánh sáng</button>
+      <button class="vong__nut" type="button" data-i="2" aria-pressed="false" style="left:86.3%;top:71%">Nhạc công</button>
+      <button class="vong__nut" type="button" data-i="3" aria-pressed="false" style="left:50%;top:91.9%">Thời lượng</button>
+      <button class="vong__nut" type="button" data-i="4" aria-pressed="false" style="left:13.7%;top:71%">Di chuyển</button>
+      <button class="vong__nut" type="button" data-i="5" aria-pressed="false" style="left:13.7%;top:29%">Báo giá</button>
     </div>
   </div>
 </section>
@@ -359,13 +360,14 @@
     <div class="hai">
       <blockquote>
         <p>“Chị hát không cố làm cho bài hát to hơn, và đó là lý do người ta nghe được.”</p>
-        <cite>Tạp chí Nghe · 2025</cite>
+        <cite>Tạp chí Mẫu · 2025</cite>
       </blockquote>
       <blockquote>
         <p>“Một giọng nhỏ, đứng yên, hát hết bài.”</p>
-        <cite>Người Đô Thị · 2025</cite>
+        <cite>Báo Mẫu · 2025</cite>
       </blockquote>
     </div>
+    <p class="vidu">Tên báo và câu trích trong trang mẫu này là ví dụ.</p>
   </div>
 </section>
 
@@ -425,7 +427,7 @@
   <div class="wrap">
     <p class="ten">Lụa</p>
     <p>Nguyễn Trâm Anh · ca sĩ · Sài Gòn</p>
-    <p><a href="mailto:lua@nguoiviet.vn">lua@nguoiviet.vn</a> · 0908 000 431</p>
+    <p><a href="mailto:lua@lua.vn">lua@lua.vn</a> · 0908 000 431</p>
     <p style="margin-top:var(--s4)">© 2026 Nguyễn Trâm Anh. Ảnh trong trang là ảnh minh hoạ.</p>
     <span class="mau">Trang mẫu do Paper &amp; Code làm. Nội dung là ví dụ.</span>
   </div>
