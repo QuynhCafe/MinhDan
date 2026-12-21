@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Một Ngọn · đèn cầy làm tay · Đà Lạt</title>
+<meta name="description" content="Một Ngọn làm đèn cầy sáp ong bằng tay ở Đà Lạt. Ba cỡ, bấc gỗ và bấc cotton, 22 đến 96 giờ cháy. Xem chất liệu, cách cháy, pha mùi và đặt hàng.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Một Ngọn · đèn cầy làm tay">
+<meta property="og:description" content="Đèn cầy sáp ong, đổ tay từng mẻ nhỏ ở Đà Lạt. Ba cỡ, 22 đến 96 giờ cháy.">
+<meta property="og:locale" content="vi_VN">
+<meta name="theme-color" content="#14140F">
+<style>
+  @font-face{font-family:'Fraunces';font-style:normal;font-weight:400 700;font-display:swap;src:url('../../fonts/fraunces-vietnamese.woff2') format('woff2');unicode-range:U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;}
+  @font-face{font-family:'Fraunces';font-style:normal;font-weight:400 700;font-display:swap;src:url('../../fonts/fraunces-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+  @font-face{font-family:'Fraunces';font-style:italic;font-weight:400 700;font-display:swap;src:url('../../fonts/fraunces-italic-vietnamese.woff2') format('woff2');unicode-range:U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;}
+  @font-face{font-family:'Fraunces';font-style:italic;font-weight:400 700;font-display:swap;src:url('../../fonts/fraunces-italic-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+  @font-face{font-family:'Manrope';font-style:normal;font-weight:400 600;font-display:swap;src:url('../../fonts/manrope-vietnamese.woff2') format('woff2');unicode-range:U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;}
+  @font-face{font-family:'Manrope';font-style:normal;font-weight:400 600;font-display:swap;src:url('../../fonts/manrope-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+  @font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url('../../fonts/ibm-plex-mono-400-vietnamese.woff2') format('woff2');unicode-range:U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;}
+  @font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url('../../fonts/ibm-plex-mono-400-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+
+  :root{
+    /* đổi da ở một chỗ */
+    --giay:#F2EDE4; --giay-2:#E9E2D5; --giay-3:#DED4C3;
+    --muc:#1A1917;
+    --muc-78:rgba(26,25,23,.78); --muc-58:rgba(26,25,23,.58); --muc-38:rgba(26,25,23,.38);
+    --dong:#C9BEA9;
+    --nhan:#7A6A4F; --nhan-mo:rgba(122,106,79,.26);
+    --toi:#14140F; --toi-chu:#EFE7D8; --toi-nhat:rgba(239,231,216,.62);
+    --f-hien:'Fraunces',Georgia,serif;
+    --f-than:'Manrope',system-ui,sans-serif;
+    --f-nhan:'IBM Plex Mono',ui-monospace,monospace;
+    --co-than:16px; --cao-than:1.72;
+    --khe:20px; --boc:1200px;
+    --s1:8px; --s2:12px; --s3:18px; --s4:26px; --s5:38px; --s6:54px; --s7:78px;
+    --vien:1px solid var(--dong);
+  }
+  @media (min-width:700px){ :root{--khe:40px} }
+  @media (min-width:1100px){ :root{--khe:56px} }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;background:var(--giay);color:var(--muc);scroll-behavior:smooth}
+  body{margin:0;background:var(--giay);color:var(--muc);font-family:var(--f-than);font-size:var(--co-than);line-height:var(--cao-than);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  img{display:block;max-width:100%;height:auto}
+  a{color:inherit}
+  .wrap{width:100%;max-width:var(--boc);margin:0 auto;padding:0 var(--khe)}
+  .nhan-vat{margin:0;padding:8px 16px 7px;text-align:center;font-family:var(--f-nhan);font-size:10px;line-height:1.55;letter-spacing:.16em;text-transform:uppercase;color:var(--muc-58);border-bottom:var(--vien)}
+  @media (max-width:520px){.nhan-vat{letter-spacing:.1em;padding:8px 12px}}
+  :focus-visible{outline:1px solid var(--nhan);outline-offset:4px}
+
+  /* thanh trên */
+  .top{position:sticky;top:0;z-index:30;background:rgba(242,237,228,.94);backdrop-filter:blur(10px);border-bottom:var(--vien)}
+  .top__in{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s3);padding:14px 0 13px}
+  .top__ten{font-family:var(--f-hien);font-size:1.02rem;letter-spacing:.26em;text-transform:uppercase;text-decoration:none;margin:0}
+  .top nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  .top nav a{font-family:var(--f-nhan);font-size:10px;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:var(--muc-58);padding-bottom:2px;border-bottom:1px solid transparent}
+  .top nav a:hover{color:var(--muc);border-bottom-color:var(--nhan)}
+
+  /* 1. mở */
+  .mo{display:grid;grid-template-columns:1fr;background:var(--toi);color:var(--toi-chu)}
+  @media (min-width:900px){ .mo{grid-template-columns:1fr 1.05fr;min-height:86svh} }
+  .mo__in{padding:clamp(40px,7vh,80px) var(--khe) clamp(36px,6vh,64px);display:flex;flex-direction:column;justify-content:flex-end;gap:var(--s4)}
+  .mo__nhan{font-family:var(--f-nhan);font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--toi-nhat);margin:0}
+  .mo h1{font-family:var(--f-hien);font-weight:400;font-size:clamp(2.3rem,5.4vw,4.1rem);line-height:1.04;letter-spacing:-.015em;margin:0}
+  .mo h1 em{font-style:italic;color:#D8C39B}
+  .mo__dan{color:var(--toi-nhat);max-width:44ch;margin:0}
+  .mo__nut{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s2)}
+  .nut{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:12px 22px;font-family:var(--f-nhan);font-size:10px;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;border:1px solid rgba(239,231,216,.34);color:var(--toi-chu);background:transparent;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+  .nut:hover{background:var(--toi-chu);color:var(--toi);border-color:var(--toi-chu)}
+  .nut--chinh{background:#D8C39B;border-color:#D8C39B;color:#211D14}
+  .nut--chinh:hover{background:transparent;color:var(--toi-chu);border-color:rgba(239,231,216,.5)}
+  .mo__anh{position:relative;min-height:52vw}
+  @media (min-width:900px){ .mo__anh{min-height:auto} }
+  .mo__anh img{width:100%;height:100%;object-fit:cover;object-position:50% 55%}
+  .mo__so{position:absolute;left:var(--khe);bottom:18px;font-family:var(--f-nhan);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:rgba(239,231,216,.6)}
+
+  /* nhịp chung */
+  section{padding:clamp(46px,7vh,84px) 0}
+  .dau{display:flex;align-items:baseline;gap:14px;margin-bottom:var(--s4)}
+  .dau .so{font-family:var(--f-nhan);font-size:10px;letter-spacing:.22em;color:var(--nhan)}
+  .dau h2{font-family:var(--f-hien);font-weight:400;font-size:clamp(1.5rem,3vw,2.15rem);line-height:1.18;margin:0;letter-spacing:-.01em}
+  .dan{color:var(--muc-78);max-width:58ch;margin:0}
+
+  /* 2. sản phẩm */
+  .ds{display:grid;gap:clamp(34px,5vw,58px)}
+  .mon{display:grid;grid-template-columns:1fr;gap:var(--s4);align-items:start}
+  @media (min-width:820px){ .mon{grid-template-columns:minmax(0,.92fr) minmax(0,1fr);gap:clamp(28px,4vw,52px)} .mon:nth-child(even) .mon__anh{order:2} }
+  .mon__anh{position:relative;background:var(--giay-2)}
+  .mon__anh img{width:100%;aspect-ratio:4/5;object-fit:cover}
+  .mon__nhan{position:absolute;left:0;top:0;background:rgba(20,20,15,.72);color:var(--toi-chu);font-family:var(--f-nhan);font-size:10px;letter-spacing:.2em;padding:7px 12px}
+  .mon h3{font-family:var(--f-hien);font-weight:400;font-size:clamp(1.35rem,2.4vw,1.75rem);margin:0 0 6px}
+  .mon .mui{font-family:var(--f-nhan);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--nhan);margin:0 0 var(--s3)}
+  .thong{width:100%;border-collapse:collapse;margin:0 0 var(--s3)}
+  .thong th,.thong td{text-align:left;padding:9px 0;border-top:var(--vien);font-weight:400;font-size:.94rem;vertical-align:baseline}
+  .thong th{font-family:var(--f-nhan);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muc-58);width:44%}
+  .thong tr:last-child td,.thong tr:last-child th{border-bottom:var(--vien)}
+  .gia{font-family:var(--f-hien);font-size:1.28rem;margin:0}
+  .gia small{font-family:var(--f-than);font-size:.8rem;color:var(--muc-58);letter-spacing:0}
+
+  /* 3. chất liệu */
+  .chat{background:var(--giay-2);border-top:var(--vien);border-bottom:var(--vien)}
+  .chat__luoi{display:grid;gap:clamp(26px,4vw,48px)}
+  @media (min-width:900px){ .chat__luoi{grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);align-items:start} }
+  .chat figure{margin:0}
+  .chat figure img{width:100%;aspect-ratio:3/2;object-fit:cover}
+  .chat figcaption{font-family:var(--f-nhan);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muc-38);margin-top:10px}
+  .chat p{color:var(--muc-78)}
+
+  /* 4. cách cháy */
+  .bieu{display:grid;gap:var(--s4);align-items:end;margin:var(--s4) 0 0}
+  .bieu__khung{border-bottom:1px solid var(--muc-38);padding-bottom:2px}
+  .bieu svg{width:100%;height:auto;display:block}
+  .quy{list-style:none;margin:var(--s5) 0 0;padding:0;display:grid;gap:0}
+  .quy li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;padding:12px 0;border-top:var(--vien)}
+  .quy li:last-child{border-bottom:var(--vien)}
+  .quy b{font-family:var(--f-nhan);font-size:10px;letter-spacing:.14em;color:var(--nhan);font-weight:400;padding-top:4px}
+
+  /* 5. pha mùi */
+  .pha{background:var(--toi);color:var(--toi-chu)}
+  .pha .dau h2{color:var(--toi-chu)}
+  .pha .dan{color:var(--toi-nhat)}
+  .pha .dau .so{color:#D8C39B}
+  .not{display:flex;flex-wrap:wrap;gap:10px;margin:var(--s4) 0}
+  .not button{min-height:44px;padding:10px 16px;font-family:var(--f-nhan);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;background:transparent;border:1px solid rgba(239,231,216,.3);color:var(--toi-chu);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+  .not button[aria-pressed="true"]{background:#D8C39B;border-color:#D8C39B;color:#211D14}
+  .not button:hover{border-color:#D8C39B}
+  .ket{display:grid;gap:var(--s3);margin-top:var(--s3)}
+  .thanh{display:grid;grid-template-columns:minmax(0,120px) minmax(0,1fr) 54px;gap:12px;align-items:center;font-family:var(--f-nhan);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--toi-nhat)}
+  .thanh .ray{height:2px;background:rgba(239,231,216,.18);position:relative}
+  .thanh .ray i{position:absolute;left:0;top:0;height:2px;background:#D8C39B;width:0;transition:width .35s ease}
+  .thanh .so{color:var(--toi-chu);text-align:right}
+  .tong{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);align-items:baseline;margin-top:var(--s4);padding-top:var(--s3);border-top:1px solid rgba(239,231,216,.18)}
+  .tong p{margin:0;color:var(--toi-nhat);font-size:.95rem}
+  .tong .so{font-family:var(--f-hien);font-size:1.5rem;color:var(--toi-chu)}
+
+  /* 6. đã ở đâu + báo chí */
+  .hai{display:grid;gap:clamp(26px,4vw,48px)}
+  @media (min-width:860px){ .hai{grid-template-columns:1fr 1fr} }
+  .ds-noi{list-style:none;margin:0;padding:0}
+  .ds-noi li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;padding:12px 0;border-top:var(--vien);font-size:.96rem}
+  .ds-noi li:last-child{border-bottom:var(--vien)}
+  .ds-noi .nam{font-family:var(--f-nhan);font-size:10px;letter-spacing:.12em;color:var(--muc-38);padding-top:5px}
+  .ds-noi span{display:block;color:var(--muc-58);font-size:.9rem}
+  blockquote{margin:0 0 var(--s4);padding:0 0 var(--s4);border-bottom:var(--vien)}
+  blockquote p{font-family:var(--f-hien);font-size:1.12rem;line-height:1.55;margin:0 0 10px}
+  blockquote cite{font-family:var(--f-nhan);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muc-58);font-style:normal}
+  .vidu{font-family:var(--f-nhan);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muc-58);margin:var(--s4) 0 0}
+
+  /* 7. đặt */
+  .dat{background:var(--giay-2);border-top:var(--vien)}
+  .form{display:grid;gap:var(--s3);max-width:640px}
+  .truong{display:grid;gap:6px}
+  .truong label{font-family:var(--f-nhan);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muc-58)}
+  .truong input,.truong select,.truong textarea{width:100%;font-family:var(--f-than);font-size:1rem;color:var(--muc);background:transparent;border:0;border-bottom:1px solid var(--muc-38);padding:10px 0;min-height:44px}
+  .truong textarea{min-height:88px;resize:vertical}
+  .truong input:focus,.truong select:focus,.truong textarea:focus{outline:none;border-bottom-color:var(--nhan)}
+  .hang{display:grid;gap:var(--s3)}
+  @media (min-width:600px){ .hang{grid-template-columns:1fr 1fr} }
+  .xac{margin:var(--s4) 0 0;padding:var(--s3) var(--s4);border:1px solid var(--nhan-mo);background:rgba(122,106,79,.06);display:none}
+  .xac.hien-ra{display:block}
+  .xac p{margin:0;font-size:.95rem;color:var(--muc-78)}
+  .xac b{font-weight:600;color:var(--muc)}
+
+  /* chân */
+  footer{background:var(--toi);color:var(--toi-chu);padding:clamp(40px,6vh,64px) 0}
+  footer .ten{font-family:var(--f-hien);font-size:1.2rem;letter-spacing:.2em;text-transform:uppercase;margin:0 0 var(--s2)}
+  footer p{margin:0 0 6px;color:var(--toi-nhat);font-size:.94rem}
+  footer a{color:var(--toi-chu)}
+  footer .mau{display:block;margin-top:var(--s4);font-family:var(--f-nhan);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(239,231,216,.5)}
+
+  /* hiện dần */
+  .js .hien{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+  .js .hien.vao{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){ .js .hien{opacity:1;transform:none;transition:none} }
+</style>
+</head>
+<body>
+
+<p class="nhan-vat">Nhân vật mẫu · Một Ngọn là xưởng đèn cầy hư cấu, không phải người thật</p>
+
+<header class="top">
+  <div class="wrap top__in">
+    <a class="top__ten" href="#mo">Một Ngọn</a>
+    <nav aria-label="Mục">
+      <a href="#san-pham">Sản phẩm</a>
+      <a href="#chat-lieu">Chất liệu</a>
+      <a href="#cach-chay">Cách cháy</a>
+      <a href="#pha-mui">Pha mùi</a>
+      <a href="#dat">Đặt</a>
+    </nav>
+  </div>
+</header>
+
+<!-- 1 -->
+<section class="mo" id="mo" style="padding:0">
+  <div class="mo__in">
+    <p class="mo__nhan">Đèn cầy làm tay · Đà Lạt · từ 2019</p>
+    <h1>Một ngọn,<br><em>cháy chậm.</em></h1>
+    <p class="mo__dan">Sáp ong đổ tay từng mẻ nhỏ, bấc gỗ và bấc cotton, không phẩm màu, không mùi hương tổng hợp. Ba cỡ: 22, 48 và 96 giờ cháy.</p>
+    <div class="mo__nut">
+      <a class="nut nut--chinh" href="#san-pham">Xem ba cỡ</a>
+      <a class="nut" href="#pha-mui">Pha mùi của bạn</a>
+    </div>
+  </div>
+  <div class="mo__anh">
+    <img src="../../anh/den-cay/hero.jpg" alt="Một cây đèn cầy sáp ong đang cháy trên gờ đá, trong phòng tối" width="1600" height="1000">
+    <p class="mo__so">Mẻ 41 · tháng 12</p>
+  </div>
+</section>
+
+<!-- 2 -->
+<section id="san-pham">
+  <div class="wrap">
+    <div class="dau hien">
+      <span class="so">02</span>
+      <h2>Ba cỡ, ba cách cháy.</h2>
+    </div>
+    <p class="dan hien" style="margin-bottom:var(--s6)">Cùng một loại sáp, khác đường kính nên khác tốc độ cháy. Cây nhỏ cho bàn trà, cây giữa cho phòng khách, cây đứng cho cả tối.</p>
+
+    <div class="ds">
+      <article class="mon hien">
+        <div class="mon__anh">
+          <img src="../../anh/den-cay/cay-1.jpg" alt="Ba cây đèn cầy sáp ong cao thấp khác nhau trên gờ tường sáng" width="1000" height="1250" loading="lazy">
+          <span class="mon__nhan">01 · Ngọn nhỏ</span>
+        </div>
+        <div>
+          <h3>Ngọn Nhỏ</h3>
+          <p class="mui">Gỗ thông · vỏ cam</p>
+          <table class="thong">
+            <tr><th>Sáp</th><td>Ong Đà Lạt, đổ ba lần</td></tr>
+            <tr><th>Bấc</th><td>Cotton, cắt 5 mm</td></tr>
+            <tr><th>Nặng</th><td>120 g</td></tr>
+            <tr><th>Cao</th><td>7 cm · đường kính 5,5 cm</td></tr>
+            <tr><th>Cháy</th><td>22 giờ</td></tr>
+          </table>
+          <p class="gia">420.000 đ <small>· một cây, hộp giấy</small></p>
+        </div>
+      </article>
+
+      <article class="mon hien">
+        <div class="mon__anh">
+          <img src="../../anh/den-cay/cay-2.jpg" alt="Đèn cầy trong hũ đất nung tối, khay đồng bên cạnh" width="1000" height="1250" loading="lazy">
+          <span class="mon__nhan">02 · Ngọn giữa</span>
+        </div>
+        <div>
+          <h3>Ngọn Giữa</h3>
+          <p class="mui">Trầm · cỏ voi</p>
+          <table class="thong">
+            <tr><th>Sáp</th><td>Ong Đà Lạt, ủ 14 ngày</td></tr>
+            <tr><th>Bấc</th><td>Gỗ, cháy có tiếng nhỏ</td></tr>
+            <tr><th>Nặng</th><td>240 g</td></tr>
+            <tr><th>Cao</th><td>10 cm · đường kính 7 cm</td></tr>
+            <tr><th>Cháy</th><td>48 giờ</td></tr>
+          </table>
+          <p class="gia">780.000 đ <small>· một cây, hũ đất nung</small></p>
+        </div>
+      </article>
+
+      <article class="mon hien">
+        <div class="mon__anh">
+          <img src="../../anh/den-cay/cay-3.jpg" alt="Bàn làm việc tối với nồi sáp, bấc treo và khuôn gỗ" width="1000" height="1250" loading="lazy">
+          <span class="mon__nhan">03 · Ngọn đứng</span>
+        </div>
+        <div>
+          <h3>Ngọn Đứng</h3>
+          <p class="mui">Hoa nhài · khói gỗ</p>
+          <table class="thong">
+            <tr><th>Sáp</th><td>Ong Đà Lạt, đổ tay từng lớp</td></tr>
+            <tr><th>Bấc</th><td>Hai bấc cotton</td></tr>
+            <tr><th>Nặng</th><td>480 g</td></tr>
+            <tr><th>Cao</th><td>16 cm · đường kính 8 cm</td></tr>
+            <tr><th>Cháy</th><td>96 giờ</td></tr>
+          </table>
+          <p class="gia">1.450.000 đ <small>· một cây, hộp gỗ</small></p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="chat" id="chat-lieu">
+  <div class="wrap chat__luoi">
+    <div class="hien">
+      <div class="dau"><span class="so">03</span><h2>Chất liệu, không giấu gì.</h2></div>
+      <p>Mỗi mẻ khoảng bốn mươi cây, đổ trong một buổi sáng, để nguội chậm trong khuôn gỗ. Sáp ong thô lọc ba lần bằng vải, không tẩy trắng, nên cây có màu vàng không đều và đôi khi có vân. Đó không phải lỗi.</p>
+      <table class="thong" style="margin-top:var(--s4)">
+        <tr><th>Sáp</th><td>Ong Đà Lạt, lọc vải ba lần, không phẩm màu</td></tr>
+        <tr><th>Bấc</th><td>Cotton Nhật hoặc gỗ bào, tẩm sáp ong</td></tr>
+        <tr><th>Mùi</th><td>Tinh dầu thật, pha 6%, không hương tổng hợp</td></tr>
+        <tr><th>Đổ</th><td>62 °C, ba lượt, mỗi lượt cách nhau 20 phút</td></tr>
+        <tr><th>Ủ</th><td>14 ngày trước khi gửi</td></tr>
+        <tr><th>Hộp</th><td>Giấy bồi, không nhựa, không xốp</td></tr>
+      </table>
+    </div>
+    <figure class="hien">
+      <img src="../../anh/den-cay/lam.jpg" alt="Hai bàn tay ở xa rót sáp vào khuôn trong xưởng tối" width="1200" height="800" loading="lazy">
+      <figcaption>Xưởng ở Đà Lạt · đổ tay, mỗi mẻ bốn mươi cây</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 4 -->
+<section id="cach-chay">
+  <div class="wrap">
+    <div class="dau hien"><span class="so">04</span><h2>Cháy bao lâu, và cháy thế nào.</h2></div>
+    <p class="dan hien">Số giờ dưới đây là số đo thật, mỗi cỡ đốt ba cây trong phòng không gió, ở 24 °C. Gió và máy lạnh làm sai số tới một phần tư.</p>
+
+    <div class="bieu hien">
+      <div class="bieu__khung">
+        <svg viewBox="0 0 900 260" role="img" aria-label="Biểu đồ số giờ cháy: Ngọn Nhỏ 22 giờ, Ngọn Giữa 48 giờ, Ngọn Đứng 96 giờ">
+          <line x1="60" y1="210" x2="860" y2="210" stroke="rgba(26,25,23,.38)" stroke-width="1"/>
+          <line x1="60" y1="150" x2="860" y2="150" stroke="rgba(26,25,23,.14)" stroke-width="1" stroke-dasharray="3 5"/>
+          <line x1="60" y1="90" x2="860" y2="90" stroke="rgba(26,25,23,.14)" stroke-width="1" stroke-dasharray="3 5"/>
+          <line x1="60" y1="30" x2="860" y2="30" stroke="rgba(26,25,23,.14)" stroke-width="1" stroke-dasharray="3 5"/>
+          <g font-family="IBM Plex Mono, monospace" font-size="11" fill="rgba(26,25,23,.58)">
+            <text x="16" y="214">0</text><text x="12" y="154">24</text><text x="12" y="94">48</text><text x="12" y="34">72</text>
+          </g>
+          <rect x="120" y="155" width="120" height="55" fill="#7A6A4F"/>
+          <rect x="380" y="90" width="120" height="120" fill="#7A6A4F"/>
+          <rect x="640" y="30" width="120" height="180" fill="#1A1917"/>
+          <g font-family="IBM Plex Mono, monospace" font-size="11" fill="rgba(26,25,23,.78)" text-anchor="middle">
+            <text x="180" y="234">NGỌN NHỎ</text><text x="440" y="234">NGỌN GIỮA</text><text x="700" y="234">NGỌN ĐỨNG</text>
+          </g>
+          <g font-family="Fraunces, serif" font-size="19" fill="#1A1917" text-anchor="middle">
+            <text x="180" y="146">22</text><text x="440" y="81">48</text><text x="700" y="21">96</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <ol class="quy hien">
+      <li><b>01</b><span>Cắt bấc còn 5 mm trước mỗi lần đốt. Bấc dài cho ngọn to và cháy nhanh hơn.</span></li>
+      <li><b>02</b><span>Lần đầu đốt đủ hai giờ, cho sáp chảy phẳng tới mép. Đây là lần quyết định cây cháy đều hay khoét lỗ.</span></li>
+      <li><b>03</b><span>Đừng thổi. Dùng que tắt hoặc úp miệng hũ, khói sẽ không ám mùi vào sáp.</span></li>
+      <li><b>04</b><span>Mỗi lần đốt không quá bốn giờ, và đừng để cây cháy sát đáy. Sáp ong cháy hết rất nhanh khi còn một lớp mỏng.</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="pha" id="pha-mui">
+  <div class="wrap">
+    <div class="dau hien"><span class="so">05</span><h2>Pha mùi của bạn.</h2></div>
+    <p class="dan hien">Chọn tới ba mùi. Máy sẽ chia tỉ lệ theo thứ tự bạn bấm, tính số giờ cháy còn lại và giá của cây đó, rồi đưa thẳng vào đơn bên dưới.</p>
+
+    <div class="not" id="not">
+      <button type="button" data-ten="Gỗ thông" aria-pressed="false">Gỗ thông</button>
+      <button type="button" data-ten="Trầm" aria-pressed="false">Trầm</button>
+      <button type="button" data-ten="Vỏ cam" aria-pressed="false">Vỏ cam</button>
+      <button type="button" data-ten="Hoa nhài" aria-pressed="false">Hoa nhài</button>
+      <button type="button" data-ten="Cỏ voi" aria-pressed="false">Cỏ voi</button>
+      <button type="button" data-ten="Khói gỗ" aria-pressed="false">Khói gỗ</button>
+    </div>
+
+    <div class="ket" id="ket">
+      <div class="thanh"><span>Chưa chọn</span><span class="ray"><i></i></span><span class="so">—</span></div>
+    </div>
+
+    <div class="tong">
+      <p id="tongNoi">Chọn một mùi để bắt đầu. Mùi đầu tiên là mùi chính, hai mùi sau là mùi nền.</p>
+      <span class="so" id="tongGia">0 đ</span>
+    </div>
+    <div class="mo__nut" style="margin-top:var(--s4)">
+      <button class="nut nut--chinh" type="button" id="duaVao">Đưa vào đơn</button>
+    </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section id="da-o-dau">
+  <div class="wrap hai">
+    <div class="hien">
+      <div class="dau"><span class="so">06</span><h2>Đang nằm ở đâu.</h2></div>
+      <ul class="ds-noi">
+        <li><span class="nam">2026</span><span>Một tiệm trà ở Đà Lạt<span>bán cây nhỏ, gói giấy bồi</span></span></li>
+        <li><span class="nam">2025</span><span>Một khách sạn nhỏ ở Hội An<span>cây giữa cho mỗi phòng, đặt lại mỗi quý</span></span></li>
+        <li><span class="nam">2025</span><span>Một tiệm hoa khô ở Sài Gòn<span>ba cỡ, gửi theo tuần</span></span></li>
+        <li><span class="nam">2024</span><span>Chợ đồ làm tay, Đà Lạt<span>hai ngày, hết bốn mươi cây</span></span></li>
+      </ul>
+    </div>
+    <div class="hien">
+      <div class="dau"><span class="so">07</span><h2>Người ta nói.</h2></div>
+      <blockquote>
+        <p>“Cây đèn cháy đều tới mép, không khoét lỗ. Điều đó hiếm hơn bạn tưởng.”</p>
+        <cite>Tạp chí Mẫu · 2025</cite>
+      </blockquote>
+      <blockquote>
+        <p>“Sáp ong thật, mùi thật, và giá thì nói thẳng.”</p>
+        <cite>Báo Mẫu Cuối Tuần · 2026</cite>
+      </blockquote>
+      <p class="vidu">Tên báo và câu trích trong trang mẫu này là ví dụ.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="dat" id="dat">
+  <div class="wrap">
+    <div class="dau hien"><span class="so">08</span><h2>Đặt một cây.</h2></div>
+    <p class="dan hien" style="margin-bottom:var(--s5)">Đổ theo đơn, 5 đến 7 ngày mới gửi vì sáp cần ủ. Đi Đà Lạt thì ghé lấy được, hẹn trước một ngày.</p>
+
+    <form class="form" id="formDat" novalidate>
+      <div class="truong">
+        <label for="f-ten">Tên người nhận</label>
+        <input id="f-ten" name="ten" type="text" autocomplete="name" placeholder="Nguyễn Thu Hà" required>
+      </div>
+      <div class="hang">
+        <div class="truong">
+          <label for="f-lh">Điện thoại hoặc email</label>
+          <input id="f-lh" name="lienhe" type="text" placeholder="0900 000 000" required>
+        </div>
+        <div class="truong">
+          <label for="f-cay">Cỡ</label>
+          <select id="f-cay" name="cay">
+            <option value="nho">Ngọn Nhỏ · 120 g · 22 giờ · 420.000 đ</option>
+            <option value="giua" selected>Ngọn Giữa · 240 g · 48 giờ · 780.000 đ</option>
+            <option value="dung">Ngọn Đứng · 480 g · 96 giờ · 1.450.000 đ</option>
+          </select>
+        </div>
+      </div>
+      <div class="truong">
+        <label for="f-mui">Mùi</label>
+        <input id="f-mui" name="mui" type="text" placeholder="Gỗ thông · Trầm · Vỏ cam">
+      </div>
+      <div class="hang">
+        <div class="truong">
+          <label for="f-so">Số cây</label>
+          <input id="f-so" name="so" type="number" min="1" max="20" value="1" inputmode="numeric">
+        </div>
+        <div class="truong">
+          <label for="f-gui">Gửi tới</label>
+          <input id="f-gui" name="gui" type="text" placeholder="Đà Lạt, hoặc địa chỉ nhận">
+        </div>
+      </div>
+      <div class="truong">
+        <label for="f-loi">Lời nhắn</label>
+        <textarea id="f-loi" name="loi" placeholder="Gói quà, ngày cần, hay điều gì cần biết"></textarea>
+      </div>
+      <div><button class="nut" type="submit" style="border-color:var(--muc);color:var(--muc);background:transparent">Gửi yêu cầu</button></div>
+      <div class="xac" id="xac" role="status" aria-live="polite"><p id="xacNoi"></p></div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="ten">Một Ngọn</p>
+    <p>Hạ Vy · đèn cầy làm tay · Đà Lạt</p>
+    <p><a href="mailto:chao@motngon.vn">chao@motngon.vn</a> · 0900 000 216</p>
+    <p style="margin-top:var(--s4)">© 2026 Một Ngọn. Ảnh trong trang là ảnh minh hoạ.</p>
+    <span class="mau">Trang mẫu do Paper &amp; Code làm. Nội dung là ví dụ.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  var hs=document.querySelectorAll('.hien');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vao');io.unobserve(e.target);}})},{rootMargin:'0px 0px -8% 0px'});
+    hs.forEach(function(h){io.observe(h)});
+    setTimeout(function(){hs.forEach(function(h){h.classList.add('vao')})},1400);
+  } else { hs.forEach(function(h){h.classList.add('vao')}); }
+
+  var GIA={nho:420000,giua:780000,dung:1450000};
+  var GIO={nho:22,giua:48,dung:96};
+  var TEN={nho:'Ngọn Nhỏ',giua:'Ngọn Giữa',dung:'Ngọn Đứng'};
+  var daChon=[];
+  var not=document.getElementById('not'), ket=document.getElementById('ket');
+  var tongNoi=document.getElementById('tongNoi'), tongGia=document.getElementById('tongGia');
+  var fMui=document.getElementById('f-mui'), fCay=document.getElementById('f-cay');
+
+  function ve(){
+    var tong=0;
+    ket.innerHTML='';
+    if(!daChon.length){
+      ket.innerHTML='<div class="thanh"><span>Chưa chọn</span><span class="ray"><i></i></span><span class="so">—</span></div>';
+      tongNoi.textContent='Chọn một mùi để bắt đầu. Mùi đầu tiên là mùi chính, hai mùi sau là mùi nền.';
+      tongGia.textContent='0 đ';
+      return;
+    }
+    var ti=daChon.length===1?[100]:daChon.length===2?[65,35]:[50,30,20];
+    daChon.forEach(function(t,i){
+      var d=document.createElement('div'); d.className='thanh';
+      d.innerHTML='<span>'+t+'</span><span class="ray"><i></i></span><span class="so">'+ti[i]+'%</span>';
+      ket.appendChild(d);
+      requestAnimationFrame(function(){ d.querySelector('i').style.width=ti[i]+'%'; });
+    });
+    var co=fCay.value, gia=GIA[co]+Math.max(0,daChon.length-1)*90000;
+    tongNoi.textContent=TEN[co]+' · '+GIO[co]+' giờ cháy · '+daChon.length+' mùi ('+daChon.join(' · ')+')';
+    tongGia.textContent=gia.toLocaleString('vi-VN')+' đ';
+    fMui.value=daChon.join(' · ');
+  }
+  not.addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b) return;
+    var t=b.dataset.ten, i=daChon.indexOf(t);
+    if(i>-1){ daChon.splice(i,1); b.setAttribute('aria-pressed','false'); }
+    else {
+      if(daChon.length>=3){ daChon.shift(); not.querySelectorAll('button').forEach(function(x){ if(daChon.indexOf(x.dataset.ten)===-1) x.setAttribute('aria-pressed','false'); }); }
+      daChon.push(t); b.setAttribute('aria-pressed','true');
+    }
+    ve();
+  });
+  fCay.addEventListener('change',ve);
+  document.getElementById('duaVao').addEventListener('click',function(){
+    ve();
+    if(!daChon.length){ tongNoi.textContent='Chọn ít nhất một mùi trước đã.'; return; }
+    document.getElementById('dat').scrollIntoView({behavior:'smooth',block:'start'});
+    document.getElementById('f-ten').focus({preventScroll:true});
+  });
+
+  document.getElementById('formDat').addEventListener('submit',function(e){
+    e.preventDefault();
+    var ten=document.getElementById('f-ten'), lh=document.getElementById('f-lh');
+    if(!ten.value.trim()||!lh.value.trim()){ (ten.value.trim()?lh:ten).focus(); return; }
+    var co=fCay.value, so=Math.max(1,parseInt(document.getElementById('f-so').value||'1',10));
+    var don=GIA[co]+Math.max(0,daChon.length-1)*90000;
+    var tong=don*so;
+    document.getElementById('xacNoi').innerHTML='Đã nhận yêu cầu của <b>'+ten.value.trim()+'</b>: <b>'+so+'</b> cây <b>'+TEN[co]+'</b>'+(daChon.length?' · mùi '+daChon.join(' · '):'')+', mỗi cây '+GIO[co]+' giờ cháy. Tạm tính <b>'+tong.toLocaleString('vi-VN')+' đ</b>. Mình trả lời trong hôm nay, và chỉ nhận cọc khi bạn đồng ý ngày gửi.';
+    document.getElementById('xac').classList.add('hien-ra');
+  });
+})();
+</script>
+</body>
+</html>
