@@ -661,6 +661,23 @@ body.che-do-man .cay-goi-y { display: none; }
   color: var(--noel-dong-sang) !important;
 }
 
+/* địa chỉ và đường dẫn trong phần mời gửi lời: xuống dòng nguyên khối,
+   không để trình duyệt bẻ giữa chữ trên khổ điện thoại */
+.cay-moi a.cay-dc {
+  display: inline-block;
+  max-width: 100%;
+  white-space: nowrap;
+  font-size: 0.82em;
+  color: var(--noel-kem) !important;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+  overflow-wrap: normal;
+  word-break: keep-all;
+}
+@media (max-width: 430px) {
+  .cay-moi a.cay-dc { font-size: 0.74em; }
+}
+
 /* dòng phát sóng dưới lời mời */
 .cay-phat {
   max-width: 62ch;

@@ -768,8 +768,8 @@
           li.appendChild(oTenK);
         }
       }
-      /* lời chúc riêng tư: chỉ hiện tên, không in nội dung ở bất cứ đâu */
-      else if (m.riengTu) li.textContent = ten;
+      /* thư riêng: chỉ hiện tên, không in nội dung ở bất cứ đâu */
+      else if (m.riengTu && m.rieng) li.textContent = ten;
       /* còn lại giữ câu chữ: câu dài thì cắt bớt rồi thêm dấu ba chấm, tên người xuống dòng dưới */
       else if (!(m.chu || "").trim()) li.textContent = ten;
       else {
@@ -836,7 +836,12 @@
   }
 
   function capNhatDem() {
-    if (oDem) oDem.textContent = "Cây đã có " + ds.length + " câu";
+    if (!oDem) return;
+    var that = 0, mau = 0;
+    for (var i = 0; i < ds.length; i++) { if (ds[i].mau) mau++; else that++; }
+    oDem.textContent = mau
+      ? ("Cây đã có " + that + " lời thật · " + mau + " câu mẫu của quán")
+      : ("Cây đã có " + that + " lời thật");
   }
 
   /* chế độ màn hình: câu hiện lớn ở trên, tự tính thời gian theo độ dài câu */
@@ -1140,7 +1145,7 @@
       if (gui) gui.href = urlBieuMau(tho, ten, an);
 
       baoKieu("", biCat
-        ? "Câu của bạn dài quá " + CFG.daiToiDa + " chữ nên mình cắt bớt nhé. Mình đang treo câu của bạn lên cây…"
+        ? "Câu của bạn dài quá " + CFG.daiToiDa + " ký tự nên mình cắt bớt nhé. Mình đang treo câu của bạn lên cây…"
         : "Mình đang treo câu của bạn lên cây…");
       choTrongBaMuoiGiay(tho, ten, an);
       guiCau(tho, ten, an).then(function (duoc) {
