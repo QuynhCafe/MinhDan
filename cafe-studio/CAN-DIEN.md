@@ -39,7 +39,7 @@ Mình không tự viết vào những chỗ này. Đây là trang của người
 
 - Sáu mục đúng thứ tự trong Master Brief: Cửa vào, Bức tranh tổng thể, Quầy Thiền, Bàn Biểu đạt, Góc Bếp & Thiên nhiên, Góc Ngồi Riêng 1:1.
 - Bảng màu Paper #F3EFE6 · Air Smoke #C9C6BE · Earth Brown #4A3B31 · Memory Moss #5C6450 · Terracotta #9E5B43 · Muted Sky #8EA0A8. Terracotta chỉ dùng cho nút chính, số thứ tự và dấu nhấn, dưới mười phần trăm diện tích.
-- Ba phông có đủ dấu tiếng Việt, tự lưu trong `assets/fonts`, không gọi Google Fonts lúc chạy: Cormorant Garamond, Be Vietnam Pro, IBM Plex Mono.
+- Ba phông có đủ dấu tiếng Việt, tự lưu trong `assets/fonts`, không gọi Google Fonts lúc chạy: Lora (tiêu đề), Be Vietnam Pro (nội dung), IBM Plex Mono (nhãn). Đã soát từng dấu bằng cách render thật, không chỉ nhìn mắt.
 - Nút VI | EN ở thanh trên, nhớ lựa chọn trong máy người đọc.
 - Bàn vẽ vô định ở mục Bàn Biểu đạt: chạy bằng chuột và bằng ngón tay, có nút xoá, không lưu gì lên máy chủ.
 - Khung nghe ở Quầy Thiền: nút phát, thanh tiến trình mảnh, thời lượng, trạng thái chờ có đánh dấu. Không nhúng file giả, không tiếng động tự tạo.

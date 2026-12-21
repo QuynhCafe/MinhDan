@@ -14,7 +14,7 @@ cafe-studio/
 │   ├── style.css     bảng màu, kiểu chữ, bố cục, chuyển động
 │   ├── fonts.css     @font-face, font tự lưu
 │   ├── site.js       đổi VI | EN, chữ hiện dần, bàn vẽ
-│   └── fonts/        14 file woff2: Cormorant Garamond, Be Vietnam Pro, IBM Plex Mono
+│   └── fonts/        21 file woff2: Lora, Be Vietnam Pro, IBM Plex Mono
 └── anh/              tám ảnh JPEG
 ```
 

@@ -2,7 +2,7 @@
    Bảng màu và kiểu chữ lấy từ Master Brief:
    Paper #F3EFE6 · Air Smoke #C9C6BE · Earth Brown #4A3B31
    Memory Moss #5C6450 · Terracotta #9E5B43 · Muted Sky #8EA0A8
-   Cormorant Garamond cho tiêu đề, Be Vietnam Pro cho nội dung,
+   Lora cho tiêu đề, Be Vietnam Pro cho nội dung,
    IBM Plex Mono cho nhãn và số thứ tự. Font tự lưu trong assets/fonts. */
 
 :root{
@@ -16,7 +16,7 @@
   --terra:#9E5B43;
   --sky:#8EA0A8;
 
-  --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+  --serif:'Lora',Georgia,'Times New Roman',serif;
   --sans:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',sans-serif;
   --mono:'IBM Plex Mono',ui-monospace,'SFMono-Regular',monospace;
 
