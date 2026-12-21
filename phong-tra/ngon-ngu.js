@@ -78,11 +78,64 @@
   "Gửi lá thư": "Send the letter",
   "Quán nhận được lá thư rồi. Cảm ơn bạn.": "The café has your letter. Thank you.",
   "Bạn viết ở đây, quán đọc và giữ kín.": "Write here; the café reads it and keeps it private.",
-  "email người nhận": "recipient's email"
+  "email người nhận": "recipient's email",
+  "Một điều mình biết ơn gia đình năm nay... · Một lời chúc mình muốn gửi đi đêm nay...": "One thing I'm grateful to my family for this year… · One wish I want to send out tonight…",
+  "\"Một điều mình biết ơn gia đình năm nay...\" · \"Một lời chúc mình muốn gửi đi đêm nay...\"": "\"One thing I'm grateful to my family for this year…\" · \"One wish I want to send out tonight…\"",
+  "Cây thông, mỗi câu của người gửi là một tấm thiệp treo trên cành": "The tree: every line a sender leaves is a card hung on a branch",
+  "Cây thông và những câu đã treo": "The tree and the lines hung on it",
+  "Mã QR mở trang gửi lời chúc hoặc thư riêng": "QR code to send a wish or a private letter",
+  "Câu mẫu của quán, không phải lời chúc của người gửi": "A sample line from the café, not a guest's wish",
+  "Tấm thiệp có câu bạn vừa viết, lời chúc Giáng sinh và mã QR về quán Quỳnh Cafe": "The card with the line you just wrote, the café's Christmas wish, and a QR code back to Quỳnh Cafe",
+  "Quán nhận được lời của bạn rồi. Vài giây nữa lời của bạn sẽ hiện trên cây, ở trái châu có khoanh tròn cho bạn dễ tìm.": "The café has your line. In a few seconds it will show on the tree, on the ornament with a ring around it so you can find it.",
+  "Mình chưa thấy câu của bạn lên cây.": "I don't see your line on the tree yet.",
+  "Bạn bấm vào đây để gửi qua biểu mẫu nhé.": "Tap here to send it through the form.",
+  "Gửi cho Quỳnh Cafe": "Send to Quỳnh Cafe",
+  "Một lá thư riêng — Quỳnh Cafe": "A private letter — Quỳnh Cafe",
+  "ví dụ: hạt mưa nhỏ": "for example: a small raindrop",
+  "Viết ở đây, quán đọc và giữ kín.": "Write here; the café reads it and keeps it private.",
+  "Ẩn danh": "Anonymous",
+  "mở trong đêm 23.12": "opens on the night of 23 Dec",
+  "mở 21:00 ngày 23.12": "opens 21:00 on 23 Dec"
 };
+  var MAU = [
+  [
+    "^(\\d+)\\s+lời đã được treo lên$",
+    "$1 wishes hung on the tree"
+  ],
+  [
+    "^Câu (\\d+)$",
+    "No. $1"
+  ],
+  [
+    "^Đọc câu (\\d+)$",
+    "Read wish $1"
+  ],
+  [
+    "^Trái châu của (.+)$",
+    "Ornament of $1"
+  ],
+  [
+    "^Trái châu mật, mở trong đêm 23\\.12$",
+    "Secret ornament, opens on the night of 23 Dec"
+  ],
+  [
+    "^Trái châu khoá, mở trong đêm 23\\.12$",
+    "Locked ornament, opens on the night of 23 Dec"
+  ],
+  [
+    "^Từ khóa âm nhạc:\\s*(.*)$",
+    "Music keyword: $1"
+  ]
+];
+
   var KHOA = "qc-ngon-ngu";
   var en = false;
   try { en = localStorage.getItem(KHOA) === "en"; } catch (e) {}
+
+  var THUOC_TINH = ["placeholder", "alt", "aria-label", "title"];
+  var goc = new WeakMap();
+  var quanSat = null;
+  var tieuDeGoc = document.title;
 
   var audioHuongDan = document.querySelector(".cay-nghe__audio");
   var nguonVi = audioHuongDan ? audioHuongDan.getAttribute("src") : null;
@@ -97,21 +150,44 @@
     try { audioHuongDan.load(); } catch (e) {}
   }
 
-  var goc = new WeakMap();
-  var quanSat = null;
-  var tieuDeGoc = document.title;
+  function dichChuoi(k) {
+    var v = TU_DIEN[k];
+    if (v !== undefined && v !== k) return v;
+    for (var i = 0; i < MAU.length; i++) {
+      var re = new RegExp(MAU[i][0]);
+      if (re.test(k)) return k.replace(re, MAU[i][1]);
+    }
+    return null;
+  }
 
   function dichChu(node) {
     var t = node.nodeValue;
     if (!t) return;
     var k = t.trim();
     if (!k) return;
-    var v = TU_DIEN[k];
-    if (v === undefined || v === k) return;
+    var v = dichChuoi(k);
+    if (v === null) return;
     var i = t.indexOf(k);
     if (i < 0) return;
     goc.set(node, t);
     node.nodeValue = t.slice(0, i) + v + t.slice(i + k.length);
+  }
+
+  function dichThuocTinh(root) {
+    if (!root.querySelectorAll) return;
+    var els = root.querySelectorAll("[placeholder],[alt],[aria-label],[title]");
+    for (var i = 0; i < els.length; i++) {
+      for (var j = 0; j < THUOC_TINH.length; j++) {
+        var ten = THUOC_TINH[j];
+        var gia = els[i].getAttribute(ten);
+        if (!gia) continue;
+        var v = dichChuoi(gia.trim());
+        if (v === null) continue;
+        var khoa = "data-goc-" + ten;
+        if (!els[i].hasAttribute(khoa)) els[i].setAttribute(khoa, gia);
+        els[i].setAttribute(ten, v);
+      }
+    }
   }
 
   function dichTatCa(root) {
@@ -119,23 +195,15 @@
     var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
     var n;
     while ((n = walker.nextNode())) dichChu(n);
-    var els = root.querySelectorAll ? root.querySelectorAll("[placeholder]") : [];
-    for (var i = 0; i < els.length; i++) {
-      var el = els[i];
-      var p = el.getAttribute("placeholder");
-      if (!p) continue;
-      var v = TU_DIEN[p.trim()];
-      if (v === undefined) continue;
-      if (!el.hasAttribute("data-goc-ph")) el.setAttribute("data-goc-ph", p);
-      el.setAttribute("placeholder", v);
-    }
+    dichThuocTinh(root);
   }
 
   function batDauDich() {
     dichTatCa(document.body);
     document.documentElement.lang = "en";
     doiNguonAudio(true);
-    if (tieuDeGoc && TU_DIEN[tieuDeGoc]) document.title = TU_DIEN[tieuDeGoc];
+    var tieuDeAnh = dichChuoi(tieuDeGoc.trim());
+    if (tieuDeAnh) document.title = tieuDeAnh;
     if (quanSat) return;
     quanSat = new MutationObserver(function () { dichTatCa(document.body); });
     quanSat.observe(document.body, { childList: true, subtree: true, characterData: true });
@@ -146,10 +214,15 @@
     var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
     var n;
     while ((n = walker.nextNode())) { if (goc.has(n)) n.nodeValue = goc.get(n); }
-    var els = document.body.querySelectorAll("[data-goc-ph]");
+    var els = document.body.querySelectorAll("[data-goc-placeholder],[data-goc-alt],[data-goc-aria-label],[data-goc-title]");
     for (var i = 0; i < els.length; i++) {
-      els[i].setAttribute("placeholder", els[i].getAttribute("data-goc-ph"));
-      els[i].removeAttribute("data-goc-ph");
+      for (var j = 0; j < THUOC_TINH.length; j++) {
+        var khoa = "data-goc-" + THUOC_TINH[j];
+        if (els[i].hasAttribute(khoa)) {
+          els[i].setAttribute(THUOC_TINH[j], els[i].getAttribute(khoa));
+          els[i].removeAttribute(khoa);
+        }
+      }
     }
     document.documentElement.lang = "vi";
     doiNguonAudio(false);
