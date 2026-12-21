@@ -251,11 +251,11 @@
       var trai = [], phai = [];
       for (var k = 0; k < so; k++) {
         var t = 0.30 + 0.66 * (k + 0.5) / so + (rnd() - 0.5) * 0.08;
-        var r = 7 + Math.round(rnd() * 8);
+        var r = 10 + Math.round(rnd() * 9);
         var dT = diemCung(t, nhom[L][-1]);
         var dP = diemCung(t, nhom[L][1]);
         trai.push({ x: dT.x, y: dT.y, r: r, mau: (mauDem++) % 5 });
-        phai.push({ x: dP.x, y: dP.y, r: 7 + Math.round(rnd() * 8), mau: (mauDem++) % 5 });
+        phai.push({ x: dP.x, y: dP.y, r: 10 + Math.round(rnd() * 9), mau: (mauDem++) % 5 });
       }
       /* từ ngoài vào trong, trái rồi phải */
       trai.sort(function (a, b) { return a.x - b.x; });
@@ -277,7 +277,18 @@
         con = true;
       }
     }
-    return cho;
+    /* giữ dáng treo tay: duyệt đúng thứ tự cũ, chỉ nhận chỗ còn cách xa những trái đã nhận,
+       chỗ bị bỏ qua để dành cho lúc khách gửi đông, nên cây thưa vẫn đủ chỗ mà vẫn dễ bấm */
+    var xepLai = [], duBi = [];
+    for (var qi = 0; qi < cho.length; qi++) {
+      var duXa = true;
+      for (var qj = 0; qj < xepLai.length; qj++) {
+        var dxq = cho[qi].x - xepLai[qj].x, dyq = cho[qi].y - xepLai[qj].y;
+        if (dxq * dxq + dyq * dyq < 105 * 105) { duXa = false; break; }
+      }
+      if (duXa) xepLai.push(cho[qi]); else duBi.push(cho[qi]);
+    }
+    return xepLai.concat(duBi);
   }
 
   function viTriCho(i) {
@@ -612,7 +623,7 @@
     }
 
     var vung = document.createElementNS(NS, "circle");
-    vung.setAttribute("cx", "0"); vung.setAttribute("cy", 6 + viTri.r); vung.setAttribute("r", viTri.r + 7);
+    vung.setAttribute("cx", "0"); vung.setAttribute("cy", 6 + viTri.r); vung.setAttribute("r", (viTri.bam || (viTri.r + 7)).toFixed(1));
     vung.setAttribute("class", "cay-chau__vung");
     g.appendChild(vung);
 
@@ -737,7 +748,23 @@
       if (dich < so && dich !== nb) { var tg = cho[nb]; cho[nb] = cho[dich]; cho[dich] = tg; }
       break;
     }
-    for (var i = 0; i < so; i++) veBong(i, CHO[cho[i]]);
+    /* vùng chạm: rộng ít nhất 34px trên màn hình, nhưng không chồng lên trái bên cạnh */
+    var tiLe = 1;
+    try { var mt = svg.getScreenCTM(); if (mt && mt.a) tiLe = mt.a; } catch (e) {}
+    for (var i = 0; i < so; i++) {
+      var vt = CHO[cho[i]];
+      var dGan = Infinity;
+      for (var j = 0; j < so; j++) {
+        if (j === i) continue;
+        var dxv = CHO[cho[j]].x - vt.x, dyv = CHO[cho[j]].y - vt.y;
+        var d2v = dxv * dxv + dyv * dyv;
+        if (d2v < dGan) dGan = d2v;
+      }
+      var rBam = Math.max(vt.r + 7, 17 / (tiLe || 1));
+      if (isFinite(dGan) && dGan > 0) rBam = Math.min(rBam, Math.sqrt(dGan) * 0.46);
+      vt.bam = rBam;
+      veBong(i, vt);
+    }
     veDanhSach();
     capNhatDem();
     chiDinhTrai();
@@ -1300,6 +1327,14 @@
     svg.insertBefore(defs, svg.firstChild);
   }
 
+  function datKhung() {
+    if (!svg) return;
+    var rong = svg.getBoundingClientRect().width || 1000;
+    /* điện thoại: cắt hai bên trống cho cây to ra, đủ chỗ đặt ngón tay */
+    if (rong < 560) svg.setAttribute("viewBox", "90 190 820 880");
+    else svg.setAttribute("viewBox", "0 200 1000 860");
+  }
+
   function batDau() {
     svg = document.getElementById("cay-svg");
     gCanh = document.getElementById("cay-canh");
@@ -1317,6 +1352,7 @@
     if (!svg || !gCanh || !gTag) return;
 
     themGradientMini();
+    datKhung();
     CHO = veCay();
     ganSuKien();
     cheDoMan();
@@ -1352,6 +1388,12 @@
       }
       hoiSheet();
       setInterval(hoiSheet, MAN ? 5000 : CFG.nhip);
+    });
+
+    var henKhung = 0;
+    window.addEventListener("resize", function () {
+      clearTimeout(henKhung);
+      henKhung = setTimeout(function () { datKhung(); veLai(); }, 200);
     });
   }
 

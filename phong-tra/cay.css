@@ -388,6 +388,11 @@ body.che-do-man .cay-man-cau { color: var(--noel-kem); }
 .cay-chau__cau--m2 { fill: #c07a5e; stroke: #8f4f38; stroke-width: 0.8; }
 .cay-chau__cau--m3 { fill: #8fa07a; stroke: #5f6f4e; stroke-width: 0.8; }
 .cay-chau__cau--m4 { fill: #93a6b5; stroke: #61798c; stroke-width: 0.8; }
+/* viền kem cho trái nào cũng nổi trên nền lá xanh thẫm */
+.cay-chau__cau--m1, .cay-chau__cau--m2, .cay-chau__cau--m3, .cay-chau__cau--m4, .cay-chau__cau--vang {
+  stroke: rgba(255, 248, 232, 0.66);
+  stroke-width: 1.3;
+}
 /* trái châu nhiều màu nhất cây: chuyển sắc năm màu, viền kem cho nổi */
 .cay-chau__cau--mini { stroke: #efe7d7; stroke-width: 1.4; }
 .cay-chau__sang { fill: #ffffff; opacity: 0.75; }
@@ -501,7 +506,7 @@ body.che-do-man .cay-chu { opacity: 1; }
 .cay-chau--bam { cursor: pointer; outline: none; }
 .cay-chau--bam:focus-visible .cay-chau__vung { stroke: #d6c0b1; stroke-width: 2; }
 .cay-chau--bam:hover .cay-chau__cau { filter: brightness(1.06); }
-.cay-chau__vung { fill: transparent; stroke: transparent; }
+.cay-chau__vung { fill: transparent; stroke: transparent; pointer-events: all; }
 .cay-chau--chon .cay-chau__cau { stroke: #efe7d7; stroke-width: 2.4; }
 
 /* khoảnh khắc được treo: câu bung ra giữa màn hình rồi thu lại thành trái châu */
@@ -853,4 +858,15 @@ body.che-do-man .cay-goi-y { display: none; }
   #cay-ten { border-radius: 12px; }
   .cay-nhap__row--an { flex-direction: row; flex-wrap: wrap; align-items: center; }
   .cay-nhap__row--an .cay-nhap__gui { margin-left: 0; margin-top: 0.5rem; }
+}
+
+
+/* điện thoại: cho cây rộng gần hết màn hình để trái châu đủ lớn mà bấm */
+@media (max-width: 700px) {
+  .cay-page .cay-stage.cay-stage {
+    margin-left: -17px;
+    margin-right: -17px;
+    padding-left: 3px;
+    padding-right: 3px;
+  }
 }
