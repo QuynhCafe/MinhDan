@@ -131,6 +131,10 @@
   var KHOA = "qc-ngon-ngu";
   var en = false;
   try { en = localStorage.getItem(KHOA) === "en"; } catch (e) {}
+  var theoLink = "";
+  try { theoLink = (new URLSearchParams(location.search)).get("lang") || ""; } catch (e) {}
+  if (theoLink === "en") en = true;
+  else if (theoLink === "vi") en = false;
 
   var THUOC_TINH = ["placeholder", "alt", "aria-label", "title"];
   var goc = new WeakMap();
@@ -250,9 +254,18 @@
       oEn.className = en ? "dang" : "";
     }
 
+    function ghiLink() {
+      try {
+        var u = new URL(location.href);
+        u.searchParams.set("lang", en ? "en" : "vi");
+        history.replaceState(null, "", u.toString());
+      } catch (e) {}
+    }
+
     nut.addEventListener("click", function () {
       en = !en;
       try { localStorage.setItem(KHOA, en ? "en" : "vi"); } catch (e) {}
+      ghiLink();
       if (en) batDauDich(); else traVe();
       ve();
     });
