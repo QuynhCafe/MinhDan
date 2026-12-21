@@ -125,7 +125,7 @@
       chuCay.setAttribute("class", "cay-chu");
       chuCay.setAttribute("text-anchor", "middle");
       chuCay.setAttribute("x", TAM_X);
-      chuCay.setAttribute("y", 438);
+      chuCay.setAttribute("y", 1150);
       chuCay.setAttribute("font-size", 96);
       chuCay.textContent = CFG.chuTrenCay;
       gCanh.appendChild(chuCay);
@@ -1320,8 +1320,8 @@
     if (!svg) return;
     var rong = svg.getBoundingClientRect().width || 1000;
     /* điện thoại: cắt hai bên trống cho cây to ra, đủ chỗ đặt ngón tay */
-    if (rong < 560) svg.setAttribute("viewBox", "90 190 820 880");
-    else svg.setAttribute("viewBox", "0 200 1000 860");
+    if (rong < 560) svg.setAttribute("viewBox", "90 190 820 1020");
+    else svg.setAttribute("viewBox", "0 200 1000 1020");
   }
 
   function batDau() {
