@@ -137,12 +137,23 @@ textarea.thu-nhap { min-height: 12rem; resize: vertical; }
   line-height: 1.5;
   color: var(--gui-kem);
 }
+.thu-quay a {
+  display: inline-block;
+  padding: 8px 16px;
+  border: 1px solid var(--gui-kem);
+  border-radius: 999px;
+  color: var(--gui-kem);
+  font-family: var(--sans, system-ui, sans-serif);
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+.thu-quay--duoi { margin: 22px 0 0; text-align: center; }
 </style>
 </head>
 <body class="gui-page thu-page">
 
 <main class="gui-main">
-  <p class="thu-quay"><a href="../">Quay lại trang mời</a></p>
+  <p class="thu-quay"><a href="../">← Quay lại chọn lời chúc hay lá thư</a></p>
 
   <h1 class="gui-hoi">Một lá thư riêng</h1>
   <p class="thu-han">Gửi trước 19:00 ngày 25.12 để lá thư được đọc trong đêm nhạc. Gửi sau giờ đó, quán vẫn giữ và đọc tiếp trong những đêm sau.</p>
@@ -213,6 +224,7 @@ textarea.thu-nhap { min-height: 12rem; resize: vertical; }
   <section class="thu-cam-on" id="thu-cam-on" hidden>
     <p>Quán nhận được lá thư rồi. Cảm ơn bạn.</p>
   </section>
+  <p class="thu-quay thu-quay--duoi"><a href="../">← Quay lại chọn lời chúc hay lá thư</a></p>
 </main>
 
 <script>
