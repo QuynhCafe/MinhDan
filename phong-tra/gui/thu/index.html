@@ -153,7 +153,7 @@ textarea.thu-nhap { min-height: 12rem; resize: vertical; }
       <legend class="thu-nhan">Lá thư này đi đường nào?</legend>
       <label class="thu-chon">
         <input type="radio" name="duong" value="doc">
-        <span>Đọc lên trong đêm nhạc, người nghe không biết ai gửi.</span>
+        <span>Đọc lên trong đêm nhạc.</span>
       </label>
       <label class="thu-chon">
         <input type="radio" name="duong" value="gui">
@@ -195,14 +195,14 @@ textarea.thu-nhap { min-height: 12rem; resize: vertical; }
     </fieldset>
 
     <div class="thu-o" id="o-ten" hidden>
-      <label class="thu-nhan" for="thu-ten">Tên hoặc nick</label>
-      <input class="thu-nhap" id="thu-ten" name="ten" type="text" maxlength="40" placeholder="Tên hoặc nick">
+      <label class="thu-nhan" for="thu-ten">Ghi tên hoặc nick ở đây.</label>
+      <input class="thu-nhap" id="thu-ten" name="ten" type="text" maxlength="40" placeholder="ví dụ: hạt mưa nhỏ">
       <p class="thu-loi" id="loi-ten" role="alert" hidden></p>
     </div>
 
     <div class="thu-o">
       <label class="thu-nhan" for="thu-thu">Viết lá thư ở đây nhé.</label>
-      <textarea class="thu-nhap" id="thu-thu" name="thu" minlength="20" maxlength="4000" required placeholder="Bạn viết ở đây, quán đọc và giữ kín."></textarea>
+      <textarea class="thu-nhap" id="thu-thu" name="thu" minlength="20" maxlength="4000" required placeholder="Viết ở đây, quán đọc và giữ kín."></textarea>
       <p class="thu-loi" id="loi-thu" role="alert" hidden></p>
     </div>
 
@@ -279,7 +279,13 @@ textarea.thu-nhap { min-height: 12rem; resize: vertical; }
     loi("loi-chung", "");
   }
 
-  form.addEventListener("change", capNhat);
+  form.addEventListener("change", function (e) {
+    capNhat();
+    /* chọn "Để lại nick" thì đưa con trỏ vào đúng ô ghi tên, khỏi phải đi tìm */
+    if (e && e.target && e.target.name === "ky" && e.target.value === "nick" && !oTen.hidden) {
+      oTenNhap.focus();
+    }
+  });
 
   function hopLeEmail(chu) {
     return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(chu);
