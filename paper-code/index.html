@@ -111,7 +111,7 @@
       linear-gradient(to bottom,rgba(245,242,234,.045) 1px,transparent 1px);
     background-size:calc(100%/12) 100%,100% 80px;
   }
-  @media (min-width:900px){ .hero{padding-top:96px;padding-bottom:56px} }
+  @media (min-width:900px){ .hero{padding-top:88px;padding-bottom:36px} }
   @media (max-width:600px){
     .hero{background-image:
       linear-gradient(to right,rgba(245,242,234,.035) 1px,transparent 1px),
@@ -139,8 +139,8 @@
   .nut::before{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:#C9825C;transform:scaleX(0);transform-origin:left center;transition:transform 300ms var(--ease)}
   .nut:hover::before{transform:scaleX(1)}
   /* chỉ mục mười sáu nghề */
-  .chi-muc{margin-top:48px;border-top:1px solid var(--toi-ke);padding-top:20px}
-  @media (min-width:900px){ .chi-muc{margin-top:64px} }
+  .chi-muc{margin-top:40px;border-top:1px solid var(--toi-ke);padding-top:18px}
+  @media (min-width:900px){ .chi-muc{margin-top:44px} }
   .chi-muc__dau{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
   .chi-muc__dau .nhan{color:rgba(245,242,234,.46)}
   ul.nghe16{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:14px 16px}
@@ -149,7 +149,7 @@
   ul.nghe16 .n{font-family:var(--mono);font-size:10px;line-height:16px;color:rgba(245,242,234,.40)}
   ul.nghe16 .v{font-size:13px;line-height:18px;color:rgba(245,242,234,.92)}
   ul.nghe16 .e{grid-column:2;font-family:var(--mono);font-size:9px;line-height:14px;letter-spacing:.1em;text-transform:uppercase;color:rgba(245,242,234,.40)}
-  .toa-do{display:flex;justify-content:flex-end;gap:16px;flex-wrap:wrap;margin-top:40px}
+  .toa-do{display:flex;justify-content:flex-end;gap:16px;flex-wrap:wrap;margin-top:24px}
   .toa-do span{font-family:var(--mono);font-size:9px;line-height:14px;letter-spacing:.12em;text-transform:uppercase;color:rgba(245,242,234,.42)}
 
   /* mục chung */
@@ -186,7 +186,7 @@
   .nhom__mo::after{left:6px;top:0;width:1px;height:13px;transform:scaleY(1);transform-origin:center}
   .nhom.mo .nhom__mo::after{transform:scaleY(0)}
   .nhom:hover .nhom__ten{color:var(--lanh)}
-  .nhom__than{position:relative;display:grid;grid-template-rows:0fr;transition:grid-template-rows 380ms var(--ease)}
+  .nhom__than{position:relative;display:grid;grid-template-rows:0fr;background:var(--giay);transition:grid-template-rows 380ms var(--ease)}
   .nhom.mo .nhom__than{grid-template-rows:1fr}
   .nhom__than > div{overflow:hidden}
   .nhom__trong{display:grid;gap:20px;padding:4px 0 26px}
@@ -399,7 +399,7 @@
           <span class="nhom__so">01</span>
           <span class="nhom__ten">Chữ nghĩa &amp; Chiêm nghiệm</span>
           <span class="nhom__goi">Gói Draft</span>
-          <span class="nhom__gia">3 – 6 triệu</span>
+          <span class="nhom__gia">Một Trang · 7.000.000 đ</span>
           <span class="nhom__mo" aria-hidden="true"></span>
         </button>
         <div class="nhom__than" id="than-1"><div>
@@ -413,7 +413,7 @@
             <div class="ma-hop">
               <p class="nhan">Mã hồ sơ</p>
               <b class="ma" data-ma-hien>ARCHIVE-2026-THO-01</b>
-              <p class="goi-nho">Gói Draft · 3 đến 6 triệu · một trang dài, ba đến bốn ngày</p>
+              <p class="goi-nho">Gói Một Trang · 7.000.000 · 5 đến 7 ngày · một trang dài hoặc 3 đến 4 trang</p>
             </div>
           </div>
         </div></div>
@@ -425,7 +425,7 @@
           <span class="nhom__so">02</span>
           <span class="nhom__ten">Âm thanh, Biểu diễn &amp; Thị giác</span>
           <span class="nhom__goi">Gói Folio</span>
-          <span class="nhom__gia">5 – 7 triệu</span>
+          <span class="nhom__gia">Một Trang · 7.000.000 đ</span>
           <span class="nhom__mo" aria-hidden="true"></span>
         </button>
         <div class="nhom__than" id="than-2"><div>
@@ -442,7 +442,7 @@
             <div class="ma-hop">
               <p class="nhan">Mã hồ sơ</p>
               <b class="ma" data-ma-hien>ARCHIVE-2026-NHACSI-01</b>
-              <p class="goi-nho">Gói Folio · 5 đến 7 triệu · một trang dài có trình phát, ảnh, lịch diễn</p>
+              <p class="goi-nho">Gói Một Trang · 7.000.000 · 5 đến 7 ngày · lên Cửa Hàng nếu cần nhiều trang</p>
             </div>
           </div>
         </div></div>
@@ -454,7 +454,7 @@
           <span class="nhom__so">03</span>
           <span class="nhom__ten">Không gian, Chất liệu &amp; Đời sống chậm</span>
           <span class="nhom__goi">Gói Shelf</span>
-          <span class="nhom__gia">5 – 7 triệu</span>
+          <span class="nhom__gia">Cửa Hàng · 15.000.000 đ</span>
           <span class="nhom__mo" aria-hidden="true"></span>
         </button>
         <div class="nhom__than" id="than-3"><div>
@@ -469,7 +469,7 @@
             <div class="ma-hop">
               <p class="nhan">Mã hồ sơ</p>
               <b class="ma" data-ma-hien>ARCHIVE-2026-GOM-01</b>
-              <p class="goi-nho">Gói Shelf · 5 đến 7 triệu · danh mục nhỏ, bảng màu, form đặt</p>
+              <p class="goi-nho">Gói Cửa Hàng · 15.000.000 · 10 đến 14 ngày · danh mục, giỏ, thanh toán, quản lý đơn</p>
             </div>
           </div>
         </div></div>
@@ -481,7 +481,7 @@
           <span class="nhom__so">04</span>
           <span class="nhom__ten">Xưởng, Học viện &amp; Thương hiệu</span>
           <span class="nhom__goi">Gói Atelier</span>
-          <span class="nhom__gia">10 – 14 triệu</span>
+          <span class="nhom__gia">Hệ Thống · 25.000.000 đ</span>
           <span class="nhom__mo" aria-hidden="true"></span>
         </button>
         <div class="nhom__than" id="than-4"><div>
@@ -495,7 +495,7 @@
             <div class="ma-hop">
               <p class="nhan">Mã hồ sơ</p>
               <b class="ma" data-ma-hien>ARCHIVE-2026-TRUONGNHAC-01</b>
-              <p class="goi-nho">Gói Atelier · 10 đến 14 triệu · nhiều trang, lịch học, bộ nhận diện đầy đủ</p>
+              <p class="goi-nho">Gói Hệ Thống · 25.000.000 · 3 đến 4 tuần · nhiều trang, hai ngôn ngữ</p>
             </div>
           </div>
         </div></div>
