@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đinh Bảo Lâm · Nhạc sĩ, phổ thơ</title>
+<meta name="description" content="Đinh Bảo Lâm, nhạc sĩ ở Sài Gòn. Phổ thơ thành bài hát, viết nhạc cho phim ngắn. Nghe ba bài, cách nghe, và cách đặt một bài cho dịp của bạn.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Đinh Bảo Lâm">
+<meta property="og:description" content="Nhạc sĩ, phổ thơ. Ba bài, một bài phổ từ thơ, và cách đặt sáng tác.">
+<meta property="og:locale" content="vi_VN">
+<meta name="theme-color" content="#14120F">
+<style>
+  @font-face{font-family:'Playfair Display';font-style:normal;font-weight:400 900;font-display:swap;src:url('../../fonts/playfair-400-vietnamese.woff2') format('woff2');unicode-range:U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;}
+  @font-face{font-family:'Playfair Display';font-style:normal;font-weight:400 900;font-display:swap;src:url('../../fonts/playfair-400-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+  @font-face{font-family:'Playfair Display';font-style:italic;font-weight:400 900;font-display:swap;src:url('../../fonts/playfair-italic-vietnamese.woff2') format('woff2');unicode-range:U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;}
+  @font-face{font-family:'Playfair Display';font-style:italic;font-weight:400 900;font-display:swap;src:url('../../fonts/playfair-italic-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+  @font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:400;font-display:swap;src:url('../../fonts/be-vietnam-pro-400-vietnamese.woff2') format('woff2');unicode-range:U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;}
+  @font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:400;font-display:swap;src:url('../../fonts/be-vietnam-pro-400-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+  @font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url('../../fonts/ibm-plex-mono-400-vietnamese.woff2') format('woff2');unicode-range:U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;}
+  @font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url('../../fonts/ibm-plex-mono-400-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+
+  :root{
+    --nen:#14120F; --chu:#F2EEE4; --chu-nhat:#B9B2A2; --dong:rgba(242,238,228,.15); --dong-manh:rgba(242,238,228,.32); --dong-bronze:#C08B4A;
+    --display:'Playfair Display',Georgia,'Times New Roman',serif;
+    --than:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',sans-serif;
+    --mono:'IBM Plex Mono','Be Vietnam Pro',ui-monospace,'Courier New',monospace;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;color-scheme:dark;background:#14120F}
+  body{margin:0;background:var(--nen);color:var(--chu);font-family:var(--than);font-size:17px;line-height:1.72;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit}
+  .wrap{width:100%;max-width:1120px;margin:0 auto;padding-left:clamp(20px,5vw,64px);padding-right:clamp(20px,5vw,64px)}
+  .mono{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase}
+
+  header.top{border-bottom:1px solid var(--dong)}
+  .top__in{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 22px;padding-top:20px;padding-bottom:18px}
+  .top__in .ten{font-family:var(--display);font-size:1.1rem;letter-spacing:.01em;margin:0;line-height:1.2}
+  .top__in .ben{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--chu-nhat);margin:0}
+  .top__in .ben b{font-weight:400;color:var(--dong-bronze)}
+
+  /* Sân khấu */
+  .hero{position:relative;padding-top:clamp(64px,9vw,116px);padding-bottom:clamp(40px,5vw,64px);text-align:center;overflow:hidden}
+  .hero::before{
+    content:"";position:absolute;left:50%;top:-34%;width:min(1500px,150vw);height:118%;
+    transform:translateX(-50%);pointer-events:none;
+    background:radial-gradient(ellipse at 50% 42%,rgba(192,139,74,.20) 0%,rgba(192,139,74,.07) 38%,rgba(192,139,74,0) 68%);
+  }
+  .hero::after{
+    content:"";position:absolute;left:0;right:0;bottom:0;height:1px;
+    background:linear-gradient(90deg,transparent,rgba(192,139,74,.55),transparent);
+  }
+  .hero .in{position:relative}
+  .hero .nhan{margin:0 0 clamp(22px,3vw,32px)}
+  .hero .nhan span{color:var(--dong-bronze)}
+  h1{
+    font-family:var(--display);font-weight:400;font-size:clamp(2.35rem,7.2vw,5.3rem);
+    line-height:1.02;letter-spacing:-.028em;margin:0 auto;max-width:15ch;text-wrap:balance;
+  }
+  h1 em{font-style:italic;color:var(--dong-bronze)}
+  .hero .dan{color:var(--chu-nhat);margin:clamp(24px,3vw,34px) auto 0;max-width:44ch;font-size:1.02rem;line-height:1.75}
+  .hero .dan strong{font-weight:400;color:var(--chu)}
+  .song-ghi{margin:clamp(30px,4vw,44px) auto 0;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center}
+  .song-ghi span{font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--chu-nhat)}
+  .song-ghi span + span::before{content:"·";margin-right:18px;color:var(--dong-bronze)}
+  .songs-vis{margin:clamp(34px,4.6vw,58px) 0 0;display:block;width:100%;height:clamp(56px,7vw,86px);opacity:.85}
+
+  section{padding-top:clamp(52px,6vw,88px);padding-bottom:clamp(52px,6vw,88px);border-top:1px solid var(--dong)}
+  #tho{background:#191510;border-top-color:rgba(192,139,74,.28);border-bottom:1px solid rgba(192,139,74,.28)}
+  .muc{margin:0 0 clamp(26px,3.4vw,44px)}
+  .muc .so{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--dong-bronze);margin:0 0 12px}
+  h2{font-family:var(--display);font-weight:400;font-size:clamp(1.65rem,3.6vw,2.6rem);line-height:1.14;letter-spacing:-.02em;margin:0;max-width:22ch;text-wrap:balance}
+  .muc p{color:var(--chu-nhat);margin:14px 0 0;max-width:50ch;font-size:.97rem}
+
+  /* Danh sách bài */
+  .bai{display:grid}
+  .bai article{display:grid;gap:6px 30px;padding:clamp(24px,3vw,34px) 0;border-top:1px solid var(--dong);transition:background .25s ease}
+  .bai article:last-child{border-bottom:1px solid var(--dong)}
+  .bai .so{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--dong-bronze);padding-top:10px}
+  .bai h3{font-family:var(--display);font-weight:400;font-size:clamp(1.45rem,2.9vw,2.05rem);line-height:1.1;letter-spacing:-.015em;margin:0 0 8px}
+  .bai .tin{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--chu-nhat);margin:0}
+  .bai blockquote{margin:16px 0 0;font-family:var(--display);font-style:italic;font-size:clamp(1.04rem,1.7vw,1.24rem);line-height:1.58;color:#DCD6C8;max-width:42ch}
+  .bai blockquote span{display:block}
+  .bai .ghi{margin:14px 0 0;color:var(--chu-nhat);font-size:.9rem;line-height:1.72;max-width:52ch}
+
+  /* Bài phổ thơ */
+  .tho{max-width:660px;margin:0 auto;text-align:center}
+  .tho .tu{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--chu-nhat);margin:0}
+  .tho blockquote{margin:clamp(26px,3.4vw,40px) 0 0;font-family:var(--display);font-style:italic;font-weight:400;font-size:clamp(1.35rem,2.9vw,1.95rem);line-height:1.62;letter-spacing:-.01em;color:#F0EADC}
+  .tho blockquote span{display:block}
+  .tho cite{display:block;margin-top:clamp(20px,2.4vw,28px);font-family:var(--mono);font-style:normal;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--dong-bronze)}
+  .tho-ghi{max-width:600px;margin:clamp(34px,4vw,52px) auto 0;color:var(--chu-nhat);font-size:.95rem;line-height:1.78}
+  .tho-ghi p{margin:0 0 12px}
+  .tho-ghi strong{font-weight:400;color:var(--chu)}
+
+  /* Cách nghe */
+  .nghe{display:grid;gap:26px}
+  .nghe > div{border-top:1px solid var(--dong-manh);padding-top:18px}
+  .nghe h3{font-family:var(--display);font-weight:400;font-size:1.22rem;letter-spacing:-.01em;margin:0 0 8px}
+  .nghe .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--dong-bronze);display:block;margin:0 0 10px}
+  .nghe p{margin:0;color:var(--chu-nhat);font-size:.94rem;line-height:1.75}
+
+  /* Đặt sáng tác */
+  .gia{display:grid}
+  .gia > div{display:grid;grid-template-columns:1fr auto;gap:4px 24px;align-items:baseline;padding:20px 0;border-top:1px solid var(--dong)}
+  .gia > div:last-child{border-bottom:1px solid var(--dong)}
+  .gia h3{font-family:var(--display);font-weight:400;font-size:clamp(1.1rem,1.9vw,1.32rem);letter-spacing:-.01em;margin:0}
+  .gia .phu{grid-column:1;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--chu-nhat);margin:2px 0 0}
+  .gia .tien{grid-row:1 / span 2;grid-column:2;align-self:center;font-family:var(--mono);font-size:clamp(.95rem,1.6vw,1.05rem);letter-spacing:-.01em;color:var(--dong-bronze);white-space:nowrap;margin:0}
+  .can{display:grid;gap:22px;margin-top:clamp(34px,4vw,52px)}
+  .can h3{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--chu-nhat);font-weight:400;margin:0 0 12px}
+  .can ul{margin:0;padding:0;list-style:none}
+  .can li{padding:9px 0 9px 18px;position:relative;color:var(--chu-nhat);font-size:.94rem;line-height:1.7;border-bottom:1px solid rgba(242,238,228,.07)}
+  .can li:last-child{border-bottom:0}
+  .can li::before{content:"";position:absolute;left:0;top:18px;width:6px;height:1px;background:var(--dong-bronze)}
+  .can p{margin:0;color:var(--chu-nhat);font-size:.94rem;line-height:1.78}
+
+  /* Liên hệ */
+  .lien-he{text-align:center}
+  .lien-he .sdt{font-family:var(--display);font-size:clamp(2rem,5.6vw,3.4rem);letter-spacing:-.02em;line-height:1.1;margin:0 0 10px}
+  .lien-he .sdt a{color:var(--dong-bronze);text-decoration:none;border-bottom:1px solid rgba(192,139,74,.4);padding-bottom:3px}
+  .lien-he .sdt a:hover{border-bottom-color:var(--dong-bronze)}
+  .lien-he .mail{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--chu-nhat);margin:0 0 clamp(26px,3vw,36px)}
+  .lien-he .mail a{color:var(--chu);text-decoration:none;border-bottom:1px solid var(--dong-manh);padding-bottom:2px}
+  .lien-he .gio{max-width:40ch;margin:0 auto;color:var(--chu-nhat);font-size:.94rem;line-height:1.78}
+
+  footer{border-top:1px solid var(--dong);padding:26px 0 44px}
+  .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px}
+  .foot p{margin:0;font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--chu-nhat)}
+  .mau{display:block;margin-top:14px;font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--chu-nhat)}
+
+  @media (min-width:860px){
+    .bai article{grid-template-columns:56px minmax(0,.92fr) minmax(0,1.08fr)}
+    .bai .so{padding-top:12px}
+    .bai blockquote{margin-top:2px}
+    .nghe{grid-template-columns:repeat(3,1fr);gap:clamp(24px,3.4vw,48px)}
+    .can{grid-template-columns:1.1fr .9fr;gap:clamp(28px,4vw,60px)}
+    .bai article:hover{background:rgba(242,238,228,.022)}
+  }
+  @media (max-width:520px){
+    .gia > div{grid-template-columns:1fr}
+    .gia .tien{grid-row:auto;grid-column:1;justify-self:start;margin-top:6px}
+  }
+  @media (prefers-reduced-motion:no-preference){
+    .hero .in{animation:len .9s cubic-bezier(.2,.7,.3,1) both}
+    @keyframes len{from{transform:translateY(12px)}to{transform:none}}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top__in">
+    <p class="ten">Đinh Bảo Lâm</p>
+    <p class="ben">Sài Gòn · nhận đặt <b>tháng 1</b></p>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero" style="border-top:0">
+    <div class="wrap in">
+      <p class="nhan mono"><span>Nhạc sĩ</span> · phổ thơ</p>
+      <h1>Thơ không chịu <em>nằm yên</em>.</h1>
+      <p class="dan">Mình là Lâm, làm nhạc từ 2014. <strong>Phổ thơ thành bài hát</strong>, viết nhạc cho phim ngắn, và nhận đặt một bài cho đúng dịp của bạn.</p>
+      <p class="song-ghi"><span>12 bài đã phát hành</span><span>4 bài phổ từ thơ</span><span>nhận 2 bài mỗi tháng</span></p>
+      <svg class="songs-vis" viewBox="0 0 1120 90" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <g fill="none" stroke="#C08B4A" stroke-width="1.2" stroke-linecap="round" opacity=".72">
+          <path d="M0 45 L34 45 40 38 46 52 52 30 58 60 64 45 96 45 102 41 108 49 114 45 150 45 156 26 162 64 168 36 174 54 180 45 214 45 220 40 226 50 232 45 268 45 274 33 280 57 286 45 322 45 328 43 334 47 340 45 376 45 382 21 388 69 394 45 430 45 436 39 442 51 448 45 484 45 490 35 496 55 502 45 538 45 544 42 550 48 556 45 592 45 598 28 604 62 610 45 646 45 652 40 658 50 664 45 700 45 706 37 712 53 718 45 754 45 760 44 766 46 772 45 808 45 814 30 820 60 826 45 862 45 868 41 874 49 880 45 916 45 922 36 928 54 934 45 970 45 976 43 982 47 988 45 1024 45 1030 32 1036 58 1042 45 1080 45 1086 42 1092 48 1098 45 1120 45"/>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <section id="bai">
+    <div class="wrap">
+      <div class="muc">
+        <span class="so">01 · Ba bài</span>
+        <h2>Ba bài mình vẫn còn nghe lại.</h2>
+        <p>Không phải bài nổi nhất, chỉ là ba bài mình thấy mình đã làm đúng điều muốn làm.</p>
+      </div>
+      <div class="bai">
+        <article>
+          <p class="so">01</p>
+          <div>
+            <h3>Bến không tên</h3>
+            <p class="tin">2023 · guitar, cello, giọng</p>
+          </div>
+          <div>
+            <blockquote><span>Bến không tên, thuyền không chờ</span><span>mình ngồi đếm nước, rồi thôi.</span></blockquote>
+            <p class="ghi">Viết cho một người rời Đà Nẵng năm 1972 và không quay lại. Chị nghe bản mộc rồi xin thêm một bản để đưa cho con gái.</p>
+          </div>
+        </article>
+        <article>
+          <p class="so">02</p>
+          <div>
+            <h3>Người về qua phố</h3>
+            <p class="tin">2024 · piano, giọng</p>
+          </div>
+          <div>
+            <blockquote><span>Phố vẫn đèn, người không đợi</span><span>tôi đi hết tuổi hai mươi.</span></blockquote>
+            <p class="ghi">Bài duy nhất mình viết lời trước rồi mới tìm hợp âm. Bốn tháng, ba bản khác nhau, bản thứ ba là bản này.</p>
+          </div>
+        </article>
+        <article>
+          <p class="so">03</p>
+          <div>
+            <h3>Mưa trên mái tôn</h3>
+            <p class="tin">2022 · guitar, harmonica</p>
+          </div>
+          <div>
+            <blockquote><span>Mưa trên mái tôn</span><span>nghe như có người đi về.</span></blockquote>
+            <p class="ghi">Thu trong một lần mất điện ở Đà Lạt, thu bằng điện thoại. Tiếng mưa thật ở đầu bài là tiếng ngoài cửa sổ hôm đó, mình giữ nguyên.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="tho">
+    <div class="wrap">
+      <div class="muc" style="text-align:center;max-width:640px;margin-left:auto;margin-right:auto">
+        <span class="so">02 · Một bài phổ từ thơ</span>
+        <h2 style="margin-left:auto;margin-right:auto">Bốn câu thơ, một bài hát.</h2>
+      </div>
+      <div class="tho">
+        <p class="tu">Người ngồi đợi · thơ Lê Thu Hà</p>
+        <blockquote>
+          <span>Em ngồi đợi ở bến xe</span>
+          <span>người ta đi hết, còn ghế trống</span>
+          <span>em vẫn ngồi, vì đã hẹn</span>
+          <span>và vì về nhà cũng không có ai.</span>
+        </blockquote>
+        <cite>Phổ nhạc 2025 · 4 phút 12</cite>
+      </div>
+      <div class="tho-ghi">
+        <p>Bài thơ bốn câu, không có dấu phẩy nào. Mình giữ nguyên ba câu đầu, chỉ thêm chữ <strong>đợi</strong> vào cuối câu thứ tư, vì hát lên tới đó thì hơi bị hụt.</p>
+        <p>Tác giả đọc bản mộc rồi đồng ý, có ký giấy cho phép phổ nhạc. Tác quyền lời chia 30% cho chị, phần nhạc là của mình. Bài này mình không bán độc quyền cho ai.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="nghe">
+    <div class="wrap">
+      <div class="muc">
+        <span class="so">03 · Cách nghe</span>
+        <h2>Nghe thử trước khi quyết định.</h2>
+        <p>Mình không để nhạc sau một form đăng ký. Chọn cách nào thuận cho bạn.</p>
+      </div>
+      <div class="nghe">
+        <div>
+          <span class="k">Một</span>
+          <h3>Bản mộc</h3>
+          <p>Một micro, thu một lần, không sửa. Nhắn Zalo hoặc email, mình gửi file trong ngày. Nghe bằng tai nghe sẽ rõ hơn loa điện thoại, vì bản mộc không có trống đỡ.</p>
+        </div>
+        <div>
+          <span class="k">Hai</span>
+          <h3>Buổi tối 12 ghế</h3>
+          <p>Mỗi tháng một lần, ở nhà mình, mười hai ghế, không micro. Ai muốn tới thì nhắn trước, hết ghế thì thôi. Tháng 1 này là tối thứ Sáu 23.</p>
+        </div>
+        <div>
+          <span class="k">Ba</span>
+          <h3>Bản phối đầy đủ</h3>
+          <p>Có trống, bass, dây. Nghe trên kênh nhạc của mình, hoặc nhắn mình gửi file riêng nếu bạn muốn nghe kỹ trước khi đặt một bài.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="dat">
+    <div class="wrap">
+      <div class="muc">
+        <span class="so">04 · Đặt sáng tác</span>
+        <h2>Một bài, làm trong ba tuần.</h2>
+        <p>Giá dưới đây đã gồm thu âm và phối. Không phụ phí, không tính thêm giờ.</p>
+      </div>
+      <div class="gia">
+        <div>
+          <h3>Phổ thơ, một bài</h3>
+          <p class="phu">3 tuần · bản mộc và bản phối</p>
+          <p class="tien">6.000.000 đ</p>
+        </div>
+        <div>
+          <h3>Nhạc cho một dịp</h3>
+          <p class="phu">3 tuần · cưới, giỗ, sinh nhật</p>
+          <p class="tien">8.000.000 đ</p>
+        </div>
+        <div>
+          <h3>Nhạc cho phim ngắn</h3>
+          <p class="phu">4 tuần · phim dưới 8 phút</p>
+          <p class="tien">12.000.000 đ</p>
+        </div>
+        <div>
+          <h3>Sửa, phối lại bài có sẵn</h3>
+          <p class="phu">1 tuần · giữ nguyên lời</p>
+          <p class="tien">2.500.000 đ</p>
+        </div>
+      </div>
+
+      <div class="can">
+        <div>
+          <h3>Mình cần từ bạn</h3>
+          <ul>
+            <li>Lời thơ hoặc lời bài, của bạn hay của người khác đều được, miễn có sự đồng ý của tác giả.</li>
+            <li>Dịp và người nghe: ai sẽ nghe bài này, nghe ở đâu.</li>
+            <li>Giọng hát: nam hay nữ, trầm hay sáng, có cần mình hát luôn không.</li>
+            <li>Độ dài mong muốn, và một bài bạn thích để mình hiểu tai bạn.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Về tác quyền</h3>
+          <p>Bài làm xong, quyền sử dụng thuộc về bạn sau khi thanh toán đủ. Mình giữ quyền ghi âm bản của mình và quyền kể lại là mình viết bài đó. Nếu bạn đem bài đi thi hoặc dùng cho quảng cáo thì nói với mình trước, mình không chặn, chỉ cần biết.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="lien-he">
+    <div class="wrap lien-he">
+      <div class="muc" style="text-align:center">
+        <span class="so">05 · Liên hệ</span>
+        <h2 style="margin:0 auto 8px;max-width:20ch">Nhắn trước, mình trả lời trong ngày.</h2>
+      </div>
+      <p class="sdt"><a href="tel:+84908000431">0908 000 431</a></p>
+      <p class="mail">Zalo cùng số · <a href="mailto:lam@nhacvatho.vn">lam@nhacvatho.vn</a></p>
+      <p class="gio">Mình ở phòng thu ban ngày nên hay nghe máy sau 20 giờ. Có gì cứ nhắn Zalo, kể cả lúc khuya, sáng mình trả lời.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <p>Đinh Bảo Lâm · nhạc sĩ · Sài Gòn</p>
+      <p>Từ 2014</p>
+    </div>
+    <span class="mau">Trang mẫu do Paper &amp; Code làm. Nội dung là ví dụ.</span>
+  </div>
+</footer>
+
+</body>
+</html>

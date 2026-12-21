@@ -1,0 +1,4 @@
+Trang này không dùng ảnh chụp nào.
+
+Toàn bộ phần nhìn là CSS và một hình SVG vẽ tay (đường âm thanh ở đầu trang,
+mã nằm ngay trong index.html). Không có tệp ảnh, không có ảnh tải từ ngoài.

@@ -11,23 +11,23 @@
 <meta property="og:locale" content="vi_VN">
 <style>
   /* Font tự chứa, cùng bộ với trang chính: latin + vietnamese */
-  @font-face{font-family:'Lora';font-style:normal;font-weight:500;font-display:swap;src:url('../../fonts/lora-500-vietnamese.woff2') format('woff2');unicode-range:U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;}
-  @font-face{font-family:'Lora';font-style:normal;font-weight:500;font-display:swap;src:url('../../fonts/lora-500-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+  @font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:500;font-display:swap;src:url('../../fonts/be-vietnam-pro-500-vietnamese.woff2') format('woff2');unicode-range:U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;}
+  @font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:500;font-display:swap;src:url('../../fonts/be-vietnam-pro-500-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
   @font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:400;font-display:swap;src:url('../../fonts/be-vietnam-pro-400-vietnamese.woff2') format('woff2');unicode-range:U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;}
   @font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:400;font-display:swap;src:url('../../fonts/be-vietnam-pro-400-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
   @font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url('../../fonts/ibm-plex-mono-400-vietnamese.woff2') format('woff2');unicode-range:U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;}
   @font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url('../../fonts/ibm-plex-mono-400-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
   :root{
-    --giay:#F5F2EA; --muc:#1C1B19; --muc-nhat:#6B655C; --dong:#D8D1C2; --nhan:#96552F;
-    --serif:'Lora',Georgia,'Times New Roman',serif;
+    --giay:#F4F5F3; --muc:#1B1D1F; --muc-nhat:#5F5D57; --dong:#CCD1CE; --nhan:#2F4A6B;
+    --serif:'Be Vietnam Pro',system-ui,sans-serif;
     --sans:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',sans-serif;
     --mono:'IBM Plex Mono','Be Vietnam Pro',ui-monospace,'Courier New',monospace;
   }
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
-  body{margin:0;background:var(--giay);color:var(--muc);font-family:var(--sans);font-size:17px;line-height:1.72;-webkit-font-smoothing:antialiased}
+  body{margin:0;background:var(--giay);color:var(--muc);font-family:var(--sans);font-size:16.5px;line-height:1.66;-webkit-font-smoothing:antialiased}
   body::before{
-    content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:.04;
+    content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:.02;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
     background-size:220px 220px;
   }
@@ -37,7 +37,7 @@
 
   header.top{border-bottom:1px solid var(--dong)}
   .top__in{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px 24px;padding-top:22px;padding-bottom:20px}
-  .mark{font-family:var(--serif);font-size:1.34rem;font-weight:500;margin:0;line-height:1.2}
+  .mark{font-family:var(--serif);font-size:1.24rem;font-weight:500;letter-spacing:-.02em;margin:0;line-height:1.2}
   nav.menu{display:flex;flex-wrap:wrap;gap:6px 18px;font-family:var(--mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase}
   nav.menu a{color:var(--muc-nhat);text-decoration:none;padding-bottom:2px;border-bottom:1px solid transparent}
   nav.menu a:hover{color:var(--muc);border-bottom-color:var(--nhan)}
@@ -45,7 +45,7 @@
   .hero{padding-top:clamp(36px,4.6vw,64px);padding-bottom:clamp(34px,4vw,54px)}
   .hero__in{display:grid;gap:30px}
   .nhan{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--nhan);margin:0 0 18px}
-  h1{font-family:var(--serif);font-weight:500;font-size:clamp(1.95rem,4vw,3.05rem);line-height:1.24;margin:0 0 22px;max-width:19ch;text-wrap:balance}
+  h1{font-family:var(--serif);font-weight:500;font-size:clamp(1.8rem,3.7vw,2.85rem);line-height:1.2;letter-spacing:-.026em;margin:0 0 22px;max-width:21ch;text-wrap:balance}
   .hero p{color:var(--muc-nhat);margin:0 0 12px;max-width:36ch}
   .hero p.cuoi{color:var(--muc)}
 
@@ -53,30 +53,30 @@
   dl.the{margin:0;border-top:1px solid var(--muc);border-bottom:1px solid var(--muc);padding:6px 0}
   dl.the > div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--dong)}
   dl.the > div:last-child{border-bottom:0}
-  dl.the dt{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muc-nhat);margin:0;padding-top:3px}
+  dl.the dt{font-family:var(--mono);font-size:9.5px;letter-spacing:.19em;text-transform:uppercase;color:var(--muc-nhat);margin:0;padding-top:3px}
   dl.the dd{margin:0;font-family:var(--mono);font-size:12px;letter-spacing:.02em;text-align:right}
 
   section{border-top:1px solid var(--dong);padding-top:clamp(34px,4vw,52px);padding-bottom:clamp(34px,4vw,52px)}
   .hang{display:grid;gap:22px}
   .rail .so{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:var(--nhan);display:block;margin-bottom:8px}
-  h2{font-family:var(--serif);font-weight:500;font-size:clamp(1.4rem,2.6vw,1.9rem);line-height:1.3;margin:0;letter-spacing:-.005em}
+  h2{font-family:var(--serif);font-weight:500;font-size:clamp(1.3rem,2.4vw,1.75rem);line-height:1.26;margin:0;letter-spacing:-.022em}
   .noi > p.dan{color:var(--muc-nhat);margin:0 0 26px;max-width:52ch;font-size:.97rem}
 
   /* Vải */
   .vai{display:grid;grid-template-columns:1fr 1fr;gap:26px 18px}
   .vai figure{margin:0}
   .vai img{border:1px solid var(--dong);width:100%}
-  .vai h3{font-family:var(--serif);font-weight:500;font-size:1.02rem;margin:12px 0 4px;line-height:1.35}
+  .vai h3{font-family:var(--serif);font-weight:500;font-size:1rem;letter-spacing:-.015em;margin:12px 0 4px;line-height:1.3}
   .vai .spec{font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--muc-nhat);margin:0 0 6px;text-transform:uppercase;line-height:1.8}
   .vai .dung{margin:0;font-size:.88rem;color:var(--muc-nhat);line-height:1.62}
 
   /* Bảng giá */
   table{width:100%;border-collapse:collapse}
   th,td{text-align:left;padding:13px 0;border-bottom:1px solid var(--dong);vertical-align:baseline}
-  th{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muc-nhat);font-weight:400}
+  th{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muc-nhat);font-weight:400}
   td.mon{font-size:.97rem}
   td.met{font-family:var(--mono);font-size:.86rem;white-space:nowrap;color:var(--muc-nhat)}
-  td.tien{text-align:right;font-family:var(--mono);font-size:.92rem;white-space:nowrap}
+  td.tien{text-align:right;font-family:var(--mono);font-size:.92rem;white-space:nowrap;letter-spacing:-.02em}
   .vidu{margin-top:24px;padding-top:18px;border-top:1px solid var(--dong);font-size:.9rem;line-height:1.7;color:var(--muc-nhat);max-width:56ch}
   .vidu p{margin:0 0 8px}
   .vidu strong{font-weight:500;color:var(--muc)}
@@ -86,7 +86,7 @@
   .dat > div{display:grid;grid-template-columns:32px 1fr;gap:0 14px;padding:20px 0;border-top:1px solid var(--dong)}
   .dat > div:first-child{border-top:0;padding-top:0}
   .dat .n{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--nhan);padding-top:5px}
-  .dat h3{font-family:var(--serif);font-weight:500;font-size:1.04rem;margin:0 0 5px}
+  .dat h3{font-family:var(--serif);font-weight:500;font-size:1.02rem;letter-spacing:-.015em;margin:0 0 5px}
   .dat p{margin:0;color:var(--muc-nhat);font-size:.93rem;line-height:1.68;max-width:52ch}
 
   /* Thời gian */
@@ -97,7 +97,7 @@
 
   .lien-he{display:grid;gap:26px}
   .lien-he p{color:var(--muc-nhat);font-size:.97rem;margin:0 0 12px;max-width:38ch}
-  .lien-he a{color:var(--nhan);text-decoration:none;border-bottom:1px solid rgba(150,85,47,.4);padding-bottom:1px}
+  .lien-he a{color:var(--nhan);text-decoration:none;border-bottom:1px solid rgba(47,74,107,.45);padding-bottom:1px}
   .lien-he a:hover{border-bottom-color:var(--nhan)}
   .diachi{font-family:var(--mono);font-size:11px;line-height:1.95;letter-spacing:.05em;text-transform:uppercase;color:var(--muc-nhat)}
 
