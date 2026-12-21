@@ -74,6 +74,9 @@
     background-size:220px 220px;
   }
   a{color:inherit}
+  /* thanh tren dinh: moi muc co id phai dung duoi thanh, khong de tieu de bi che */
+  section[id]{scroll-margin-top:104px}
+  @media (min-width:900px){ section[id]{scroll-margin-top:128px} }
   .wrap{width:100%;max-width:1136px;margin:0 auto;padding-left:24px;padding-right:24px}
   @media (min-width:600px){ .wrap{padding-left:40px;padding-right:40px} }
   @media (min-width:900px){ .wrap{padding-left:64px;padding-right:64px} }
@@ -101,10 +104,10 @@
   /* Dải tối của hero: nền trang tự vẽ, phủ hết chiều ngang, tan dần thành giấy ở 62% -> 100% chiều cao màn hình.
      Không dùng lớp phủ cố định vì nó làm xám cả các mục giấy bên dưới. */
   main{background-color:var(--giay);background-repeat:no-repeat;background-size:100% 100vh;
-    background-image:linear-gradient(to bottom,var(--toi) 0,var(--toi) 86vh,var(--giay) 100vh)}
+    background-image:linear-gradient(to bottom,var(--toi) 0,var(--toi) 90.7vh,var(--giay) 100vh)}
   @supports (height:100svh){
     main{background-size:100% 100svh;
-      background-image:linear-gradient(to bottom,var(--toi) 0,var(--toi) 86svh,var(--giay) 100svh)}
+      background-image:linear-gradient(to bottom,var(--toi) 0,var(--toi) 90.7svh,var(--giay) 100svh)}
   }
   section{position:relative;padding-top:40px;padding-bottom:32px}
   @media (min-width:900px){ section{padding-top:64px;padding-bottom:56px} }
@@ -162,7 +165,7 @@
   #nghe .dan{font-size:17px;line-height:28px;max-width:560px;margin:0 0 32px}
   @media (min-width:900px){ #nghe h2{font-size:40px;line-height:48px} #nghe .dan{font-size:18px;line-height:30px} }
   /* Chọn nghề: năm thẻ, mỗi thẻ một nghề và một bộ chữ riêng */
-  .chon{display:grid;gap:16px;margin-top:32px}
+  .chon{display:grid;gap:12px;margin-top:32px}
   @media (min-width:600px){ .chon{grid-template-columns:repeat(2,1fr)} }
   @media (min-width:900px){ .chon{grid-template-columns:repeat(5,1fr)} }
   .the{position:relative;display:flex;flex-direction:column;min-height:296px;overflow:hidden;
@@ -171,7 +174,7 @@
     transition:background-color 300ms var(--ease),border-color 300ms var(--ease)}
   .the__mau{display:block;height:10px;flex:0 0 10px;background:var(--m1);transform:translate3d(0,0,0);
     transition:transform 300ms var(--ease)}
-  .the__in{display:flex;flex-direction:column;flex:1 1 auto;padding:20px 20px 24px}
+  .the__in{display:flex;flex-direction:column;flex:1 1 auto;padding:20px 14px 24px}
   .the__ten{display:block;margin:0 0 12px}
   .the__mo{display:block;margin:0;color:var(--muc-nhat);font-family:var(--sans);font-size:13px;line-height:22px}
   .the__cham{display:flex;gap:8px;margin-top:auto;padding-top:24px}
@@ -179,7 +182,7 @@
   .the:hover{background:#FCFAF5;border-color:#C6BDA9}
   .the:hover .the__mau{transform:translate3d(0,-4px,0)}
   .the--hoa-si .the__ten{font-family:var(--serif);font-size:24px;line-height:32px;font-weight:500;letter-spacing:.01em}
-  .the--thien .the__ten{font-family:var(--sans);font-size:19px;line-height:28px;font-weight:300;letter-spacing:.06em}
+  .the--thien .the__ten{font-family:var(--sans);font-size:17px;line-height:26px;font-weight:300;letter-spacing:.03em}
   .the--linen .the__ten{font-family:var(--mono);font-size:13px;line-height:20px;letter-spacing:.14em;text-transform:uppercase}
   .the--nhac-si .the__ten{font-family:var(--serif);font-style:italic;font-size:21px;line-height:30px;font-weight:400}
   .the--trang-diem .the__ten{font-family:var(--sans);font-size:17px;line-height:26px;font-weight:500;letter-spacing:.1em;text-transform:uppercase}
