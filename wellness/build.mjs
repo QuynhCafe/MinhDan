@@ -81,7 +81,7 @@ ${lazy(page.body)}
       <div class="foot-brand">
         <span class="brand__name">${B.name}</span>
         <span class="brand__sub">${B.nameTag}</span>
-        <p>${B.tagline} A holistic practice of ${B.practitionerRole.toLowerCase()} work, offered one person at a time.</p>
+        <p>${B.tagline} ${B.philosophyLine} Offered one person at a time.</p>
       </div>
       <div>
         <h4>Pages</h4>
