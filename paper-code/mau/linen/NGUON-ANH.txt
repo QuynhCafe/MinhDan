@@ -1,0 +1,10 @@
+NGUON ANH - trang mau "Xuong Lanh"
+
+Khong dung anh chup. Bon mau vai trong thu muc anh/ la hinh ve SVG
+dung rieng cho trang mau nay: nen vai, soi doc, soi ngang, soc va
+hat xo, de thay dung mau vai khi chua co anh that cua xuong.
+
+vai-trang-sua.svg    Lanh trang sua, 100% lanh
+vai-nau-tu-nhien.svg Lanh nau tu nhien, 100% lanh
+vai-soc-xanh.svg     Lanh soc xanh
+vai-pha-bong.svg     Lanh pha bong

@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đất &amp; Khói · Vật phẩm cho một góc yên</title>
+<meta name="description" content="Đất &amp; Khói làm đế hương, bình đất nung, khăn lanh bằng tay ở Đà Lạt. Xem món, giá, cách mua qua Zalo và cách gửi hàng.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Đất &amp; Khói">
+<meta property="og:description" content="Những món nhỏ bằng đất nung và vải lanh, làm tay ở Đà Lạt.">
+<meta property="og:locale" content="vi_VN">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&amp;family=Be+Vietnam+Pro:wght@300;400;500&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+  :root{
+    --giay:#F5F2EA; --muc:#1C1B19; --muc-nhat:#6B655C; --dong:#D8D1C2; --nhan:#96552F;
+    --serif:'Lora',Georgia,'Times New Roman',serif;
+    --sans:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',sans-serif;
+    --mono:'IBM Plex Mono','Be Vietnam Pro',ui-monospace,'Courier New',monospace;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--giay);color:var(--muc);font-family:var(--sans);font-size:17px;line-height:1.72;-webkit-font-smoothing:antialiased}
+  body::before{
+    content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:.04;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+    background-size:220px 220px;
+  }
+  a{color:inherit}
+  img{display:block;max-width:100%;height:auto}
+  .wrap{width:100%;max-width:1080px;margin:0 auto;padding-left:clamp(20px,5vw,56px);padding-right:clamp(20px,5vw,56px)}
+  .hep{max-width:660px}
+
+  header.top{padding-top:22px;padding-bottom:20px;border-bottom:1px solid var(--dong)}
+  .top__in{display:grid;gap:8px;text-align:center}
+  .top__in .ben{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muc-nhat);margin:0}
+  .mark{font-family:var(--serif);font-size:1.5rem;font-weight:500;margin:0;line-height:1.25}
+  .mark span{color:var(--nhan)}
+
+  .hero{padding-top:clamp(38px,5vw,64px);padding-bottom:clamp(34px,4vw,50px);text-align:center}
+  .nhan{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--nhan);margin:0 0 20px}
+  h1{font-family:var(--serif);font-weight:500;font-size:clamp(1.9rem,3.9vw,2.9rem);line-height:1.26;margin:0 auto 22px;max-width:26ch;text-wrap:balance}
+  .hero p{color:var(--muc-nhat);margin:0 auto;max-width:40ch;font-size:1.02rem}
+  .band{margin:clamp(30px,4vw,46px) 0 0}
+  .band img{width:100%;border:1px solid var(--dong)}
+  .band figcaption{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muc-nhat);margin-top:10px}
+
+  section{border-top:1px solid var(--dong);padding-top:clamp(40px,4.4vw,56px);padding-bottom:clamp(40px,4.4vw,56px)}
+  .nhan-muc{display:flex;align-items:center;gap:16px;justify-content:center;margin:0 0 12px}
+  .nhan-muc::before,.nhan-muc::after{content:"";height:1px;background:var(--dong);flex:1;max-width:120px}
+  .nhan-muc span{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muc-nhat);white-space:nowrap}
+  h2{font-family:var(--serif);font-weight:500;font-size:clamp(1.45rem,2.6vw,2rem);line-height:1.3;margin:0 0 10px;text-align:center;letter-spacing:-.005em}
+  .dan{color:var(--muc-nhat);text-align:center;margin:0 auto clamp(26px,3vw,40px);max-width:44ch;font-size:.97rem}
+
+  /* Món: lưới hai cột, tên và giá cùng một hàng */
+  .mon{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,3vw,40px) clamp(16px,2.4vw,32px)}
+  .mon article{display:grid;align-content:start}
+  .mon img{width:100%;border:1px solid var(--dong)}
+  .mon .dong{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:12px;padding-bottom:8px;border-bottom:1px solid var(--dong)}
+  .mon h3{font-family:var(--serif);font-weight:500;font-size:1.02rem;line-height:1.35;margin:0}
+  .mon .gia{font-family:var(--mono);font-size:.9rem;white-space:nowrap;letter-spacing:-.01em}
+  .mon p{margin:9px 0 0;color:var(--muc-nhat);font-size:.88rem;line-height:1.62}
+
+  /* Zalo */
+  .zalo{text-align:center}
+  .zalo .so{font-family:var(--mono);font-size:clamp(1.5rem,3.4vw,2.1rem);letter-spacing:-.01em;margin:0 0 6px}
+  .zalo .so a{color:var(--nhan);text-decoration:none;border-bottom:1px solid rgba(150,85,47,.4);padding-bottom:2px}
+  .zalo .so a:hover{border-bottom-color:var(--nhan)}
+  .zalo .ghi{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muc-nhat);margin:0 0 clamp(26px,3vw,38px)}
+  ol.buoc{list-style:none;margin:0 auto;padding:0;max-width:620px;text-align:left;counter-reset:b}
+  ol.buoc li{counter-increment:b;display:grid;grid-template-columns:30px 1fr;gap:0 14px;padding:18px 0;border-top:1px solid var(--dong)}
+  ol.buoc li:last-child{border-bottom:1px solid var(--dong)}
+  ol.buoc li::before{content:counter(b,decimal-leading-zero);font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--nhan);padding-top:4px}
+  ol.buoc p{margin:0;color:var(--muc-nhat);font-size:.94rem;line-height:1.68}
+  ol.buoc strong{font-weight:500;color:var(--muc)}
+
+  table{width:100%;border-collapse:collapse;max-width:620px;margin:0 auto}
+  th,td{text-align:left;padding:12px 0;border-bottom:1px solid var(--dong);font-size:.94rem}
+  th{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muc-nhat);font-weight:400}
+  td.n{font-family:var(--mono);font-size:.88rem;white-space:nowrap}
+  td.g{text-align:right;font-family:var(--mono);font-size:.88rem;white-space:nowrap}
+
+  .ghi-chu{max-width:620px;margin:26px auto 0;color:var(--muc-nhat);font-size:.9rem;line-height:1.7}
+  .ghi-chu p{margin:0 0 9px}
+
+  .cach-dung{display:grid;gap:24px;max-width:760px;margin:0 auto}
+  .cach-dung > div{border-top:1px solid var(--dong);padding-top:16px}
+  .cach-dung h3{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--nhan);font-weight:400;margin:0 0 8px}
+  .cach-dung p{margin:0;color:var(--muc-nhat);font-size:.94rem;line-height:1.7}
+
+  .xuong{display:grid;gap:26px;max-width:760px;margin:0 auto}
+  .xuong p{color:var(--muc-nhat);font-size:.97rem;margin:0 0 14px}
+  .xuong .diachi{font-family:var(--mono);font-size:11px;line-height:1.95;letter-spacing:.05em;text-transform:uppercase;color:var(--muc-nhat);margin:0}
+  .lien-he{margin-top:22px;font-size:.97rem;color:var(--muc-nhat)}
+  .lien-he a{color:var(--nhan);text-decoration:none;border-bottom:1px solid rgba(150,85,47,.4);padding-bottom:1px}
+
+  footer{border-top:1px solid var(--dong);padding:26px 0 44px;text-align:center}
+  footer .in{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muc-nhat);margin:0}
+  footer .mau{display:block;margin-top:12px;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--muc-nhat)}
+
+  @media (min-width:760px){
+    .top__in{grid-template-columns:1fr auto 1fr;align-items:center}
+    .top__in .ben:first-child{text-align:left}
+    .top__in .ben:last-child{text-align:right}
+    .mon{grid-template-columns:1fr 1fr 1fr}
+    .cach-dung{grid-template-columns:1fr 1fr 1fr;gap:clamp(20px,3vw,34px)}
+    .xuong{grid-template-columns:1.2fr 1fr;gap:clamp(28px,4vw,56px)}
+  }
+  @media (max-width:520px){
+    .mon .dong{flex-direction:column;gap:2px}
+    .mon .gia{font-size:.85rem}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top__in">
+    <p class="ben">Studio vật phẩm thiền</p>
+    <p class="mark">Đất <span>&amp;</span> Khói</p>
+    <p class="ben">Đà Lạt · từ 2019</p>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero" style="border-top:0">
+    <div class="wrap">
+      <p class="nhan">Đất nung · vải lanh · hương</p>
+      <h1>Những món nhỏ cho một góc yên trong nhà.</h1>
+      <p>Đất &amp; Khói làm đế hương, bình đất nung và khăn lanh bằng tay ở Đà Lạt, bán thẳng qua Zalo. Mỗi món một cái, không có cái thứ hai giống hệt.</p>
+      <figure class="band">
+        <img src="anh/khong-khi.jpg" alt="Ba bình đất nung trên bệ đá, ánh sáng chiều" width="1600" height="660">
+        <figcaption>Mẻ tháng 12 · ba bình đất, nung 1.150°C</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="nhan-muc"><span>01 · Đang có</span></p>
+      <h2>Sáu món trong kho tháng này</h2>
+      <p class="dan">Nung mẻ tháng 12, còn đủ số lượng ghi dưới đây. Món hết sẽ ghi “hết” và hẹn mẻ sau.</p>
+
+      <div class="mon">
+        <article>
+          <img src="anh/de-huong.jpg" alt="Đế hương đất nung" width="900" height="1125" loading="lazy">
+          <div class="dong"><h3>Đế hương đất nung</h3><span class="gia">240.000 đ</span></div>
+          <p>Nung 1.150°C, tráng men tro. Lòng đế sâu 2 cm, vừa nén hương đường kính 3 mm. Còn 14 cái.</p>
+        </article>
+        <article>
+          <img src="anh/huong-tram.jpg" alt="Hai nén hương trầm đang cháy" width="900" height="1125" loading="lazy">
+          <div class="dong"><h3>Hương trầm · hộp 30 nén</h3><span class="gia">180.000 đ</span></div>
+          <p>Trầm Khánh Hòa trộn thảo mộc, không tẩm mùi. Một nén cháy 25 phút. Còn 22 hộp.</p>
+        </article>
+        <article>
+          <img src="anh/bo-ba-binh.jpg" alt="Bộ ba bình đất nung" width="900" height="1125" loading="lazy">
+          <div class="dong"><h3>Bộ ba bình đất</h3><span class="gia">620.000 đ</span></div>
+          <p>Ba cỡ, cao 12 đến 18 cm. Lòng bình tráng men nên cắm được nước. Còn 5 bộ.</p>
+        </article>
+        <article>
+          <img src="anh/ba-hu-nho.jpg" alt="Ba hũ đất nhỏ" width="900" height="1125" loading="lazy">
+          <div class="dong"><h3>Ba hũ nhỏ</h3><span class="gia">520.000 đ</span></div>
+          <p>Đựng trà, muối, hoặc cắm một cành. Nắp rời, không kín hơi. Còn 7 bộ.</p>
+        </article>
+        <article>
+          <img src="anh/binh-doi.jpg" alt="Hai bình nhỏ trên khăn lanh" width="900" height="1125" loading="lazy">
+          <div class="dong"><h3>Bình đôi</h3><span class="gia">450.000 đ</span></div>
+          <p>Một bình miệng loe, một bình cổ cao. Bán theo cặp, không bán lẻ. Còn 9 cặp.</p>
+        </article>
+        <article>
+          <img src="anh/khan-lanh.jpg" alt="Khăn lanh dệt tự nhiên" width="900" height="1125" loading="lazy">
+          <div class="dong"><h3>Khăn lanh</h3><span class="gia">350.000 đ</span></div>
+          <p>Lanh dệt ở Nam Định, 50 × 180 cm, may viền tay. Trải bàn trà, bàn thờ, hoặc quấn. Còn 11 cái.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap zalo">
+      <p class="nhan-muc"><span>02 · Cách mua</span></p>
+      <h2>Mua qua Zalo, không cần tài khoản</h2>
+      <p class="dan">Không có giỏ hàng, không cần thẻ. Nhắn một tin là đủ.</p>
+      <p class="so"><a href="tel:+84932000175">0932 000 175</a></p>
+      <p class="ghi">Zalo · gọi được 9 giờ đến 18 giờ</p>
+
+      <ol class="buoc">
+        <li><p>Nhắn tên món và số lượng. Chưa biết chọn gì thì nhắn <strong>“tư vấn góc trà”</strong>, mình hỏi lại ba câu rồi gợi ý.</p></li>
+        <li><p>Mình gửi ảnh thật của món còn trong kho, kèm kích thước và cân nặng. Làm tay nên mỗi cái hơi khác một chút — bạn chọn đúng cái trong ảnh.</p></li>
+        <li><p>Chuyển khoản trước, hoặc trả khi nhận. Đơn từ <strong>1.500.000 đồng</strong> thì miễn phí gửi.</p></li>
+        <li><p>Đóng gói ba lớp: giấy, xốp, thùng carton. Vỡ trong lúc gửi thì chụp ảnh gửi trong 3 ngày, mình gửi lại món khác, không tính thêm.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="nhan-muc"><span>03 · Gửi hàng</span></p>
+      <h2>Gửi từ Đà Lạt đi đâu, mất bao lâu</h2>
+      <p class="dan">Gửi trong ngày làm việc nếu nhắn trước 15 giờ. Có mã theo dõi gửi kèm.</p>
+      <table>
+        <thead><tr><th scope="col">Nơi nhận</th><th scope="col">Thời gian</th><th scope="col" style="text-align:right">Phí</th></tr></thead>
+        <tbody>
+          <tr><td class="n">Nội thành Đà Lạt</td><td>trong ngày</td><td class="g">25.000 đ</td></tr>
+          <tr><td class="n">Sài Gòn, Hà Nội</td><td>2 ngày</td><td class="g">35.000 đ</td></tr>
+          <tr><td class="n">Tỉnh khác</td><td>3 đến 5 ngày</td><td class="g">45.000 đ</td></tr>
+          <tr><td class="n">Đơn từ 1.500.000 đ</td><td>như trên</td><td class="g">miễn phí</td></tr>
+        </tbody>
+      </table>
+      <div class="ghi-chu">
+        <p>Đồ gốm gửi bằng Viettel Post hoặc xe khách, tuỳ nơi nào tới nhanh hơn. Món dễ vỡ mình gửi xe khách để ít qua tay.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="nhan-muc"><span>04 · Dùng thế nào</span></p>
+      <h2>Ba điều nên biết trước khi dùng</h2>
+      <p class="dan">Không cần cầu kỳ. Chỉ có ba chỗ dễ làm sai.</p>
+      <div class="cach-dung">
+        <div>
+          <h3>Đế hương</h3>
+          <p>Đổ tro dày khoảng 2 cm vào đế rồi mới cắm nén. Tro giữ nhiệt, nén cháy đều và không tắt giữa. Tro bán kèm một túi nhỏ.</p>
+        </div>
+        <div>
+          <h3>Bình đất</h3>
+          <p>Ngâm bình trong nước 30 phút trước lần cắm đầu. Đất nung hút nước, hoa giữ được thêm một hai ngày.</p>
+        </div>
+        <div>
+          <h3>Khăn lanh</h3>
+          <p>Giặt máy 30°C, không vắt mạnh, phơi trong bóng râm. Lanh nhăn là bình thường; ủi lúc còn hơi ẩm thì phẳng.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="nhan-muc"><span>05 · Xưởng</span></p>
+      <h2>Làm ở đâu</h2>
+      <div class="xuong">
+        <div>
+          <p>Xưởng ở hẻm 12 Trần Phú, Đà Lạt, hai người: một người nặn, một người pha men và đóng gói. Mẻ đầu tiên là mười cái đế hương, làm cho nhà dùng, rồi hàng xóm hỏi mua.</p>
+          <p>Nung chung lò với một xưởng gốm trong thành phố, mỗi tháng một mẻ 40 đến 60 món. Vì vậy có món phải chờ cả tháng. Thứ Bảy mở cửa cho ai muốn xem nung, nhắn trước.</p>
+          <p class="diachi">Hẻm 12 Trần Phú<br>Phường 4, Đà Lạt<br>Lâm Đồng</p>
+        </div>
+        <div>
+          <p>Nhắn Zalo là nhanh nhất, mình trả lời trong ngày. Email thì chậm hơn, nhất là mấy ngày nung.</p>
+          <p class="lien-he">
+            Zalo: <a href="tel:+84932000175">0932 000 175</a><br>
+            Email: <a href="mailto:chao@datkhoi.vn">chao@datkhoi.vn</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="in">Đất &amp; Khói · studio vật phẩm thiền · Đà Lạt</p>
+    <span class="mau">Trang mẫu do Paper &amp; Code làm. Nội dung là ví dụ.</span>
+  </div>
+</footer>
+
+</body>
+</html>

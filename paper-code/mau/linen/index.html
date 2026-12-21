@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xưởng Lanh · Đặt may vải lanh theo số đo</title>
+<meta name="description" content="Xưởng Lanh may áo, quần, váy bằng vải lanh theo số đo của bạn. Xem vải, bảng giá may, cách đặt và thời gian may.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Xưởng Lanh">
+<meta property="og:description" content="May đúng số đo của bạn, bằng vải lanh. Nhận đặt từ xa, may 3 tuần.">
+<meta property="og:locale" content="vi_VN">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&amp;family=Be+Vietnam+Pro:wght@300;400;500&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+  :root{
+    --giay:#F5F2EA; --muc:#1C1B19; --muc-nhat:#6B655C; --dong:#D8D1C2; --nhan:#96552F;
+    --serif:'Lora',Georgia,'Times New Roman',serif;
+    --sans:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',sans-serif;
+    --mono:'IBM Plex Mono','Be Vietnam Pro',ui-monospace,'Courier New',monospace;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--giay);color:var(--muc);font-family:var(--sans);font-size:17px;line-height:1.72;-webkit-font-smoothing:antialiased}
+  body::before{
+    content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:.04;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+    background-size:220px 220px;
+  }
+  a{color:inherit}
+  img{display:block;max-width:100%;height:auto}
+  .wrap{width:100%;max-width:1120px;margin:0 auto;padding-left:clamp(20px,5vw,60px);padding-right:clamp(20px,5vw,60px)}
+
+  header.top{border-bottom:1px solid var(--dong)}
+  .top__in{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px 24px;padding-top:22px;padding-bottom:20px}
+  .mark{font-family:var(--serif);font-size:1.34rem;font-weight:500;margin:0;line-height:1.2}
+  nav.menu{display:flex;flex-wrap:wrap;gap:6px 18px;font-family:var(--mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase}
+  nav.menu a{color:var(--muc-nhat);text-decoration:none;padding-bottom:2px;border-bottom:1px solid transparent}
+  nav.menu a:hover{color:var(--muc);border-bottom-color:var(--nhan)}
+
+  .hero{padding-top:clamp(36px,4.6vw,64px);padding-bottom:clamp(34px,4vw,54px)}
+  .hero__in{display:grid;gap:30px}
+  .nhan{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--nhan);margin:0 0 18px}
+  h1{font-family:var(--serif);font-weight:500;font-size:clamp(1.95rem,4vw,3.05rem);line-height:1.24;margin:0 0 22px;max-width:19ch;text-wrap:balance}
+  .hero p{color:var(--muc-nhat);margin:0 0 12px;max-width:36ch}
+  .hero p.cuoi{color:var(--muc)}
+
+  /* Thẻ thông số kiểu nhãn quần áo */
+  dl.the{margin:0;border-top:1px solid var(--muc);border-bottom:1px solid var(--muc);padding:6px 0}
+  dl.the > div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--dong)}
+  dl.the > div:last-child{border-bottom:0}
+  dl.the dt{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muc-nhat);margin:0;padding-top:3px}
+  dl.the dd{margin:0;font-family:var(--mono);font-size:12px;letter-spacing:.02em;text-align:right}
+
+  section{border-top:1px solid var(--dong);padding-top:clamp(34px,4vw,52px);padding-bottom:clamp(34px,4vw,52px)}
+  .hang{display:grid;gap:22px}
+  .rail .so{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:var(--nhan);display:block;margin-bottom:8px}
+  h2{font-family:var(--serif);font-weight:500;font-size:clamp(1.4rem,2.6vw,1.9rem);line-height:1.3;margin:0;letter-spacing:-.005em}
+  .noi > p.dan{color:var(--muc-nhat);margin:0 0 26px;max-width:52ch;font-size:.97rem}
+
+  /* Vải */
+  .vai{display:grid;grid-template-columns:1fr 1fr;gap:26px 18px}
+  .vai figure{margin:0}
+  .vai img{border:1px solid var(--dong);width:100%}
+  .vai h3{font-family:var(--serif);font-weight:500;font-size:1.02rem;margin:12px 0 4px;line-height:1.35}
+  .vai .spec{font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--muc-nhat);margin:0 0 6px;text-transform:uppercase;line-height:1.8}
+  .vai .dung{margin:0;font-size:.88rem;color:var(--muc-nhat);line-height:1.62}
+
+  /* Bảng giá */
+  table{width:100%;border-collapse:collapse}
+  th,td{text-align:left;padding:13px 0;border-bottom:1px solid var(--dong);vertical-align:baseline}
+  th{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muc-nhat);font-weight:400}
+  td.mon{font-size:.97rem}
+  td.met{font-family:var(--mono);font-size:.86rem;white-space:nowrap;color:var(--muc-nhat)}
+  td.tien{text-align:right;font-family:var(--mono);font-size:.92rem;white-space:nowrap}
+  .vidu{margin-top:24px;padding-top:18px;border-top:1px solid var(--dong);font-size:.9rem;line-height:1.7;color:var(--muc-nhat);max-width:56ch}
+  .vidu p{margin:0 0 8px}
+  .vidu strong{font-weight:500;color:var(--muc)}
+
+  /* Cách đặt */
+  .dat{display:grid;gap:0}
+  .dat > div{display:grid;grid-template-columns:32px 1fr;gap:0 14px;padding:20px 0;border-top:1px solid var(--dong)}
+  .dat > div:first-child{border-top:0;padding-top:0}
+  .dat .n{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--nhan);padding-top:5px}
+  .dat h3{font-family:var(--serif);font-weight:500;font-size:1.04rem;margin:0 0 5px}
+  .dat p{margin:0;color:var(--muc-nhat);font-size:.93rem;line-height:1.68;max-width:52ch}
+
+  /* Thời gian */
+  dl.moc{margin:0;border-top:1px solid var(--muc)}
+  dl.moc > div{display:grid;gap:2px 20px;padding:16px 0;border-bottom:1px solid var(--dong)}
+  dl.moc dt{font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--nhan)}
+  dl.moc dd{margin:0;color:var(--muc-nhat);font-size:.95rem;line-height:1.68}
+
+  .lien-he{display:grid;gap:26px}
+  .lien-he p{color:var(--muc-nhat);font-size:.97rem;margin:0 0 12px;max-width:38ch}
+  .lien-he a{color:var(--nhan);text-decoration:none;border-bottom:1px solid rgba(150,85,47,.4);padding-bottom:1px}
+  .lien-he a:hover{border-bottom-color:var(--nhan)}
+  .diachi{font-family:var(--mono);font-size:11px;line-height:1.95;letter-spacing:.05em;text-transform:uppercase;color:var(--muc-nhat)}
+
+  footer{border-top:1px solid var(--dong);padding:24px 0 44px}
+  footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muc-nhat)}
+  footer .mau{display:block;margin-top:12px;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--muc-nhat)}
+
+  @media (min-width:780px){
+    .hero__in{grid-template-columns:1.45fr .85fr;gap:clamp(30px,5vw,72px);align-items:start}
+    dl.the{margin-top:10px}
+    .hang{grid-template-columns:150px minmax(0,1fr);gap:clamp(24px,4vw,52px);align-items:start}
+    .rail{position:sticky;top:28px}
+    .vai{grid-template-columns:repeat(4,1fr);gap:22px}
+    .dat{grid-template-columns:1fr 1fr;gap:0 clamp(24px,4vw,48px)}
+    .dat > div:nth-child(2){border-top:0;padding-top:0}
+    dl.moc > div{grid-template-columns:170px 1fr;align-items:baseline}
+    .lien-he{grid-template-columns:1fr 1fr;gap:clamp(26px,4vw,56px)}
+    .lien-he > div:last-child{border-left:1px solid var(--dong);padding-left:clamp(22px,3vw,40px)}
+  }
+  @media (max-width:779px){
+    .lien-he > div:last-child{border-top:1px solid var(--dong);padding-top:26px}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top__in">
+    <p class="mark">Xưởng Lanh</p>
+    <nav class="menu">
+      <a href="#vai">01 Vải</a>
+      <a href="#gia">02 Giá may</a>
+      <a href="#dat">03 Đặt may</a>
+      <a href="#thoi-gian">04 Thời gian</a>
+      <a href="#lien-he">05 Liên hệ</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero" style="border-top:0">
+    <div class="wrap hero__in">
+      <div>
+        <p class="nhan">Đặt may · Phú Nhuận</p>
+        <h1>May đúng số đo của bạn, bằng vải lanh.</h1>
+        <p>Xưởng may áo sơ mi, quần ống suông, váy liền bằng vải lanh, nhận đặt từ xa. Bạn không cần tới Sài Gòn: gửi số đo hoặc một món đang mặc vừa, ba tuần sau có đồ.</p>
+        <p class="cuoi">Mỗi món may một lần, không may sẵn theo cỡ.</p>
+      </div>
+      <dl class="the">
+        <div><dt>Vải</dt><dd>100% lanh, dệt Nam Định</dd></div>
+        <div><dt>May tại</dt><dd>xưởng Phú Nhuận</dd></div>
+        <div><dt>Thời gian</dt><dd>3 tuần</dd></div>
+        <div><dt>Công may</dt><dd>từ 720.000 đ</dd></div>
+        <div><dt>Nhận đo</dt><dd>thứ Ba và thứ Năm</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="vai">
+    <div class="wrap hang">
+      <div class="rail"><span class="so">01</span><h2>Vải</h2></div>
+      <div class="noi">
+        <p class="dan">Bốn loại đang có trong xưởng, tính theo mét. Vải bán kèm khi may, không bán rời.</p>
+        <div class="vai">
+          <figure>
+            <img src="anh/vai-trang-sua.svg" alt="Vải lanh trắng sữa" width="600" height="600">
+            <h3>Lanh trắng sữa</h3>
+            <p class="spec">100% lanh · 190 g/m²<br>380.000 đ/m</p>
+            <p class="dung">Mỏng nhất trong bốn loại, hơi trong. Hợp áo sơ mi, áo dài tay mặc mùa khô.</p>
+          </figure>
+          <figure>
+            <img src="anh/vai-nau-tu-nhien.svg" alt="Vải lanh nâu tự nhiên" width="600" height="600">
+            <h3>Lanh nâu tự nhiên</h3>
+            <p class="spec">100% lanh · 210 g/m²<br>400.000 đ/m</p>
+            <p class="dung">Không nhuộm, giữ màu xơ lanh. Dày hơn, hợp quần ống suông và áo khoác mỏng.</p>
+          </figure>
+          <figure>
+            <img src="anh/vai-soc-xanh.svg" alt="Vải lanh sọc xanh" width="600" height="600">
+            <h3>Lanh sọc xanh</h3>
+            <p class="spec">100% lanh · 185 g/m²<br>420.000 đ/m</p>
+            <p class="dung">Sọc dọc, may váy liền hoặc áo sơ mi. Sọc chạy dọc thân nên nhìn người cao hơn.</p>
+          </figure>
+          <figure>
+            <img src="anh/vai-pha-bong.svg" alt="Vải lanh pha bông" width="600" height="600">
+            <h3>Lanh pha bông</h3>
+            <p class="spec">55% lanh · 45% bông · 160 g/m²<br>320.000 đ/m</p>
+            <p class="dung">Mềm và ít nhăn hơn lanh nguyên chất. Hợp đồ mặc hằng ngày, nhất là quần.</p>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gia">
+    <div class="wrap hang">
+      <div class="rail"><span class="so">02</span><h2>Bảng giá may</h2></div>
+      <div class="noi">
+        <p class="dan">Giá dưới đây là công may, chưa gồm vải. Vải tính riêng theo số mét cần dùng.</p>
+        <table>
+          <thead>
+            <tr><th scope="col">Món</th><th scope="col">Vải cần</th><th scope="col" style="text-align:right">Công may</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="mon">Áo sơ mi tay dài</td><td class="met">1,8 m</td><td class="tien">780.000 đ</td></tr>
+            <tr><td class="mon">Áo cổ đứng, tay lửng</td><td class="met">1,6 m</td><td class="tien">720.000 đ</td></tr>
+            <tr><td class="mon">Quần ống suông</td><td class="met">1,9 m</td><td class="tien">820.000 đ</td></tr>
+            <tr><td class="mon">Váy liền</td><td class="met">2,2 m</td><td class="tien">1.100.000 đ</td></tr>
+            <tr><td class="mon">Bộ áo và quần</td><td class="met">3,6 m</td><td class="tien">1.450.000 đ</td></tr>
+            <tr><td class="mon">Sửa theo món có sẵn</td><td class="met">—</td><td class="tien">+ 180.000 đ</td></tr>
+          </tbody>
+        </table>
+        <div class="vidu">
+          <p>Ví dụ: một áo sơ mi tay dài bằng lanh trắng sữa là <strong>780.000 + 1,8 × 380.000 = 1.464.000 đồng</strong>.</p>
+          <p>Váy có xếp ly, tay phồng, hoặc thân dài quá đầu gối 15 cm thì tính thêm 10 đến 20 phần trăm công may. Báo trước khi cắt vải.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="dat">
+    <div class="wrap hang">
+      <div class="rail"><span class="so">03</span><h2>Đặt may</h2></div>
+      <div class="noi">
+        <p class="dan">Bốn bước, làm được từ xa. Bước 3 là bước quan trọng nhất, đừng làm vội.</p>
+        <div class="dat">
+          <div>
+            <span class="n">01</span>
+            <div>
+              <h3>Nhắn Zalo</h3>
+              <p>Nói món muốn may và dịp mặc. Mặc đi làm khác với mặc đám giỗ, cắt vải cũng khác.</p>
+            </div>
+          </div>
+          <div>
+            <span class="n">02</span>
+            <div>
+              <h3>Chọn vải</h3>
+              <p>Xưởng gửi ảnh bốn loại vải dưới nắng và dưới đèn. Muốn sờ thử thì ghé thứ Ba hoặc thứ Năm, 9 giờ đến 17 giờ.</p>
+            </div>
+          </div>
+          <div>
+            <span class="n">03</span>
+            <div>
+              <h3>Số đo</h3>
+              <p>Tới xưởng đo thì miễn phí, 20 phút. Ở xa thì tự đo theo tám số đo xưởng gửi kèm video, hoặc gửi một món đang mặc vừa — cách này sai ít nhất.</p>
+            </div>
+          </div>
+          <div>
+            <span class="n">04</span>
+            <div>
+              <h3>May bản thử</h3>
+              <p>Trong 7 ngày xưởng may một bản bằng vải bông rẻ, cùng số đo. Bạn mặc thử, sửa cho vừa rồi mới cắt vải lanh thật. Bản thử không tính tiền.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="thoi-gian">
+    <div class="wrap hang">
+      <div class="rail"><span class="so">04</span><h2>Thời gian</h2></div>
+      <div class="noi">
+        <p class="dan">Tính từ lúc bạn duyệt bản thử, không tính từ lúc nhắn tin.</p>
+        <dl class="moc">
+          <div><dt>Bản thử</dt><dd>7 ngày. Có bản thử rồi mới cắt vải, nên đừng đặt sát ngày cần mặc.</dd></div>
+          <div><dt>May thường</dt><dd>3 tuần. Tuần cuối là thử lần hai và lên lai.</dd></div>
+          <div><dt>May gấp</dt><dd>10 ngày, thêm 200.000 đồng. Mỗi tháng nhận tối đa ba đơn gấp.</dd></div>
+          <div><dt>Sửa sau khi nhận</dt><dd>Miễn phí trong 30 ngày: lên lai, bóp eo, chỉnh tay. Sau 30 ngày tính 80.000 đồng một chỗ.</dd></div>
+          <div><dt>Giặt</dt><dd>Máy 30°C, không sấy. Lanh co khoảng 2 phần trăm sau lần giặt đầu — xưởng đã chừa sẵn phần đó.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="lien-he">
+    <div class="wrap hang">
+      <div class="rail"><span class="so">05</span><h2>Liên hệ</h2></div>
+      <div class="noi lien-he">
+        <div>
+          <p>Nhắn Zalo kèm chiều cao, cân nặng và món muốn may. Xưởng trả lời trong ngày, trừ Chủ nhật.</p>
+          <p>
+            Zalo: <a href="tel:+84907000314">0907 000 314</a><br>
+            Email: <a href="mailto:dat@xuonglanh.vn">dat@xuonglanh.vn</a>
+          </p>
+          <p class="diachi">Hẻm 37 Lê Văn Sỹ<br>Phường 13, Phú Nhuận<br>Sài Gòn</p>
+        </div>
+        <div>
+          <p>Xưởng mở thứ Ba và thứ Năm, 9 giờ đến 17 giờ, cho ai muốn tới đo trực tiếp hoặc xem vải. Các ngày khác chỉ nhận tin, vì hai người đang may.</p>
+          <p>Đặt trước ba ngày nếu muốn may kịp một dịp cụ thể. Xưởng nói thẳng là kịp hay không, không nhận rồi trễ.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="in">
+      <span>Xưởng Lanh · đặt may vải lanh</span>
+      <span>Phú Nhuận, Sài Gòn</span>
+    </div>
+    <span class="mau">Trang mẫu do Paper &amp; Code làm. Nội dung là ví dụ.</span>
+  </div>
+</footer>
+
+</body>
+</html>

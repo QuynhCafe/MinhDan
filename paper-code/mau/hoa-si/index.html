@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trần Diệu Hạ · Tranh sơn mài</title>
+<meta name="description" content="Tranh sơn mài của Trần Diệu Hạ, làm ở Bình Thạnh, Sài Gòn. Năm bức đang có ở xưởng, giá và cách đặt tranh.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Trần Diệu Hạ · Tranh sơn mài">
+<meta property="og:description" content="Năm bức nhỏ, treo được trong một căn hộ ở Sài Gòn.">
+<meta property="og:locale" content="vi_VN">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&amp;family=Be+Vietnam+Pro:wght@300;400;500&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+  :root{
+    --giay:#F5F2EA; --giay-2:#EFE8DA; --muc:#1C1B19; --muc-nhat:#6B655C;
+    --dong:#D8D1C2; --nhan:#96552F;
+    --serif:'Lora',Georgia,'Times New Roman',serif;
+    --sans:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',sans-serif;
+    --mono:'IBM Plex Mono','Be Vietnam Pro',ui-monospace,'Courier New',monospace;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--giay);color:var(--muc);
+    font-family:var(--sans);font-size:17px;line-height:1.72;font-weight:400;
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:.04;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+    background-size:220px 220px;
+  }
+  a{color:inherit}
+  img{display:block;max-width:100%;height:auto}
+  .wrap{width:100%;max-width:1140px;margin:0 auto;padding-left:clamp(20px,5vw,64px);padding-right:clamp(20px,5vw,64px)}
+
+  header.top{border-bottom:1px solid var(--dong)}
+  .top__in{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 20px;padding-top:24px;padding-bottom:22px}
+  .mark{font-family:var(--serif);font-size:1.32rem;font-weight:500;letter-spacing:.005em;margin:0;line-height:1.2;text-decoration:none}
+  .top__in .sub{margin:0;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muc-nhat)}
+
+  .hero{padding-top:clamp(40px,5vw,72px);padding-bottom:clamp(40px,5vw,64px)}
+  .hero__in{display:grid;gap:38px}
+  .nhan{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--nhan);margin:0 0 22px}
+  h1{font-family:var(--serif);font-weight:500;font-size:clamp(1.95rem,4vw,3rem);line-height:1.24;letter-spacing:-.005em;margin:0 0 26px;max-width:21ch;text-wrap:balance}
+  .hero p{color:var(--muc-nhat);max-width:34ch;margin:0 0 14px}
+  .hero p.cuoi{color:var(--muc)}
+  figure{margin:0}
+  figcaption{font-family:var(--mono);font-size:10.5px;line-height:1.7;letter-spacing:.06em;color:var(--muc-nhat);margin-top:12px;text-transform:uppercase}
+  .hero figure img{border:1px solid var(--dong)}
+
+  section{border-top:1px solid var(--dong);padding-top:clamp(42px,4.6vw,58px);padding-bottom:clamp(42px,4.6vw,58px)}
+  .sec__dau{display:grid;gap:6px 26px;margin-bottom:clamp(30px,3.6vw,46px)}
+  .sec__dau .so{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--nhan)}
+  h2{font-family:var(--serif);font-weight:500;font-size:clamp(1.5rem,2.9vw,2.1rem);line-height:1.28;margin:0;letter-spacing:-.005em;max-width:24ch}
+  .sec__dau p{margin:4px 0 0;color:var(--muc-nhat);font-size:.97rem;max-width:42ch}
+
+  /* Tác phẩm: lưới hai cột, bức thứ năm trải hết chiều ngang */
+  .tacpham{display:grid;gap:34px}
+  .tp{display:grid;align-content:start}
+  .tp img{border:1px solid var(--dong);background:#fff;width:100%}
+  .tp__chu{margin-top:16px}
+  .tp__so{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--nhan);margin:0 0 8px}
+  h3{font-family:var(--serif);font-weight:500;font-size:1.24rem;line-height:1.35;margin:0 0 7px}
+  .tp__meta{font-family:var(--mono);font-size:10.5px;line-height:1.9;letter-spacing:.04em;color:var(--muc-nhat);margin:0 0 12px;text-transform:uppercase}
+  .tp__gia{font-family:var(--mono);font-size:1rem;letter-spacing:-.01em;margin:0}
+  .tp__gia small{font-family:var(--sans);font-size:.8rem;color:var(--muc-nhat);letter-spacing:0}
+
+  /* Quy trình */
+  .lam{display:grid;gap:30px}
+  .lam__trai{align-self:start}
+  .lam__trai h2{margin-bottom:12px}
+  .lam__trai p{color:var(--muc-nhat);font-size:.97rem;margin:0;max-width:30ch}
+  .lam__phai{display:grid;gap:0}
+  .buoc{display:grid;grid-template-columns:34px 1fr;gap:0 14px;padding:22px 0;border-top:1px solid var(--dong)}
+  .buoc:first-child{border-top:0;padding-top:0}
+  .buoc .n{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--nhan);padding-top:5px}
+  .buoc h3{font-size:1.02rem;margin:0 0 6px}
+  .buoc p{margin:0;color:var(--muc-nhat);font-size:.93rem;line-height:1.68;max-width:46ch}
+
+  /* Giá */
+  table{width:100%;border-collapse:collapse;margin-top:8px}
+  caption{text-align:left;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muc-nhat);padding-bottom:14px}
+  th,td{text-align:left;padding:13px 0;border-bottom:1px solid var(--dong);vertical-align:baseline}
+  th{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muc-nhat);font-weight:400}
+  td.cm{font-family:var(--mono);font-size:.95rem;white-space:nowrap}
+  td.gia{text-align:right;font-family:var(--mono);font-size:.95rem;white-space:nowrap}
+  td.gia small{font-family:var(--sans);font-size:.75rem;color:var(--muc-nhat)}
+  .ghichu{margin-top:26px;font-size:.9rem;line-height:1.7;color:var(--muc-nhat);max-width:56ch}
+  .ghichu p{margin:0 0 8px}
+
+  /* Đặt tranh */
+  .dat{display:grid;gap:26px;margin-top:6px}
+  .dat > div{border-top:1px solid var(--dong);padding-top:18px}
+  .dat .n{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--nhan);display:block;margin-bottom:10px}
+  .dat h3{font-size:1.02rem;margin:0 0 6px}
+  .dat p{margin:0;color:var(--muc-nhat);font-size:.93rem;line-height:1.68}
+
+  /* Xem tranh + liên hệ */
+  .xem{display:grid;gap:34px}
+  .xem h2{margin-bottom:14px}
+  .xem p{color:var(--muc-nhat);font-size:.97rem;margin:0 0 12px;max-width:36ch}
+  .lienhe a{color:var(--nhan);text-decoration:none;border-bottom:1px solid rgba(150,85,47,.4);padding-bottom:1px}
+  .lienhe a:hover{border-bottom-color:var(--nhan)}
+  .diachi{font-family:var(--mono);font-size:11.5px;line-height:1.95;letter-spacing:.03em;color:var(--muc-nhat);text-transform:uppercase}
+
+  footer{border-top:1px solid var(--dong);padding:26px 0 44px}
+  footer .in{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muc-nhat)}
+  footer .mau{display:block;margin-top:14px;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--muc-nhat);text-transform:none}
+
+  @media (min-width:760px){
+    .hero__in{grid-template-columns:1fr 1.05fr;gap:clamp(30px,5vw,72px);align-items:start}
+    .hero figure{margin-top:36px}
+    .sec__dau{grid-template-columns:56px 1fr;align-items:start}
+    .sec__dau .so{padding-top:9px}
+    .tacpham{grid-template-columns:1fr 1fr;gap:clamp(34px,4vw,58px) clamp(28px,4vw,56px)}
+    .tp--rong{grid-column:1 / -1;grid-template-columns:1fr 1fr;align-items:start;gap:clamp(28px,4vw,56px);border-top:1px solid var(--dong);padding-top:clamp(34px,4vw,50px)}
+    .tp--rong .tp__chu{margin-top:0}
+    .lam{grid-template-columns:minmax(0,.62fr) minmax(0,1fr);gap:clamp(30px,6vw,80px)}
+    .dat{grid-template-columns:1fr 1fr}
+    .xem{grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,72px)}
+    .xem > div:last-child{border-left:1px solid var(--dong);padding-left:clamp(24px,4vw,48px)}
+  }
+  @media (max-width:759px){
+    .xem > div:last-child{border-top:1px solid var(--dong);padding-top:28px}
+    .dungcho{display:none}
+    th,td{padding:11px 0}
+    td.cm{font-size:.88rem}
+    td.gia{font-size:.88rem}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top__in">
+    <a class="mark" href="#">Trần Diệu Hạ</a>
+    <p class="sub">Sơn mài · Bình Thạnh, Sài Gòn</p>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero" style="border-top:0">
+    <div class="wrap hero__in">
+      <div>
+        <p class="nhan">Vẽ từ 2016 · sơn ta</p>
+        <h1>Năm bức nhỏ, treo được trong một căn hộ ở Sài Gòn.</h1>
+        <p>Tôi vẽ những thứ nhìn thấy hằng ngày: mặt nước ngoài cửa sổ, mưa trên mái tôn, tro còn lại trong bếp. Sơn mài vì nó giữ được lớp — nhìn gần thấy ba bốn màu chồng lên nhau, lùi ra hai bước chỉ còn một mảng.</p>
+        <p class="cuoi">Mỗi bức làm từ ba đến sáu tháng. Tôi không nhận gấp.</p>
+      </div>
+      <figure>
+        <img src="anh/chi-tiet-tro.svg" alt="Chi tiết bức Tro: mặt sơn mài then đen, cẩn bạc, mài tới lớp cuối" width="800" height="1000">
+        <figcaption>Chi tiết bức Tro · sơn mài then đen, cẩn bạc · mài tới lớp cuối</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec__dau">
+        <span class="so">01</span>
+        <div>
+          <h2>Đang có ở xưởng</h2>
+          <p>Năm bức đang treo trên tường xưởng. Bức nào cũng xem được trước khi quyết định.</p>
+        </div>
+      </div>
+
+      <div class="tacpham">
+      <article class="tp">
+        <figure><img src="anh/01-mua-thang-chin.svg" alt="Mưa tháng Chín, sơn mài trên vóc" width="800" height="1000" loading="lazy"></figure>
+        <div class="tp__chu">
+          <p class="tp__so">01</p>
+          <h3>Mưa tháng Chín</h3>
+          <p class="tp__meta">Sơn mài, vỏ trứng, vàng lá<br>40 × 50 cm · 2025</p>
+          <p class="tp__gia">18.000.000 <small>đ</small></p>
+        </div>
+      </article>
+
+      <article class="tp">
+        <figure><img src="anh/02-ruong-bac-thang.svg" alt="Ruộng, sơn mài trên vóc" width="800" height="1000" loading="lazy"></figure>
+        <div class="tp__chu">
+          <p class="tp__so">02</p>
+          <h3>Ruộng</h3>
+          <p class="tp__meta">Sơn mài then, then đen, then sóng<br>50 × 70 cm · 2024</p>
+          <p class="tp__gia">26.000.000 <small>đ</small></p>
+        </div>
+      </article>
+
+      <article class="tp">
+        <figure><img src="anh/03-cua-so.svg" alt="Cửa sổ, sơn mài trên vóc" width="800" height="1000" loading="lazy"></figure>
+        <div class="tp__chu">
+          <p class="tp__so">03</p>
+          <h3>Cửa sổ</h3>
+          <p class="tp__meta">Sơn mài, vỏ trứng, vàng lá<br>40 × 50 cm · 2025</p>
+          <p class="tp__gia">17.000.000 <small>đ</small></p>
+        </div>
+      </article>
+
+      <article class="tp">
+        <figure><img src="anh/04-tro.svg" alt="Tro, sơn mài then đen" width="800" height="1000" loading="lazy"></figure>
+        <div class="tp__chu">
+          <p class="tp__so">04</p>
+          <h3>Tro</h3>
+          <p class="tp__meta">Sơn mài then đen, cẩn bạc<br>60 × 80 cm · 2023</p>
+          <p class="tp__gia">34.000.000 <small>đ</small></p>
+        </div>
+      </article>
+
+      <article class="tp tp--rong">
+        <figure><img src="anh/05-nep-gap.svg" alt="Nếp gấp, sơn mài trên vóc" width="800" height="1000" loading="lazy"></figure>
+        <div class="tp__chu">
+          <p class="tp__so">05</p>
+          <h3>Nếp gấp</h3>
+          <p class="tp__meta">Sơn mài, vàng lá<br>30 × 40 cm · 2024</p>
+          <p class="tp__gia">12.000.000 <small>đ</small></p>
+        </div>
+      </article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap lam">
+      <div class="lam__trai">
+        <h2>Một bức sơn mài, làm thế nào</h2>
+        <p>Bốn công đoạn, không gộp được, và phần lớn thời gian là chờ khô.</p>
+      </div>
+      <div class="lam__phai">
+        <div class="buoc">
+          <span class="n">01</span>
+          <div>
+            <h3>Vóc</h3>
+            <p>Gỗ mít dày 1,2 cm, bọc một lớp vải màn rồi phủ hom — đất sét trộn sơn ta — sáu đến tám lượt. Phơi trong bóng râm ba tuần, không nắng.</p>
+          </div>
+        </div>
+        <div class="buoc">
+          <span class="n">02</span>
+          <div>
+            <h3>Then</h3>
+            <p>Bốn lượt sơn then đen, mỗi lượt nằm trong tủ ẩm hai ngày mới khô hẳn. Mặt vóc lúc này phải phẳng như kính, không một hạt bụi.</p>
+          </div>
+        </div>
+        <div class="buoc">
+          <span class="n">03</span>
+          <div>
+            <h3>Vẽ và gắn</h3>
+            <p>Son, then, vỏ trứng rửa sạch và cắt nhỏ, vàng lá. Mỗi lớp phải khô và mài xong mới gắn được lớp sau — nên bức nhiều lớp nằm lâu.</p>
+          </div>
+        </div>
+        <div class="buoc">
+          <span class="n">04</span>
+          <div>
+            <h3>Mài</h3>
+            <p>Mài nước bằng đá mịn rồi giấy nhám 800 đến 2000, cuối cùng đánh bằng bột than với dầu dừa. Riêng công đoạn này 40 đến 60 giờ một bức.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec__dau">
+        <span class="so">02</span>
+        <div>
+          <h2>Giá theo kích thước</h2>
+          <p>Giá đã gồm khung gỗ và túi vải đựng tranh. Chưa gồm phí gửi đi tỉnh.</p>
+        </div>
+      </div>
+      <table>
+        <caption>Bảng giá 2026 · tranh có sẵn và tranh đặt</caption>
+        <thead>
+          <tr><th scope="col">Kích thước</th><th scope="col" class="dungcho">Dùng cho</th><th scope="col" style="text-align:right">Giá</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="cm">30 × 40 cm</td><td class="dungcho">Kệ, hành lang hẹp</td><td class="gia">12.000.000 <small>đ</small></td></tr>
+          <tr><td class="cm">40 × 50 cm</td><td class="dungcho">Tường phòng ngủ, bàn làm việc</td><td class="gia">18.000.000 <small>đ</small></td></tr>
+          <tr><td class="cm">50 × 70 cm</td><td class="dungcho">Phòng khách nhỏ</td><td class="gia">26.000.000 <small>đ</small></td></tr>
+          <tr><td class="cm">60 × 80 cm</td><td class="dungcho">Đầu giường, cạnh cửa</td><td class="gia">34.000.000 <small>đ</small></td></tr>
+          <tr><td class="cm">80 × 120 cm</td><td class="dungcho">Tường chính</td><td class="gia">52.000.000 <small>đ</small></td></tr>
+        </tbody>
+      </table>
+      <div class="ghichu">
+        <p>Tường dài hơn 1,2 m hoặc cần đúng một tỉ lệ riêng: tôi đo rồi báo theo diện tích, thường 5.500.000 đồng một mét vuông.</p>
+        <p>Bức đã có sẵn ở xưởng thì lấy đúng giá trên. Bức đặt mới tính thêm 15 phần trăm, vì phải làm vóc từ đầu.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec__dau">
+        <span class="so">03</span>
+        <div>
+          <h2>Đặt tranh</h2>
+          <p>Bốn bước. Từ lúc cọc đến lúc nhận thường 6 đến 10 tuần.</p>
+        </div>
+      </div>
+      <div class="dat">
+        <div>
+          <span class="n">01</span>
+          <h3>Nhắn và gửi ảnh tường</h3>
+          <p>Chụp chỗ định treo, kèm chiều cao trần và màu tường. Có ảnh thì tôi nói được ngay bức nào vừa.</p>
+        </div>
+        <div>
+          <span class="n">02</span>
+          <h3>Chọn màu</h3>
+          <p>Tôi gửi ảnh ba bức gần nhất và bảng màu đang dùng: son, then, vỏ trứng, vàng lá. Bạn chọn hướng, tôi vẽ phác trên giấy trước.</p>
+        </div>
+        <div>
+          <span class="n">03</span>
+          <h3>Cọc 50 phần trăm</h3>
+          <p>Nhận cọc thì tôi bắt đầu làm vóc. Mỗi tuần gửi một ảnh đang làm, để bạn thấy nó đi tới đâu.</p>
+        </div>
+        <div>
+          <span class="n">04</span>
+          <h3>Xem ở xưởng rồi nhận</h3>
+          <p>Bạn đến xem dưới đèn và dưới nắng. Không vừa mắt thì lấy lại 70 phần trăm tiền cọc, tôi giữ 30 phần trăm cho công đã làm.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap xem">
+      <div>
+        <h2>Xem tranh</h2>
+        <p>Xưởng mở thứ Ba đến thứ Bảy, 10 giờ đến 17 giờ. Nhắn trước một ngày, vì có hôm tôi đi giao tranh.</p>
+        <p class="diachi">Hẻm 214/9 Nguyễn Văn Đậu<br>Phường 11, Bình Thạnh<br>Sài Gòn</p>
+      </div>
+      <div class="lienhe">
+        <h2>Liên hệ</h2>
+        <p>Nhắn Zalo là nhanh nhất. Email thì tôi trả lời trong ngày.</p>
+        <p>
+          Zalo: <a href="tel:+84918000462">0918 000 462</a><br>
+          Email: <a href="mailto:tranh@dieuha.vn">tranh@dieuha.vn</a>
+        </p>
+        <p>Gửi đi tỉnh: đóng thùng gỗ ba lớp, 250.000 đến 400.000 đồng tuỳ kích thước. Trong Sài Gòn tôi tự chở, 150.000 đồng.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="in">
+      <span>Trần Diệu Hạ · tranh sơn mài</span>
+      <span>Bình Thạnh, Sài Gòn</span>
+    </div>
+    <span class="mau">Trang mẫu do Paper &amp; Code làm. Nội dung là ví dụ.</span>
+  </div>
+</footer>
+
+</body>
+</html>
