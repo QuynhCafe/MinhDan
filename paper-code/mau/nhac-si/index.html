@@ -4,13 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Đinh Bảo Lâm · Nhạc sĩ, phổ thơ</title>
-<meta name="description" content="Đinh Bảo Lâm, nhạc sĩ ở Sài Gòn. Phổ thơ thành bài hát, viết nhạc cho phim ngắn. Nghe ba bài, cách nghe, và cách đặt một bài cho dịp của bạn.">
+<meta name="description" content="Đinh Bảo Lâm, nhạc sĩ ở Sài Gòn. Nghe ba bài, xem bìa đĩa và danh sách bài, đọc một bài phổ từ thơ, và đặt show.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Đinh Bảo Lâm">
-<meta property="og:description" content="Nhạc sĩ, phổ thơ. Ba bài, một bài phổ từ thơ, và cách đặt sáng tác.">
+<meta property="og:description" content="Nhạc sĩ, phổ thơ. Ba bài nghe được ngay trên trang, và cách đặt show.">
 <meta property="og:locale" content="vi_VN">
-<meta name="theme-color" content="#14120F">
+<meta name="theme-color" content="#12100E">
 <style>
+  /* ============================================================
+     ĐỔI DA Ở MỘT CHỖ: mọi màu, mọi họ chữ và mọi khoảng cách đều
+     nằm trong :root dưới đây. Sửa :root là cả trang đổi theo.
+     Phần còn lại của CSS chỉ dùng var(), không khoá cứng giá trị.
+     ============================================================ */
   @font-face{font-family:'Playfair Display';font-style:normal;font-weight:400 900;font-display:swap;src:url('../../fonts/playfair-400-vietnamese.woff2') format('woff2');unicode-range:U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;}
   @font-face{font-family:'Playfair Display';font-style:normal;font-weight:400 900;font-display:swap;src:url('../../fonts/playfair-400-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
   @font-face{font-family:'Playfair Display';font-style:italic;font-weight:400 900;font-display:swap;src:url('../../fonts/playfair-italic-vietnamese.woff2') format('woff2');unicode-range:U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;}
@@ -21,323 +26,618 @@
   @font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url('../../fonts/ibm-plex-mono-400-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
 
   :root{
-    --nen:#14120F; --chu:#F2EEE4; --chu-nhat:#B9B2A2; --dong:rgba(242,238,228,.15); --dong-manh:rgba(242,238,228,.32); --dong-bronze:#C08B4A;
-    --display:'Playfair Display',Georgia,'Times New Roman',serif;
-    --than:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',sans-serif;
-    --mono:'IBM Plex Mono','Be Vietnam Pro',ui-monospace,'Courier New',monospace;
+    /* màu */
+    --nen:#12100E; --nen-2:#181512; --nen-3:#221D18;
+    --chu:#F2EEE4; --chu-2:#B9B2A2; --chu-3:#8E877A;
+    --nhan:#C08B4A; --nhan-mo:rgba(192,139,74,.34);
+    --ke:rgba(242,238,228,.13); --ke-2:rgba(242,238,228,.26);
+    /* chữ */
+    --f-display:'Playfair Display',Georgia,'Times New Roman',serif;
+    --f-than:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',sans-serif;
+    --f-mono:'IBM Plex Mono','Be Vietnam Pro',ui-monospace,monospace;
+    --co-nhan:10px; --co-nho:13px; --co-than:17px;
+    --co-h3:clamp(1.12rem,1.9vw,1.36rem);
+    --co-h2:clamp(1.66rem,3.5vw,2.6rem);
+    --co-h1:clamp(2.3rem,6.2vw,4.5rem);
+    --cao-than:1.72;
+    /* lưới 8px */
+    --s1:8px; --s2:16px; --s3:24px; --s4:32px; --s5:48px; --s6:64px; --s7:96px; --s8:128px;
+    --boc:1180px; --boc-hep:640px;
+    --khe:clamp(20px,4.4vw,48px);
+    --vien:1px solid var(--ke);
   }
   *{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%;color-scheme:dark;background:#14120F}
-  body{margin:0;background:var(--nen);color:var(--chu);font-family:var(--than);font-size:17px;line-height:1.72;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  html{-webkit-text-size-adjust:100%;color-scheme:dark;background:var(--nen);scroll-behavior:smooth}
+  body{margin:0;background:var(--nen);color:var(--chu);font-family:var(--f-than);font-size:var(--co-than);line-height:var(--cao-than);-webkit-font-smoothing:antialiased;overflow-x:hidden}
   a{color:inherit}
-  .wrap{width:100%;max-width:1120px;margin:0 auto;padding-left:clamp(20px,5vw,64px);padding-right:clamp(20px,5vw,64px)}
-  .mono{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase}
+  img{display:block;max-width:100%;height:auto}
+  button{font:inherit;color:inherit}
+  .wrap{width:100%;max-width:var(--boc);margin:0 auto;padding-left:var(--khe);padding-right:var(--khe)}
+  .mono{font-family:var(--f-mono);font-size:var(--co-nhan);letter-spacing:.2em;text-transform:uppercase}
 
-  header.top{border-bottom:1px solid var(--dong)}
-  .top__in{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 22px;padding-top:20px;padding-bottom:18px}
-  .top__in .ten{font-family:var(--display);font-size:1.1rem;letter-spacing:.01em;margin:0;line-height:1.2}
-  .top__in .ben{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--chu-nhat);margin:0}
-  .top__in .ben b{font-weight:400;color:var(--dong-bronze)}
+  /* thanh trên: cố định, có chừa chỗ nên không che chữ nào */
+  .top{position:sticky;top:0;z-index:20;background:rgba(18,16,14,.86);backdrop-filter:blur(10px);border-bottom:var(--vien)}
+  .top__in{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--s1) var(--s3);padding-top:var(--s2);padding-bottom:var(--s2)}
+  .top .ten{font-family:var(--f-display);font-size:1.06rem;margin:0;letter-spacing:.01em}
+  .top nav{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s3)}
+  .top nav a{font-family:var(--f-mono);font-size:var(--co-nhan);letter-spacing:.18em;text-transform:uppercase;color:var(--chu-2);text-decoration:none;padding-bottom:2px;border-bottom:1px solid transparent}
+  .top nav a:hover,.top nav a:focus-visible{color:var(--chu);border-bottom-color:var(--nhan)}
 
-  /* Sân khấu */
-  .hero{position:relative;padding-top:clamp(64px,9vw,116px);padding-bottom:clamp(40px,5vw,64px);text-align:center;overflow:hidden}
-  .hero::before{
-    content:"";position:absolute;left:50%;top:-34%;width:min(1500px,150vw);height:118%;
-    transform:translateX(-50%);pointer-events:none;
-    background:radial-gradient(ellipse at 50% 42%,rgba(192,139,74,.20) 0%,rgba(192,139,74,.07) 38%,rgba(192,139,74,0) 68%);
-  }
-  .hero::after{
-    content:"";position:absolute;left:0;right:0;bottom:0;height:1px;
-    background:linear-gradient(90deg,transparent,rgba(192,139,74,.55),transparent);
-  }
-  .hero .in{position:relative}
-  .hero .nhan{margin:0 0 clamp(22px,3vw,32px)}
-  .hero .nhan span{color:var(--dong-bronze)}
-  h1{
-    font-family:var(--display);font-weight:400;font-size:clamp(2.35rem,7.2vw,5.3rem);
-    line-height:1.02;letter-spacing:-.028em;margin:0 auto;max-width:15ch;text-wrap:balance;
-  }
-  h1 em{font-style:italic;color:var(--dong-bronze)}
-  .hero .dan{color:var(--chu-nhat);margin:clamp(24px,3vw,34px) auto 0;max-width:44ch;font-size:1.02rem;line-height:1.75}
-  .hero .dan strong{font-weight:400;color:var(--chu)}
-  .song-ghi{margin:clamp(30px,4vw,44px) auto 0;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center}
-  .song-ghi span{font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--chu-nhat)}
-  .song-ghi span + span::before{content:"·";margin-right:18px;color:var(--dong-bronze)}
-  .songs-vis{margin:clamp(34px,4.6vw,58px) 0 0;display:block;width:100%;height:clamp(56px,7vw,86px);opacity:.85}
+  section{border-top:var(--vien);padding-top:var(--s7);padding-bottom:var(--s7)}
+  .dau{margin:0 0 var(--s5)}
+  .dau .so{display:block;font-family:var(--f-mono);font-size:var(--co-nhan);letter-spacing:.22em;text-transform:uppercase;color:var(--nhan);margin:0 0 var(--s2)}
+  h2{font-family:var(--f-display);font-weight:400;font-size:var(--co-h2);line-height:1.14;letter-spacing:-.02em;margin:0;max-width:24ch;text-wrap:balance}
+  .dau p{color:var(--chu-2);margin:var(--s2) 0 0;max-width:52ch;font-size:.97rem}
 
-  section{padding-top:clamp(52px,6vw,88px);padding-bottom:clamp(52px,6vw,88px);border-top:1px solid var(--dong)}
-  #tho{background:#191510;border-top-color:rgba(192,139,74,.28);border-bottom:1px solid rgba(192,139,74,.28)}
-  .muc{margin:0 0 clamp(26px,3.4vw,44px)}
-  .muc .so{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--dong-bronze);margin:0 0 12px}
-  h2{font-family:var(--display);font-weight:400;font-size:clamp(1.65rem,3.6vw,2.6rem);line-height:1.14;letter-spacing:-.02em;margin:0;max-width:22ch;text-wrap:balance}
-  .muc p{color:var(--chu-nhat);margin:14px 0 0;max-width:50ch;font-size:.97rem}
+  /* 1. Mở đầu */
+  .mo{border-top:0;padding-top:var(--s7);padding-bottom:var(--s7);position:relative;overflow:hidden}
+  .mo::before{content:"";position:absolute;left:38%;top:-30%;width:min(1400px,140vw);height:120%;transform:translateX(-50%);pointer-events:none;background:radial-gradient(ellipse at 50% 40%,rgba(192,139,74,.18),rgba(192,139,74,.05) 42%,rgba(192,139,74,0) 70%)}
+  .mo .in{position:relative;display:grid;gap:var(--s5)}
+  .mo .nhan{color:var(--nhan);margin:0 0 var(--s3)}
+  h1{font-family:var(--f-display);font-weight:400;font-size:var(--co-h1);line-height:1.04;letter-spacing:-.028em;margin:0 0 var(--s3);max-width:15ch;text-wrap:balance}
+  h1 em{font-style:italic;color:var(--nhan)}
+  .mo .dan{color:var(--chu-2);margin:0 0 var(--s4);max-width:42ch;font-size:1.02rem}
+  .nut-hang{display:flex;flex-wrap:wrap;gap:var(--s2)}
+  .nut{display:inline-flex;align-items:center;gap:var(--s1);border:1px solid var(--ke-2);background:transparent;color:var(--chu);padding:14px var(--s3);text-decoration:none;font-family:var(--f-mono);font-size:var(--co-nhan);letter-spacing:.18em;text-transform:uppercase;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+  .nut:hover,.nut:focus-visible{background:var(--nhan);border-color:var(--nhan);color:#1A1409}
+  .nut--chinh{background:var(--nhan);border-color:var(--nhan);color:#1A1409}
+  .nut--chinh:hover,.nut--chinh:focus-visible{background:transparent;color:var(--chu);border-color:var(--ke-2)}
+  .chan-dung{margin:0}
+  .chan-dung img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 32%}
+  .chan-dung figcaption{font-family:var(--f-mono);font-size:var(--co-nhan);letter-spacing:.14em;text-transform:uppercase;color:var(--chu-3);margin-top:var(--s2)}
 
-  /* Danh sách bài */
-  .bai{display:grid}
-  .bai article{display:grid;gap:6px 30px;padding:clamp(24px,3vw,34px) 0;border-top:1px solid var(--dong);transition:background .25s ease}
-  .bai article:last-child{border-bottom:1px solid var(--dong)}
-  .bai .so{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--dong-bronze);padding-top:10px}
-  .bai h3{font-family:var(--display);font-weight:400;font-size:clamp(1.45rem,2.9vw,2.05rem);line-height:1.1;letter-spacing:-.015em;margin:0 0 8px}
-  .bai .tin{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--chu-nhat);margin:0}
-  .bai blockquote{margin:16px 0 0;font-family:var(--display);font-style:italic;font-size:clamp(1.04rem,1.7vw,1.24rem);line-height:1.58;color:#DCD6C8;max-width:42ch}
-  .bai blockquote span{display:block}
-  .bai .ghi{margin:14px 0 0;color:var(--chu-nhat);font-size:.9rem;line-height:1.72;max-width:52ch}
+  /* 2. Trình phát */
+  .tab-hang{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s3);margin:0 0 var(--s4)}
+  .tab{background:transparent;border:0;border-bottom:1px solid transparent;padding:6px 0;cursor:pointer;font-family:var(--f-mono);font-size:var(--co-nhan);letter-spacing:.16em;text-transform:uppercase;color:var(--chu-3)}
+  .tab[aria-selected="true"]{color:var(--chu);border-bottom-color:var(--nhan)}
+  .tab:hover{color:var(--chu-2)}
+  .dang-phat{display:grid;gap:var(--s3)}
+  .ten-bai-now{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--s2);margin:0}
+  .ten-bai-now b{font-family:var(--f-display);font-weight:400;font-size:var(--co-h3);letter-spacing:-.01em}
+  .ten-bai-now span{font-family:var(--f-mono);font-size:var(--co-nhan);letter-spacing:.16em;text-transform:uppercase;color:var(--chu-3)}
+  .wave{position:relative;height:clamp(70px,9vw,116px);cursor:pointer;touch-action:none;border-top:var(--vien);border-bottom:var(--vien);padding:var(--s1) 0}
+  .wave svg{display:block;width:100%;height:100%}
+  .wave .nen rect{fill:var(--ke-2)}
+  .wave-tien{position:absolute;inset:0;padding:var(--s1) 0;clip-path:inset(0 calc(100% - var(--p,0%)) 0 0);pointer-events:none}
+  .wave-tien svg{width:100%;height:100%}
+  .wave .tien rect{fill:var(--nhan)}
+  .wave:focus-visible{outline:1px solid var(--nhan);outline-offset:4px}
+  .dieu-khien{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3)}
+  .phat{width:52px;height:52px;border-radius:50%;border:1px solid var(--ke-2);background:transparent;display:grid;place-items:center;cursor:pointer;transition:border-color .2s,background .2s}
+  .phat:hover,.phat:focus-visible{border-color:var(--nhan);background:rgba(192,139,74,.1)}
+  .phat svg{width:18px;height:18px;fill:var(--chu)}
+  .phat .icon-dung{display:none}
+  .phat[data-dang="1"] .icon-phat{display:none}
+  .phat[data-dang="1"] .icon-dung{display:block}
+  .thoi-gian{font-family:var(--f-mono);font-size:var(--co-nho);letter-spacing:.06em;color:var(--chu-2)}
+  .thoi-gian b{font-weight:400;color:var(--chu)}
+  .loi{display:grid;gap:6px;margin:0;min-height:11em;align-content:start}
+  .loi p{margin:0;font-family:var(--f-display);font-style:italic;font-size:clamp(1rem,1.7vw,1.22rem);line-height:1.55;color:var(--chu-3);opacity:.55;transition:color .45s ease,opacity .45s ease}
+  .loi p.dang{color:var(--chu);opacity:1}
+  .loi p.qua{color:var(--chu-2);opacity:.8}
+  .phat[data-dang="1"] ~ .dieu-khien .soc{animation:nhap 1.6s ease-in-out infinite}
+  @keyframes nhap{0%,100%{opacity:1}50%{opacity:.82}}
 
-  /* Bài phổ thơ */
-  .tho{max-width:660px;margin:0 auto;text-align:center}
-  .tho .tu{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--chu-nhat);margin:0}
-  .tho blockquote{margin:clamp(26px,3.4vw,40px) 0 0;font-family:var(--display);font-style:italic;font-weight:400;font-size:clamp(1.35rem,2.9vw,1.95rem);line-height:1.62;letter-spacing:-.01em;color:#F0EADC}
+  /* 3. Bìa đĩa + danh sách bài */
+  .dia{display:grid;gap:var(--s5)}
+  .bia{margin:0}
+  .bia img{width:100%;aspect-ratio:1/1;object-fit:cover}
+  .bia figcaption{font-family:var(--f-mono);font-size:var(--co-nhan);letter-spacing:.14em;text-transform:uppercase;color:var(--chu-3);margin-top:var(--s2)}
+  .danh-sach{display:grid;align-content:start}
+  .bai-dong{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:baseline;gap:var(--s2);padding:14px 0;border-top:var(--vien);width:100%;background:transparent;border-left:0;border-right:0;border-bottom:0;text-align:left;cursor:default}
+  .bai-dong:last-of-type{border-bottom:var(--vien)}
+  .bai-dong .so{font-family:var(--f-mono);font-size:var(--co-nhan);color:var(--nhan);letter-spacing:.1em}
+  .bai-dong .ten{font-family:var(--f-display);font-size:1.06rem;letter-spacing:-.01em}
+  .bai-dong .dai{font-family:var(--f-mono);font-size:var(--co-nho);color:var(--chu-3)}
+  .bai-dong.co-am{grid-template-columns:34px minmax(0,1fr) auto 22px;cursor:pointer}
+  .bai-dong.co-am:hover .ten{color:var(--nhan)}
+  .bai-dong .nghe{width:0;height:0;border-top:5px solid transparent;border-bottom:5px solid transparent;border-left:7px solid var(--nhan);opacity:.85}
+  .ghi-dia{color:var(--chu-2);font-size:.94rem;margin:var(--s4) 0 0;max-width:52ch}
+
+  /* 4. Khổ thơ */
+  .tho{text-align:center;background:var(--nen-2)}
+  .tho .tu{font-family:var(--f-mono);font-size:var(--co-nhan);letter-spacing:.2em;text-transform:uppercase;color:var(--chu-3);margin:0}
+  .tho blockquote{margin:var(--s5) auto 0;font-family:var(--f-display);font-style:italic;font-size:clamp(1.3rem,2.8vw,1.9rem);line-height:1.62;color:var(--chu);max-width:26ch}
   .tho blockquote span{display:block}
-  .tho cite{display:block;margin-top:clamp(20px,2.4vw,28px);font-family:var(--mono);font-style:normal;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--dong-bronze)}
-  .tho-ghi{max-width:600px;margin:clamp(34px,4vw,52px) auto 0;color:var(--chu-nhat);font-size:.95rem;line-height:1.78}
-  .tho-ghi p{margin:0 0 12px}
-  .tho-ghi strong{font-weight:400;color:var(--chu)}
+  .tho cite{display:block;margin-top:var(--s4);font-family:var(--f-mono);font-style:normal;font-size:var(--co-nhan);letter-spacing:.2em;text-transform:uppercase;color:var(--nhan)}
+  .tho .ghi-tho{max-width:52ch;margin:var(--s5) auto 0;color:var(--chu-2);font-size:.95rem;text-align:left}
 
-  /* Cách nghe */
-  .nghe{display:grid;gap:26px}
-  .nghe > div{border-top:1px solid var(--dong-manh);padding-top:18px}
-  .nghe h3{font-family:var(--display);font-weight:400;font-size:1.22rem;letter-spacing:-.01em;margin:0 0 8px}
-  .nghe .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--dong-bronze);display:block;margin:0 0 10px}
-  .nghe p{margin:0;color:var(--chu-nhat);font-size:.94rem;line-height:1.75}
+  /* 5. Buổi diễn */
+  .show{display:grid;gap:var(--s4)}
+  .show figure{margin:0}
+  .show img{width:100%;aspect-ratio:10/7;object-fit:cover}
+  .show figcaption{font-family:var(--f-mono);font-size:var(--co-nhan);letter-spacing:.14em;text-transform:uppercase;color:var(--chu-2);margin-top:var(--s2);line-height:1.9}
+  .show figcaption b{font-weight:400;color:var(--nhan)}
 
-  /* Đặt sáng tác */
-  .gia{display:grid}
-  .gia > div{display:grid;grid-template-columns:1fr auto;gap:4px 24px;align-items:baseline;padding:20px 0;border-top:1px solid var(--dong)}
-  .gia > div:last-child{border-bottom:1px solid var(--dong)}
-  .gia h3{font-family:var(--display);font-weight:400;font-size:clamp(1.1rem,1.9vw,1.32rem);letter-spacing:-.01em;margin:0}
-  .gia .phu{grid-column:1;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--chu-nhat);margin:2px 0 0}
-  .gia .tien{grid-row:1 / span 2;grid-column:2;align-self:center;font-family:var(--mono);font-size:clamp(.95rem,1.6vw,1.05rem);letter-spacing:-.01em;color:var(--dong-bronze);white-space:nowrap;margin:0}
-  .can{display:grid;gap:22px;margin-top:clamp(34px,4vw,52px)}
-  .can h3{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--chu-nhat);font-weight:400;margin:0 0 12px}
-  .can ul{margin:0;padding:0;list-style:none}
-  .can li{padding:9px 0 9px 18px;position:relative;color:var(--chu-nhat);font-size:.94rem;line-height:1.7;border-bottom:1px solid rgba(242,238,228,.07)}
-  .can li:last-child{border-bottom:0}
-  .can li::before{content:"";position:absolute;left:0;top:18px;width:6px;height:1px;background:var(--dong-bronze)}
-  .can p{margin:0;color:var(--chu-nhat);font-size:.94rem;line-height:1.78}
+  /* 6. Quá trình */
+  .qua-trinh{display:grid;gap:var(--s5)}
+  .qua-trinh p{color:var(--chu-2);font-size:1rem;margin:0 0 var(--s2);max-width:56ch}
+  .qua-trinh figure{margin:0}
+  .qua-trinh img{width:100%;aspect-ratio:3/2;object-fit:cover}
 
-  /* Liên hệ */
-  .lien-he{text-align:center}
-  .lien-he .sdt{font-family:var(--display);font-size:clamp(2rem,5.6vw,3.4rem);letter-spacing:-.02em;line-height:1.1;margin:0 0 10px}
-  .lien-he .sdt a{color:var(--dong-bronze);text-decoration:none;border-bottom:1px solid rgba(192,139,74,.4);padding-bottom:3px}
-  .lien-he .sdt a:hover{border-bottom-color:var(--dong-bronze)}
-  .lien-he .mail{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--chu-nhat);margin:0 0 clamp(26px,3vw,36px)}
-  .lien-he .mail a{color:var(--chu);text-decoration:none;border-bottom:1px solid var(--dong-manh);padding-bottom:2px}
-  .lien-he .gio{max-width:40ch;margin:0 auto;color:var(--chu-nhat);font-size:.94rem;line-height:1.78}
+  /* 7. Báo chí */
+  .bao-chi{display:grid;gap:var(--s5)}
+  .trich{margin:0;border-top:1px solid var(--nhan-mo);padding-top:var(--s3);display:flex;flex-direction:column}
+  .trich blockquote{margin:0;font-family:var(--f-display);font-style:italic;font-size:clamp(1.08rem,2vw,1.34rem);line-height:1.5;color:var(--chu)}
+  .trich figcaption{margin-top:auto;padding-top:var(--s3);font-family:var(--f-mono);font-size:var(--co-nhan);letter-spacing:.16em;text-transform:uppercase;color:var(--chu-3)}
 
-  footer{border-top:1px solid var(--dong);padding:26px 0 44px}
-  .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px}
-  .foot p{margin:0;font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--chu-nhat)}
-  .mau{display:block;margin-top:14px;font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--chu-nhat)}
+  /* 8. Đặt show */
+  .dat-show{display:grid;gap:var(--s5)}
+  .dat-show .mo-ta p{color:var(--chu-2);font-size:.98rem;margin:0 0 var(--s2);max-width:50ch}
+  .dat-show .mo-ta p b{font-weight:400;color:var(--chu)}
+  form{display:grid;gap:var(--s3)}
+  .truong{display:grid;gap:6px}
+  .truong label{font-family:var(--f-mono);font-size:var(--co-nhan);letter-spacing:.18em;text-transform:uppercase;color:var(--chu-3)}
+  .truong input,.truong textarea{
+    background:transparent;border:0;border-bottom:1px solid var(--ke-2);color:var(--chu);
+    font-family:var(--f-than);font-size:1rem;padding:8px 0;border-radius:0;width:100%;
+  }
+  .truong textarea{min-height:88px;resize:vertical}
+  .truong input:focus,.truong textarea:focus{outline:0;border-bottom-color:var(--nhan)}
+  .truong input::placeholder,.truong textarea::placeholder{color:var(--chu-3)}
+  .xac-nhan{margin:var(--s3) 0 0;border:1px solid var(--nhan-mo);background:rgba(192,139,74,.07);padding:var(--s3);display:none}
+  .xac-nhan.hien-ra{display:block}
+  .xac-nhan .k{font-family:var(--f-mono);font-size:var(--co-nhan);letter-spacing:.2em;text-transform:uppercase;color:var(--nhan);margin:0 0 var(--s1)}
+  .xac-nhan p{margin:0;color:var(--chu-2);font-size:.95rem}
+  .xac-nhan p b{font-weight:400;color:var(--chu)}
+
+  /* 9. Chân trang */
+  footer{border-top:var(--vien);padding:var(--s6) 0 var(--s5)}
+  .chan{display:grid;gap:var(--s4)}
+  .chan .ten{font-family:var(--f-display);font-size:1.2rem;margin:0 0 var(--s1)}
+  .chan p{margin:0;color:var(--chu-3);font-size:.92rem}
+  .chan a{color:var(--chu-2);text-decoration:none;border-bottom:1px solid var(--ke-2);padding-bottom:1px}
+  .chan a:hover{color:var(--chu);border-bottom-color:var(--nhan)}
+  .mang{display:grid;gap:4px}
+  .mang span{font-family:var(--f-mono);font-size:var(--co-nhan);letter-spacing:.14em;text-transform:uppercase;color:var(--chu-2)}
+  .ban-quyen{font-family:var(--f-mono);font-size:var(--co-nhan);letter-spacing:.12em;text-transform:uppercase;color:var(--chu-3);margin-top:var(--s4) !important}
+  .mau{display:block;margin-top:var(--s2);font-family:var(--f-mono);font-size:var(--co-nhan);letter-spacing:.06em;text-transform:none;color:var(--chu-3)}
+
+  /* hiện dần */
+  .js .hien{opacity:0;transform:translateY(16px);transition:opacity .9s cubic-bezier(.22,.68,.2,1),transform .9s cubic-bezier(.22,.68,.2,1)}
+  .js .hien.vao{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    .js .hien{opacity:1;transform:none;transition:none}
+    html{scroll-behavior:auto}
+    .phat[data-dang="1"] ~ .dieu-khien .soc{animation:none}
+  }
 
   @media (min-width:860px){
-    .bai article{grid-template-columns:56px minmax(0,.92fr) minmax(0,1.08fr)}
-    .bai .so{padding-top:12px}
-    .bai blockquote{margin-top:2px}
-    .nghe{grid-template-columns:repeat(3,1fr);gap:clamp(24px,3.4vw,48px)}
-    .can{grid-template-columns:1.1fr .9fr;gap:clamp(28px,4vw,60px)}
-    .bai article:hover{background:rgba(242,238,228,.022)}
+    .mo .in{grid-template-columns:1.12fr .88fr;align-items:center;gap:var(--s6)}
+    .dia{grid-template-columns:.85fr 1.15fr;gap:var(--s6);align-items:start}
+    .show{grid-template-columns:repeat(3,1fr)}
+    .qua-trinh{grid-template-columns:1.05fr .95fr;gap:var(--s6);align-items:center}
+    .bao-chi{grid-template-columns:repeat(3,1fr)}
+    .dat-show{grid-template-columns:.95fr 1.05fr;gap:var(--s6)}
+    .chan{grid-template-columns:1.4fr .8fr .8fr;align-items:start}
   }
   @media (max-width:520px){
-    .gia > div{grid-template-columns:1fr}
-    .gia .tien{grid-row:auto;grid-column:1;justify-self:start;margin-top:6px}
-  }
-  @media (prefers-reduced-motion:no-preference){
-    .hero .in{animation:len .9s cubic-bezier(.2,.7,.3,1) both}
-    @keyframes len{from{transform:translateY(12px)}to{transform:none}}
+    .bai-dong{grid-template-columns:26px minmax(0,1fr) auto}
+    .bai-dong.co-am{grid-template-columns:26px minmax(0,1fr) auto 16px}
+    .loi{min-height:12em}
   }
 </style>
 </head>
 <body>
 
-<header class="top">
+<div class="top">
   <div class="wrap top__in">
     <p class="ten">Đinh Bảo Lâm</p>
-    <p class="ben">Sài Gòn · nhận đặt <b>tháng 1</b></p>
+    <nav>
+      <a href="#nghe">Nghe</a>
+      <a href="#dia">Đĩa</a>
+      <a href="#tho">Thơ</a>
+      <a href="#show">Diễn</a>
+      <a href="#dat-show">Đặt show</a>
+    </nav>
   </div>
-</header>
+</div>
 
 <main>
 
-  <section class="hero" style="border-top:0">
+  <!-- 1. MỞ ĐẦU -->
+  <section class="mo" id="mo-dau">
     <div class="wrap in">
-      <p class="nhan mono"><span>Nhạc sĩ</span> · phổ thơ</p>
-      <h1>Thơ không chịu <em>nằm yên</em>.</h1>
-      <p class="dan">Mình là Lâm, làm nhạc từ 2014. <strong>Phổ thơ thành bài hát</strong>, viết nhạc cho phim ngắn, và nhận đặt một bài cho đúng dịp của bạn.</p>
-      <p class="song-ghi"><span>12 bài đã phát hành</span><span>4 bài phổ từ thơ</span><span>nhận 2 bài mỗi tháng</span></p>
-      <svg class="songs-vis" viewBox="0 0 1120 90" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-        <g fill="none" stroke="#C08B4A" stroke-width="1.2" stroke-linecap="round" opacity=".72">
-          <path d="M0 45 L34 45 40 38 46 52 52 30 58 60 64 45 96 45 102 41 108 49 114 45 150 45 156 26 162 64 168 36 174 54 180 45 214 45 220 40 226 50 232 45 268 45 274 33 280 57 286 45 322 45 328 43 334 47 340 45 376 45 382 21 388 69 394 45 430 45 436 39 442 51 448 45 484 45 490 35 496 55 502 45 538 45 544 42 550 48 556 45 592 45 598 28 604 62 610 45 646 45 652 40 658 50 664 45 700 45 706 37 712 53 718 45 754 45 760 44 766 46 772 45 808 45 814 30 820 60 826 45 862 45 868 41 874 49 880 45 916 45 922 36 928 54 934 45 970 45 976 43 982 47 988 45 1024 45 1030 32 1036 58 1042 45 1080 45 1086 42 1092 48 1098 45 1120 45"/>
-        </g>
-      </svg>
+      <div>
+        <p class="nhan mono">Nhạc sĩ · phổ thơ · Sài Gòn</p>
+        <h1>Thơ không chịu <em>nằm yên</em>.</h1>
+        <p class="dan">Mình viết nhạc cho những câu thơ không chịu ở yên trên giấy, và hát chúng bằng một cây guitar với rất ít đồ nghề.</p>
+        <div class="nut-hang">
+          <a class="nut nut--chinh" href="#nghe">Nghe thử</a>
+          <a class="nut" href="#dat-show">Đặt show</a>
+        </div>
+      </div>
+      <figure class="chan-dung">
+        <img src="../../anh/nhac-si/chan-dung.jpg" alt="Đinh Bảo Lâm hát và chơi guitar trên sân khấu nhỏ, ánh sáng tối" width="1000" height="1250">
+        <figcaption>Ảnh: Lachlan Rennie · Sài Gòn, 2025</figcaption>
+      </figure>
     </div>
   </section>
 
-  <section id="bai">
-    <div class="wrap">
-      <div class="muc">
-        <span class="so">01 · Ba bài</span>
-        <h2>Ba bài mình vẫn còn nghe lại.</h2>
-        <p>Không phải bài nổi nhất, chỉ là ba bài mình thấy mình đã làm đúng điều muốn làm.</p>
-      </div>
-      <div class="bai">
-        <article>
-          <p class="so">01</p>
-          <div>
-            <h3>Bến không tên</h3>
-            <p class="tin">2023 · guitar, cello, giọng</p>
-          </div>
-          <div>
-            <blockquote><span>Bến không tên, thuyền không chờ</span><span>mình ngồi đếm nước, rồi thôi.</span></blockquote>
-            <p class="ghi">Viết cho một người rời Đà Nẵng năm 1972 và không quay lại. Chị nghe bản mộc rồi xin thêm một bản để đưa cho con gái.</p>
-          </div>
-        </article>
-        <article>
-          <p class="so">02</p>
-          <div>
-            <h3>Người về qua phố</h3>
-            <p class="tin">2024 · piano, giọng</p>
-          </div>
-          <div>
-            <blockquote><span>Phố vẫn đèn, người không đợi</span><span>tôi đi hết tuổi hai mươi.</span></blockquote>
-            <p class="ghi">Bài duy nhất mình viết lời trước rồi mới tìm hợp âm. Bốn tháng, ba bản khác nhau, bản thứ ba là bản này.</p>
-          </div>
-        </article>
-        <article>
-          <p class="so">03</p>
-          <div>
-            <h3>Mưa trên mái tôn</h3>
-            <p class="tin">2022 · guitar, harmonica</p>
-          </div>
-          <div>
-            <blockquote><span>Mưa trên mái tôn</span><span>nghe như có người đi về.</span></blockquote>
-            <p class="ghi">Thu trong một lần mất điện ở Đà Lạt, thu bằng điện thoại. Tiếng mưa thật ở đầu bài là tiếng ngoài cửa sổ hôm đó, mình giữ nguyên.</p>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section id="tho">
-    <div class="wrap">
-      <div class="muc" style="text-align:center;max-width:640px;margin-left:auto;margin-right:auto">
-        <span class="so">02 · Một bài phổ từ thơ</span>
-        <h2 style="margin-left:auto;margin-right:auto">Bốn câu thơ, một bài hát.</h2>
-      </div>
-      <div class="tho">
-        <p class="tu">Người ngồi đợi · thơ Lê Thu Hà</p>
-        <blockquote>
-          <span>Em ngồi đợi ở bến xe</span>
-          <span>người ta đi hết, còn ghế trống</span>
-          <span>em vẫn ngồi, vì đã hẹn</span>
-          <span>và vì về nhà cũng không có ai.</span>
-        </blockquote>
-        <cite>Phổ nhạc 2025 · 4 phút 12</cite>
-      </div>
-      <div class="tho-ghi">
-        <p>Bài thơ bốn câu, không có dấu phẩy nào. Mình giữ nguyên ba câu đầu, chỉ thêm chữ <strong>đợi</strong> vào cuối câu thứ tư, vì hát lên tới đó thì hơi bị hụt.</p>
-        <p>Tác giả đọc bản mộc rồi đồng ý, có ký giấy cho phép phổ nhạc. Tác quyền lời chia 30% cho chị, phần nhạc là của mình. Bài này mình không bán độc quyền cho ai.</p>
-      </div>
-    </div>
-  </section>
-
+  <!-- 2. TRÌNH PHÁT NHẠC -->
   <section id="nghe">
     <div class="wrap">
-      <div class="muc">
-        <span class="so">03 · Cách nghe</span>
-        <h2>Nghe thử trước khi quyết định.</h2>
-        <p>Mình không để nhạc sau một form đăng ký. Chọn cách nào thuận cho bạn.</p>
+      <div class="dau">
+        <span class="so">01 · Nghe</span>
+        <h2>Ba bài, nghe ngay trên trang.</h2>
+        <p>Đây là bản trích, mỗi bài khoảng bốn mươi giây. Bấm vào hình sóng để tua, bấm nút tròn để phát hoặc dừng. Lời chạy theo đúng chỗ đang hát.</p>
       </div>
-      <div class="nghe">
-        <div>
-          <span class="k">Một</span>
-          <h3>Bản mộc</h3>
-          <p>Một micro, thu một lần, không sửa. Nhắn Zalo hoặc email, mình gửi file trong ngày. Nghe bằng tai nghe sẽ rõ hơn loa điện thoại, vì bản mộc không có trống đỡ.</p>
+
+      <div class="tab-hang" role="tablist" aria-label="Chọn bài">
+        <button class="tab" role="tab" aria-selected="true" data-bai="0">01 · Bến không tên</button>
+        <button class="tab" role="tab" aria-selected="false" data-bai="1">02 · Người về qua phố</button>
+        <button class="tab" role="tab" aria-selected="false" data-bai="2">03 · Mưa trên mái tôn</button>
+      </div>
+
+      <div class="dang-phat">
+        <p class="ten-bai-now"><b id="tenDang">Bến không tên</b><span id="namDang">2023 · guitar, cello, giọng</span></p>
+
+        <div class="wave" id="wave" role="slider" tabindex="0" aria-label="Tua bài hát" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <svg class="nen" viewBox="0 0 180 100" preserveAspectRatio="none" aria-hidden="true"><g id="socNen"></g></svg>
+          <div class="wave-tien" id="waveTien">
+            <svg class="tien" viewBox="0 0 180 100" preserveAspectRatio="none" aria-hidden="true"><g id="socTien"></g></svg>
+          </div>
         </div>
-        <div>
-          <span class="k">Hai</span>
-          <h3>Buổi tối 12 ghế</h3>
-          <p>Mỗi tháng một lần, ở nhà mình, mười hai ghế, không micro. Ai muốn tới thì nhắn trước, hết ghế thì thôi. Tháng 1 này là tối thứ Sáu 23.</p>
+
+        <div class="dieu-khien">
+          <button class="phat" id="nutPhat" aria-label="Phát" data-dang="0">
+            <svg class="icon-phat" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            <svg class="icon-dung" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+          </button>
+          <p class="thoi-gian"><b id="tHien">0:00</b> / <span id="tDai">0:40</span></p>
+          <p class="thoi-gian" id="trangThai" aria-live="polite">bản trích</p>
         </div>
-        <div>
-          <span class="k">Ba</span>
-          <h3>Bản phối đầy đủ</h3>
-          <p>Có trống, bass, dây. Nghe trên kênh nhạc của mình, hoặc nhắn mình gửi file riêng nếu bạn muốn nghe kỹ trước khi đặt một bài.</p>
-        </div>
+
+        <div class="loi" id="loi" aria-live="off"></div>
+        <audio id="am" preload="metadata" playsinline></audio>
       </div>
     </div>
   </section>
 
-  <section id="dat">
+  <!-- 3. BÌA ĐĨA VÀ DANH SÁCH BÀI -->
+  <section id="dia">
     <div class="wrap">
-      <div class="muc">
-        <span class="so">04 · Đặt sáng tác</span>
-        <h2>Một bài, làm trong ba tuần.</h2>
-        <p>Giá dưới đây đã gồm thu âm và phối. Không phụ phí, không tính thêm giờ.</p>
+      <div class="dau">
+        <span class="so">02 · Đĩa</span>
+        <h2>Một đĩa, sáu bài.</h2>
       </div>
-      <div class="gia">
+      <div class="dia">
+        <figure class="bia">
+          <img src="../../anh/nhac-si/bia-dia.jpg" alt="Đĩa than đang quay, nhãn đĩa in chữ A, ánh sáng vàng" width="900" height="900">
+          <figcaption>Bìa tự in · 200 đĩa · 2024</figcaption>
+        </figure>
         <div>
-          <h3>Phổ thơ, một bài</h3>
-          <p class="phu">3 tuần · bản mộc và bản phối</p>
-          <p class="tien">6.000.000 đ</p>
-        </div>
-        <div>
-          <h3>Nhạc cho một dịp</h3>
-          <p class="phu">3 tuần · cưới, giỗ, sinh nhật</p>
-          <p class="tien">8.000.000 đ</p>
-        </div>
-        <div>
-          <h3>Nhạc cho phim ngắn</h3>
-          <p class="phu">4 tuần · phim dưới 8 phút</p>
-          <p class="tien">12.000.000 đ</p>
-        </div>
-        <div>
-          <h3>Sửa, phối lại bài có sẵn</h3>
-          <p class="phu">1 tuần · giữ nguyên lời</p>
-          <p class="tien">2.500.000 đ</p>
-        </div>
-      </div>
-
-      <div class="can">
-        <div>
-          <h3>Mình cần từ bạn</h3>
-          <ul>
-            <li>Lời thơ hoặc lời bài, của bạn hay của người khác đều được, miễn có sự đồng ý của tác giả.</li>
-            <li>Dịp và người nghe: ai sẽ nghe bài này, nghe ở đâu.</li>
-            <li>Giọng hát: nam hay nữ, trầm hay sáng, có cần mình hát luôn không.</li>
-            <li>Độ dài mong muốn, và một bài bạn thích để mình hiểu tai bạn.</li>
-          </ul>
-        </div>
-        <div>
-          <h3>Về tác quyền</h3>
-          <p>Bài làm xong, quyền sử dụng thuộc về bạn sau khi thanh toán đủ. Mình giữ quyền ghi âm bản của mình và quyền kể lại là mình viết bài đó. Nếu bạn đem bài đi thi hoặc dùng cho quảng cáo thì nói với mình trước, mình không chặn, chỉ cần biết.</p>
+          <div class="danh-sach">
+            <button class="bai-dong co-am" data-bai="0"><span class="so">01</span><span class="ten">Bến không tên</span><span class="dai">3:52</span><span class="nghe" aria-hidden="true"></span></button>
+            <button class="bai-dong co-am" data-bai="1"><span class="so">02</span><span class="ten">Người về qua phố</span><span class="dai">4:10</span><span class="nghe" aria-hidden="true"></span></button>
+            <button class="bai-dong co-am" data-bai="2"><span class="so">03</span><span class="ten">Mưa trên mái tôn</span><span class="dai">3:35</span><span class="nghe" aria-hidden="true"></span></button>
+            <div class="bai-dong"><span class="so">04</span><span class="ten">Chỗ ngồi cũ</span><span class="dai">3:20</span></div>
+            <div class="bai-dong"><span class="so">05</span><span class="ten">Tháng Chạp</span><span class="dai">4:44</span></div>
+            <div class="bai-dong"><span class="so">06</span><span class="ten">Người hát ở bến</span><span class="dai">3:58</span></div>
+          </div>
+          <p class="ghi-dia">Thu ở phòng thu nhà, quận 4, Sài Gòn, trong hai năm 2022 tới 2024. Trần Minh Khoa chơi cello, Nguyễn Hạ chơi piano, Lâm thổi harmonica. Ba bài đầu bấm được để nghe bản trích.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="lien-he">
-    <div class="wrap lien-he">
-      <div class="muc" style="text-align:center">
-        <span class="so">05 · Liên hệ</span>
-        <h2 style="margin:0 auto 8px;max-width:20ch">Nhắn trước, mình trả lời trong ngày.</h2>
+  <!-- 4. KHỔ THƠ ĐỨNG RIÊNG -->
+  <section class="tho" id="tho">
+    <div class="wrap">
+      <p class="tu">Người ngồi đợi · thơ Lê Thu Hà</p>
+      <blockquote>
+        <span>Em ngồi đợi ở bến xe</span>
+        <span>người ta đi hết, còn ghế trống</span>
+        <span>em vẫn ngồi, vì đã hẹn</span>
+        <span>và vì về nhà cũng không có ai.</span>
+      </blockquote>
+      <cite>Phổ nhạc 2025 · 4:12</cite>
+      <p class="ghi-tho">Bài thơ bốn câu, không có dấu phẩy nào. Mình giữ nguyên ba câu đầu, chỉ thêm chữ <b>đợi</b> vào cuối câu thứ tư, vì hát tới đó thì hơi bị hụt. Tác giả đọc bản mộc rồi đồng ý, có ký giấy cho phép phổ nhạc, tác quyền lời chia ba mươi phần trăm.</p>
+    </div>
+  </section>
+
+  <!-- 5. BUỔI DIỄN -->
+  <section id="show">
+    <div class="wrap">
+      <div class="dau">
+        <span class="so">03 · Buổi diễn</span>
+        <h2>Ba tối vừa rồi.</h2>
+        <p>Mình chơi ít, mỗi tháng vài buổi, chỗ nhỏ, không loa lớn.</p>
       </div>
-      <p class="sdt"><a href="tel:+84908000431">0908 000 431</a></p>
-      <p class="mail">Zalo cùng số · <a href="mailto:lam@nhacvatho.vn">lam@nhacvatho.vn</a></p>
-      <p class="gio">Mình ở phòng thu ban ngày nên hay nghe máy sau 20 giờ. Có gì cứ nhắn Zalo, kể cả lúc khuya, sáng mình trả lời.</p>
+      <div class="show">
+        <figure>
+          <img src="../../anh/nhac-si/show-1.jpg" alt="Khán phòng tối, đèn sân khấu chiếu xuống" width="1000" height="700">
+          <figcaption><b>12.10.2025</b> · Nhà Bè Coffee · Sài Gòn</figcaption>
+        </figure>
+        <figure>
+          <img src="../../anh/nhac-si/show-2.jpg" alt="Ban nhạc chơi trên sân khấu nhỏ trước khán giả" width="1000" height="700">
+          <figcaption><b>26.11.2025</b> · Sài Gòn Sound · Sài Gòn</figcaption>
+        </figure>
+        <figure>
+          <img src="../../anh/nhac-si/show-3.jpg" alt="Khán giả ngồi nghe ban nhạc trong quán nhỏ" width="1000" height="700">
+          <figcaption><b>08.02.2026</b> · L'Espace · Hà Nội</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. QUÁ TRÌNH LÀM NHẠC -->
+  <section id="qua-trinh">
+    <div class="wrap">
+      <div class="dau">
+        <span class="so">04 · Quá trình</span>
+        <h2>Một bài thường bắt đầu từ bốn chữ.</h2>
+      </div>
+      <div class="qua-trinh">
+        <div>
+          <p>Mình viết bằng guitar, ngồi trên sàn, không bật đèn.</p>
+          <p>Một bài thường bắt đầu từ một câu lặp đi lặp lại trong đầu, có khi chỉ bốn chữ.</p>
+          <p>Mình thu câu đó bằng điện thoại, nghe lại vài ngày, rồi mới đi tìm hợp âm.</p>
+          <p>Phần phối khí làm sau, và thường mất lâu hơn phần viết.</p>
+          <p>Có bài mình thu mười bảy lần mới dám đưa cho người khác nghe.</p>
+          <p>Bài nào cũng để lại một chỗ sai, vì mình thích nghe thấy dấu tay.</p>
+        </div>
+        <figure>
+          <img src="../../anh/nhac-si/qua-trinh.jpg" alt="Phòng thu nhỏ với bàn trộn và guitar treo trên tường" width="1100" height="730">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. TRÍCH DẪN BÁO CHÍ -->
+  <section id="bao-chi">
+    <div class="wrap">
+      <div class="dau">
+        <span class="so">05 · Báo chí</span>
+        <h2>Người ta viết về ba bài này.</h2>
+      </div>
+      <div class="bao-chi">
+        <figure class="trich">
+          <blockquote>“Nhạc của Lâm không cố làm người ta khóc. Nó ngồi yên ở đó, và người ta tự khóc.”</blockquote>
+          <figcaption>Tạp chí Nghe · 2024</figcaption>
+        </figure>
+        <figure class="trich">
+          <blockquote>“Ba bài, ba cách im lặng khác nhau.”</blockquote>
+          <figcaption>Người Đô Thị · 2024</figcaption>
+        </figure>
+        <figure class="trich">
+          <blockquote>“Một trong số ít người viết câu thơ mà hát lên vẫn còn là thơ.”</blockquote>
+          <figcaption>Sài Gòn Đầu Tuần · 2025</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. ĐẶT SHOW -->
+  <section id="dat-show">
+    <div class="wrap">
+      <div class="dau">
+        <span class="so">06 · Đặt show</span>
+        <h2>Nhận show nhỏ, báo trước hai tuần.</h2>
+      </div>
+      <div class="dat-show">
+        <div class="mo-ta">
+          <p>Mình nhận <b>quán nhỏ, đám cưới, lễ tưởng niệm</b>, và những buổi nghe riêng dưới bốn mươi người.</p>
+          <p>Đi được Sài Gòn và các tỉnh phía Nam. Ra Hà Nội thì cần lo vé, mình nói rõ trước.</p>
+          <p>Chơi một mình, hoặc cùng hai người bạn chơi cello và piano. Một buổi thường dài bảy mươi phút, nghỉ giữa.</p>
+          <p>Nhắn cho mình tên, ngày dự kiến và chỗ bạn muốn tổ chức. Mình trả lời trong hai ngày.</p>
+        </div>
+        <div>
+          <form id="formShow" novalidate>
+            <div class="truong">
+              <label for="f-ten">Tên của bạn</label>
+              <input id="f-ten" name="ten" type="text" autocomplete="name" placeholder="Nguyễn Thu Hà" required>
+            </div>
+            <div class="truong">
+              <label for="f-email">Email</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" placeholder="ban@email.com" required>
+            </div>
+            <div class="truong">
+              <label for="f-ngay">Ngày dự kiến</label>
+              <input id="f-ngay" name="ngay" type="date">
+            </div>
+            <div class="truong">
+              <label for="f-loi">Lời nhắn</label>
+              <textarea id="f-loi" name="loi" placeholder="Chỗ tổ chức, số người, dịp gì"></textarea>
+            </div>
+            <div>
+              <button class="nut nut--chinh" type="submit">Gửi lời mời</button>
+            </div>
+          </form>
+          <div class="xac-nhan" id="xacNhan" role="status" aria-live="polite">
+            <p class="k">Đã ghi nhận</p>
+            <p id="xacNhanNoi"></p>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
 </main>
 
+<!-- 9. CHÂN TRANG -->
 <footer>
   <div class="wrap">
-    <div class="foot">
-      <p>Đinh Bảo Lâm · nhạc sĩ · Sài Gòn</p>
-      <p>Từ 2014</p>
+    <div class="chan">
+      <div>
+        <p class="ten">Đinh Bảo Lâm</p>
+        <p>Nhạc sĩ, phổ thơ. Sài Gòn.</p>
+        <p style="margin-top:8px"><a href="mailto:lam@nhacvatho.vn">lam@nhacvatho.vn</a> · <a href="tel:+84908000431">0908 000 431</a></p>
+      </div>
+      <div class="mang">
+        <span>facebook.com/dinbaolam</span>
+        <span>youtube.com/@dinbaolam</span>
+      </div>
+      <div>
+        <p>Bản thu mới đăng ở Facebook và YouTube, mỗi tháng một lần.</p>
+      </div>
     </div>
+    <p class="ban-quyen">© 2026 Đinh Bảo Lâm. Nhạc và lời thuộc về tác giả.</p>
     <span class="mau">Trang mẫu do Paper &amp; Code làm. Nội dung là ví dụ.</span>
   </div>
 </footer>
 
+<script>
+(function(){
+  "use strict";
+  document.documentElement.classList.add('js');
+
+  /* ---- dữ liệu bài: hình sóng lấy từ chính tệp âm thanh, 180 cột ---- */
+  var BAI = {"bai-1":[0.199,0.351,0.728,0.645,0.793,0.71,0.814,0.75,0.913,0.792,0.808,0.74,0.833,0.768,0.797,0.818,0.722,0.884,0.716,0.92,0.738,0.88,0.711,0.789,0.723,0.826,0.796,0.787,0.741,0.779,0.753,0.825,0.768,0.81,0.96,0.779,0.949,0.755,0.842,0.693,0.828,0.755,0.838,0.745,0.788,0.773,0.868,0.834,0.812,0.852,0.78,0.925,0.955,0.761,0.775,0.926,0.796,0.799,0.687,0.839,0.753,0.773,0.758,0.836,0.807,0.8,0.838,0.999,0.884,1.0,0.805,0.859,0.885,0.786,0.835,0.767,0.847,0.775,0.804,0.828,0.864,0.848,0.83,0.818,0.963,0.843,0.953,0.76,0.895,0.75,0.801,0.797,0.83,0.825,0.771,0.766,0.76,0.826,0.776,0.82,0.791,0.945,0.84,0.949,0.761,0.849,0.729,0.797,0.742,0.807,0.818,0.81,0.755,0.778,0.834,0.747,0.823,0.801,0.934,0.812,0.976,0.798,0.886,0.714,0.835,0.777,0.826,0.858,0.797,0.773,0.859,0.801,0.757,0.822,0.812,0.958,0.755,0.943,0.747,0.899,0.741,0.812,0.754,0.885,0.826,0.787,0.724,0.841,0.754,0.801,0.81,0.729,0.954,0.778,0.972,0.791,0.922,0.763,0.807,0.766,0.853,0.787,0.767,0.747,0.873,0.817,0.786,0.824,0.802,0.938,0.841,0.971,0.752,0.896,0.728,0.558,0.359,0.26,0.157,0.059],"bai-2":[0.191,0.305,0.659,0.563,0.788,0.627,0.849,0.61,0.689,0.585,0.696,0.607,0.68,0.625,0.68,0.607,0.815,0.758,0.838,0.73,0.828,0.757,0.652,0.9,0.69,0.77,0.641,0.763,0.612,0.727,0.628,0.725,0.635,0.817,0.777,0.84,0.747,0.903,0.76,0.904,0.78,0.834,0.858,0.792,0.788,0.786,0.718,0.701,0.711,0.614,0.892,0.725,0.911,0.767,0.935,0.782,0.975,0.766,0.824,0.707,0.804,0.696,0.828,0.762,0.767,0.704,0.92,0.845,0.888,0.821,0.945,0.841,0.751,0.97,0.758,0.864,0.722,0.847,0.672,0.764,0.683,0.749,0.715,0.876,0.833,0.92,0.828,0.927,0.813,0.97,0.847,0.815,0.83,0.841,0.83,0.788,0.765,0.768,0.743,0.632,0.912,0.745,0.928,0.792,0.933,0.79,0.963,0.761,0.857,0.734,0.859,0.747,0.798,0.763,0.759,0.723,0.941,0.887,0.949,0.86,0.915,0.849,0.743,0.978,0.775,0.867,0.739,0.838,0.741,0.809,0.726,0.786,0.745,0.949,0.9,0.953,0.883,0.976,0.867,0.968,0.867,0.84,0.849,0.823,0.835,0.774,0.79,0.754,0.79,0.689,0.935,0.777,0.972,0.826,0.988,0.841,1.0,0.785,0.846,0.738,0.864,0.732,0.808,0.782,0.772,0.737,0.913,0.887,0.928,0.843,0.97,0.868,0.777,0.974,0.745,0.488,0.357,0.232,0.128,0.061],"bai-3":[0.245,0.398,0.836,0.651,0.832,0.636,0.822,0.607,1.0,0.759,0.811,0.635,0.834,0.588,0.761,0.638,0.746,0.59,0.755,0.627,0.779,0.665,0.772,0.692,0.949,0.791,0.789,0.703,0.829,0.785,0.716,0.717,0.765,0.716,0.734,0.709,0.704,0.732,0.675,0.745,0.883,0.865,0.598,0.759,0.547,0.777,0.522,0.734,0.495,0.837,0.602,0.805,0.592,0.762,0.612,0.79,0.582,0.916,0.691,0.732,0.566,0.801,0.63,0.716,0.622,0.808,0.674,0.812,0.689,0.758,0.652,0.809,0.732,0.928,0.796,0.777,0.716,0.807,0.748,0.74,0.677,0.745,0.739,0.732,0.714,0.687,0.748,0.588,0.797,0.558,0.893,0.599,0.772,0.564,0.784,0.54,0.688,0.499,0.76,0.55,0.768,0.586,0.765,0.621,0.774,0.58,0.943,0.754,0.792,0.657,0.834,0.672,0.735,0.654,0.79,0.678,0.765,0.64,0.741,0.692,0.752,0.684,0.937,0.764,0.779,0.721,0.801,0.753,0.693,0.688,0.75,0.767,0.532,0.752,0.522,0.749,0.555,0.765,0.562,0.895,0.618,0.787,0.627,0.807,0.567,0.709,0.532,0.777,0.632,0.766,0.601,0.793,0.676,0.76,0.667,0.954,0.768,0.75,0.676,0.796,0.667,0.713,0.662,0.787,0.709,0.775,0.654,0.735,0.738,0.77,0.697,0.922,0.893,0.721,0.752,0.495,0.308,0.161,0.08,0.033]};
+
+  var TRACKS = [
+    {ten:"Bến không tên", nam:"2023 · guitar, cello, giọng", src:"am-thanh/bai-1.mp3",
+     loi:[[0,"Bến không tên, thuyền không chờ"],[7.5,"mình ngồi đếm nước, rồi thôi"],[15,"nước lên rồi nước lại xuống"],[22.5,"tên ai gọi cũng thành lạ"],[30,"bến không tên, tôi không về"],[37.5,"đứng đợi một người không tới"]]},
+    {ten:"Người về qua phố", nam:"2024 · piano, giọng", src:"am-thanh/bai-2.mp3",
+     loi:[[0,"Phố vẫn đèn, người không đợi"],[6.67,"tôi đi hết tuổi hai mươi"],[13.33,"đi qua những cửa hàng đóng"],[20,"không ai gọi tên tôi nữa"],[26.67,"phố vẫn đèn, tôi vẫn đi"],[33.33,"và không ai nhớ tôi về"]]},
+    {ten:"Mưa trên mái tôn", nam:"2022 · guitar, harmonica", src:"am-thanh/bai-3.mp3",
+     loi:[[0,"Mưa trên mái tôn"],[8,"nghe như có người đi về"],[16,"người đi đâu, về đâu"],[24,"tôi không hỏi, vì sợ biết"],[32,"mưa trên mái tôn"],[40,"sáng ra thì hết"]]}
+  ];
+
+  var am=document.getElementById('am'),
+      wave=document.getElementById('wave'),
+      socNen=document.getElementById('socNen'),
+      socTien=document.getElementById('socTien'),
+      nutPhat=document.getElementById('nutPhat'),
+      tHien=document.getElementById('tHien'),
+      tDai=document.getElementById('tDai'),
+      tenDang=document.getElementById('tenDang'),
+      namDang=document.getElementById('namDang'),
+      loi=document.getElementById('loi'),
+      tabs=document.querySelectorAll('.tab'),
+      hang=document.querySelectorAll('.bai-dong.co-am'),
+      dangChon=0;
+
+  function mmss(s){ s=Math.max(0,Math.round(s)); var m=Math.floor(s/60), r=s%60; return m+":"+(r<10?"0":"")+r; }
+
+  function veSong(peaks){
+    var n=peaks.length, w=180/n, a='', b='';
+    for(var i=0;i<n;i++){
+      var h=Math.max(2, Math.pow(peaks[i],2.2)*96), y=(100-h)/2;
+      a+='<rect x="'+(i*w+0.12).toFixed(3)+'" y="'+y.toFixed(2)+'" width="'+(w-0.24).toFixed(3)+'" height="'+h.toFixed(2)+'" rx="0.3"/>';
+      b+=a.slice(a.lastIndexOf('<rect'));
+      a=a;
+    }
+    socNen.innerHTML=a;
+    /* lớp tiến trình: cùng hình, để khớp từng cột */
+    var bb='';
+    for(var j=0;j<n;j++){
+      var hh=Math.max(2, Math.pow(peaks[j],2.2)*96), yy=(100-hh)/2;
+      bb+='<rect x="'+(j*w+0.12).toFixed(3)+'" y="'+yy.toFixed(2)+'" width="'+(w-0.24).toFixed(3)+'" height="'+hh.toFixed(2)+'" rx="0.3"/>';
+    }
+    socTien.innerHTML=bb;
+  }
+
+  function veLoi(i){
+    loi.innerHTML='';
+    TRACKS[i].loi.forEach(function(l){
+      var p=document.createElement('p');
+      p.textContent=l[1]; p.dataset.t=l[0];
+      loi.appendChild(p);
+    });
+  }
+
+  function chon(i, phat){
+    dangChon=i;
+    var t=TRACKS[i];
+    tenDang.textContent=t.ten; namDang.textContent=t.nam;
+    tabs.forEach(function(b,k){ b.setAttribute('aria-selected', k===i ? 'true':'false'); });
+    veSong(BAI['bai-'+(i+1)]);
+    veLoi(i);
+    am.src=t.src; am.load();
+    tHien.textContent='0:00'; wave.style.setProperty('--p','0%');
+    if(phat){ am.play().catch(function(){ setNut(false); }); }
+  }
+
+  function setNut(dang){
+    nutPhat.dataset.dang = dang ? '1':'0';
+    nutPhat.setAttribute('aria-label', dang ? 'Dừng':'Phát');
+  }
+
+  nutPhat.addEventListener('click', function(){
+    if(am.paused){ am.play().catch(function(){ setNut(false); }); }
+    else { am.pause(); }
+  });
+  am.addEventListener('play', function(){ setNut(true); });
+  am.addEventListener('pause', function(){ setNut(false); });
+  am.addEventListener('loadedmetadata', function(){
+    if(isFinite(am.duration)&&am.duration>0) tDai.textContent=mmss(am.duration);
+  });
+
+  am.addEventListener('timeupdate', function(){
+    var d=am.duration||1, p=Math.min(100, am.currentTime/d*100);
+    wave.style.setProperty('--p', p.toFixed(2)+'%');
+    wave.setAttribute('aria-valuenow', Math.round(p));
+    tHien.textContent=mmss(am.currentTime);
+    var ps=loi.children, act=-1;
+    for(var i=0;i<ps.length;i++){ if(am.currentTime >= parseFloat(ps[i].dataset.t)) act=i; }
+    for(var j=0;j<ps.length;j++){
+      ps[j].className = j===act ? 'dang' : (j<act ? 'qua':'');
+    }
+  });
+  am.addEventListener('ended', function(){ setNut(false); });
+
+  function tua(ev){
+    var r=wave.getBoundingClientRect();
+    var x=(ev.touches? ev.touches[0].clientX : ev.clientX)-r.left;
+    var f=Math.min(1,Math.max(0,x/r.width));
+    if(isFinite(am.duration)) am.currentTime=f*am.duration;
+    wave.style.setProperty('--p',(f*100).toFixed(2)+'%');
+  }
+  var dangKeo=false;
+  wave.addEventListener('pointerdown', function(e){ dangKeo=true; wave.setPointerCapture(e.pointerId); tua(e); });
+  wave.addEventListener('pointermove', function(e){ if(dangKeo) tua(e); });
+  wave.addEventListener('pointerup', function(){ dangKeo=false; });
+  wave.addEventListener('pointercancel', function(){ dangKeo=false; });
+  wave.addEventListener('keydown', function(e){
+    if(e.key==='ArrowRight'){ am.currentTime=Math.min(am.duration||0, am.currentTime+2); e.preventDefault(); }
+    if(e.key==='ArrowLeft'){ am.currentTime=Math.max(0, am.currentTime-2); e.preventDefault(); }
+    if(e.key===' '||e.key==='Enter'){ nutPhat.click(); e.preventDefault(); }
+  });
+
+  tabs.forEach(function(b){ b.addEventListener('click', function(){ chon(parseInt(b.dataset.bai,10), false); }); });
+  hang.forEach(function(b){ b.addEventListener('click', function(){
+    chon(parseInt(b.dataset.bai,10), true);
+    document.getElementById('nghe').scrollIntoView({behavior:'smooth',block:'start'});
+  }); });
+
+  chon(0,false);
+
+  /* ---- form đặt show: bấm gửi thì hiện xác nhận ngay trên trang ---- */
+  var form=document.getElementById('formShow'),
+      xac=document.getElementById('xacNhan'),
+      xacNoi=document.getElementById('xacNhanNoi');
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var ten=document.getElementById('f-ten').value.trim(),
+        email=document.getElementById('f-email').value.trim(),
+        ngay=document.getElementById('f-ngay').value;
+    if(!ten || !email || email.indexOf('@')<1){
+      xacNoi.innerHTML='Còn thiếu tên hoặc email. Bạn điền giúp mình hai chỗ đó, rồi bấm gửi lại.';
+      xac.classList.add('hien-ra');
+      (!ten ? document.getElementById('f-ten') : document.getElementById('f-email')).focus();
+      return;
+    }
+    var ngayChu = ngay ? ' cho ngày ' + ngay.split('-').reverse().join('.') : '';
+    xacNoi.innerHTML='Cảm ơn <b>'+ten.replace(/[<>&]/g,'')+'</b>. Mình đã nhận lời mời'+ngayChu+' và sẽ trả lời qua <b>'+email.replace(/[<>&]/g,'')+'</b> trong hai ngày.';
+    xac.classList.add('hien-ra');
+    form.querySelector('button[type="submit"]').textContent='Đã gửi';
+    form.querySelector('button[type="submit"]').disabled=true;
+  });
+
+  /* ---- hiện dần khi cuộn ---- */
+  var khoi=document.querySelectorAll('section, footer');
+  khoi.forEach(function(s){ s.classList.add('hien'); });
+  if(!('IntersectionObserver' in window)){
+    khoi.forEach(function(s){ s.classList.add('vao'); });
+  } else {
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('vao'); io.unobserve(en.target); } });
+    },{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+    khoi.forEach(function(s){ io.observe(s); });
+  }
+})();
+</script>
 </body>
 </html>
