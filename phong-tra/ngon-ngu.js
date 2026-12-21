@@ -61,6 +61,7 @@
   "Gửi một lời chúc treo lên cây": "Send a wish to hang on the tree",
   "Gửi một lá thư riêng cho người ấy": "Send a private letter to someone",
   "← Về trang Cây Thông Lời Thương": "← Back to the Tree of Loving Words",
+  "← Về trang Quỳnh Cafe": "← Back to Quỳnh Cafe",
   "← Quay lại chọn lời chúc hay lá thư": "← Back to choosing a wish or a letter",
   "Gửi trước 19:00 ngày 25.12 để lá thư được đọc trong đêm nhạc. Gửi sau giờ đó, quán vẫn giữ và đọc tiếp trong những đêm sau.": "Send before 19:00 on 25 Dec to have your letter read out on the music night. Anything later, the café still keeps it and reads it on the nights after.",
   "Lá thư này đi đường nào?": "Where should this letter go?",
