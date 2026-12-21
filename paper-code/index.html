@@ -319,6 +319,19 @@
     .nhom__than{transition:none !important}
     .nut::before,.nhom__mo::before,.nhom__mo::after,.nghe-chon button,.the{transition:none !important}
   }
+  /* nhân vật mẫu */
+  ul.dien-vien{list-style:none;margin:0;padding:0}
+  ul.dien-vien li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;align-items:baseline;padding:14px 0;border-top:1px solid var(--ke)}
+  ul.dien-vien li:last-child{border-bottom:1px solid var(--ke)}
+  .dv-ten{grid-column:1;font-family:var(--serif);font-size:17px;line-height:26px;color:var(--muc)}
+  .dv-vai{grid-column:1;font-family:var(--sans);font-size:10px;line-height:16px;letter-spacing:.18em;text-transform:uppercase;color:var(--muc-mo)}
+  .dv-link{grid-column:2;grid-row:1 / span 2;align-self:center;font-family:var(--sans);font-size:10px;line-height:16px;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;color:var(--lanh);border-bottom:1px solid var(--ke);padding-bottom:3px}
+  .dv-link:hover{color:var(--muc);border-bottom-color:var(--lanh)}
+  @media (min-width:720px){
+    ul.dien-vien li{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) auto;gap:0 16px}
+    .dv-vai{grid-column:2;grid-row:1}
+    .dv-link{grid-column:3;grid-row:1}
+  }
 </style>
 </head>
 <body>
@@ -329,6 +342,7 @@
     <nav class="menu">
       <a href="#nhom-khach">Nhóm khách</a>
       <a href="#trang-mau">Trang mẫu</a>
+      <a href="#nhan-vat">Nhân vật</a>
       <a href="#viec">Việc làm</a>
       <a href="#gia">Giá</a>
       <a href="#quy-trinh">Quy trình</a>
@@ -508,7 +522,7 @@
     <div class="wrap">
       <div class="muc__dau">
         <p class="nhan">03 / Trang mẫu</p>
-        <h2>Năm trang mẫu, làm từ đầu.</h2>
+        <h2>Bảy trang mẫu, làm từ đầu.</h2>
         <p class="dan">Mỗi trang một bộ chữ, một bảng màu, một cách xếp khác nhau. Bấm vào để mở trang thật, không phải ảnh chụp.</p>
       </div>
       <div class="chon">
@@ -557,7 +571,45 @@
             <span class="the__cham"><i style="background:#E8C9C4"></i><i style="background:#7A3B4E"></i><i style="background:#F3E4E0"></i></span>
           </span>
         </a>
+        <a class="the" href="https://quynhcafe.github.io/MinhDan/paper-code/mau/ca-si/" target="_blank" rel="noopener">
+          <span class="the__anh"><img src="anh/ca-si.jpg" alt="Trang mẫu Ca sĩ" width="640" height="420" loading="lazy"></span>
+          <span class="the__in">
+            <span class="the__nhom">01 / Sân khấu</span>
+            <span class="the__ten">Ca sĩ · Lụa</span>
+            <span class="the__mo">Đêm nhạc nhỏ, đám cưới, sự kiện. Nghe ba đoạn trích và đặt show ngay trên trang.</span>
+            <span class="the__cham"><i style="background:#EDE6DA"></i><i style="background:#2C241C"></i><i style="background:#8A5A3B"></i></span>
+          </span>
+        </a>
+        <a class="the" href="https://quynhcafe.github.io/MinhDan/paper-code/mau/nha-tho/" target="_blank" rel="noopener">
+          <span class="the__anh"><img src="anh/nha-tho.jpg" alt="Trang mẫu Nhà thơ" width="640" height="420" loading="lazy"></span>
+          <span class="the__in">
+            <span class="the__nhom">02 / Folio</span>
+            <span class="the__ten">Nhà thơ · Nguyễn Bích Hà</span>
+            <span class="the__mo">Tập thơ, bài đọc, máy làm thiệp. Khách tự chọn câu thơ rồi tải thiệp về.</span>
+            <span class="the__cham"><i style="background:#F6F1E7"></i><i style="background:#1A1714"></i><i style="background:#8C3A2B"></i></span>
+          </span>
+        </a>
       </div>
+    </div>
+  </section>
+
+  <!-- 04 · NHÂN VẬT MẪU -->
+  <section class="muc" id="nhan-vat">
+    <div class="wrap">
+      <div class="muc__dau">
+        <p class="nhan">04 / Nhân vật mẫu</p>
+        <h2>Bảy nhân vật mẫu, không phải người thật.</h2>
+        <p class="dan">Một trang mẫu chỉ đáng xem khi nó đầy nội dung: có bài, có giá, có lịch, có người viết về mình. Nhưng không ai lấy thông tin của người thật. Nên bảy trang dưới đây là của bảy nhân vật hư cấu, cùng một thành phố, cùng một kiểu khách: chỗ nhỏ, làm tay, giá ghi rõ. Ảnh cũng do mình tự tạo, người trong ảnh ở xa hoặc chỉ còn bóng. Mỗi trang in một dòng "Nhân vật mẫu" ngay đầu trang, để người xem không nhầm.</p>
+      </div>
+      <ul class="dien-vien">
+        <li><span class="dv-ten">Lụa</span><span class="dv-vai">Ca sĩ · Sài Gòn</span><a class="dv-link" href="https://quynhcafe.github.io/MinhDan/paper-code/mau/ca-si/" target="_blank" rel="noopener">Xem trang</a></li>
+        <li><span class="dv-ten">Nguyễn Bích Hà</span><span class="dv-vai">Nhà thơ · Sài Gòn</span><a class="dv-link" href="https://quynhcafe.github.io/MinhDan/paper-code/mau/nha-tho/" target="_blank" rel="noopener">Xem trang</a></li>
+        <li><span class="dv-ten">Đinh Bảo Lâm</span><span class="dv-vai">Nhạc sĩ · Sài Gòn</span><a class="dv-link" href="https://quynhcafe.github.io/MinhDan/paper-code/mau/nhac-si/" target="_blank" rel="noopener">Xem trang</a></li>
+        <li><span class="dv-ten">Trần Diệu Hạ</span><span class="dv-vai">Hoạ sĩ sơn mài · Bình Thạnh</span><a class="dv-link" href="https://quynhcafe.github.io/MinhDan/paper-code/mau/hoa-si/" target="_blank" rel="noopener">Xem trang</a></li>
+        <li><span class="dv-ten">Xưởng Lanh</span><span class="dv-vai">Xưởng may · Phú Nhuận</span><a class="dv-link" href="https://quynhcafe.github.io/MinhDan/paper-code/mau/linen/" target="_blank" rel="noopener">Xem trang</a></li>
+        <li><span class="dv-ten">Thuỳ Dương</span><span class="dv-vai">Trang điểm · Quận 3</span><a class="dv-link" href="https://quynhcafe.github.io/MinhDan/paper-code/mau/trang-diem/" target="_blank" rel="noopener">Xem trang</a></li>
+        <li><span class="dv-ten">Đất &amp; Khói</span><span class="dv-vai">Gốm và vải · Đà Lạt</span><a class="dv-link" href="https://quynhcafe.github.io/MinhDan/paper-code/mau/vat-pham-thien/" target="_blank" rel="noopener">Xem trang</a></li>
+      </ul>
     </div>
   </section>
 
@@ -565,7 +617,7 @@
   <section class="muc" id="viec">
     <div class="wrap">
       <div class="muc__dau">
-        <p class="nhan">04 / Việc làm</p>
+        <p class="nhan">05 / Việc làm</p>
         <h2>Bốn loại việc, một bộ khung dựng sẵn.</h2>
       </div>
       <table class="bang bang--viec">
@@ -596,7 +648,7 @@
   <section class="muc" id="gia">
     <div class="wrap">
       <div class="muc__dau">
-        <p class="nhan">05 / Giá</p>
+        <p class="nhan">06 / Giá</p>
         <h2>Bán theo gói, không bán theo giờ.</h2>
         <p class="dan">Giá dưới đây là giá làm trang, chưa gồm phí giữ trang hằng năm.</p>
       </div>
@@ -646,7 +698,7 @@
   <section class="muc" id="quy-trinh">
     <div class="wrap">
       <div class="muc__dau">
-        <p class="nhan">06 / Quy trình</p>
+        <p class="nhan">07 / Quy trình</p>
         <h2>Bốn bước, bạn biết mình đang ở đâu.</h2>
       </div>
       <div class="tuyen" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -678,7 +730,7 @@
   <!-- 07 · LIÊN HỆ -->
   <section class="lien-he" id="lien-he">
     <div class="wrap">
-      <p class="nhan">07 / Liên hệ</p>
+      <p class="nhan">08 / Liên hệ</p>
       <h2>Viết cho Paper &amp; Code.</h2>
       <div class="luoi">
         <div>
