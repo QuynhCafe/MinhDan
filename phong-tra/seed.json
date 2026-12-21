@@ -4,11 +4,11 @@
     "ten": "Quỳnh Cafe"
   },
   {
-    "chu": "Bình an và luôn có những ly cafe thật ngon cho sáng thứ hai bận rộn nhé.",
+    "chu": "Bình an và luôn có những ly cà phê thật ngon cho sáng thứ hai bận rộn nhé.",
     "ten": "Quỳnh Cafe"
   },
   {
-    "chu": "Chúc thật nhiều mùa Giáng Sinh an lành đến với tất cả chúng ta. Chiếc ghế Hi đặt ở đây rồi, bạn có thời gian ngồi bên Gian Đêm không?",
+    "chu": "Chúc cả nhà một mùa Giáng Sinh an lành. Ghế đã đặt sẵn bên Gian Đêm, bạn có thời gian ngồi lại không?",
     "ten": "Quỳnh Cafe"
   },
   {
@@ -52,7 +52,7 @@
     "noi_dung": "khoa/m2.json"
   },
   {
-    "chu": "cách nhau nửa vòng trái đất, bên này đang giữa trưa còn bên nhà đã tối muộn. chỉ cần cùng nghe chung một giai điệu là thấy gần nhau rồi.",
+    "chu": "cách nhau nửa vòng trái đất, bên này đang giữa trưa còn bên nhà đã tối muộn. chỉ cần nghe chung một giai điệu là thấy gần nhau rồi.",
     "ten": "múi giờ thứ bảy"
   },
   {
@@ -64,7 +64,7 @@
     "noi_dung": "khoa/k4.json"
   },
   {
-    "chu": "dù giáng sinh rồi cũng sẽ qua đi như bao ngày khác, nhưng mong cái cảm giác bình yên lúc này sẽ ở lại với tụi mình thật lâu.",
+    "chu": "Giáng sinh rồi cũng sẽ qua đi như bao ngày khác, nhưng mong cái cảm giác bình yên lúc này sẽ ở lại với tụi mình thật lâu.",
     "ten": "tách cà phê nguội"
   },
   {
@@ -73,7 +73,7 @@
     "rieng": true
   },
   {
-    "chu": "Ẩn danh",
+    "chu": "chúc người lạ đang đọc câu này một đêm thật ấm.",
     "ten": "",
     "rieng": true
   },
