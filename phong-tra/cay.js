@@ -839,6 +839,13 @@
     if (!oDem) return;
     var that = 0, mau = 0;
     for (var i = 0; i < ds.length; i++) { if (ds[i].mau) mau++; else that++; }
+    if (!that) {
+      /* chưa có lời thật nào: đừng để số 0 đứng trước, trông như trang lỗi */
+      oDem.textContent = mau ? (mau + " câu mẫu của quán") : "";
+      oDem.hidden = !mau;
+      return;
+    }
+    oDem.hidden = false;
     oDem.textContent = mau
       ? ("Cây đã có " + that + " lời thật · " + mau + " câu mẫu của quán")
       : ("Cây đã có " + that + " lời thật");
