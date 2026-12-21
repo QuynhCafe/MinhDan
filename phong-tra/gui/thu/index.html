@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Gửi một lá thư riêng cho Quỳnh Cafe: chọn để quán đọc lá thư trong đêm nhạc, hoặc để quán gửi riêng đến người nhận.">
+<title>Một lá thư riêng — Quỳnh Cafe</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Minh Đan Quỳnh Cafe Sài Gòn">
+<meta property="og:title" content="Một lá thư riêng · Quỳnh Cafe">
+<meta property="og:description" content="Gửi một lá thư riêng cho Quỳnh Cafe: chọn để quán đọc lá thư trong đêm nhạc, hoặc để quán gửi riêng đến người nhận.">
+<meta property="og:locale" content="vi_VN">
+<link rel="canonical" href="https://quynhcafe.github.io/MinhDan/phong-tra/gui/thu/">
+<meta property="og:url" content="https://quynhcafe.github.io/MinhDan/phong-tra/gui/thu/">
+<meta property="og:image" content="https://quynhcafe.github.io/MinhDan/assets/img/og-cay-thong.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cây thông online của Quỳnh Cafe: cây thông xanh trong khung đêm mận, mỗi trái châu là một lời chúc khách đã treo, dòng chữ Merry Xmas phía trên">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Một lá thư riêng · Quỳnh Cafe">
+<meta name="twitter:description" content="Gửi một lá thư riêng cho Quỳnh Cafe: chọn để quán đọc lá thư trong đêm nhạc, hoặc để quán gửi riêng đến người nhận.">
+<link rel="stylesheet" href="../../../assets/css/style.css?v=20261217a">
+<link rel="stylesheet" href="../gui.css?v=20261219i">
+<style>
+/* Riêng trang lá thư: dùng lại đúng khung và bảng màu của gui.css, chỉ thêm phần ô nhập. */
+[hidden] { display: none !important; }
+.thu-quay {
+  margin: 0 0 clamp(16px, 4vh, 26px);
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  letter-spacing: 0.03em;
+}
+.thu-quay a {
+  color: #e6d3bb;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(214, 192, 177, 0.45);
+  padding-bottom: 2px;
+}
+.thu-han {
+  max-width: 30rem;
+  margin: 0 auto clamp(24px, 5vh, 34px);
+  font-family: var(--sans);
+  font-size: 0.84rem;
+  line-height: 1.6;
+  color: #e6d3bb;
+}
+.thu-form {
+  max-width: 30rem;
+  margin: 0 auto;
+  text-align: left;
+}
+.thu-o {
+  margin: 0 0 1.6rem;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.thu-nhan {
+  display: block;
+  margin: 0 0 0.6rem;
+  padding: 0;
+  font-family: var(--serif);
+  font-size: 1.16rem;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--gui-kem);
+}
+.thu-chon {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  margin: 0 0 0.55rem;
+  padding: 0.85rem 0.9rem;
+  border: 1px solid rgba(214, 192, 177, 0.4);
+  border-radius: 6px;
+  background: rgba(241, 235, 235, 0.04);
+  font-family: var(--sans);
+  font-size: 0.93rem;
+  line-height: 1.45;
+  color: var(--gui-kem);
+  cursor: pointer;
+}
+.thu-chon:last-of-type { margin-bottom: 0; }
+.thu-chon input {
+  flex: 0 0 auto;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: 0.1rem 0 0;
+  accent-color: var(--gui-dong);
+}
+.thu-chon:has(input:checked) {
+  border-color: var(--gui-kem);
+  background: rgba(241, 235, 235, 0.14);
+  box-shadow: inset 3px 0 0 var(--gui-dong);
+}
+.thu-chon:focus-within { outline: 2px solid var(--gui-dong); outline-offset: 2px; }
+.thu-nhap {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 52px;
+  padding: 0.85rem 0.9rem;
+  border: 1px solid rgba(214, 192, 177, 0.5);
+  border-radius: 6px;
+  background: rgba(241, 235, 235, 0.06);
+  color: var(--gui-kem);
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.thu-nhap::placeholder { color: rgba(230, 211, 187, 0.5); }
+.thu-nhap:focus-visible { outline: 2px solid var(--gui-dong); outline-offset: 2px; }
+textarea.thu-nhap { min-height: 12rem; resize: vertical; }
+.thu-loi {
+  margin: 0.5rem 0 0;
+  font-family: var(--sans);
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: #ffd0c4;
+}
+.thu-gui {
+  width: 100%;
+  margin-top: 0.4rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+.thu-gui:disabled { opacity: 0.6; cursor: default; }
+.thu-cam-on {
+  max-width: 30rem;
+  margin: 0 auto;
+  padding: clamp(26px, 6vh, 44px) 1.2rem;
+  border: 1px solid var(--gui-dong);
+  border-radius: 6px;
+  background: rgba(241, 235, 235, 0.06);
+  font-family: var(--serif);
+  font-size: clamp(1.15rem, 4.6vw, 1.4rem);
+  line-height: 1.5;
+  color: var(--gui-kem);
+}
+</style>
+</head>
+<body class="gui-page thu-page">
+
+<main class="gui-main">
+  <p class="thu-quay"><a href="../">Quay lại trang mời</a></p>
+
+  <h1 class="gui-hoi">Một lá thư riêng</h1>
+  <p class="thu-han">Gửi trước 19:00 ngày 25.12 để lá thư được đọc trong đêm nhạc. Gửi sau giờ đó, quán vẫn giữ và đọc tiếp trong những đêm sau.</p>
+
+  <form class="thu-form" id="thu-form" novalidate autocomplete="off">
+
+    <fieldset class="thu-o" id="o-duong">
+      <legend class="thu-nhan">Lá thư này đi đường nào?</legend>
+      <label class="thu-chon">
+        <input type="radio" name="duong" value="doc">
+        <span>Đọc lên trong đêm nhạc, người nghe không biết ai gửi.</span>
+      </label>
+      <label class="thu-chon">
+        <input type="radio" name="duong" value="gui">
+        <span>Quán gửi riêng đến người nhận.</span>
+      </label>
+      <p class="thu-loi" id="loi-duong" role="alert" hidden></p>
+    </fieldset>
+
+    <fieldset class="thu-o" id="o-gui" hidden>
+      <legend class="thu-nhan">Quán gửi hộ thế nào?</legend>
+      <label class="thu-chon">
+        <input type="radio" name="gui" value="email">
+        <span>Để lại email người nhận, quán gửi hộ.</span>
+      </label>
+      <label class="thu-chon">
+        <input type="radio" name="gui" value="congkhai">
+        <span>Không để lại email, quán giữ lá thư và đăng công khai, giấu tên cả người gửi lẫn người nhận.</span>
+      </label>
+      <p class="thu-loi" id="loi-gui" role="alert" hidden></p>
+    </fieldset>
+
+    <div class="thu-o" id="o-email" hidden>
+      <label class="thu-nhan" for="thu-email">Email người nhận</label>
+      <input class="thu-nhap" id="thu-email" name="email" type="email" inputmode="email" maxlength="120" placeholder="email người nhận">
+      <p class="thu-loi" id="loi-email" role="alert" hidden></p>
+    </div>
+
+    <fieldset class="thu-o" id="o-ky">
+      <legend class="thu-nhan">Ký tên dưới lá thư không?</legend>
+      <label class="thu-chon">
+        <input type="radio" name="ky" value="nick">
+        <span>Để lại nick.</span>
+      </label>
+      <label class="thu-chon">
+        <input type="radio" name="ky" value="an">
+        <span>Giấu tên.</span>
+      </label>
+      <p class="thu-loi" id="loi-ky" role="alert" hidden></p>
+    </fieldset>
+
+    <div class="thu-o" id="o-ten" hidden>
+      <label class="thu-nhan" for="thu-ten">Tên hoặc nick</label>
+      <input class="thu-nhap" id="thu-ten" name="ten" type="text" maxlength="40" placeholder="Tên hoặc nick">
+      <p class="thu-loi" id="loi-ten" role="alert" hidden></p>
+    </div>
+
+    <div class="thu-o">
+      <label class="thu-nhan" for="thu-thu">Viết lá thư ở đây nhé.</label>
+      <textarea class="thu-nhap" id="thu-thu" name="thu" minlength="20" maxlength="4000" required placeholder="Bạn viết ở đây, quán đọc và giữ kín."></textarea>
+      <p class="thu-loi" id="loi-thu" role="alert" hidden></p>
+    </div>
+
+    <button class="gui-nut__o thu-gui" id="thu-gui" type="submit">Gửi lá thư</button>
+    <p class="thu-loi" id="loi-chung" role="alert" hidden></p>
+  </form>
+
+  <section class="thu-cam-on" id="thu-cam-on" hidden>
+    <p>Quán nhận được lá thư rồi. Cảm ơn bạn.</p>
+  </section>
+</main>
+
+<script>
+(function () {
+  var FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdddCMlmyrWEuWCG5zDibKj_-beDdxPjeYmYHgQVs8okfAgxw/formResponse";
+  var E_DUONG = "entry.1699299865";
+  var E_GUI = "entry.512825960";
+  var E_EMAIL = "entry.1905872225";
+  var E_KY = "entry.1763223731";
+  var E_TEN = "entry.369182441";
+  var E_THU = "entry.400752314";
+  /* Không gửi entry.1242414709: ô từ khóa bên Google đang hỏng. */
+
+  var form = document.getElementById("thu-form");
+  var nut = document.getElementById("thu-gui");
+  var camOn = document.getElementById("thu-cam-on");
+  var oGui = document.getElementById("o-gui");
+  var oEmail = document.getElementById("o-email");
+  var oTen = document.getElementById("o-ten");
+  var oEmailNhap = document.getElementById("thu-email");
+  var oTenNhap = document.getElementById("thu-ten");
+  var oThu = document.getElementById("thu-thu");
+  var loiChung = document.getElementById("loi-chung");
+  var dangGui = false;
+
+  function chon(ten) {
+    var ds = form.querySelectorAll('input[name="' + ten + '"]');
+    for (var i = 0; i < ds.length; i++) if (ds[i].checked) return ds[i].value;
+    return "";
+  }
+
+  function datLaiChon(ten) {
+    var ds = form.querySelectorAll('input[name="' + ten + '"]');
+    for (var i = 0; i < ds.length; i++) ds[i].checked = false;
+  }
+
+  function loi(id, chu) {
+    var p = document.getElementById(id);
+    if (!p) return;
+    if (chu) { p.textContent = chu; p.hidden = false; }
+    else { p.textContent = ""; p.hidden = true; }
+  }
+
+  function xoaLoi() {
+    ["loi-duong", "loi-gui", "loi-email", "loi-ky", "loi-ten", "loi-thu", "loi-chung"].forEach(function (id) { loi(id, ""); });
+  }
+
+  function capNhat() {
+    var duong = chon("duong");
+    var cach = chon("gui");
+    var ky = chon("ky");
+
+    oGui.hidden = duong !== "gui";
+    if (oGui.hidden) { datLaiChon("gui"); cach = ""; loi("loi-gui", ""); }
+
+    oEmail.hidden = oGui.hidden || cach !== "email";
+    if (oEmail.hidden) { oEmailNhap.value = ""; loi("loi-email", ""); }
+
+    oTen.hidden = ky !== "nick";
+    if (oTen.hidden) { oTenNhap.value = ""; loi("loi-ten", ""); }
+
+    loi("loi-duong", "");
+    loi("loi-ky", "");
+    loi("loi-chung", "");
+  }
+
+  form.addEventListener("change", capNhat);
+
+  function hopLeEmail(chu) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(chu);
+  }
+
+  function kiemTra() {
+    xoaLoi();
+    var duong = chon("duong");
+    if (!duong) {
+      loi("loi-duong", "Bạn chọn giúp quán một đường đi cho lá thư nhé.");
+      document.querySelector('input[name="duong"]').focus();
+      return false;
+    }
+    if (duong === "gui") {
+      var cach = chon("gui");
+      if (!cach) {
+        loi("loi-gui", "Bạn chọn cách quán gửi hộ nhé.");
+        document.querySelector('input[name="gui"]').focus();
+        return false;
+      }
+      if (cach === "email") {
+        var em = oEmailNhap.value.trim();
+        if (!em) {
+          loi("loi-email", "Bạn để lại email người nhận giúp quán nhé.");
+          oEmailNhap.focus();
+          return false;
+        }
+        if (!hopLeEmail(em)) {
+          loi("loi-email", "Email này chưa đúng, bạn xem lại giúp quán nhé.");
+          oEmailNhap.focus();
+          return false;
+        }
+      }
+    }
+    var ky = chon("ky");
+    if (!ky) {
+      loi("loi-ky", "Bạn chọn ký tên hay giấu tên nhé.");
+      document.querySelector('input[name="ky"]').focus();
+      return false;
+    }
+    var chu = oThu.value.trim();
+    if (!chu) {
+      loi("loi-thu", "Bạn viết lá thư giúp quán nhé.");
+      oThu.focus();
+      return false;
+    }
+    if (chu.length < 20) {
+      loi("loi-thu", "Lá thư cần dài từ 20 ký tự. Bạn viết thêm một chút nhé.");
+      oThu.focus();
+      return false;
+    }
+    if (chu.length > 4000) {
+      loi("loi-thu", "Lá thư dài quá 4000 ký tự, bạn rút ngắn giúp quán nhé.");
+      oThu.focus();
+      return false;
+    }
+    return true;
+  }
+
+  function xong() {
+    dangGui = false;
+    form.hidden = true;
+    camOn.hidden = false;
+    if (camOn.scrollIntoView) camOn.scrollIntoView({ block: "center" });
+  }
+
+  function hong() {
+    dangGui = false;
+    nut.disabled = false;
+    nut.textContent = "Gửi lá thư";
+    loi("loi-chung", "Chưa gửi được lá thư. Bạn kiểm tra mạng rồi bấm gửi lại nhé.");
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (dangGui) return;
+    if (!kiemTra()) return;
+
+    var duong = chon("duong");
+    var cach = chon("gui");
+    var ky = chon("ky");
+
+    var than = new FormData();
+    /* Biểu mẫu có ba phần và rẽ nhánh: chọn "đọc trong đêm nhạc" thì bỏ qua phần 2.
+       Thiếu pageHistory thì Google chỉ ghi phần 1, các câu sau bị mất. */
+    than.append("pageHistory", duong === "doc" ? "0,2" : "0,1,2");
+    than.append(E_DUONG, duong === "doc"
+      ? "Mình muốn lá thư được đọc lên trong đêm nhạc. Người nghe không biết ai gửi."
+      : "Mình muốn nhờ quán gửi riêng lá thư đến người nhận.");
+    if (duong === "gui") {
+      than.append(E_GUI, cach === "email"
+        ? "Nếu bạn muốn quán gửi hộ, vui lòng để lại email người nhận."
+        : "Không để lại email, quán giữ lá thư trên website, đăng công khai và giấu tên người gửi lẫn người nhận.");
+      if (cach === "email") than.append(E_EMAIL, oEmailNhap.value.trim());
+    }
+    than.append(E_KY, ky === "nick" ? "Mình muốn để lại tên nick." : "Mình muốn giấu tên.");
+    if (ky === "nick") than.append(E_TEN, oTenNhap.value.trim());
+    than.append(E_THU, oThu.value.trim());
+
+    dangGui = true;
+    nut.disabled = true;
+    nut.textContent = "Đang gửi…";
+
+    fetch(FORM_URL, { method: "POST", mode: "no-cors", body: than })
+      .then(xong)
+      .catch(hong);
+  });
+
+  capNhat();
+})();
+</script>
+</body>
+</html>
