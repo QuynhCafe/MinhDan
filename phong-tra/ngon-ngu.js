@@ -3,7 +3,6 @@
 (function () {
   "use strict";
   var TU_DIEN = {
-  "Bản chạy thử · giọng máy": "Test build · synthetic voice",
   "Phòng Trà · 21:00 · Đêm 23 & Đêm 25.12.2026": "Phòng Trà · 21:00 · 23 Dec & 25 Dec 2026",
   "Cây Thông Lời Thương": "The Tree of Loving Words",
   "QUỲNH CAFE · GIAN ĐÊM & PHÒNG TRÀ": "QUỲNH CAFE · GIAN ĐÊM & PHÒNG TRÀ",

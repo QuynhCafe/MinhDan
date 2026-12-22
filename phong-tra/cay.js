@@ -679,6 +679,11 @@
     var hop = document.getElementById("cay-bung");
     var the = document.getElementById("cay-bung-chu");
     if (!hop || !the || !chu) return;
+    /* nhãn của tấm bung lấy đúng chữ của vùng thông báo, để câu này chỉ
+       nằm một chỗ trong trang, không lặp hai lần */
+    var nhanBung = document.getElementById("cay-bung-nhan");
+    var nguonNhan = document.getElementById("cay-man-cau-nhan");
+    if (nhanBung) nhanBung.textContent = nguonNhan ? nguonNhan.textContent : "";
     the.textContent = chu;
     hop.classList.remove("hien");
     void hop.offsetWidth;
@@ -1208,8 +1213,7 @@
     [".cay-thiep__note", "Your line, the café's Christmas wish, and a QR code back to the café. Save it to your phone; nothing to print."],
     [".cay-thiep__luu", "Save the card"],
     [".cay-man__ten", "The Tree of Sentences · Phòng Trà 23.12.2026"],
-    [".cay-man__goi", "Send a line: quynhcafe.github.io/MinhDan/phong-tra"],
-    [".cay-thu-nhan", "Preview run · machine voice"]
+    [".cay-man__goi", "Send a line: quynhcafe.github.io/MinhDan/phong-tra"]
   ];
   var THUOC_EN = { "cay-cau": "Write one line…", "cay-gui": "Hang it on the tree" };
   function apDungEN() {
@@ -1266,8 +1270,6 @@
 
   function batDauThu() {
     dangThu = true;
-    var nhan = document.getElementById("cay-thu-nhan");
-    if (nhan) nhan.hidden = false;
     if (EN) apDungEN();
     amThanh = new Audio();
     amThanh.preload = "auto";
