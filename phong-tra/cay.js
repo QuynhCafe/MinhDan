@@ -748,7 +748,7 @@
       if (dich < so && dich !== nb) { var tg = cho[nb]; cho[nb] = cho[dich]; cho[dich] = tg; }
       break;
     }
-    /* vùng chạm: rộng ít nhất 34px trên màn hình, nhưng không chồng lên trái bên cạnh */
+    /* vùng chạm: rộng ít nhất 44px trên màn hình, nhưng không chồng lên trái bên cạnh */
     var tiLe = 1;
     try { var mt = svg.getScreenCTM(); if (mt && mt.a) tiLe = mt.a; } catch (e) {}
     for (var i = 0; i < so; i++) {
@@ -760,7 +760,7 @@
         var d2v = dxv * dxv + dyv * dyv;
         if (d2v < dGan) dGan = d2v;
       }
-      var rBam = Math.max(vt.r + 7, 17 / (tiLe || 1));
+      var rBam = Math.max(vt.r + 7, 22 / (tiLe || 1));
       if (isFinite(dGan) && dGan > 0) rBam = Math.min(rBam, Math.sqrt(dGan) * 0.46);
       vt.bam = rBam;
       veBong(i, vt);
