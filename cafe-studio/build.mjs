@@ -327,7 +327,6 @@ const html = `<!doctype html>
       <p class="bia__en-doan">(${S.bia.doan.en})</p>
     </div>
   </div>
-  <span class="bia__xuong" aria-hidden="true"></span>
 </section>
 
 <section class="tong" id="tong-the">
