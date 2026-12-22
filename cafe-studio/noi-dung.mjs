@@ -6,6 +6,22 @@
 // Chỗ nào J chưa cho thông tin thì để trống bằng gap() — không tự viết vào.
 
 export const S = {
+  // ── Bìa ─────────────────────────────────────────────────────
+  bia: {
+    nhan: 'CAFE STUDIO',
+    trai: { chu: 'hiện diện', en: 'quiet presence' },
+    phai: { chu: 'tự thân', en: 'self expression' },
+    doan: {
+      vi: [
+        'Không hướng dẫn bạn phải sống thế nào, thở ra sao hay vẽ cho đẹp.',
+        'Đây là một góc nhỏ chậm rãi để bạn tự lắng nghe mình,',
+        'giữ sự chú tâm ngay trong đời sống hằng ngày,',
+        'và để mọi biểu đạt tự thân được diễn ra tự nhiên.',
+      ],
+      en: 'Not here to guide how you should live, breathe, or draw to a standard. A quiet space to listen to yourself, stay present in everyday life, and let self-expression unfold naturally.',
+    },
+  },
+
   // ── Thanh trên ───────────────────────────────────────────────
   nav: [
     { href: '#cua-vao', vi: 'Tiền Sảnh', en: 'Threshold' },
@@ -20,9 +36,13 @@ export const S = {
   cuaVao: {
     so: '01',
     nhan: { vi: 'Tiền Sảnh', en: 'The Threshold' },
+    cau: {
+      vi: 'Vào đây để ngồi xuống một lát và gọi tên điều đang làm bạn khó bắt đầu.',
+      en: 'Come in to sit for a moment and name what makes beginning hard.',
+    },
     bienHieu: {
-      vi: 'Vào đây để ngồi xuống một lát và gọi tên điều đang làm bạn khó bắt đầu. Không cần mang theo gì, cũng không cần hiểu trước.',
-      en: 'Come in to sit down for a moment and name what makes beginning hard. Nothing to bring, nothing to understand first.',
+      vi: 'Không cần mang theo gì, cũng không cần hiểu trước.',
+      en: 'Nothing to bring, nothing to understand first.',
     },
     eyebrow: {
       vi: 'Cafe Studio Online · Thiền trong thực tại & biểu đạt tự thân',
@@ -93,9 +113,13 @@ export const S = {
   tongThe: {
     so: '02',
     nhan: { vi: 'Bức tranh tổng thể', en: 'The Whole Picture' },
+    cau: {
+      vi: 'Nhìn cả căn nhà một lượt, trước khi bước vào từng phòng.',
+      en: 'See the whole house at once, before stepping into any room.',
+    },
     bienHieu: {
-      vi: 'Vào đây để nhìn cả căn nhà trước khi bước vào từng phòng: bốn trụ cột, những người mình đồng hành cùng, ranh giới, và ba chặng đường. Không cần đọc hết một lượt.',
-      en: 'Come in to see the whole house before its rooms: four pillars, who this is for, the boundaries, and the three stages. No need to read it all at once.',
+      vi: 'Không cần đọc hết một lượt.',
+      en: 'No need to read it all at once.',
     },
     h2: { vi: 'Cách chúng ta làm việc', en: 'How we work' },
     mo: {
@@ -252,9 +276,13 @@ export const S = {
   quayThien: {
     so: '03',
     nhan: { vi: 'Phòng Thiền & Thực Tại', en: 'The Stillness Room' },
+    cau: {
+      vi: 'Nghe một bài dẫn ngắn, hoặc chỉ ngồi với một ngụm nước ấm.',
+      en: 'Listen to a short guided pause, or just sit with a warm sip.',
+    },
     bienHieu: {
-      vi: 'Vào đây để nghe một bài dẫn ngắn, hoặc chỉ ngồi với một ngụm nước ấm. Không cần ngồi thẳng, không cần làm cho tâm trí trống rỗng.',
-      en: 'Come in for a short guidance, or just sit with a warm sip. No straight posture, no emptying the mind.',
+      vi: 'Không cần ngồi thẳng, cũng không cần làm cho tâm trí trống rỗng.',
+      en: 'No straight posture, no emptying the mind.',
     },
     h2: { vi: 'Thiền ở đây là chạm vào đời sống thật.', en: 'Meditation here touches ordinary life.' },
     mo: {
@@ -351,9 +379,13 @@ export const S = {
   banBieuDat: {
     so: '04',
     nhan: { vi: 'Bàn Biểu Đạt Tự Thân', en: 'The Unfinished Table' },
+    cau: {
+      vi: 'Nói ra, vẽ bừa, viết thô, hay nhún một nhịp theo cơ thể.',
+      en: 'Speak out, draw freely, write rough, or move to one beat.',
+    },
     bienHieu: {
-      vi: 'Vào đây để nói ra, vẽ bừa, viết thô, hay nhún một nhịp theo cơ thể. Không cần đẹp, không cần xong.',
-      en: 'Come in to speak, draw loosely, write raw, or move a little. Nothing to make beautiful, nothing to finish.',
+      vi: 'Không cần đẹp, cũng không cần xong.',
+      en: 'Nothing to make beautiful, nothing to finish.',
     },
     h2: { vi: 'Trên bàn này không có ai chấm đẹp hay xấu.', en: 'At this table, nothing is graded.' },
     mo: {
@@ -400,9 +432,13 @@ export const S = {
   gocBep: {
     so: '05',
     nhan: { vi: 'Góc Bếp, Trà & Thiên Nhiên', en: 'The Tea & Earth Corner' },
+    cau: {
+      vi: 'Một mẩu giấy nhỏ về bữa ăn, chiếc lá, và vệt nắng trên bàn.',
+      en: 'A small note about a meal, a leaf, a stripe of light on the table.',
+    },
     bienHieu: {
-      vi: 'Vào đây để đọc một mẩu giấy nhỏ về bữa ăn, chiếc lá, vệt nắng. Không cần nấu gì hôm nay, chỉ cần để mắt nghỉ một chút.',
-      en: 'Come in for a small note on a meal, a leaf, a patch of light. No cooking today, just let your eyes rest.',
+      vi: 'Không cần nấu gì hôm nay, chỉ để mắt nghỉ một chút.',
+      en: 'No cooking today, just let your eyes rest.',
     },
     h2: { vi: 'Nuôi dưỡng là cách ta đối xử với mình.', en: 'Nourishment is how we treat ourselves.' },
     mo: {
@@ -441,9 +477,13 @@ export const S = {
   ngoiRieng: {
     so: '06',
     nhan: { vi: 'Góc Ngồi Riêng 1:1', en: 'The Private Room' },
+    cau: {
+      vi: 'Một buổi ngồi riêng, theo nhịp của bạn.',
+      en: 'One session of your own, at your pace.',
+    },
     bienHieu: {
-      vi: 'Vào đây nếu bạn muốn một buổi ngồi riêng, theo nhịp của bạn. Không cần chuẩn bị gì trước, không có bước chốt đơn.',
-      en: 'Come in if you would like one session of your own, at your pace. Nothing to prepare, no checkout step.',
+      vi: 'Không cần chuẩn bị gì trước, không có bước chốt đơn.',
+      en: 'Nothing to prepare, no checkout step.',
     },
     h2: { vi: 'Ngồi cùng nhau, theo nhịp chậm.', en: 'Sitting together, at a slow pace.' },
     moi: {
