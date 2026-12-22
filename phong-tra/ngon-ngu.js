@@ -100,8 +100,8 @@
 };
   var MAU = [
   [
-    "^(\\d+)\\s+lời đã được treo lên$",
-    "$1 wishes hung on the tree"
+    "^(\\d+)\\s+lời đang treo trên cây$",
+    "$1 wishes hanging on the tree"
   ],
   [
     "^Câu (\\d+)$",

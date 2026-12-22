@@ -868,7 +868,7 @@
     /* một dòng duy nhất: tổng số lời đang treo trên cây, gồm cả câu mẫu của quán lẫn lời khách */
     var tong = ds.length;
     oDem.hidden = !tong;
-    oDem.textContent = tong ? (tong + " lời đã được treo lên") : "";
+    oDem.textContent = tong ? (tong + " lời đang treo trên cây") : "";
   }
 
   /* chế độ màn hình: câu hiện lớn ở trên, tự tính thời gian theo độ dài câu */
