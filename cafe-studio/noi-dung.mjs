@@ -8,18 +8,22 @@
 export const S = {
   // ── Thanh trên ───────────────────────────────────────────────
   nav: [
-    { href: '#cua-vao', vi: 'Cửa vào', en: 'The Door' },
-    { href: '#tong-the', vi: 'Tổng thể', en: 'The Practice' },
-    { href: '#quay-thien', vi: 'Quầy Thiền', en: 'Meditation' },
-    { href: '#ban-bieu-dat', vi: 'Bàn Biểu đạt', en: 'The Table' },
-    { href: '#goc-bep', vi: 'Góc Bếp', en: 'Kitchen' },
-    { href: '#ngoi-rieng', vi: '1:1', en: '1:1' },
+    { href: '#cua-vao', vi: 'Tiền Sảnh', en: 'Threshold' },
+    { href: '#tong-the', vi: 'Tổng thể', en: 'Whole picture' },
+    { href: '#quay-thien', vi: 'Phòng Thiền', en: 'Stillness' },
+    { href: '#ban-bieu-dat', vi: 'Bàn Biểu Đạt', en: 'The Table' },
+    { href: '#goc-bep', vi: 'Góc Bếp', en: 'Tea & Earth' },
+    { href: '#ngoi-rieng', vi: '1:1', en: 'Private' },
   ],
 
   // ── 01. Cửa vào ──────────────────────────────────────────────
   cuaVao: {
     so: '01',
-    nhan: { vi: 'Cửa vào', en: 'The Door' },
+    nhan: { vi: 'Tiền Sảnh', en: 'The Threshold' },
+    bienHieu: {
+      vi: 'Vào đây để ngồi xuống một lát và gọi tên điều đang làm bạn khó bắt đầu. Không cần mang theo gì, cũng không cần hiểu trước.',
+      en: 'Come in to sit down for a moment and name what makes beginning hard. Nothing to bring, nothing to understand first.',
+    },
     eyebrow: {
       vi: 'Cafe Studio Online · Thiền trong thực tại & biểu đạt tự thân',
       en: 'Cafe Studio Online · everyday presence & self-expression',
@@ -88,8 +92,12 @@ export const S = {
   // ── 02. Bức tranh tổng thể ───────────────────────────────────
   tongThe: {
     so: '02',
-    nhan: { vi: 'Bức tranh tổng thể', en: 'The Practice' },
-    h2: { vi: 'Bức tranh tổng thể & cách chúng ta làm việc', en: 'The whole picture, and how we work' },
+    nhan: { vi: 'Bức tranh tổng thể', en: 'The Whole Picture' },
+    bienHieu: {
+      vi: 'Vào đây để nhìn cả căn nhà trước khi bước vào từng phòng: bốn trụ cột, những người mình đồng hành cùng, ranh giới, và ba chặng đường. Không cần đọc hết một lượt.',
+      en: 'Come in to see the whole house before its rooms: four pillars, who this is for, the boundaries, and the three stages. No need to read it all at once.',
+    },
+    h2: { vi: 'Cách chúng ta làm việc', en: 'How we work' },
     mo: {
       vi: 'Đây không phải là một lớp học kỹ thuật hay một nơi chữa lành mang tính thần bí. Đây là một thực hành chăm sóc và biểu đạt tự thân độc lập, nơi mình dùng sự tỉnh thức, khoa học thường thức về cơ thể, thiên nhiên và nghệ thuật tối giản để đồng hành cùng bạn quay về nhịp sống căn bản nhất.',
       en: 'An independent personal wellbeing practice — bringing together everyday mindfulness, grounded self-awareness, nature, and simple creative expression to help you return to your own rhythm.',
@@ -240,57 +248,113 @@ export const S = {
     },
   },
 
-  // ── 03. Quầy Thiền ───────────────────────────────────────────
+  // ── 03. Phòng Thiền & Thực Tại ───────────────────────────────
   quayThien: {
     so: '03',
-    nhan: { vi: 'Quầy Thiền', en: 'Daily Meditation' },
+    nhan: { vi: 'Phòng Thiền & Thực Tại', en: 'The Stillness Room' },
+    bienHieu: {
+      vi: 'Vào đây để nghe một bài dẫn ngắn, hoặc chỉ ngồi với một ngụm nước ấm. Không cần ngồi thẳng, không cần làm cho tâm trí trống rỗng.',
+      en: 'Come in for a short guidance, or just sit with a warm sip. No straight posture, no emptying the mind.',
+    },
     h2: { vi: 'Thiền ở đây là chạm vào đời sống thật.', en: 'Meditation here touches ordinary life.' },
     mo: {
       vi: 'Thiền ở đây không phải là cố ép tâm trí trống rỗng hay ngồi thật lâu cho giống ai. Đó là tập nhận biết những gì đang diễn ra ngay lúc này, và mang sự chú tâm đó đi cùng vào từng việc nhỏ mỗi ngày.',
       en: 'Meditation here isn’t about forcing a blank mind or sitting for hours. It’s about noticing what is here right now, and carrying that gentle awareness into small everyday moments.',
     },
-    chon: { vi: 'Chọn một góc hợp với bạn hôm nay', en: 'Choose the corner that fits today' },
-    goc: [
+    chon: { vi: 'Ba đoạn dẫn ngắn', en: 'Three short guidances' },
+    chonGhiChu: {
+      vi: 'Dấu ... là chỗ dừng lại vài giây, đủ để cảm nhận điều vừa đọc.',
+      en: 'The ... marks a few seconds of quiet, long enough to feel what you just read.',
+    },
+    moToanVan: { vi: 'Đọc toàn văn', en: 'Read the full text' },
+    danhCho: { vi: 'Dành cho', en: 'For' },
+    bai: [
       {
         so: '01',
-        ten: { vi: 'Một hơi thở giữa ngày', en: 'A breath in the middle of the day' },
-        phu: { vi: '3–5 phút', en: '3–5 minutes' },
-        than: {
-          vi: 'Dành cho những lúc đầu óc đang chạy nhanh giữa hai đầu việc. Không sửa nhịp thở, chỉ nhận ra mình đang thở gấp hay đang nín lại.',
-          en: 'For when the mind is racing between two tasks. No need to fix your breath — just notice if it’s shallow or held.',
+        ten: { vi: 'Một Ngụm Nước Ấm Giữa Ngày', en: 'A Warm Sip Midday' },
+        thoiLuong: { vi: 'Khoảng 3 phút', en: 'About 3 minutes' },
+        danhCho: {
+          vi: 'Lúc chuyển giao giữa hai việc, lúc đầu óc đang chạy nhanh hoặc vừa mở máy tính, điện thoại.',
+          en: 'Between two tasks, when the mind is racing, or just after opening a screen.',
         },
+        vi: [
+          'Hãy giữ một ly nước ấm trong tay, hoặc đơn giản là đặt hai tay lên bàn. Bạn không cần ngồi thẳng tắp hay nhắm mắt nếu thấy chưa thoải mái... chỉ cần hạ vai xuống một chút.',
+          'Cảm nhận hơi ấm chạm vào lòng bàn tay. Hơi ấm đó đang lan ra mức nào... có chỗ nào đang hơi lạnh hoặc đang gồng lên không?',
+          'Đưa ly nước lên gần miệng. Ngửi nhẹ xem có mùi gì không... rồi nhấp một ngụm nhỏ. Không cần uống vội. Cảm nhận nước đi qua môi, qua cổ họng, xuống ngực...',
+          'Chỉ vậy thôi. Một ngụm nước, một khoảng dừng ngắn. Khi đặt ly xuống, bạn có thể bước tiếp với một nhịp chậm hơn một chút.',
+        ],
+        en: [
+          'Hold a warm cup in your hands, or simply rest both palms on the table. You don’t need a rigid posture or closed eyes if that doesn’t feel right... just let your shoulders drop a little.',
+          'Notice the warmth touching your palms. How far does that warmth reach... is anything feeling cool or tight right now?',
+          'Bring the cup close to your lips. Notice if there’s any scent... then take a small sip. No rush. Feel the warmth along your lips, down your throat, into your chest...',
+          'Just that. One sip, a brief pause. When you set the cup down, you can move into the next moment a touch more gently.',
+        ],
       },
       {
         so: '02',
-        ten: { vi: 'Thiền trong thực tại hằng ngày', en: 'Everyday presence' },
-        than: {
-          vi: 'Mang sự chú tâm vào những việc vốn quen thuộc đến mức ta làm trong vô thức: khi uống một ngụm nước ấm, khi bước đi vài chục bước, khi rửa tay, hay khi ngước nhìn bầu trời một lát.',
-          en: 'Bringing attention to ordinary moments we usually rush through: sipping warm water, taking a short walk, washing up, or looking out at the sky.',
+        ten: { vi: 'Đi Vài Bước Trong Thực Tại', en: 'A Few Steps in Ordinary Space' },
+        thoiLuong: { vi: 'Khoảng 4 phút', en: 'About 4 minutes' },
+        danhCho: {
+          vi: 'Lúc đi từ phòng này sang phòng khác, đi ra ban công, hoặc bước vài chục bước ngoài sân, ngoài đường.',
+          en: 'Walking from one room to another, out to a balcony, or a few dozen steps outside.',
         },
+        vi: [
+          'Bạn không cần đi tìm một khu vườn yên tĩnh. Ngay cả khi đang đi trong nhà, hành lang, hay một con đường có tiếng xe cộ... bạn vẫn có thể ở lại với từng bước chân.',
+          'Bắt đầu bước chậm hơn bình thường một nhịp. Cảm nhận gót chân chạm mặt sàn hay mặt đất... rồi trọng lượng chuyển dần về mũi chân.',
+          'Nếu có tiếng ồn xung quanh — tiếng quạt, tiếng nói chuyện, tiếng còi xe — hãy thử nghe chúng như những âm thanh đi ngang qua, không cần gắn nhãn hay khó chịu.',
+          'Gió hoặc không khí đang chạm vào da mặt, cánh tay bạn ra sao... mát, ấm, hay hơi khô?',
+          'Đi thêm vài bước nữa, theo nhịp thật của cơ thể hôm nay. Không cần đi tới đâu cả... chỉ cần đi cùng chính mình trong vài phút này.',
+        ],
+        en: [
+          'You don’t need a quiet garden to begin. Even walking down a hallway, across a room, or along a busy street... you can stay with your steps as they are.',
+          'Begin walking just a touch slower than usual. Notice the heel meeting the floor or ground... then weight shifting toward the toes.',
+          'If there are sounds around you — a fan, voices, passing traffic — let them be sounds moving by, without fighting them or needing them to stop.',
+          'Notice how the air feels against your face or arms... cool, warm, or still.',
+          'Take a few more steps at the pace your body actually has today. Nowhere to arrive at... just being with yourself for these few minutes.',
+        ],
       },
       {
         so: '03',
-        ten: { vi: 'Ở lại với cơ thể khi đang mệt hoặc căng', en: 'Staying with the body when it is tired or tight' },
-        than: {
-          vi: 'Khi cơ thể có những cơn mỏi, nặng đầu hay sự gồng cứng, thay vì gạt đi hay bực bội, ta thử quan sát nhẹ nhàng xem cơ thể đang muốn nhắn điều gì.',
-          en: 'When your body feels heavy, tense, or tired, instead of pushing through or getting frustrated, notice what it might be asking for.',
+        ten: { vi: 'Ở Lại Với Cơ Thể Lúc Mệt Hoặc Căng', en: 'Staying With a Tired or Tense Body' },
+        thoiLuong: { vi: 'Khoảng 4–5 phút', en: 'About 4–5 minutes' },
+        danhCho: {
+          vi: 'Những ngày cơ thể nặng nề, đau mỏi, thiếu ngủ, hoặc tâm trí đang căng như dây đàn.',
+          en: 'Days when the body feels heavy or achy, after too little sleep, or when the mind is strung tight.',
         },
+        vi: [
+          'Khi cơ thể đang mệt hoặc căng, ta thường có thói quen cố gắng gồng lên cho xong việc, hoặc trách mình sao hôm nay thiếu sức thế. Hôm nay, thử không vội đẩy nó đi.',
+          'Hãy để ý xem cơ thể đang nặng hoặc căng ở đâu nhất lúc này... có thể là vùng trán, hàm, vai gáy, lưng, hay bụng.',
+          'Thở ra một hơi dài hơn bình thường một chút — không cần hít thật sâu, chỉ cần nhả bớt lực ở chỗ đang siết lại.',
+          'Nếu chỗ đó vẫn còn đau hay mỏi, cũng không sao. Bạn không cần làm cho nó biến mất ngay lập tức; chỉ cần thừa nhận rằng: “À, chỗ này đang mệt thật.”',
+          'Ở lại với sự thật của cơ thể thêm vài nhịp thở nữa... nhẹ nhàng, không phán xét, đúng như nó đang là.',
+        ],
+        en: [
+          'When the body feels tired or tight, we often push through to get things done, or quietly fault ourselves for running low. Today, try not to rush it away.',
+          'Notice where your body feels heaviest or most held right now... maybe the brow, jaw, shoulders, back, or belly.',
+          'Let out a slightly longer exhale — no need for a big breath in, just soften a little where you’ve been bracing.',
+          'If there’s still ache or tension there, that’s okay too. You don’t have to make it disappear right away; simply acknowledge: “This part is tired right now.”',
+          'Stay with what your body actually feels for a few more breaths... gently, without judgment, just as it is.',
+        ],
       },
     ],
     player: {
-      tieuDe: { vi: 'Nghe thử một đoạn dẫn ngắn', en: 'Listen to a short guidance' },
+      ten: { vi: 'Bản ghi âm bài này', en: 'The recording for this one' },
       cho: { vi: 'Chưa có file ghi âm', en: 'No recording yet' },
       ghiChu: {
-        vi: 'Khung nghe đã dựng sẵn, nhưng chưa có file thật nên nút phát đang khoá. J thu âm xong thì thay vào.',
-        en: 'The player is built, but with no real file the play button stays locked. It opens once the recording exists.',
+        vi: 'Mỗi bài có một khung nghe riêng, đã dựng sẵn nhưng chưa có file thật nên nút phát đang khoá. J thu âm xong thì thay vào.',
+        en: 'Each guidance has its own player, built and waiting. With no real file yet the play button stays locked; it opens once the recording exists.',
       },
     },
   },
 
-  // ── 04. Bàn Biểu đạt ────────────────────────────────────────
+  // ── 04. Bàn Biểu Đạt Tự Thân ────────────────────────────────
   banBieuDat: {
     so: '04',
-    nhan: { vi: 'Bàn Biểu đạt', en: 'Speak Out & Unstructured Studio' },
+    nhan: { vi: 'Bàn Biểu Đạt Tự Thân', en: 'The Unfinished Table' },
+    bienHieu: {
+      vi: 'Vào đây để nói ra, vẽ bừa, viết thô, hay nhún một nhịp theo cơ thể. Không cần đẹp, không cần xong.',
+      en: 'Come in to speak, draw loosely, write raw, or move a little. Nothing to make beautiful, nothing to finish.',
+    },
     h2: { vi: 'Trên bàn này không có ai chấm đẹp hay xấu.', en: 'At this table, nothing is graded.' },
     mo: {
       vi: 'Trên chiếc bàn này, không có ai chấm đẹp hay xấu, không có mẫu để làm theo, cũng không cần phải hoàn chỉnh. Bạn làm để giải tỏa, để nghe tiếng mình, hoặc đơn giản là để cho bên trong có lối ra.',
@@ -299,26 +363,26 @@ export const S = {
     muc: [
       {
         so: '01',
-        ten: { vi: 'Nói ra & kể lại', en: 'Speak Out' },
+        ten: { vi: 'Vẽ Vô Định & Vẽ Bịt Mắt', en: 'Unstructured & Blindfold Drawing' },
         than: {
-          vi: 'Một chỗ để nói về những điều bạn vẫn giữ im lặng, nói dở dang, hoặc nói ra chỉ để nhẹ lòng, không cần lời khuyên vội vàng.',
-          en: 'A space to voice what you’ve kept unspoken, even in unfinished thoughts — without rushed advice.',
+          vi: 'Lấy một tờ giấy và cây bút bất kỳ — bạn có thể nhắm mắt, bịt mắt, hoặc cứ để nét đi lang thang mà không cần vẽ ra một vật gì cụ thể. Đừng cố làm cho đẹp hay có nghĩa; chỉ cần để tay chạm giấy và nhận ra cảm giác đang đi qua.',
+          en: 'Pick up any paper and pen — close or cover your eyes, or let the line wander with no object in mind. Don’t try to make it pretty or meaningful; just feel the mark meeting paper and notice what passes through.',
         },
       },
       {
         so: '02',
-        ten: { vi: 'Vẽ bịt mắt & vẽ vô định', en: 'Blindfold & Unstructured Drawing' },
+        ten: { vi: 'Speak Out & Viết Thô', en: 'Speaking Out & Raw Writing' },
         than: {
-          vi: 'Có thể nhắm mắt, bịt mắt, hoặc cứ để nét bút đi tự do không cần thành hình thù gì cả. Không cần vẽ đẹp, chỉ cần chạm vào nét vẽ và cảm giác lúc đó.',
-          en: 'Draw with eyes closed or covered, or let lines wander without a goal. No need for a “pretty” picture — just the act of marking and noticing.',
+          vi: 'Nói ra thành tiếng những điều bạn vẫn giữ im lặng — dù chỉ là vài câu lửng lơ — hoặc viết liền mạch không xóa, không sửa chính tả, không cần sắp xếp cho hay. Ở đây không ai chấm điểm hay vội đưa lời khuyên; chỉ là cho những gì bên trong có một lối ra thật nhẹ.',
+          en: 'Speak aloud what you’ve kept quiet — even in half-formed sentences — or write continuously without deleting, editing, or polishing. No grading or rushed advice here; just a gentle way out for what’s inside.',
         },
       },
       {
         so: '03',
-        ten: { vi: 'Viết thô, hát khẽ, chuyển động tự thân', en: 'Raw writing, soft singing, self-movement' },
+        ten: { vi: 'Chuyển Động Tự Thân', en: 'Self-Initiated Movement' },
         than: {
-          vi: 'Viết liền mạch không sửa câu chữ; ngân nga hoặc cất giọng theo cách bạn thấy nhẹ; đứng lên xoay vai, vươn người hay rung lắc theo đúng nhịp cơ thể tự muốn.',
-          en: 'Unfiltered writing without editing; humming or voicing softly; moving, stretching, or shifting in whatever way your body naturally wants.',
+          vi: 'Đứng dậy hoặc ngồi yên, thử xoay nhẹ cổ tay, vươn vai, lắc tay hay nhún một nhịp nhỏ theo đúng điều cơ thể bạn đang muốn làm lúc này. Không có động tác mẫu, không có bài tập hay kỹ thuật nào để làm theo — chuyển động là của bạn, theo nhịp thật của hôm nay.',
+          en: 'Stand or stay seated, and gently roll a wrist, stretch a shoulder, shake out a hand, or sway a little in whatever way your body wants right now. No model poses, routines, or technique to copy — the movement belongs to you, at today’s real pace.',
         },
       },
     ],
@@ -332,10 +396,14 @@ export const S = {
     },
   },
 
-  // ── 05. Góc Bếp & Thiên nhiên ───────────────────────────────
+  // ── 05. Góc Bếp, Trà & Thiên Nhiên ──────────────────────────
   gocBep: {
     so: '05',
-    nhan: { vi: 'Góc Bếp & Thiên nhiên', en: 'Nourishment & Nature Notes' },
+    nhan: { vi: 'Góc Bếp, Trà & Thiên Nhiên', en: 'The Tea & Earth Corner' },
+    bienHieu: {
+      vi: 'Vào đây để đọc một mẩu giấy nhỏ về bữa ăn, chiếc lá, vệt nắng. Không cần nấu gì hôm nay, chỉ cần để mắt nghỉ một chút.',
+      en: 'Come in for a small note on a meal, a leaf, a patch of light. No cooking today, just let your eyes rest.',
+    },
     h2: { vi: 'Nuôi dưỡng là cách ta đối xử với mình.', en: 'Nourishment is how we treat ourselves.' },
     mo: {
       vi: 'Nuôi dưỡng không chỉ là ăn một món lành mạnh hay ngắm một chiếc lá đẹp. Đó là cách mình đối xử dịu dàng với cơ thể, giác quan và nhịp sống tự nhiên quanh mình, từng chút một, không cầu kỳ.',
@@ -344,39 +412,39 @@ export const S = {
     muc: [
       {
         so: '01',
-        ten: { vi: 'Ăn uống giản dị & có mặt', en: 'Simple food, fully present' },
+        ten: { vi: 'Ăn Uống Giản Dị', en: 'Simple Nourishment' },
         than: {
-          vi: 'Những ghi chú nhỏ về nguyên liệu gần gũi, bữa ăn ấm, vị giác, màu sắc món ăn, để ăn uống quay lại là sự chăm sóc, không phải áp lực kiêng khem.',
-          en: 'Small notes on everyday ingredients, warm meals, taste and texture — so eating feels like care rather than rigid rules.',
+          vi: 'Một bữa ăn ấm, vài nguyên liệu gần gũi không cầu kỳ đôi khi lại là cách chăm sóc dịu dàng nhất cho một ngày mệt. Không cần biến chuyện ăn uống thành những quy tắc kiêng khem căng thẳng — chỉ cần ăn chậm lại một chút, để cảm nhận vị thật của món ăn đang nuôi cơ thể mình.',
+          en: 'A warm bowl and a few simple, familiar ingredients can be the gentlest kind of care on a tired day. Nourishment doesn’t need to become rigid rules — just eat a little slower and notice the real taste of what sustains you.',
         },
       },
       {
         so: '02',
-        ten: { vi: 'Gần gũi thiên nhiên quanh ta', en: 'Nature close by' },
+        ten: { vi: 'Chạm Vào Thiên Nhiên Quanh Ta', en: 'Everyday Earth' },
         than: {
-          vi: 'Chạm vào mặt lá, nắng sớm, gió chiều hay một khoảng đất nhỏ. Không cần đi xa mới thấy thiên nhiên, chỉ cần chậm lại để nhận ra nó đang ở ngay gần.',
-          en: 'Noticing leaves, morning light, afternoon breeze, or small green corners — no need to go far when you slow down enough to see what’s nearby.',
+          vi: 'Không cần phải đi thật xa hay tìm đến một khu rừng yên tĩnh mới gọi là kết nối với thiên nhiên. Đôi khi chỉ là ngồi gần một chậu lá xanh, nhìn nắng chiều hắt lên bức tường cũ, hay lắng nghe một cơn gió lùa qua cửa sổ đang mở.',
+          en: 'You don’t need to travel far or find a remote forest to reconnect with nature. Sometimes it’s simply sitting near a potted leaf, watching afternoon light rest on an old wall, or feeling a breeze move through an open window.',
         },
       },
       {
         so: '03',
-        ten: { vi: 'Ghi chú nhỏ cho hành trình tới', en: 'A quiet note ahead' },
+        ten: { vi: 'Hạt Mầm Cho Năm Sau', en: 'Seeds for Next Year' },
         than: {
-          vi: 'Những góc vị và nhịp sống mộc mạc này cũng là hạt mầm cho quán cafe có studio nhỏ mà mình đang ấp ủ cho năm sau.',
-          en: 'These simple flavors and rhythms are also the seeds for the small cafe-and-studio space I’m growing toward next year.',
+          vi: 'Những góc vị mộc mạc, tách trà ấm và nhịp thở chậm rãi ở đây cũng là những viên gạch đầu tiên mình đang giữ lại cho quán cafe có studio nhỏ vào năm sau. Chưa vội lớn, chưa vội hoàn hảo — chỉ mong đến lúc đó, nơi ấy vẫn giữ nguyên sự gần gũi và khoảng lặng như ngày đầu.',
+          en: 'These simple flavors, warm cups, and unhurried pauses are also the early seeds for the small cafe and studio space growing toward next year. No rush to be big or polished — only hoping it keeps the same warmth and quiet room it started with.',
         },
       },
     ],
-    ghiChu: {
-      vi: 'Góc này sẽ dày lên dần bằng ghi chép thật: món đã nấu, loại lá đã hái, buổi sáng đã ngồi. Hiện chưa có bài nào.',
-      en: 'This corner will fill slowly with real notes: meals cooked, leaves picked, mornings sat through. There are no entries yet.',
-    },
   },
 
   // ── 06. Góc Ngồi Riêng 1:1 ──────────────────────────────────
   ngoiRieng: {
     so: '06',
-    nhan: { vi: 'Góc Ngồi Riêng 1:1', en: '1:1 Sessions & Contact' },
+    nhan: { vi: 'Góc Ngồi Riêng 1:1', en: 'The Private Room' },
+    bienHieu: {
+      vi: 'Vào đây nếu bạn muốn một buổi ngồi riêng, theo nhịp của bạn. Không cần chuẩn bị gì trước, không có bước chốt đơn.',
+      en: 'Come in if you would like one session of your own, at your pace. Nothing to prepare, no checkout step.',
+    },
     h2: { vi: 'Ngồi cùng nhau, theo nhịp chậm.', en: 'Sitting together, at a slow pace.' },
     moi: {
       vi: 'Hiện tại, mình làm việc 1:1 theo nhịp chậm và vừa sức. Không có quy trình cứng nhắc hay lời hứa hẹn rằng một buổi gặp sẽ thay đổi tất cả. Chúng ta chỉ bắt đầu từ chỗ bạn đang đứng, bằng một cuộc trò chuyện thật nhẹ.',

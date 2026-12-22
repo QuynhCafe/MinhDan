@@ -35,6 +35,7 @@ const secCuaVao = `
   <div class="wrap hero">
     <div class="hero__text">
       <p class="nhan">${so(S.cuaVao.so)} <span class="vi">${S.cuaVao.nhan.vi}</span><span class="en">${S.cuaVao.nhan.en}</span></p>
+      ${bi(S.cuaVao.bienHieu, 'p', 'bien-hieu')}
       ${bi(S.cuaVao.eyebrow, 'p', 'eyebrow')}
       ${bi(S.cuaVao.h1, 'h1')}
       ${S.cuaVao.mo.map((p) => bi(p, 'p', 'mo')).join('\n      ')}
@@ -106,6 +107,7 @@ const secTongThe = `
 <section class="sec sec--tong" id="tong-the">
   <div class="wrap">
     <p class="nhan">${so(S.tongThe.so)} <span class="vi">${S.tongThe.nhan.vi}</span><span class="en">${S.tongThe.nhan.en}</span></p>
+    ${bi(S.tongThe.bienHieu, 'p', 'bien-hieu')}
     ${bi(S.tongThe.h2, 'h2')}
     <div class="hai-cot">
       ${bi(S.tongThe.mo, 'p', 'to')}
@@ -150,15 +152,50 @@ const secTongThe = `
   </div>
 </section>`;
 
-// ── 03. Quầy Thiền ───────────────────────────────────────────
-const gocThien = S.quayThien.goc
-  .map(
-    (m) => `<article class="goc">
-        <div class="goc__dau">${so(m.so)}${m.phu ? bi(m.phu, 'span', 'phu') : ''}</div>
-        ${bi(m.ten, 'h3')}
-        ${bi(m.than, 'p')}
-      </article>`
-  )
+// ── 03. Phòng Thiền & Thực Tại ──────────────────────────────
+const playerCuaBai = (m) => `<div class="player player--bai" data-trang-thai="cho">
+        <div class="player__dau">
+          <button class="player__phat" type="button" disabled aria-label="Phát bài ${m.so} — chưa có file ghi âm">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+          </button>
+          <div class="player__ten">
+            ${bi(S.quayThien.player.ten, 'p', 'player__tieude')}
+            <p class="player__cho"><span class="vi">${S.quayThien.player.cho.vi}</span><span class="en">${S.quayThien.player.cho.en}</span></p>
+          </div>
+        </div>
+        <div class="player__thanh" role="presentation"><span class="player__cham"></span></div>
+        <p class="player__thoi"><span class="mono">00:00</span><span class="mono">—:—</span></p>
+      </div>`;
+
+const baiThien = S.quayThien.bai
+  .map((m, i) => {
+    const doanVi = m.vi.map((t) => `<p class="vi">${t}</p>`).join('\n            ');
+    const doanEn = m.en.map((t) => `<p class="en">${t}</p>`).join('\n            ');
+    return `<article class="bai">
+        <div class="bai__trai">
+          <div class="bai__dau">${so(m.so)}<span class="bai__thoi nhan-nho"><span class="vi">${m.thoiLuong.vi}</span><span class="en">${m.thoiLuong.en}</span></span></div>
+          ${bi(m.ten, 'h3')}
+          ${playerCuaBai(m)}
+        </div>
+        <div class="bai__phai">
+          <div class="bai__danhcho">
+            <p class="nhan-nho"><span class="vi">${S.quayThien.danhCho.vi}</span><span class="en">${S.quayThien.danhCho.en}</span></p>
+            ${bi(m.danhCho, 'p', 'bai__danhcho-chu')}
+          </div>
+          <details class="bai__mo"${i === 0 ? ' open' : ''}>
+            <summary><span class="vi">${S.quayThien.moToanVan.vi}</span><span class="en">${S.quayThien.moToanVan.en}</span></summary>
+            <div class="bai__than">
+              <div class="bai__vi">
+              ${doanVi}
+              </div>
+              <div class="bai__en">
+              ${doanEn}
+              </div>
+            </div>
+          </details>
+        </div>
+      </article>`;
+  })
   .join('\n      ');
 
 const secQuayThien = `
@@ -166,23 +203,9 @@ const secQuayThien = `
   <div class="wrap thien">
     <div class="thien__text">
       <p class="nhan">${so(S.quayThien.so)} <span class="vi">${S.quayThien.nhan.vi}</span><span class="en">${S.quayThien.nhan.en}</span></p>
+      ${bi(S.quayThien.bienHieu, 'p', 'bien-hieu')}
       ${bi(S.quayThien.h2, 'h2')}
       ${bi(S.quayThien.mo, 'p', 'to')}
-
-      <div class="player" data-trang-thai="cho">
-        <div class="player__dau">
-          <button class="player__phat" type="button" disabled aria-label="Phát đoạn dẫn ngắn — chưa có file">
-            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
-          </button>
-          <div class="player__ten">
-            ${bi(S.quayThien.player.tieuDe, 'p', 'player__tieude')}
-            ${bi(S.quayThien.player.cho, 'p', 'player__cho')}
-          </div>
-        </div>
-        <div class="player__thanh" role="presentation"><span class="player__cham"></span></div>
-        <p class="player__thoi"><span class="mono">00:00</span><span class="mono">—:—</span></p>
-        <p class="ghi-chu-nho">${bi(S.quayThien.player.ghiChu, 'span')}</p>
-      </div>
     </div>
     <figure class="thien__anh">
       <img src="anh/quay-thien.jpg" alt="Chén gốm đựng trà nóng trên mặt gỗ, khói mỏng, một chiếc lá khô bên cạnh" width="1122" height="1402" loading="lazy" decoding="async">
@@ -191,8 +214,12 @@ const secQuayThien = `
 
   <div class="wrap">
     ${bi(S.quayThien.chon, 'h3', 'khoi__tieuDe')}
-    <div class="goc-grid">
-      ${gocThien}
+    ${bi(S.quayThien.chonGhiChu, 'p', 'ghi-chu-nho')}
+    <div class="bai-grid">
+      ${baiThien}
+    </div>
+    <div class="ghi-chu-khung">
+      ${bi(S.quayThien.player.ghiChu, 'p')}
     </div>
   </div>
 </section>`;
@@ -212,6 +239,7 @@ const secBanBieuDat = `
 <section class="sec sec--ban" id="ban-bieu-dat">
   <div class="wrap">
     <p class="nhan">${so(S.banBieuDat.so)} <span class="vi">${S.banBieuDat.nhan.vi}</span><span class="en">${S.banBieuDat.nhan.en}</span></p>
+    ${bi(S.banBieuDat.bienHieu, 'p', 'bien-hieu')}
     ${bi(S.banBieuDat.h2, 'h2')}
     ${bi(S.banBieuDat.mo, 'p', 'to')}
     <div class="goc-grid goc-grid--ba">
@@ -239,8 +267,8 @@ const secBanBieuDat = `
 // ── 05. Góc Bếp & Thiên nhiên ────────────────────────────────
 const mucBep = S.gocBep.muc
   .map(
-    (m) => `<article class="goc">
-        <div class="goc__dau">${so(m.so)}</div>
+    (m) => `<article class="mau">
+        <div class="mau__dau">${so(m.so)}</div>
         ${bi(m.ten, 'h3')}
         ${bi(m.than, 'p')}
       </article>`
@@ -251,6 +279,7 @@ const secGocBep = `
 <section class="sec sec--bep" id="goc-bep">
   <div class="wrap">
     <p class="nhan">${so(S.gocBep.so)} <span class="vi">${S.gocBep.nhan.vi}</span><span class="en">${S.gocBep.nhan.en}</span></p>
+    ${bi(S.gocBep.bienHieu, 'p', 'bien-hieu')}
     ${bi(S.gocBep.h2, 'h2')}
     ${bi(S.gocBep.mo, 'p', 'to')}
   </div>
@@ -265,11 +294,8 @@ const secGocBep = `
   </div>
 
   <div class="wrap">
-    <div class="goc-grid goc-grid--ba">
+    <div class="mau-grid">
       ${mucBep}
-    </div>
-    <div class="ghi-chu-khung">
-      ${bi(S.gocBep.ghiChu, 'p')}
     </div>
   </div>
 </section>`;
@@ -309,6 +335,7 @@ const secNgoiRieng = `
   <div class="wrap ngoi">
     <div class="ngoi__text">
       <p class="nhan">${so(S.ngoiRieng.so)} <span class="vi">${S.ngoiRieng.nhan.vi}</span><span class="en">${S.ngoiRieng.nhan.en}</span></p>
+      ${bi(S.ngoiRieng.bienHieu, 'p', 'bien-hieu')}
       ${bi(S.ngoiRieng.h2, 'h2')}
       ${bi(S.ngoiRieng.moi, 'p', 'to')}
       ${bi(S.ngoiRieng.loiKet, 'p', 'mo')}

@@ -80,6 +80,18 @@ h3{font-size:clamp(1.12rem,1.5vw,1.32rem);line-height:1.28}
 html[data-lang="en"] .nhan .vi{display:none}
 html[data-lang="en"] .nhan .en{display:inline}
 
+/* biển hiệu nhỏ ngay dưới tên phòng */
+.bien-hieu{
+  font-family:var(--serif);
+  font-style:italic;
+  font-size:clamp(1rem,.45vw + .9rem,1.1rem);
+  line-height:1.62;
+  color:var(--moss);
+  max-width:56ch;
+  margin:-.6rem 0 1.6rem;
+}
+.bien-hieu .en{font-size:.8em}
+
 .nhan-nho{
   display:block;
   font-family:var(--mono);
@@ -291,6 +303,45 @@ html[data-lang="vi"] .nut__chu .en,html[data-lang="en"] .nut__chu .vi{display:no
 }
 .player__thoi{display:flex;justify-content:space-between;color:var(--moss);margin:0}
 
+/* ba bài dẫn: mỗi bài một khối, một khung nghe riêng */
+.bai-grid{display:grid;grid-template-columns:minmax(0,1fr);margin-top:2rem}
+.bai{
+  display:grid;grid-template-columns:minmax(0,19rem) minmax(0,1fr);
+  gap:clamp(1.5rem,4vw,3.5rem);
+  border-top:1px solid var(--smoke);padding-top:clamp(1.5rem,3vw,2.1rem);margin-top:clamp(1.5rem,3vw,2.1rem);
+}
+.bai:first-child{margin-top:0}
+.bai__trai{display:flex;flex-direction:column;align-items:flex-start;gap:.9rem}
+.bai__trai h3{margin:0}
+.bai__phai{min-width:0}
+.bai__dau{display:flex;align-items:baseline;gap:1rem}
+.bai__dau .nhan-nho{margin:0}
+.bai h3{font-size:clamp(1.18rem,1.9vw,1.5rem);margin-bottom:.7rem}
+.bai__danhcho{margin-bottom:1.1rem}
+.bai__danhcho .nhan-nho{margin-bottom:.3em}
+.bai__danhcho-chu{font-size:.88rem;color:var(--earth-2);max-width:58ch}
+.bai__mo summary{
+  cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:.6em;
+  font-family:var(--mono);font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--moss);border-bottom:1px solid var(--smoke);padding-bottom:.4em;
+}
+.bai__mo summary::-webkit-details-marker{display:none}
+.bai__mo summary::after{content:'+';font-size:1rem;line-height:1;color:var(--terra)}
+.bai__mo[open] summary::after{content:'–'}
+.bai__mo summary .en{display:none}
+html[data-lang="en"] .bai__mo summary .vi{display:none}
+html[data-lang="en"] .bai__mo summary .en{display:inline}
+.bai__than{max-width:66ch;margin-top:1.6rem}
+.bai__vi p{font-size:1rem;line-height:1.95;margin-bottom:1.1em;color:var(--earth)}
+.bai__en{border-top:1px solid var(--smoke);margin-top:1.6rem;padding-top:1.3rem}
+.bai__en p{font-size:.86em;font-style:italic;line-height:1.82;color:var(--earth-2);opacity:.86;margin-bottom:1.1em}
+html[data-lang="en"] .bai__vi{display:none}
+html[data-lang="en"] .bai__en p{font-size:1em;font-style:normal;color:var(--earth);opacity:1}
+.player--bai{margin-top:.3rem;width:100%;max-width:26rem;padding:.85rem 1rem .8rem}
+.player__cho .en{display:none}
+html[data-lang="en"] .player__cho .vi{display:none}
+html[data-lang="en"] .player__cho .en{display:inline}
+
 .goc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,2.4vw,2rem);margin-top:1.8rem}
 .goc{padding-top:1.2rem;border-top:1px solid var(--smoke)}
 .goc__dau{display:flex;justify-content:space-between;align-items:baseline;gap:.6rem;margin-bottom:.6rem}
@@ -320,6 +371,17 @@ html[data-lang="vi"] .nut__chu .en,html[data-lang="en"] .nut__chu .vi{display:no
 .bep-anh img{width:100%;object-fit:cover;border:1px solid var(--smoke)}
 .bep-anh--lon img{aspect-ratio:3/2}
 .bep-anh--cao img{aspect-ratio:4/5}
+
+/* ba mẩu giấy viết tay ở Góc Bếp */
+.mau-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,2.4vw,1.8rem);margin-top:clamp(1.8rem,4vh,2.6rem)}
+.mau{
+  display:flex;flex-direction:column;gap:.75rem;
+  background:var(--paper-3);border:1px solid var(--smoke);
+  padding:clamp(1.2rem,2.4vw,1.7rem);
+}
+.mau h3{font-family:var(--serif);font-size:1.06rem;margin:0}
+.mau p{font-family:var(--serif);font-size:.94rem;line-height:1.78;color:var(--earth-2)}
+.mau .en{font-family:var(--serif)}
 
 /* ── 06. Góc Ngồi Riêng ──────────────────────────────────── */
 .ngoi{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(2rem,5vw,4rem);align-items:center}
@@ -377,8 +439,9 @@ html[data-lang="vi"] .nut__chu .en,html[data-lang="en"] .nut__chu .vi{display:no
 /* ── Màn hẹp ─────────────────────────────────────────────── */
 @media (max-width:900px){
   .hero,.thien,.ngoi,.lien-he-grid,.bep-grid{grid-template-columns:minmax(0,1fr)}
-  .the-grid,.ranh-grid,.lo-grid,.goc-grid,.tru-grid,.gut-grid{grid-template-columns:minmax(0,1fr)}
+  .the-grid,.ranh-grid,.lo-grid,.goc-grid,.mau-grid,.tru-grid,.gut-grid{grid-template-columns:minmax(0,1fr)}
   .foot{grid-template-columns:minmax(0,1fr);gap:2rem}
+  .bai{grid-template-columns:minmax(0,1fr);gap:1.2rem}
   .thien__anh{order:-1}
   .hero__anh{order:-1}
   .nav{gap:.75rem}

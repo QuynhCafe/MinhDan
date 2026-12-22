@@ -1,6 +1,6 @@
 # SVABHĀVA — Cafe Studio Online
 
-Trang một cột, sáu mục, dựng bằng HTML/CSS/JS thuần. Không framework, không dịch vụ ngoài, không phí duy trì hằng tháng.
+Trang một cột, sáu phòng (Tiền Sảnh · Bức tranh tổng thể · Phòng Thiền & Thực Tại · Bàn Biểu Đạt Tự Thân · Góc Bếp, Trà & Thiên Nhiên · Góc Ngồi Riêng 1:1), dựng bằng HTML/CSS/JS thuần. Không framework, không dịch vụ ngoài, không phí duy trì hằng tháng.
 
 ```
 cafe-studio/
