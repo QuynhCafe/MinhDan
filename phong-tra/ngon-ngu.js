@@ -29,6 +29,7 @@
   "ĐÓN NGHE & TƯƠNG TÁC": "LISTEN & JOIN IN",
   "Phát sóng đêm nhạc:": "Music night broadcast:",
   "Kênh YouTube của Quỳnh Cafe": "Quỳnh Cafe's YouTube channel",
+  "Bạn vào thẳng buổi phát đêm 23.12 ở đây:": "Watch the 23 Dec show directly here:",
   "Treo thiệp & gửi lời:": "Hang a card & send a word:",
   "Cây thông mở 24/24 từ nay. Gửi trước 19:00 ngày 25.12 để lời chúc được đọc trong đêm 25.12; lời gửi sau giờ đó vẫn được treo lên cây và mình đọc tiếp trong những đêm sau.": "The tree is open around the clock from today. Send before 19:00 on 25 Dec to have your wish read on the night of 25 Dec; anything later still goes up on the tree and I'll read it on the nights after.",
   "vừa được treo lên cây": "just hung on the tree",
