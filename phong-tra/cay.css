@@ -877,3 +877,13 @@ body.che-do-man .cay-goi-y { display: none; }
     padding-right: 3px;
   }
 }
+
+
+/* ---------- chữ trong khối lời mời dễ đọc hơn trên nền đỏ (J báo 23.12.2026) ----------
+   Đo trên trang thật: chữ trắng trên nền đỏ đã 11,09:1 nên không phải lỗi tương phản.
+   Chỗ khó đọc là nét quá mảnh (đậm 300), nhãn mục chỉ 11,2px, và tấm vé hồng 34%
+   phủ sau chữ trắng đọc thành một quầng sáng. Ba dòng dưới chỉ đổi độ dày nét,
+   cỡ nhãn và độ đậm của tấm vé; không đổi bố cục, không đổi màu chủ đạo, không sửa chữ. */
+.cay-page .cay-moi p { font-weight: 400; }
+.cay-page .cay-moi .cay-moi__muc { font-size: 0.76rem !important; letter-spacing: 0.16em; }
+.cay-page .cay-moi .cay-moi__dem { background: rgba(241, 214, 216, 0.18); }
