@@ -26,6 +26,10 @@
     nhip: 10000,
     daiToiDa: 70,
     nghiThu: 2400,      /* nghỉ giữa hai câu ở bản chạy thử */
+    /* Cờ câu mẫu: false = không treo các câu mẫu trong seed.json lên cây.
+       J chốt 23.12 trước giờ diễn, vì câu mẫu không phải lời khách gửi.
+       Đổi thành true là trả lại đủ 15 câu. seed.json vẫn giữ nguyên trong kho. */
+    hienCauMau: false,
   };
 
   /* Đường link chỉ đúng một trái châu: ?trai=mini */
@@ -874,6 +878,9 @@
     var tong = ds.length;
     oDem.hidden = !tong;
     oDem.textContent = tong ? (tong + " lời đang treo trên cây") : "";
+    /* cây chưa có trái nào thì đừng mời bấm vào trái châu */
+    var goiYBam = document.querySelector(".cay-stage .cay-goi-y");
+    if (goiYBam) goiYBam.hidden = !tong;
   }
 
   /* chế độ màn hình: câu hiện lớn ở trên, tự tính thời gian theo độ dài câu */
@@ -1354,6 +1361,7 @@
 
     Promise.all([taiJson(CFG.seed), taiJson(CFG.an)]).then(function (kq) {
       var seed = kq[0] || [];
+      if (!CFG.hienCauMau) seed = [];
       var an = kq[1] || [];
       an.forEach(function (id) { dangAn[id] = true; });
       seed.forEach(function (m, i) {
